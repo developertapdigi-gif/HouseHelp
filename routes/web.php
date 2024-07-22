@@ -20,14 +20,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('user.changepassword');
     
     Route::group(['middleware' => ['role:admin']], function () { 
-        Route::get('distributor/fetch-list', [DistributorController::class, 'fetchData'])->name('fetch.distributors'); 
-        Route::resource('distributor',DistributorController::class);        
-        Route::get('msegment/list', [MSegmentController::class, 'fetchData'])->name('fetch.msegment');
-        Route::resource('msegment',MSegmentController::class);
+       
     });
-    Route::group(['middleware' => ['role:admin|distributor']], function () { 
-        Route::get('client/fetch-list', [ClientController::class, 'fetchData'])->name('fetch.clients'); 
-        Route::resource('client',ClientController::class);
+    Route::group(['middleware' => ['role:admin|comp']], function () { 
+       
     });
 });
 
