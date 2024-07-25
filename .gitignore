@@ -8,7 +8,7 @@
 /public/blog/wp-content/uploads
 /storage/*.key
 /vendor
-/docs
+/docs/*
 .env
 .env.backup
 .env.production
