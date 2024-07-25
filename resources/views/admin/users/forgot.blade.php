@@ -30,7 +30,7 @@
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
                         <a href="/supanel/login">
-                            <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-none d-md-block"/>
+                            <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Reset Password
