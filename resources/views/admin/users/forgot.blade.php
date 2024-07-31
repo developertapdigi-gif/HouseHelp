@@ -36,27 +36,27 @@
                             Reset Password
                             <p class="mb-0">Enter the email address associated with your account to receive one-time password</p>
                            <form role="form" class="text-start" method="POST" action="{{ route('supanel.reset.email') }}">
-                               @csrf 
+                               @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email</label>
                                   <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
-                                </div>                            
+                                </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Reset password</button>
                                  </div>
-                                    <div class="row">                    
+                                    <div class="row">
                                     <div class="col-12">
                                         <div class="text-end">
                                             <p>
                                                 Remember your password? <a href="/supanel/login" class="text-decoration-none">Login</a>
                                             </p>
                                         </div>
-                                    
+
                                     </div>
-                                </div> 
+                                </div>
                               </form>
                         </div>
                     </div>
@@ -66,4 +66,4 @@
         </main>
     </body>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
-</html>  
+</html>
