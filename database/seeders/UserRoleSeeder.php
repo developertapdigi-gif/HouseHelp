@@ -21,12 +21,12 @@ class UserRoleSeeder extends Seeder
                 'created_at' => now(),'updated_at' => now()
             ],[
                 'id' =>2,
-                'name' => 'trader',
+                'name' => 'company',
                 'guard_name' => 'web',
                 'created_at' => now(),'updated_at' => now()
             ],[
                 'id' =>3,
-                'name' => 'company',
+                'name' => 'trader',
                 'guard_name' => 'web',
                 'created_at' => now(),'updated_at' => now()
             ]            

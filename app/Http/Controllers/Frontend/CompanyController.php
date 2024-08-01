@@ -13,7 +13,7 @@ use App\Mail\Confirmation;
 use Illuminate\Http\Request;
 use App\Models\User;
 
-class UserController extends Controller
+class CompanyController extends Controller
 {
     public function register(){
         return view('frontend.users.register');
@@ -22,30 +22,30 @@ class UserController extends Controller
         $request->validate([
             'first_name' =>'required',
             'last_name' =>'required',
-            'email' => 'required|email',
-            'mobile' =>'required',
-            'abn_acn' => 'required',
+            'email' => 'required|email|unique:users',
+            'mobile' =>'required|unique:users',
+            'abn_acn' => 'required|unique:users',
         ],[
             'email.required'=>"Please enter valid username",
             'abn_acn.required'=>"The ABN or ACN field is required",
-            //'email.exists'=>"Please enter valid username",
+            'email.unique'=>"This email address already exists",
+            'mobile.unique'=>"This mobile number already exists",
+            'abn_acn.unique'=>"This ABN/ACN already exists",
+        ]);          
+        $input  = $request->all();
+        $input['user_type'] = User::ROLE['company'];
+        $input['status']    = 1;
+        $input['password']  = Hash::make('apr_800#');
+        
+        $user = User::create($input);
+        $user->assignRole('company');
+
+        $token =    Str::random(40);
+        DB::table('password_reset_tokens')->insert([
+            'email' => $request->email,
+            'token' => $token,
+            'created_at' => Carbon::now()
         ]);
-        $user = new User();
-            $user->first_name = $request['first_name'];
-            $user->last_name = $request['last_name'];
-            $user->email = ($request['email'])?$request['email']:'';
-            $user->mobile = $request->mobile;
-            $user->address = !empty($request['address'])? $request['address']:'';
-            $user->abn_acn = $request['abn_acn'];
-            $user->user_type = $request['user_type'];
-            $token = $user->remember_token =Str::random(40);
-            $user->password = '';
-            $user->save();
-            DB::table('password_reset_tokens')->insert([
-                'email' => $request->email,
-                'token' => $token,
-                'created_at' => Carbon::now()
-            ]);
             $name = $user->first_name.' '.$user->last_name;
             Mail::to($user->email)->send(new Confirmation($name,$token));
             return redirect('/')->with('message',__("Please check your email for password reset link."));

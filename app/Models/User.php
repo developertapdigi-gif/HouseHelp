@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles;
 
-    CONST ROLE = ['admin'=>1,'distributor'=>2,'client'=>3];
+    CONST ROLE = ['admin'=>1,'company'=>2,'trader'=>3];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
 

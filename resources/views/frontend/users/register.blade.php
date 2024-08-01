@@ -36,8 +36,7 @@
                         <div class="login-user-details">
                             Register
                             <form role="form" action="{{ route('registerpost') }}" method="POST" class="login-form">
-                                @csrf
-                                <input type="hidden" name="user_type" value="2">
+                                @csrf                       
                                 <div class="row">
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
