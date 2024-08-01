@@ -11,11 +11,11 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles;
-    
+
     CONST ROLE = ['admin'=>1,'distributor'=>2,'client'=>3];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
-  
+
     protected $hidden = [
         'password',
         'remember_token',
@@ -27,5 +27,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getUserName()
+    {
+        return $this->first_name.' '.$this->last_name;
     }
 }
