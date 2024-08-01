@@ -9,46 +9,38 @@
     </li>
     <li>
         <a href="#">
-            <i class="jobs-icon"></i>
-            <span class="fa fa-jobs"></span> jobs
+            <i class="post-icon"></i>
+            <span class="fa fa-jobs"></span> Post New Job
         </a>
     </li>
     <li>
         <a href="#">
-            <i class="employees-icon"></i>
-            <span class="fa fa-jobs"></span> Traders Employees
+            <i class="jobs-icon"></i>
+            <span class="fa fa-jobs"></span> Jobs
         </a>
     </li>
     <li>
         <a href="#">
             <i class="agencies-icon"></i>
-            <span class="fa fa-jobs"></span> Agencies
+            <span class="fa fa-jobs"></span> Endrosement Posts
         </a>
     </li>
     <li>
         <a href="#">
-            <i class="post-icon"></i>
-            <span class="fa fa-jobs"></span> Post Over Wall
+            <i class="employees-icon"></i>
+            <span class="fa fa-jobs"></span> Agents/Sub Users
         </a>
     </li>
+
+
     <li>
         <a href="#">
             <i class="subsription-icon"></i>
             <span class="fa fa-jobs"></span> Subscription
         </a>
     </li>
-    <li>
-        <a href="#">
-            <i class="skill-icon"></i>
-            <span class="fa fa-jobs"></span> Skill Categories
-        </a>
-    </li>
-    <li>
-        <a href="#">
-            <i class="badges-icon"></i>
-            <span class="fa fa-jobs"></span> Badges
-        </a>
-    </li>
+
+
     <li>
         <a href="{{ route('profile') }}">
             <i class="profile-icon"></i>
