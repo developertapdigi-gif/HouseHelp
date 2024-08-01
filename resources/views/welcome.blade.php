@@ -4,8 +4,8 @@
     <div class="page-title">
        <h2 class="mobile-hide"><i class="home-black"></i>Dashboard</h2>
        <div class="right-title">
-          <button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button>
-          <button class="primary-btn black-button"><i class="icon-eye"></i>Skill Categories</button>
+          <button class="primary-btn blue-button"><i class="icon-plus"></i>New Jobs</button>
+          <button class="primary-btn black-button"><i class="icon-eye"></i>Jobs</button>
        </div>
     </div>
     <!-- First Row -->
@@ -15,42 +15,42 @@
              <div class="col-lg-4 col-sm-12">
                 <div class="card blue-card">
                    <i class="trades-tile"></i>
-                   <div class="card-text">Registered Tradesmen</div>
+                   <div class="card-text">Total Jobs</div>
                    <div class="card-number">1305</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="card orange-card">
                    <i class="agencies-tile"></i>
-                   <div class="card-text">Registered Agencies</div>
+                   <div class="card-text">Ongoing Jobs</div>
                    <div class="card-number">50</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="card green-card">
                    <i class="jobs-tile"></i>
-                   <div class="card-text">Jobs Posted</div>
+                   <div class="card-text">Upcoming Jobs</div>
                    <div class="card-number">43</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="card black-card">
                    <i class="skill-tile"></i>
-                   <div class="card-text">Skill Categories</div>
+                   <div class="card-text">New Jobs</div>
                    <div class="card-number">15</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="card grey-card">
                    <i class="badge-tile"></i>
-                   <div class="card-text">Badges</div>
+                   <div class="card-text">Endrosement posts</div>
                    <div class="card-number">03</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="card rust-card">
                    <i class="subscription-tile"></i>
-                   <div class="card-text">Subscription</div>
+                   <div class="card-text">Subscription Limits</div>
                    <div class="card-number">15</div>
                 </div>
              </div>
@@ -59,7 +59,7 @@
        <div class="col-lg-5  col-sm-12 white-backgound">
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
-                <b> Registered Agencies</b>
+                <b> Ongoing Jobs</b>
                 <button class="transparent-button">View All</button>
              </div>
              <table class="table ">
@@ -283,8 +283,8 @@
                <div class="col-lg-4 col-sm-12">
                   <div class="bar-chart">
                      <div class="table-title">
-                        <b> Total Earnings</b>
-                        <span class="chart-total">$25,000</span>
+                        <b> Job Status</b>
+                        <button class="transparent-button">View All</button>
                      </div>
                      <canvas id="myChart" width="900" height="600"></canvas>
                   </div>
@@ -292,7 +292,7 @@
                <div class="col-lg-4 col-sm-12">
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
-                        <b> Registered Agencies</b>
+                        <b> Upcoming Jobs</b>
                         <button class="transparent-button">View All</button>
                      </div>
                      <table class="table">
@@ -529,7 +529,7 @@
                <div class="col-lg-4 col-sm-12">
                   <div class="dashboard-listing">
                      <div class="listing-title">
-                        <b> Registered Agencies</b>
+                        <b> Recently Activity</b>
                         <button class="transparent-button">View All</button>
                      </div>
                      <div class="listing-item clearfix">
