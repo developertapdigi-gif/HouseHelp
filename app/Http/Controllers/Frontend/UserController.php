@@ -30,12 +30,11 @@ class UserController extends Controller
             'abn_acn.required'=>"The ABN or ACN field is required",
             //'email.exists'=>"Please enter valid username",
         ]);
-        //print_r($request);die;
         $user = new User();
             $user->first_name = $request['first_name'];
             $user->last_name = $request['last_name'];
-            $user->email = $request['email'];
-            $user->mobile = $request->request->set('mobile',str_replace(' ','',$request->mobile));
+            $user->email = ($request['email'])?$request['email']:'';
+            $user->mobile = $request->mobile;
             $user->address = !empty($request['address'])? $request['address']:'';
             $user->abn_acn = $request['abn_acn'];
             $user->user_type = $request['user_type'];
