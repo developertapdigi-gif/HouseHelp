@@ -6,7 +6,7 @@
       <tr>
          <td style="text-align: center; padding-bottom:20px;">
             <a href="{{url('/')}}" target="blank">
-            	<img src="{{asset('images/logo-black.png')}}" alt="logo"
+            	<img src="{{asset('images/logo-small.png')}}" alt="logo"
                   style="display: block; margin: 0 auto;" />
               </a>
          </td>

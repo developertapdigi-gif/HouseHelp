@@ -6,7 +6,7 @@
       <tr>
          <td style="text-align: center; padding-bottom:20px;">
             <a href="{{route('user.dashboard')}}" target="blank">
-            	<img src="{{asset('images/logo-black.png')}}" alt="logo"
+            	<img src="{{asset('images/logo-small.png')}}" alt="logo"
                   style="display: block; margin: 0 auto;" />
               </a>
          </td>
@@ -19,7 +19,7 @@
          </td>
       </tr>
       <!-- content start here -->
-      @yield('content')           
+      @yield('content')
       <!-- Footer Start -->
       <tr>
          <td style="text-align: center; background:#e9e9e9;">
