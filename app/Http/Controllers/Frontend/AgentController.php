@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Mail\Confirmation;
@@ -59,7 +62,7 @@ class AgentController extends Controller
             'created_at' => Carbon::now()
         ]);     
         Mail::to($model->email)->send(new Confirmation($model->first_name,$token));
-        return redirect('agent.index')->with('success', 'Agent has been created successfully!');
+        return redirect('agent')->with('success', 'Agent has been created successfully!');
     }
 
     /**
@@ -67,15 +70,20 @@ class AgentController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = User::find($id);
+        return view('frontend.agents.show')->with(['model'=>$model]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {
-        //
+    {       
+        $model = User::find($id);
+        return view('frontend.agents.update',
+            [                
+            'model'=>$model
+        ]);
     }
 
     /**
@@ -83,7 +91,16 @@ class AgentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $model  = User::find($id);
+        $validator =  $request->validate([
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'email' => 'required|email|unique:users,email,'.$model->id,
+            'mobile' => 'required|unique:users,mobile,'.$model->id,
+        ]);
+        $input       = $request->all();   
+        $model->update($input);
+        return redirect('agent')->with('success', 'Agent has been updated successfully!');
     }
 
     /**
@@ -91,6 +108,9 @@ class AgentController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $model = User::find($id)->delete();
+         return redirect()
+              ->route('agent.index')
+              ->with('warning', 'User has been deleted successfully!');
     }
 }

@@ -72,6 +72,12 @@
                   <a class="btn btn-sm btn-icon-only" title="Edit" href="{{ route('agent.edit',$agent->id) }}">
                       <i class="fas fa-edit"></i>
                   </a>
+                  <a href="javascript:void(0);" class="btn btn-sm btn-icon-only" onclick="event.preventDefault(); document.getElementById('page-delete').submit();">
+                        <i class="fas fa-trash"></i></a>
+                     <form id="page-delete" action="{{ route('agent.destroy', $agent->id)}}" method="post" style="display: none;">
+                        @csrf
+                        @method('DELETE')
+                    </form>
                 </td>
               </tr>
        		 @endforeach
@@ -96,8 +102,22 @@
 @endsection
 @section('scripts')
   <script type="text/javascript">
-      function deleteRecord(id){
-        $('#page_delete_'+id).submit();
-      }
+  function deleteRecord(id)
+   {
+      Swal.fire({
+       title: 'Are you sure?',
+       text: "You won't be able to revert this!",
+       icon: 'warning',
+       showCancelButton: true,
+       confirmButtonColor: '#3085d6',
+       cancelButtonColor: '#d33',
+       confirmButtonText: 'Yes, Do it!'
+     }).then((result) => {
+       if (result.isConfirmed) {
+         $('#page_delete_'+id).submit();
+       }
+     })
+       
+   }
   </script>
 @endsection
