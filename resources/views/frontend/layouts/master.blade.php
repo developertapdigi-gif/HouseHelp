@@ -21,6 +21,7 @@
         <nav class="navbar navbar-expand-lg navbar-light">
             @include('frontend.layouts.topmenu')
         </nav>
+        @include('flash-message')
         @yield('content')
         <div class="footer"> All Rights Reserved by Skill House @ 2024</div>
     </div>
@@ -29,5 +30,20 @@
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/custom.js') }}"></script>
 @yield('script')
+<style type="text/css">
+    .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
+    @keyframes slideflash { 100% { top: 30px; }     }
+    .error {width: 100%;color: red;margin-top: 5px;    }
+    @media screen and (max-width: 668px) 
+    {
+        .alert{ left: 10px;right: 10px; }
+    }  
+</style>
+<script type="text/javascript">
+    /* auto close flash message*/
+    $(document).ready(function(){  
+      setTimeout(function() { $(".alert").alert('close'); }, 3000);
+    });
+</script>
 </body>
 </html>

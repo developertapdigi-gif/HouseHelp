@@ -25,10 +25,10 @@
             <span class="fa fa-jobs"></span> Endrosement Posts
         </a>
     </li>
-    <li>
-        <a href="#">
+    <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
+        <a href="{{route('agent.index')}}">
             <i class="employees-icon"></i>
-            <span class="fa fa-jobs"></span> Agents/Sub Users
+            <span class="fa fa-jobs"></span> Agents
         </a>
     </li>
 

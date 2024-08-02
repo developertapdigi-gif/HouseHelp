@@ -48,7 +48,7 @@ class CompanyController extends Controller
         ]);
             $name = $user->first_name.' '.$user->last_name;
             Mail::to($user->email)->send(new Confirmation($name,$token));
-            return redirect('/')->with('message',__("Please check your email for password reset link."));
+        return redirect('register')->with('success', 'Please check your email for password reset link.');
     }
 
     public function showForgotForm(){

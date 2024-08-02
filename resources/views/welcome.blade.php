@@ -13,45 +13,45 @@
        <div class="col-lg-7 col-sm-12">
           <div class="row">
              <div class="col-lg-4 col-sm-12">
-                <div class="card blue-card">
+                <div class="stat-card blue-card">
                    <i class="trades-tile"></i>
-                   <div class="card-text">Total Jobs</div>
-                   <div class="card-number">1305</div>
+                   <div class="stat-card-text">Total Jobs</div>
+                   <div class="stat-card-number">1305</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card orange-card">
+                <div class="stat-card orange-card">
                    <i class="agencies-tile"></i>
-                   <div class="card-text">Ongoing Jobs</div>
-                   <div class="card-number">50</div>
+                   <div class="stat-card-text">Ongoing Jobs</div>
+                   <div class="stat-card-number">50</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card green-card">
+                <div class="stat-card green-card">
                    <i class="jobs-tile"></i>
-                   <div class="card-text">Upcoming Jobs</div>
-                   <div class="card-number">43</div>
+                   <div class="stat-card-text">Upcoming Jobs</div>
+                   <div class="stat-card-number">43</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card black-card">
+                <div class="stat-card black-card">
                    <i class="skill-tile"></i>
-                   <div class="card-text">New Jobs</div>
-                   <div class="card-number">15</div>
+                   <div class="stat-card-text">New Jobs</div>
+                   <div class="stat-card-number">15</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card grey-card">
+                <div class="stat-card grey-card">
                    <i class="badge-tile"></i>
-                   <div class="card-text">Endrosement posts</div>
-                   <div class="card-number">03</div>
+                   <div class="stat-card-text">Endrosement posts</div>
+                   <div class="stat-card-number">03</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card rust-card">
+                <div class="stat-card rust-card">
                    <i class="subscription-tile"></i>
-                   <div class="card-text">Subscription Limits</div>
-                   <div class="card-number">15</div>
+                   <div class="stat-card-text">Subscription Limits</div>
+                   <div class="stat-card-number">15</div>
                 </div>
              </div>
           </div>
