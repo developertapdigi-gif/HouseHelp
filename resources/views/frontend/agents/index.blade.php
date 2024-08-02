@@ -19,9 +19,9 @@
     <div class="table-responsive">
   @if (count($data))
     {{-- Search form start here --}}
-      <div class="search_wrapper mt-3 mb-3">
+      <!--div class="search_wrapper mt-3 mb-3">
         <div class="col-md-6  offset-md-6 text-right">
-          <form action="/supanel/customer" method="get">
+          <form action="#" method="get">
             <div class="input-group input-group-sm">
               <input type="text" name="query" class="form-control" placeholder="Search customer" value="{{app('request')->input('query')}}" />
               <div class="input-group-append">
@@ -34,7 +34,7 @@
               </div>
             </form>
         </div>
-      </div>
+      </div-->
       {{-- Search form end here --}}
       @endif
       @if (!count($data))
@@ -43,7 +43,7 @@
       <table class="table align-items-center table-flush" id="mytable">
         <thead class="thead-light">
           <tr>
-            <th scope="col">Name</th>                  
+            <th scope="col">Name</th>
             <th scope="col">Mobile</th>
             <th scope="col">Email</th>
             <th scope="col">Created At</th>
@@ -51,9 +51,9 @@
           </tr>
         </thead>
         <tbody>
-        @foreach($data as $agent)      
+        @foreach($data as $agent)
               <tr>
-                <th scope="row">                   
+                <th scope="row">
                   {{ $agent->first_name }} {{ $agent->last_name }}
                 </th>
                 <td>
@@ -90,7 +90,7 @@
       <span class="float-left">
           Showing {{($data->currentpage()-1)*$data->perpage()+1}} to {{$data->currentpage()*$data->perpage()}} of  {{$data->total()}} entries
       </span>
-      <div class="pagination justify-content-end mb-0">              
+      <div class="pagination justify-content-end mb-0">
         {{ $data->links() }}
       </div>
     @endif
@@ -117,7 +117,7 @@
          $('#page_delete_'+id).submit();
        }
      })
-       
+
    }
   </script>
 @endsection

@@ -24,7 +24,7 @@ class AgentController extends Controller
             $query = $request->query('query');
             $condition .= " and (first_name like '%$query%' or last_name like '%$query%')";
         }
-        $agents = DB::table('users')->whereRaw($condition)->paginate(10);
+        $agents = DB::table('users')->whereRaw($condition)->where(['company_id'=>Auth::user()->id])->paginate(10);
         return view('frontend.agents.index',['data'=>$agents]);
     }
 
@@ -33,7 +33,7 @@ class AgentController extends Controller
      */
     public function create()
     {
-        $status = User::STATUS;;  
+        $status = User::STATUS;;
         return view('frontend.agents.create',['status'=>$status]);
     }
 
@@ -46,21 +46,22 @@ class AgentController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|unique:users',
-            'mobile' => 'required|unique:users',                    
-            'user_type' => 'nullable'           
+            'mobile' => 'required|unique:users',
+            'user_type' => 'nullable'
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
-        $input['password']  = Hash::make('apr_800#');     
+        $input['password']  = Hash::make('apr_800#');
+        $input['company_id'] = Auth::user()->id;
         $model = User::create($input);
         $model->assignRole('trader');
-        $token =Str::random(40);      
+        $token =Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $model->email,
             'token' => $token,
             'created_at' => Carbon::now()
-        ]);     
+        ]);
         Mail::to($model->email)->send(new Confirmation($model->first_name,$token));
         return redirect('agent')->with('success', 'Agent has been created successfully!');
     }
@@ -78,10 +79,10 @@ class AgentController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {       
+    {
         $model = User::find($id);
         return view('frontend.agents.update',
-            [                
+            [
             'model'=>$model
         ]);
     }
@@ -98,7 +99,7 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
         ]);
-        $input       = $request->all();   
+        $input       = $request->all();
         $model->update($input);
         return redirect('agent')->with('success', 'Agent has been updated successfully!');
     }
