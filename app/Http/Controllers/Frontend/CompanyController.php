@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use App\Mail\Confirmation;
+use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
 

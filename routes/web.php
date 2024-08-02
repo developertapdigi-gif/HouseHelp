@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController};
 use App\Http\Controllers\Frontend\{CompanyController,CompanyboardController,AgentController};
 /** Admin Routes */
 Route::name('supanel.')
@@ -21,7 +21,7 @@ Route::name('supanel.')
         Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
         Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
         Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
-
+        Route::resource('agency',AgencyController::class);
         Route::group(['middleware' => ['role:admin']], function () {
 
         });
@@ -35,11 +35,11 @@ Route::group(['middleware' => ['guest']], function() {
     Route::get('confirm/{token}', [CompanyController::class, 'ConfirmPasswordForm'])->name('confirm.token');
     Route::post('confirm', [CompanyController::class, 'createNewPass'])->name('createNewPass');
     Route::get('login',[CompanyController::class,'login'])->name('login');
-    Route::post('user/loginpost', [CompanyController::class, 'loginPost'])->name('loginpost'); 
+    Route::post('user/loginpost', [CompanyController::class, 'loginPost'])->name('loginpost');
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
-    Route::get('/', [CompanyboardController::class, 'index'])->name('company.dashboard');   
+    Route::get('/', [CompanyboardController::class, 'index'])->name('company.dashboard');
     Route::post('logout', [CompanyController::class, 'logout'])->name('logout');
     Route::get('profile', [CompanyController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [CompanyController::class, 'updateProfile'])->name('profile.update');
