@@ -31,12 +31,12 @@ class CompanyController extends Controller
             'email.unique'=>"This email address already exists",
             'mobile.unique'=>"This mobile number already exists",
             'abn_acn.unique'=>"This ABN/ACN already exists",
-        ]);          
+        ]);
         $input  = $request->all();
         $input['user_type'] = User::ROLE['company'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
-        
+
         $user = User::create($input);
         $user->assignRole('company');
 
@@ -116,9 +116,9 @@ class CompanyController extends Controller
             'email.required'=>"Please enter valid username",
             'email.exists'=>"Please enter valid username and password",
         ]);
-        $checkUserRole = User::where('email',$request->email)->first();
+        $checkUserRole = User::where('email',$request->email)->whereIn('user_type',[2,3])->first();
         //print_r($checkUserRole->user_type);die;
-        if(!$checkUserRole && ($checkUserRole->user_type!=1)){
+        if(!$checkUserRole){
             return redirect()->back()
               ->withInput()
               ->withErrors(['email' => 'Wrong email or password.' ]);

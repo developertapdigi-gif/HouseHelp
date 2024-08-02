@@ -21,11 +21,11 @@ use App\Mail\PasswordReset;
 
 class UserController extends Controller
 {
-    
-    public function login(){ 
+
+    public function login(){
         return view('admin.users.login');
     }
-    public function loginPost(Request $request){         
+    public function loginPost(Request $request){
         $request->validate([
             'email' => 'required|email|exists:users,email',
             'password' => 'required',
@@ -33,7 +33,7 @@ class UserController extends Controller
         ],[
             'email.required'=>"Please enter valid username",
             'email.exists'=>"Please enter valid username and password",
-        ]);     
+        ]);
         $checkUserRole = User::where('email',$request->email)->first();
         if(!$checkUserRole || !$checkUserRole->hasanyrole('admin')){
             return redirect()->back()
@@ -48,34 +48,34 @@ class UserController extends Controller
         $remember = false;
         if( $request->rememberme){
             $remember = true;
-        }      
-        if (Auth::attempt($data, $remember)) {        
-            return redirect()->route('supanel.dashboard')->with('success','Login successfully');    
-            
+        }
+        if (Auth::attempt($data, $remember)) {
+            return redirect()->route('supanel.dashboard')->with('success','Login successfully');
+
         }
        // if unsuccessful -> redirect back
         return redirect()->back()
               ->withInput()
               ->withErrors(['email' => 'Wrong email or password.' ]);
     }
-    
+
     public function  verifyEmail($token){
         $model = User::where('email_verify_token',$token)->first();
         if(!$model){
             abort(404);
-        }   
-        $model->is_email_verified = 1;     
-        $model->email_verified_at = date('Y-m-d H:i:s');     
+        }
+        $model->is_email_verified = 1;
+        $model->email_verified_at = date('Y-m-d H:i:s');
         $model->save();
-        $name = $model->first_name.' '.$model->last_name;        
-        Mail::to($model->email)->send(new Welcome($name));        
+        $name = $model->first_name.' '.$model->last_name;
+        Mail::to($model->email)->send(new Welcome($name));
         return redirect(route('supanel/login'))->with('success', 'Page has been verified successfully!');
     }
-    public function logout(Request $request){            
+    public function logout(Request $request){
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('supanel/login');        
+        return redirect('supanel/login');
     }
     public function changePassword(Request $request)
     {
@@ -84,8 +84,8 @@ class UserController extends Controller
             'new_password' => ['required'],
             'new_confirm_password' => ['same:new_password'],
         ]);
-   
-        User::find(Auth::id())->update(['password'=> Hash::make($request->new_password)]); 
+
+        User::find(Auth::id())->update(['password'=> Hash::make($request->new_password)]);
         return redirect()
               ->route('supanel.profile')
               ->with('status','Password has been updated successfully!');
@@ -94,16 +94,16 @@ class UserController extends Controller
         return view('admin.users.forgot');
     }
     public function postResetForm(Request $request){
-        $request->validate([           
+        $request->validate([
            'email' => 'required|email|exists:users,email',
         ],[
             'email.required' => 'Email is required',
             'email.email' => 'Email is not valid',
-            'email.exists' => __("Email doesn't exists in our system"),           
+            'email.exists' => __("Email doesn't exists in our system"),
         ]);
 
-        $user = User::where('email',$request->email)->first();      
-        $token =Str::random(40); 
+        $user = User::where('email',$request->email)->first();
+        $token =Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $request->email,
             'token' => $token,
@@ -119,8 +119,8 @@ class UserController extends Controller
         return view('admin.users.newpass');
     }
 
-    public function setNewPass(Request $request){       
-         $request->validate([       
+    public function setNewPass(Request $request){
+         $request->validate([
             'token'=>'nullable',
             'password_confirmation' => 'required',
             'password' => 'required|confirmed|min:6',
@@ -129,43 +129,43 @@ class UserController extends Controller
                 ->where('token','=',$request->token)
                 ->where('created_at','>',Carbon::now()->subHours(2))
                  ->first();
-        if(empty($token->email)){           
+        if(empty($token->email)){
             return view('admin.users.newpass');
         }
         $user = User::where('email', $token->email)->first();
-        if(empty($user->id)){           
+        if(empty($user->id)){
             return view('admin.users.newpass');
         }
         $user->password = Hash::make($request->password);
-        $user->save(); 
+        $user->save();
        //Delete the token
         DB::table('password_reset_tokens')->where('email', $user->email)->delete();
        return redirect('supanel/login')->with('success', 'Password has been updated successfully!');
-    } 
+    }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());
         return view('admin.users.profile',['model'=>$model]);
     }
     public function updateProfile(Request $request){
-        $model = User::findOrFail(Auth::id());      
+        $model = User::findOrFail(Auth::id());
         $request->validate([
         'first_name' => 'required',
         'last_name' => 'required',
         'email' => 'required|email|unique:users,email,'.$model->id,
         'mobile' => 'required|unique:users,mobile,'.$model->id,
-        'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']  
-    ]);   
-    $request->request->set('mobile',str_replace(' ','',$request->mobile));  
-    $model->update($request->all());        
+        'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+    ]);
+    $request->request->set('mobile',str_replace(' ','',$request->mobile));
+    $model->update($request->all());
     if($request->hasfile('profile_picture')){
         $fileName = time().'.'.$request->profile_picture->extension();
         $request->profile_picture->move(public_path('uploads/profile'), $fileName);
         $request->request->remove('profile_picture');
         $model->profile_picture = 'uploads/profile/'.$fileName;
-        $model->save();      
-    }      
+        $model->save();
+    }
     return redirect()
           ->route('supanel.profile')
           ->with('status','Profile has been updated successfully!');
-    } 
+    }
 }
