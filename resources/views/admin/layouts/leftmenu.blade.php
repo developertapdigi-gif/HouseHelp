@@ -14,13 +14,13 @@
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('supanel.trader.index') }}">
             <i class="employees-icon"></i>
             <span class="fa fa-jobs"></span> Traders Employees
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('supanel.agency.index') }}">
             <i class="agencies-icon"></i>
             <span class="fa fa-jobs"></span> Agencies
         </a>
@@ -42,7 +42,7 @@
             <i class="skill-icon"></i>
             <span class="fa fa-jobs"></span> Skill Categories
         </a>
-    </li>  
+    </li>
     <li>
         <a href="#">
             <i class="badges-icon"></i>
@@ -59,7 +59,7 @@
 <div class="aside-footer">
     <ul class="list-unstyled components">
     <li>
-         <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"> 
+         <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <i class="logout-icon"></i>
             <span class="fa fa-jobs"></span> Logout</a>
             <form id="logout-form" action="{{ route('supanel.logout') }}" method="POST" style="display: none;">

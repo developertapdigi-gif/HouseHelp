@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController};
 use App\Http\Controllers\Frontend\{CompanyController,CompanyboardController,AgentController};
 /** Admin Routes */
 Route::name('supanel.')
@@ -22,6 +22,7 @@ Route::name('supanel.')
         Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
         Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
         Route::resource('agency',AgencyController::class);
+        Route::resource('trader',TraderController::class);
         Route::group(['middleware' => ['role:admin']], function () {
 
         });

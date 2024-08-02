@@ -29,8 +29,11 @@ class User extends Authenticatable
         ];
     }
 
-    public function getUserName()
+    public function getAgencyName($id)
     {
-        return $this->first_name.' '.$this->last_name;
+        $agency = User::find($id);
+        $agencyname =$agency->first_name.' '.$agency->last_name;
+
+        return $agencyname;
     }
 }
