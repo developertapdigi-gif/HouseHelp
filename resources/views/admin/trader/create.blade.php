@@ -50,6 +50,22 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+              <div class="col-6">
+                <label class="form-label">Agency<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                    <select name="company_id" class="form-select" aria-label="Default select example">
+                        <option value="0">Select Agency</option>
+                        @foreach ($agency as $agencyname)
+                            <option value="{{ $agencyname->id}}">{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('company_id')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
             </div>
             <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
           </form>

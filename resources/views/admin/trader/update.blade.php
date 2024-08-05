@@ -56,14 +56,15 @@
                 <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select class="form-select" aria-label="Default select example">
-                        <option selected>Select Agency</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                    <select name="company_id" class="form-select" aria-label="Default select example">
+                        <option value="0">Select Agency</option>
+                        @foreach ($agency as $agencyname)
+                            <option value="{{ $agencyname->id}}" {{ ($agencyname->id == $model->company_id)?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
+                        @endforeach
+
                       </select>
                 </div>
-                @error('mobile')
+                @error('company_id')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>

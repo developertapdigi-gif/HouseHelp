@@ -106,7 +106,7 @@ class AgencyController extends Controller
     {
         $model = User::find($id)->delete();
         return redirect()
-             ->route('admin.agency.index')
+             ->route('supanel.agency.index')
              ->with('warning', 'User has been deleted successfully!');
     }
 }

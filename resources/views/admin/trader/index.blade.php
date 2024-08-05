@@ -64,7 +64,7 @@
                      {{ $trader->email }}
                   </td>
                   <td>
-
+                    {{ $trader->company->first_name.' '.$trader->company->last_name }}
                   </td>
                    <td>
                      {{ $trader->created_at }}

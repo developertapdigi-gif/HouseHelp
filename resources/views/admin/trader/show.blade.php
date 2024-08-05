@@ -35,7 +35,7 @@
 					    </tr>
                         <tr>
                             <th>Agency</th>
-                            <td>{{ $model->getAgencyName($model->company_id) }}</td>
+                            <td>{{ $company_name }}</td>
                           </tr>
 					  </table>
 					</div>
