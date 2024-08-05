@@ -28,6 +28,7 @@
 </div>
 <script src="{{ asset('js/jquery.js') }}"></script> 
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>  
+<script src="{{ asset('js/sweetalert.min.js') }}"></script>  
 <script src="{{ asset('js/custom.js') }}"></script>  
 @yield('script')
 <style type="text/css">

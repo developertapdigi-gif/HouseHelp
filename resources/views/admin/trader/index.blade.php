@@ -64,7 +64,12 @@
                      {{ $trader->email }}
                   </td>
                   <td>
+                  @if($trader->company)
                     {{ $trader->company->first_name.' '.$trader->company->last_name }}
+                  @else
+                    'N/A'
+                  @endif
+                    
                   </td>
                    <td>
                      {{ $trader->created_at }}
@@ -76,9 +81,9 @@
                   <a class="btn btn-sm btn-icon-only" title="Edit" href="{{ route('supanel.trader.edit',$trader->id) }}">
                       <i class="fas fa-edit"></i>
                   </a>
-                  <a href="javascript:void(0);" class="btn btn-sm btn-icon-only" onclick="event.preventDefault(); document.getElementById('page-delete').submit();">
+                  <a href="javascript:void(0);" class="btn btn-sm btn-icon-only" onclick='deleteRecord("{{$trader->id}}");'>
                         <i class="fas fa-trash"></i></a>
-                     <form id="page-delete" action="{{ route('supanel.trader.destroy', $trader->id)}}" method="post" style="display: none;">
+                     <form id="page_delete_{{$trader->id}}" action="{{ route('supanel.trader.destroy', $trader->id)}}" method="post" style="display: none;">
                         @csrf
                         @method('DELETE')
                     </form>
@@ -104,7 +109,7 @@
 </div>
 </div>
 @endsection
-@section('scripts')
+@section('script')
   <script type="text/javascript">
   function deleteRecord(id)
    {
