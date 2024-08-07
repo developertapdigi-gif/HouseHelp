@@ -1,0 +1,52 @@
+@extends('admin.layouts.master')
+@section('title')
+  Add new Skill Category
+@endsection
+@section('content')
+<div class="row mx-3">
+  <div class="col-lg-12 mt-lg-0 mt-4">
+    <div class="card mt-4">
+     <div class="card-header">
+        <h5>Skill Category Information</h5>
+      </div>
+      <div class="card-body pt-0">
+        <form id="createform" action="{{ route('supanel.skill-categories.store') }}" method="POST" enctype="multipart/form-data">
+          @csrf
+            <div class="row">
+              <div class="col">
+                <label class="form-label">Name<span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <input id="name" name="name" class="form-control @error('name') is-invalid @enderror" type="text" value="{{ old('name') }}">
+                </div>
+                @error('name')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+            <div class="row ">
+
+
+              <div class="col">
+                <label class="form-label">Status<span class="text-danger"></span></label>
+                <div class="input-group">
+
+                    <select name="status" class="form-select" aria-label="Default select example">
+                        <option value="0">Select Status</option>
+                        @foreach ($status as $key =>$statusname)
+                            <option value="{{ $key}}">{{ $statusname }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('status')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+            </div>
+            <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
+          </form>
+        </div>
+    </div>
+  </div>
+</div>
+@endsection

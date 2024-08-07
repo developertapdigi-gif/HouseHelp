@@ -38,7 +38,7 @@
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('supanel.skill-categories.index') }}">
             <i class="skill-icon"></i>
             <span class="fa fa-jobs"></span> Skill Categories
         </a>
