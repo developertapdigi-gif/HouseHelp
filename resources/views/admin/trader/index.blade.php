@@ -69,7 +69,7 @@
                   @else
                     'N/A'
                   @endif
-                    
+
                   </td>
                    <td>
                      {{ $trader->created_at }}

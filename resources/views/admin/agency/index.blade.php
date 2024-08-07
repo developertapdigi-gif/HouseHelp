@@ -72,9 +72,9 @@
                   <a class="btn btn-sm btn-icon-only" title="Edit" href="{{ route('supanel.agency.edit',$agency->id) }}">
                       <i class="fas fa-edit"></i>
                   </a>
-                  <a href="javascript:void(0);" class="btn btn-sm btn-icon-only" onclick="event.preventDefault(); document.getElementById('page-delete').submit();">
+                  <a href="javascript:void(0);" class="btn btn-sm btn-icon-only" onclick='deleteRecord("{{$agency->id}}");'>
                         <i class="fas fa-trash"></i></a>
-                     <form id="page-delete" action="{{ route('supanel.agency.destroy', $agency->id)}}" method="post" style="display: none;">
+                     <form id="page_delete_{{$agency->id}}" action="{{ route('supanel.agency.destroy', $agency->id)}}" method="post" style="display: none;">
                         @csrf
                         @method('DELETE')
                     </form>
@@ -100,10 +100,11 @@
 </div>
 </div>
 @endsection
-@section('scripts')
+@section('script')
   <script type="text/javascript">
   function deleteRecord(id)
    {
+    console.log(id);
       Swal.fire({
        title: 'Are you sure?',
        text: "You won't be able to revert this!",
