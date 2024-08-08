@@ -145,15 +145,16 @@ class AgentController extends Controller
            ->skip($start)
            ->take($rowperpage)
            ->get();
+
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user->can('admin-trader-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+            if ($user) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
             }
-            if ($user->can('admin-trader-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+            if ($user) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
-            if ($user->can('admin-trader-delete')) {
+            if ($user) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             }
             $company = 'N/A';

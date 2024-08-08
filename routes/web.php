@@ -49,6 +49,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('profile', [CompanyController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [CompanyController::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/changepassword', [CompanyController::class, 'changePassword'])->name('changepassword');
+    Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
     Route::resource('agent',AgentController::class);
 });
 
