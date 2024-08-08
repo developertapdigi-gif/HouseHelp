@@ -19,7 +19,7 @@ class TraderController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {        
+    {
         return view('admin.trader.index');
     }
 
@@ -117,7 +117,7 @@ class TraderController extends Controller
     }
     public function fetchData(Request $request){
         $user = Auth::user();
-        $data_arr = array();         
+        $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
         $rowperpage = $request->get("length"); // Rows display per page
@@ -132,10 +132,7 @@ class TraderController extends Controller
         $userType = User::ROLE['trader'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and first_name like '%$searchValue%' or email like '%$searchValue%'";
-        }
-        if($request->u_status=='pending'){
-            $condition .= " and status=0";             
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
@@ -150,8 +147,11 @@ class TraderController extends Controller
            ->take($rowperpage)
            ->get();
         foreach ($collection as $key => $value) {
-            $buttons = '';   
-            if ($user->can('admin-trader-update')) { 
+            $buttons = '';
+            if ($user->can('admin-trader-view')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+            }
+            if ($user->can('admin-trader-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-trader-delete')) {
@@ -162,12 +162,12 @@ class TraderController extends Controller
                 $company = $value->company->first_name.' '.$value->company->last_name;
             }
             $data_arr[] = array(
-              "id" => $value->id,             
+              "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
-              "email" => $value->email,  
-              "mobile"=> $value->mobile,          
-              "company_id" => $company,    
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),  
+              "email" => $value->email,
+              "mobile"=> $value->mobile,
+              "company_id" => $company,
+              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "buttons"=>$buttons
             );
         }
@@ -178,6 +178,6 @@ class TraderController extends Controller
             "aaData" => $data_arr
         );
         echo json_encode($response);
-        exit; 
+        exit;
     }
 }
