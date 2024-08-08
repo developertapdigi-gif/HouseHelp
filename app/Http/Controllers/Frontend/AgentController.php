@@ -25,6 +25,7 @@ class AgentController extends Controller
             $condition .= " and (first_name like '%$query%' or last_name like '%$query%')";
         }
         $agents = DB::table('users')->whereRaw($condition)->where(['company_id'=>Auth::user()->id])->paginate(10);
+       // echo'<pre>';print_r($agents);die;
         return view('frontend.agents.index',['data'=>$agents]);
     }
 
@@ -137,12 +138,15 @@ class AgentController extends Controller
         }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
+            ->where(['company_id'=>Auth::user()->id])
             ->count();
         $totalRecordswithFilter = User::select('count(*) as allcount')
                     ->whereRaw($condition)
+                    ->where(['company_id'=>Auth::user()->id])
                     ->count();
         $collection = User::orderBy($columnName,$columnSortOrder)
            ->whereRaw($condition)
+           ->where(['company_id'=>Auth::user()->id])
            ->select('users.*')
            ->skip($start)
            ->take($rowperpage)
