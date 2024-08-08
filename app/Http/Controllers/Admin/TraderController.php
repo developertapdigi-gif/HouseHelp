@@ -154,11 +154,7 @@ class TraderController extends Controller
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-trader-delete')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>
-                <form id="page-delete" action="'. route('supanel.trader.destroy', $value->id).'" method="post" style="display: none;">
-                        @csrf
-
-                    </form>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
 
             }
             $company = 'N/A';

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\SkillCategory;
+use App\Models\User;
 
 class SkillCategoriesController extends Controller
 {
