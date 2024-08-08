@@ -132,21 +132,21 @@ class AgentController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['trader'];
-        $condition = "user_type=$userType";
+        $condition = "(user_type=$userType and company_id = $user->id)";
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
-            ->where(['company_id'=>Auth::user()->id])
+            #->where(['company_id'=>Auth::user()->id])
             ->count();
         $totalRecordswithFilter = User::select('count(*) as allcount')
                     ->whereRaw($condition)
-                    ->where(['company_id'=>Auth::user()->id])
+                    #->where(['company_id'=>Auth::user()->id])
                     ->count();
         $collection = User::orderBy($columnName,$columnSortOrder)
            ->whereRaw($condition)
-           ->where(['company_id'=>Auth::user()->id])
+          # ->where(['company_id'=>Auth::user()->id])
            ->select('users.*')
            ->skip($start)
            ->take($rowperpage)
