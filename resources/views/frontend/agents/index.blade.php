@@ -100,7 +100,7 @@
 </div>
 </div>
 @endsection
-@section('scripts')
+@section('script')
   <script type="text/javascript">
   function deleteRecord(id)
    {

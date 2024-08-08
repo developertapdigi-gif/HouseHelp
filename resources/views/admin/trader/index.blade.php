@@ -9,12 +9,12 @@
            <a href="{{ route('supanel.trader.create') }}" class="text-white">
                 <i class="ni ni-fat-add"></i>
                 <span>Add New Trader</span>
-            </a>    
+            </a>
         </div>
         <div class="card-body">
           <div class="table-responsive2">
               <table class="table align-middle table-row-dashed fs-6 gy-5 " id="ajax_table">
-                  <thead>                        
+                  <thead>
                       <tr>
                           <th>Id</th>
                           <th>Name</th>
@@ -23,8 +23,8 @@
                           <th>Agency</th>
                           <th>Created On</th>
                           <th>Action</th>
-                      </tr>                        
-                  </thead>                   
+                      </tr>
+                  </thead>
               </table>
           </div>
         </div>
@@ -42,19 +42,19 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('supanel.fetch.traders')}}",        
+            url:"{{route('supanel.fetch.traders')}}",
           },
-          columns: [                 
-            { data: 'id' }, 
-            { data: 'first_name' }, 
-            { data: 'email' },   
-            { data: 'mobile' }, 
-            { data: 'company_id' }, 
-            { data: 'created_at' }, 
+          columns: [
+            { data: 'id' },
+            { data: 'first_name' },
+            { data: 'email' },
+            { data: 'mobile' },
+            { data: 'company_id' },
+            { data: 'created_at' },
             { data: 'buttons' }
         ]
-    });    
-   // ajax_table.column( 0 ).visible( false );    
+    });
+   // ajax_table.column( 0 ).visible( false );
 });
   function deleteRecord(id)
    {

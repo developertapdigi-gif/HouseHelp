@@ -57,7 +57,7 @@
                 <div class="input-group">
 
                     <select name="company_id" class="form-select" aria-label="Default select example">
-                        <option value="0">Select Agency</option>
+                        <option value="">Select Agency</option>
                         @foreach ($agency as $agencyname)
                             <option value="{{ $agencyname->id}}" {{ ($agencyname->id == $model->company_id)?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
                         @endforeach

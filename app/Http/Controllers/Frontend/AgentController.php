@@ -114,4 +114,69 @@ class AgentController extends Controller
               ->route('agent.index')
               ->with('warning', 'User has been deleted successfully!');
     }
+    public function fetchData(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $userType = User::ROLE['trader'];
+        $condition = "user_type=$userType";
+        if($searchValue){
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+        }
+        $totalRecords = User::select('count(*) as allcount')
+            ->whereRaw($condition)
+            ->count();
+        $totalRecordswithFilter = User::select('count(*) as allcount')
+                    ->whereRaw($condition)
+                    ->count();
+        $collection = User::orderBy($columnName,$columnSortOrder)
+           ->whereRaw($condition)
+           ->select('users.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+        foreach ($collection as $key => $value) {
+            $buttons = '';
+            if ($user->can('admin-trader-view')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+            }
+            if ($user->can('admin-trader-update')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+            }
+            if ($user->can('admin-trader-delete')) {
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
+            }
+            $company = 'N/A';
+            if($value->company){
+                $company = $value->company->first_name.' '.$value->company->last_name;
+            }
+            $data_arr[] = array(
+              "id" => $value->id,
+              "first_name" => $value->first_name.' '.$value->last_name,
+              "email" => $value->email,
+              "mobile"=> $value->mobile,
+              "company_id" => $company,
+              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "buttons"=>$buttons
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
+    }
 }

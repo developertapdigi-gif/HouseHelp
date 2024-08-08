@@ -74,7 +74,7 @@ class SkillCategoriesController extends Controller
     {
         $model  = SkillCategory::find($id);
         $validator =  $request->validate([
-            'name' => 'required',
+            'name' => 'required|unique:skill_categories,name,'.$model->id,
         ]);
         $input       = $request->all();
         $model->update($input);
@@ -108,7 +108,7 @@ class SkillCategoriesController extends Controller
         $searchValue = $search_arr['value']; // Search value
         $condition ='';
         if($searchValue){
-             $condition = " (name like '%$name%')";
+             $condition = " (name like '%$searchValue%')";
         }
         if(!empty($condition)){
             $totalRecords = SkillCategory::select('count(*) as allcount')
