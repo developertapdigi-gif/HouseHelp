@@ -68,6 +68,7 @@ $(document).ready(function() {
        confirmButtonText: 'Yes, Do it!'
      }).then((result) => {
        if (result.isConfirmed) {
+        alert(id);
          $('#page_delete_'+id).submit();
        }
      })
