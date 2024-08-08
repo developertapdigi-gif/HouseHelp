@@ -105,6 +105,7 @@ class AgencyController extends Controller
      */
     public function destroy(string $id)
     {
+        if(Auth::user()->user_type == User::ROLE['admin'])
         $model = User::find($id)->delete();
         return response()->json(['data' => true]);
     }
