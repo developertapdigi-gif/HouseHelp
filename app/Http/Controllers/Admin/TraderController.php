@@ -111,9 +111,7 @@ class TraderController extends Controller
     public function destroy(string $id)
     {
         $model = User::find($id)->delete();
-         return redirect()
-              ->route('supanel.trader.index')
-              ->with('warning', 'Trader has been deleted successfully!');
+        return response()->json(['data' => true]);
     }
     public function fetchData(Request $request){
         $user = Auth::user();

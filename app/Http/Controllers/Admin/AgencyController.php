@@ -106,9 +106,7 @@ class AgencyController extends Controller
     public function destroy(string $id)
     {
         $model = User::find($id)->delete();
-        return redirect()
-             ->route('supanel.agency.index')
-             ->with('warning', 'User has been deleted successfully!');
+        return response()->json(['data' => true]);
     }
     public function fetchData(Request $request){
         $user = Auth::user();

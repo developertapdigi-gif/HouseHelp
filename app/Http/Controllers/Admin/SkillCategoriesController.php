@@ -87,9 +87,7 @@ class SkillCategoriesController extends Controller
     public function destroy(string $id)
     {
         $model = SkillCategory::find($id)->delete();
-         return redirect()
-              ->route('supanel.skill-categories.index')
-              ->with('warning', 'Skill Category has been deleted successfully!');
+        return response()->json(['data' => true]);
     }
 
     public function fetchData(Request $request){

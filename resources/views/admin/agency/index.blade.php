@@ -54,23 +54,45 @@
         });
        // ajax_table.column( 0 ).visible( false );
     });
-  function deleteRecord(id)
-   {
-    console.log(id);
-      Swal.fire({
-       title: 'Are you sure?',
-       text: "You won't be able to revert this!",
-       icon: 'warning',
-       showCancelButton: true,
-       confirmButtonColor: '#3085d6',
-       cancelButtonColor: '#d33',
-       confirmButtonText: 'Yes, Do it!'
-     }).then((result) => {
-       if (result.isConfirmed) {
-         $('#page_delete_'+id).submit();
-       }
-     })
-
-   }
+ function deleteRecord(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to delete ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Delete!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('supanel.agency.destroy', ':id') }}";
+                url = url.replace(':id', id);
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "DELETE",
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.data) {
+                            Swal.fire("Done!", "Deleted Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "This row cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
   </script>
 @endsection
