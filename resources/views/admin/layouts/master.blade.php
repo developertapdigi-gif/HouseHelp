@@ -8,6 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <META NAME="robots" CONTENT="noindex,nofollow">
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css') }}">
     <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @yield('css')
@@ -29,6 +30,7 @@
 <script src="{{ asset('js/jquery.js') }}"></script> 
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>  
 <script src="{{ asset('js/sweetalert.min.js') }}"></script>  
+<script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>  
 <script src="{{ asset('js/custom.js') }}"></script>  
 @yield('script')
 <style type="text/css">

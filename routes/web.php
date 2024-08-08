@@ -22,6 +22,7 @@ Route::name('supanel.')
         Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
         Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
         Route::resource('agency',AgencyController::class);
+        Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::resource('trader',TraderController::class);
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::group(['middleware' => ['role:admin']], function () {

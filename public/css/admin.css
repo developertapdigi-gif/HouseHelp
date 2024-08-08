@@ -13,11 +13,6 @@ html, body {
     font-family: proximaNova;
     src: url("../fonts/Proxima Nova Reg.otf") format("opentype");
 }
-*{
-    font-family: proximaNova;
-    scrollbar-width: thin;
-    scrollbar-color: #aab7cf transparent;
-}
 /************middle-content************/
 .middle-content{
 padding:10px 40px;
