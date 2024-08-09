@@ -36,9 +36,9 @@
                         <div class="login-user-details">
                             Log into your account
                             <form role="form" class="login-form" method="POST" action="{{ route('supanel.loginpost') }}">
-                               @csrf 
+                               @csrf
                                 <div class="form-group form-login-group mb-4">
-                                  <label for="email">Email</label>
+                                  <label for="email">Email Address</label>
                                   <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -64,9 +64,9 @@
                                         <div class="text-end">
                                             <a href="/supanel/password/reset" class="link-secondary text-decoration-none">Forgot password?</a>
                                         </div>
-                                    
+
                                     </div>
-                                </div>                                       
+                                </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
                                  </div>
@@ -78,5 +78,5 @@
               </div>
         </main>
         <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
-    </body>    
-</html>  
+    </body>
+</html>

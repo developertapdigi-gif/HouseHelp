@@ -28,7 +28,7 @@ h2{
     margin-bottom: 0px;
 }
 .page-title i{
-   
+
     display: inline-block;
     content: "";
     vertical-align: bottom;
@@ -42,7 +42,7 @@ h2{
 .jobs-black{
     height: 29px;
     width: 26px;
-    background: url('../../images/icons/Job.png') no-repeat;  
+    background: url('../../images/icons/Job.png') no-repeat;
 }
 .filter-block{
     display: inline-block;
@@ -70,7 +70,7 @@ h2{
 .filter-text{
     text-decoration: none;
     font-weight: bold;
-    
+
 }
 .white-btn{
     color:#202124;
@@ -79,7 +79,7 @@ h2{
     background: #fff;
     padding: 10px 20px;
     border-radius: 5px;
-    
+
 }*/
 .dropdown-menu-arrow::before {
     content: "";
@@ -184,7 +184,7 @@ h2{
     margin-right: 9px;
 }
 .page-link{
-    border-radius: 5px; 
+    border-radius: 5px;
     color: #636364;
 }
 .page-link.active{
@@ -300,7 +300,7 @@ h2{
 }
 #sidebar ul li a i{
     display: block;
-   
+
     margin-left:auto;
     margin-right:auto;
     margin-bottom: 8px;
@@ -309,7 +309,7 @@ h2{
     height: 24px;
     width: 24px;
     background: url('../../images/icons/Dashboard.svg') no-repeat;
-    
+
 }
 
 .jobs-icon{
@@ -591,7 +591,7 @@ a[data-toggle=collapse] {
     --bs-badge-color: #fff;
     --bs-badge-border-radius: var(--bs-border-radius);
     display: inline-block;
-   
+
     text-align: center;
     white-space: nowrap;
     vertical-align: baseline;
@@ -757,84 +757,84 @@ a[data-toggle=collapse] {
     .rating-group {
       display: inline-flex;
     }
-    
+
     /* make hover effect work properly in IE */
     .rating__icon {
       pointer-events: none;
     }
-    
+
     /* hide radio inputs */
     .rating__input {
      position: absolute !important;
      left: -9999px !important;
     }
-  
+
     /* set icon padding and size */
     .rating__label {
       cursor: pointer;
       padding: 0 0.1em;
       font-size: 1rem;
     }
-    
+
     /* set default star color */
     .rating__icon--star {
       color: orange;
     }
-    
+
     /* set color of none icon when unchecked */
     .rating__icon--none {
       color: #eee;
     }
-  
+
     /* if none icon is checked, make it red */
     .rating__input--none:checked + .rating__label .rating__icon--none {
       color: red;
     }
-  
+
     /* if any input is checked, make its following siblings grey */
     .rating__input:checked ~ .rating__label .rating__icon--star {
       color: #ddd;
     }
-  
+
     /* make all stars orange on rating group hover */
     .rating-group:hover .rating__label .rating__icon--star {
       color: orange;
     }
-  
+
     /* make hovered input's following siblings grey on hover */
     .rating__input:hover ~ .rating__label .rating__icon--star {
       color: #ddd;
     }
-    
+
     /* make none icon grey on rating group hover */
     .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
        color: #eee;
     }
-  
+
     /* make none icon red on hover */
     .rating__input--none:hover + .rating__label .rating__icon--none {
       color: red;
     }
   }
-  
+
   #half-stars-example {
-  
+
     /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
     .rating-group {
       display: inline-flex;
     }
-    
+
     /* make hover effect work properly in IE */
     .rating__icon {
       pointer-events: none;
     }
-    
+
     /* hide radio inputs */
     .rating__input {
      position: absolute !important;
      left: -9999px !important;
     }
-  
+
     /* set icon padding and size */
     .rating__label {
       cursor: pointer;
@@ -842,102 +842,102 @@ a[data-toggle=collapse] {
       padding: 0 0.1em;
       font-size: 2rem;
     }
-  
+
     /* add padding and positioning to half star labels */
     .rating__label--half {
       padding-right: 0;
       margin-right: -0.6em;
       z-index: 2;
     }
-    
+
     /* set default star color */
     .rating__icon--star {
       color: orange;
     }
-    
+
     /* set color of none icon when unchecked */
     .rating__icon--none {
       color: #eee;
     }
-  
+
     /* if none icon is checked, make it red */
     .rating__input--none:checked + .rating__label .rating__icon--none {
       color: red;
     }
-  
+
     /* if any input is checked, make its following siblings grey */
     .rating__input:checked ~ .rating__label .rating__icon--star {
       color: #ddd;
     }
-    
+
     /* make all stars orange on rating group hover */
     .rating-group:hover .rating__label .rating__icon--star,
     .rating-group:hover .rating__label--half .rating__icon--star {
       color: orange;
     }
-  
+
     /* make hovered input's following siblings grey on hover */
     .rating__input:hover ~ .rating__label .rating__icon--star,
     .rating__input:hover ~ .rating__label--half .rating__icon--star {
       color: #ddd;
     }
-    
+
     /* make none icon grey on rating group hover */
     .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
        color: #eee;
     }
-  
+
     /* make none icon red on hover */
     .rating__input--none:hover + .rating__label .rating__icon--none {
       color: red;
     }
   }
-  
+
   #full-stars-example-two {
-  
+
     /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
     .rating-group {
       display: inline-flex;
     }
-    
+
     /* make hover effect work properly in IE */
     .rating__icon {
       pointer-events: none;
     }
-    
+
     /* hide radio inputs */
     .rating__input {
      position: absolute !important;
      left: -9999px !important;
     }
-    
+
     /* hide 'none' input from screenreaders */
     .rating__input--none {
       display: none
     }
-  
+
     /* set icon padding and size */
     .rating__label {
       cursor: pointer;
       padding: 0 0.1em;
       font-size: 2rem;
     }
-    
+
     /* set default star color */
     .rating__icon--star {
       color: orange;
     }
-  
+
     /* if any input is checked, make its following siblings grey */
     .rating__input:checked ~ .rating__label .rating__icon--star {
       color: #ddd;
     }
-    
+
     /* make all stars orange on rating group hover */
     .rating-group:hover .rating__label .rating__icon--star {
       color: orange;
     }
-  
+
     /* make hovered input's following siblings grey on hover */
     .rating__input:hover ~ .rating__label .rating__icon--star {
       color: #ddd;
@@ -1001,7 +1001,7 @@ a[data-toggle=collapse] {
     top: 20%;
     position: absolute;
     right: 26px;
-}  
+}
 /*********************tiles*************/
 .stat-card {
     margin-bottom: 30px;
@@ -1149,7 +1149,7 @@ ul.notification-list li div:first{
 }
 /************************************************/
 .left-login-section{
-    padding:80px; 
+    padding:80px;
     text-align: center;
     background: url(../images/psd-images/rectangle_1_copy.jpg);
     background-position: center; /* Center the image */
@@ -1178,7 +1178,7 @@ ul.notification-list li div:first{
 
 .right-login-section{
     background: #fff;
-    padding:80px; 
+    padding:80px;
 }
 
 .login-logo{
@@ -1341,22 +1341,22 @@ header{
   .header .logo {
     line-height: 1;
   }
-  
-  
+
+
   .header .logo h1 {
     font-size: 24px;
     margin: 0;
     font-weight: 600;
     color: var(--heading-color);
   }
-  
+
   .header .logo span {
     color: var(--accent-color);
     font-size: 24px;
     font-weight: 600;
     padding-left: 3px;
   }
-  
+
   .header .btn-getstarted,
   .header .btn-getstarted:focus {
     color: var(--contrast-color);
@@ -1367,32 +1367,32 @@ header{
     border-radius: 4px;
     transition: 0.3s;
   }
-  
+
   .header .btn-getstarted:hover,
   .header .btn-getstarted:focus:hover {
     color: var(--contrast-color);
     background: color-mix(in srgb, var(--accent-color), transparent 15%);
   }
-  
+
   @media (max-width: 1200px) {
     .header .logo {
       order: 1;
     }
-  
+
     .header .btn-getstarted {
       order: 2;
       padding: 6px 20px;
     }
-  
+
     .header .navmenu {
       order: 3;
     }
   }
-  
+
   .scrolled .header {
     box-shadow: 0 0 30px 10px rgba(0, 0, 0, 0.1);
   }
-  
+
   /* Index Page Header
   ------------------------------*/
   .index-page .header {
@@ -1401,7 +1401,7 @@ header{
     --nav-color: rgba(255, 255, 255, 0.5);
     --nav-hover-color: #ffffff;
   }
-  
+
   /* Index Page Header on Scroll
   ------------------------------*/
   .index-page.scrolled .header {
@@ -1410,7 +1410,7 @@ header{
     --nav-color: #3a3939;
     --nav-hover-color: #e84545;
   }
-  
+
   /*--------------------------------------------------------------
   # Navigation Menu
   --------------------------------------------------------------*/
@@ -1419,7 +1419,7 @@ header{
     .navmenu {
       padding: 0;
     }
-  
+
     .navmenu ul {
       margin: 0;
       padding: 0;
@@ -1427,11 +1427,11 @@ header{
       list-style: none;
       align-items: center;
     }
-  
+
     .navmenu li {
       position: relative;
     }
-  
+
     .navmenu a,
     .navmenu a:focus {
       color: #202124;
@@ -1445,7 +1445,7 @@ header{
       transition: 0.3s;
       text-decoration: none;
     }
-  
+
     .navmenu a i,
     .navmenu a:focus i {
       font-size: 12px;
@@ -1453,17 +1453,17 @@ header{
       margin-left: 5px;
       transition: 0.3s;
     }
-  
+
     .navmenu li:last-child a {
       padding-right: 0;
     }
-  
+
     .navmenu li:hover>a,
     .navmenu .active,
     .navmenu .active:focus {
       color: #004aad;
     }
-  
+
     .navmenu .dropdown ul {
       margin: 0;
       padding: 10px 0;
@@ -1478,40 +1478,40 @@ header{
       z-index: 99;
       box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
     }
-  
+
     .navmenu .dropdown ul li {
       min-width: 200px;
     }
-  
+
     .navmenu .dropdown ul a {
       padding: 10px 20px;
       font-size: 15px;
       text-transform: none;
       color: #202124;
     }
-  
+
     .navmenu .dropdown ul a i {
       font-size: 12px;
     }
-  
+
     .navmenu .dropdown ul a:hover,
     .navmenu .dropdown ul .active:hover,
     .navmenu .dropdown ul li:hover>a {
       color: #004aad;
     }
-  
+
     .navmenu .dropdown:hover>ul {
       opacity: 1;
       top: 100%;
       visibility: visible;
     }
-  
+
     .navmenu .dropdown .dropdown ul {
       top: 0;
       left: -90%;
       visibility: hidden;
     }
-  
+
     .navmenu .dropdown .dropdown:hover>ul {
       opacity: 1;
       top: 0;
@@ -1519,7 +1519,7 @@ header{
       visibility: visible;
     }
   }
-  
+
   /* Navmenu - Mobile */
   @media (max-width: 1199px) {
     .mobile-nav-toggle {
@@ -1529,12 +1529,12 @@ header{
       cursor: pointer;
       transition: color 0.3s;
     }
-  
+
     .navmenu {
       padding: 0;
       z-index: 9997;
     }
-  
+
     .navmenu ul {
       display: none;
       position: absolute;
@@ -1548,7 +1548,7 @@ header{
       z-index: 9998;
       box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
     }
-  
+
     .navmenu a,
     .navmenu a:focus {
       color:#202124;
@@ -1561,7 +1561,7 @@ header{
       white-space: nowrap;
       transition: 0.3s;
     }
-  
+
     .navmenu a i,
     .navmenu a:focus i {
       font-size: 12px;
@@ -1576,26 +1576,26 @@ header{
       transition: 0.3s;
       background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
     }
-  
+
     .navmenu a i:hover,
     .navmenu a:focus i:hover {
       background-color: var(--accent-color);
       color: #202124;
     }
-  
+
     .navmenu a:hover,
     .navmenu .active,
     .navmenu .active:focus {
       color: #202124;
     }
-  
+
     .navmenu .active i,
     .navmenu .active:focus i {
       background-color: var(--accent-color);
       color: #202124;
       transform: rotate(180deg);
     }
-  
+
     .navmenu .dropdown ul {
       position: static;
       display: none;
@@ -1607,20 +1607,20 @@ header{
       box-shadow: none;
       transition: all 0.5s ease-in-out;
     }
-  
+
     .navmenu .dropdown ul ul {
       background-color: rgba(33, 37, 41, 0.1);
     }
-  
+
     .navmenu .dropdown>.dropdown-active {
       display: block;
       background-color: rgba(33, 37, 41, 0.03);
     }
-  
+
     .mobile-nav-active {
       overflow: hidden;
     }
-  
+
     .mobile-nav-active .mobile-nav-toggle {
       color: #fff;
       position: absolute;
@@ -1630,7 +1630,7 @@ header{
       margin-right: 0;
       z-index: 9999;
     }
-  
+
     .mobile-nav-active .navmenu {
       position: fixed;
       overflow: hidden;
@@ -1638,17 +1638,17 @@ header{
       background: rgba(33, 37, 41, 0.8);
       transition: 0.3s;
     }
-  
+
     .mobile-nav-active .navmenu>ul {
       display: block;
     }
   }
-  
+
 @media (max-width: 992px) {
-    .right-login-section, .left-login-section { 
+    .right-login-section, .left-login-section {
         padding:50px  20px;
     }
-  
+
 }
 @media (max-width: 767px) {
     .reserved {
@@ -1676,7 +1676,7 @@ header{
         display: inline;
         margin-bottom: 10px;
     }
-    
+
     .login-user-details{
             padding-top:0px !important;
     }
@@ -1687,17 +1687,17 @@ header{
     margin-bottom: auto;
     align-items: center;
     padding: 0px 20px;
-    background: url(../images/Home-banner.png) no-repeat; 
+    background: url(../images/Home-banner.png) no-repeat;
     background-size: contain;
     min-height: 645px;
     background-position: right;
 }
 .banner h1{
-    font-size: 56px;  
-    color:#202124; 
+    font-size: 56px;
+    color:#202124;
     font-family: proximaNovaBold;
     font-weight: bold;
-    
+
 }
 .banner h3{
   color: #004aad;
@@ -1729,3 +1729,89 @@ header{
   border-radius: 50%;
   margin-right: 20px
 }
+
+.job-listing{
+    background-color: #fff;
+    padding:29px 20px 20px 24px;
+    margin-bottom: 28px;
+    border-radius: 5px;
+}
+.job-listing h3{
+    font-size: 18px;
+    color: #202124;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.job-listing p{
+    font-size: 14px;
+    color: #636364;
+    margin-bottom: 10px;
+}
+.amount{
+    color: #034bad;
+    font-size: 14px;
+    font-family: proximaNovaBold;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.address{
+    color: #636364;
+    padding-bottom: 38px;
+    padding-top: 14px;
+}
+.address img{
+    margin-right:10px;
+}
+.job-rating{
+    display: inline-block;
+    margin-bottom: 12px;
+}
+.job-listing hr{
+    margin:9px 5px 2px;
+    border-bottom: 2px solid #e4e5ea;
+}
+.view-detail div i{
+    color: #53535a;
+}
+.view-detail a{
+    color: #53535a;
+    font-size: 14px;
+    margin-left: 4px;
+}
+.bi-arrow-down-right-circle-fill{
+    rotate: -45deg;
+    color: #004cae;
+    font-size: 34px;
+}
+ .mobile-content{
+    display: none;
+}
+@media screen and (max-width:890px) {
+    .mobile-content{
+        display: inline-block;
+    }
+    .desktop-content{
+       display: none;
+    }
+    .mobile-page-title{
+        display:block;
+    }
+    .right-filter{
+        float: right;
+    }
+    .job-middle-title {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+}
+@media screen and (max-width:560px) {
+
+    .job-middle-title button{
+        margin-right: 5px !important;
+    }
+
+}
+

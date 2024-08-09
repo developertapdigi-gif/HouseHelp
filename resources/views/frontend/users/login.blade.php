@@ -29,17 +29,17 @@
                     </div>
 
                 </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
+                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
                         <a href="/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Log into your account
-                            <form role="form" class="login-form" method="POST" action="{{ route('loginpost') }}">
+                            <form role="form" class="skill-login-form" method="POST" action="{{ route('loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
-                                  <label for="email">Email</label>
+                                  <label for="email">Email Adress</label>
                                   <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -70,17 +70,9 @@
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
+                                    <a href="/register" class="btn btn-primary btn-black text-decoration-none">Register</a>
                                  </div>
-                                 <div class="row">
-                                    <div class="col-12">
-                                        <div class="text-end">
-                                            <p>
-                                                Dont have an account? <a href="/register" class="text-decoration-none">Register</a>
-                                            </p>
-                                        </div>
 
-                                    </div>
-                                  </div>
                               </form>
                         </div>
                     </div>
@@ -88,20 +80,20 @@
                 </div>
               </div>
         </main>
-            <script src="{{ asset('js/jquery.js') }}"></script> 
+            <script src="{{ asset('js/jquery.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <style type="text/css">
         .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
         @keyframes slideflash { 100% { top: 30px; }     }
         .error {width: 100%;color: red;margin-top: 5px;    }
-        @media screen and (max-width: 668px) 
+        @media screen and (max-width: 668px)
         {
             .alert{ left: 10px;right: 10px; }
-        }  
+        }
     </style>
     <script type="text/javascript">
         /* auto close flash message*/
-        $(document).ready(function(){  
+        $(document).ready(function(){
           setTimeout(function() { $(".alert").alert('close'); }, 3000);
         });
     </script>

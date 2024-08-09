@@ -9,4 +9,5 @@ class Job extends Model
 {
     use HasFactory;
     protected $table = 'tasks';
+    CONST STATUS = ['Pending','Approved','Rejected'];
 }

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController};
 use App\Http\Controllers\Frontend\{AgencyController as Agency,CompanyboardController,AgentController};
 /** Admin Routes */
 Route::name('supanel.')
@@ -27,6 +27,7 @@ Route::name('supanel.')
         Route::resource('trader',TraderController::class);
         Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
         Route::resource('skill-categories',SkillCategoriesController::class);
+        Route::resource('job',JobController::class);
         Route::group(['middleware' => ['role:admin']], function () {
 
         });

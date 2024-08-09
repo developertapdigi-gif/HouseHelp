@@ -66,6 +66,12 @@ class AgencyController extends Controller
 
         $user = User::where('email',$request->email)->first();
         $token =Str::random(40);
+        $passwrd_reset = DB::table('password_reset_tokens')->where([
+            'email' => $request->email,
+        ]);
+        if($passwrd_reset){
+            $passwrd_reset->delete();
+        }
         DB::table('password_reset_tokens')->insert([
             'email' => $request->email,
             'token' => $token,
@@ -75,7 +81,7 @@ class AgencyController extends Controller
         $name = $user->first_name.' '.$user->last_name;
         Mail::to($user->email)->send(new Confirmation($name,$token));
         return redirect('password/forgot')
-              ->with('message',__("Please check your email for password reset link."));
+              ->with('success',__("Please check your email for password reset link."));
     }
 
     public function ConfirmPasswordForm(Request $request){
