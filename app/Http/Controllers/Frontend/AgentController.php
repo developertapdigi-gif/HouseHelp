@@ -47,7 +47,7 @@ class AgentController extends Controller
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
-        $input['company_id'] = Auth::user()->id;
+        $input['agency_id'] = Auth::user()->id;
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -103,9 +103,9 @@ class AgentController extends Controller
      */
     public function destroy(string $id)
     {
-        if(Auth::user()->user_type == User::ROLE['company']){
+        if(Auth::user()->user_type == User::ROLE['agency']){
             $model = User::find($id);
-                if($model->company_id == Auth::user()->id)
+                if($model->agency_id == Auth::user()->id)
                     $model->delete();
         }
         return response()->json(['data' => true]);
@@ -125,18 +125,18 @@ class AgentController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['trader'];
-        $condition = "(user_type=$userType and company_id = $user->id)";
+        $condition = "(user_type=$userType and agency_id = $user->id)";
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
-            ->whereRaw($condition)           
+            ->whereRaw($condition)
             ->count();
         $totalRecordswithFilter = User::select('count(*) as allcount')
-                    ->whereRaw($condition)                   
+                    ->whereRaw($condition)
                     ->count();
         $collection = User::orderBy($columnName,$columnSortOrder)
-           ->whereRaw($condition)       
+           ->whereRaw($condition)
            ->select('users.*')
            ->skip($start)
            ->take($rowperpage)
@@ -153,16 +153,16 @@ class AgentController extends Controller
             if ($user) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             }
-            $company = 'N/A';
-            if($value->company){
-                $company = $value->company->first_name.' '.$value->company->last_name;
+            $agency = 'N/A';
+            if($value->agency){
+                $agency = $value->agency->first_name.' '.$value->agency->last_name;
             }
             $data_arr[] = array(
               "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
               "email" => $value->email,
               "mobile"=> $value->mobile,
-              "company_id" => $company,
+              "agency_id" => $agency,
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "buttons"=>$buttons
             );

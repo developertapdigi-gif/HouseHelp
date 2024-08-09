@@ -21,7 +21,7 @@ class UserRoleSeeder extends Seeder
                 'created_at' => now(),'updated_at' => now()
             ],[
                 'id' =>2,
-                'name' => 'company',
+                'name' => 'agency',
                 'guard_name' => 'web',
                 'created_at' => now(),'updated_at' => now()
             ],[
@@ -29,7 +29,7 @@ class UserRoleSeeder extends Seeder
                 'name' => 'trader',
                 'guard_name' => 'web',
                 'created_at' => now(),'updated_at' => now()
-            ]            
+            ]
         );
         foreach($roles as $rr){
             DB::table('roles')->insert($rr);

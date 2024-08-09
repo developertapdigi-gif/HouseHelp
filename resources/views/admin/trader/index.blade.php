@@ -49,7 +49,7 @@ $(document).ready(function() {
             { data: 'first_name' },
             { data: 'email' },
             { data: 'mobile' },
-            { data: 'company_id' },
+            { data: 'agency_id' },
             { data: 'created_at' },
             { data: 'buttons' }
         ]

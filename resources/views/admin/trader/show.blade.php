@@ -35,7 +35,7 @@
 					    </tr>
                         <tr>
                             <th>Agency</th>
-                            <td>{{ $company_name }}</td>
+                            <td>{{ $agency_name }}</td>
                           </tr>
 					  </table>
 					</div>

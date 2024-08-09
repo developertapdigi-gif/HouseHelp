@@ -14,7 +14,7 @@ use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
 
-class CompanyController extends Controller
+class AgencyController extends Controller
 {
     public function register(){
         return view('frontend.users.register');

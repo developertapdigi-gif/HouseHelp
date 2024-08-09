@@ -71,21 +71,21 @@
         <input style="display: none;" type="password"  autocomplete="new-password" />
         <label class="form-label">Current password</label>
         <div class="form-group">
-           <input class="form-control @error('current_password') is-invalid @enderror" name="current_password" type="password" placeholder="Current password">
+           <input class="form-control @error('current_password') is-invalid @enderror" name="current_password" type="password">
         </div>
         @error('current_password')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
         <label class="form-label">New password</label>
         <div class="form-group">
-           <input class="form-control @error('new_password') is-invalid @enderror" name="new_password" type="password" placeholder="New password">
+           <input class="form-control @error('new_password') is-invalid @enderror" name="new_password" type="password">
         </div>
         @error('new_password')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
         <label class="form-label">Confirm new password</label>
         <div class="form-group">
-           <input class="form-control @error('new_confirm_password') is-invalid @enderror" name="new_confirm_password" type="password" placeholder="Confirm password">
+           <input class="form-control @error('new_confirm_password') is-invalid @enderror" name="new_confirm_password" type="password">
         </div>
         @error('new_confirm_password')
             <div class="alert alert-danger">{{ $message }}</div>
