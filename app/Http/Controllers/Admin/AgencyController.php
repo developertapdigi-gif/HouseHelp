@@ -20,7 +20,7 @@ class AgencyController extends Controller
      */
     public function index(Request $request)
     {
-        $condition = 'user_type='.User::ROLE['company'];
+        $condition = 'user_type='.User::ROLE['agency'];
         $agency = DB::table('users')->whereRaw($condition)->paginate(10);
         return view('admin.agency.index',['data'=>$agency]);
     }
@@ -47,11 +47,11 @@ class AgencyController extends Controller
             'user_type' => 'nullable'
         ]);
         $input              = $request->all();
-        $input['user_type'] = User::ROLE['company'];
+        $input['user_type'] = User::ROLE['agency'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
         $model = User::create($input);
-        $model->assignRole('company');
+        $model->assignRole('agency');
         $token =Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $model->email,
@@ -123,7 +123,7 @@ class AgencyController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
-        $userType = User::ROLE['company'];
+        $userType = User::ROLE['agency'];
         $condition = "user_type=$userType";
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";

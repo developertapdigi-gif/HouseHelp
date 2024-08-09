@@ -29,7 +29,7 @@ class TraderController extends Controller
     public function create()
     {
         $status = User::STATUS;;
-        $agency = User::getCompanyList();
+        $agency = User::getAgencyList();
         return view('admin.trader.create',['status'=>$status,'agency'=>$agency]);
     }
 
@@ -44,7 +44,7 @@ class TraderController extends Controller
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'company_id'=>'required'
+            'agency_id'=>'required'
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
@@ -67,9 +67,9 @@ class TraderController extends Controller
      */
     public function show(string $id)
     {
-        $model = User::where('id',$id)->with(['company'])->get();
-        $companyName =$model[0]->company->first_name.' '.$model[0]->company->last_name;
-        return view('admin.trader.show')->with(['model'=>$model[0],'company_name'=>$companyName]);
+        $model = User::where('id',$id)->with(['agency'])->get();
+        $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
+        return view('admin.trader.show')->with(['model'=>$model[0],'ageny_name'=>$agencyName]);
     }
 
     /**
@@ -78,11 +78,10 @@ class TraderController extends Controller
     public function edit(string $id)
     {
         $model = User::find($id);
-        //echo'<pre>';print_r($model->getCompanyList());die;
         return view('admin.trader.update',
             [
             'model'=>$model,
-            'agency' => $model->getCompanyList()
+            'agency' => $model->getAgencyList()
         ]);
     }
 
@@ -97,7 +96,7 @@ class TraderController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
-            'company_id'=>'required'
+            'agency_id'=>'required'
         ]);
         $input       = $request->all();
       # echo'<pre>';print_r($input);die;
@@ -157,16 +156,16 @@ class TraderController extends Controller
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
 
             }
-            $company = 'N/A';
-            if($value->company){
-                $company = $value->company->first_name.' '.$value->company->last_name;
+            $agency = 'N/A';
+            if($value->agency){
+                $agency = $value->agency->first_name.' '.$value->agency->last_name;
             }
             $data_arr[] = array(
               "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
               "email" => $value->email,
               "mobile"=> $value->mobile,
-              "company_id" => $company,
+              "agency_id" => $agency,
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "buttons"=>$buttons
             );

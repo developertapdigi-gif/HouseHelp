@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController};
-use App\Http\Controllers\Frontend\{CompanyController,CompanyboardController,AgentController};
+use App\Http\Controllers\Frontend\{AgencyController as Agency,CompanyboardController,AgentController};
 /** Admin Routes */
 Route::name('supanel.')
     ->prefix('supanel')
@@ -33,22 +33,22 @@ Route::name('supanel.')
     });
 });
 Route::group(['middleware' => ['guest']], function() {
-    Route::get('register',[CompanyController::class,'register']);
-    Route::post('registerpost',[CompanyController::class,'registerpost'])->name('registerpost');
-    Route::get('password/forgot', [CompanyController::class, 'showForgotForm'])->name('forgot');
-    Route::post('password/email', [CompanyController::class, 'postResetForm'])->name('reset.email');
-    Route::get('confirm/{token}', [CompanyController::class, 'ConfirmPasswordForm'])->name('confirm.token');
-    Route::post('confirm', [CompanyController::class, 'createNewPass'])->name('createNewPass');
-    Route::get('login',[CompanyController::class,'login'])->name('login');
-    Route::post('user/loginpost', [CompanyController::class, 'loginPost'])->name('loginpost');
+    Route::get('register',[FrontendAgency::class,'register']);
+    Route::post('registerpost',[FrontendAgency::class,'registerpost'])->name('registerpost');
+    Route::get('password/forgot', [FrontendAgency::class, 'showForgotForm'])->name('forgot');
+    Route::post('password/email', [FrontendAgency::class, 'postResetForm'])->name('reset.email');
+    Route::get('confirm/{token}', [FrontendAgency::class, 'ConfirmPasswordForm'])->name('confirm.token');
+    Route::post('confirm', [FrontendAgency::class, 'createNewPass'])->name('createNewPass');
+    Route::get('login',[FrontendAgency::class,'login'])->name('login');
+    Route::post('user/loginpost', [FrontendAgency::class, 'loginPost'])->name('loginpost');
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
     Route::get('/', [CompanyboardController::class, 'index'])->name('company.dashboard');
-    Route::post('logout', [CompanyController::class, 'logout'])->name('logout');
-    Route::get('profile', [CompanyController::class, 'getProfile'])->name('profile');
-    Route::put('profile/update', [CompanyController::class, 'updateProfile'])->name('profile.update');
-    Route::post('profile/changepassword', [CompanyController::class, 'changePassword'])->name('changepassword');
+    Route::post('logout', [FrontendAgency::class, 'logout'])->name('logout');
+    Route::get('profile', [FrontendAgency::class, 'getProfile'])->name('profile');
+    Route::put('profile/update', [FrontendAgency::class, 'updateProfile'])->name('profile.update');
+    Route::post('profile/changepassword', [FrontendAgency::class, 'changePassword'])->name('changepassword');
     Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
     Route::resource('agent',AgentController::class);
 });

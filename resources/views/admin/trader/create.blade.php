@@ -54,7 +54,7 @@
                 <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select name="company_id" class="form-select @error('company_id') is-invalid @enderror" aria-label="Default select example" required>
+                    <select name="agency_id" class="form-select @error('agency_id') is-invalid @enderror" aria-label="Default select example" required>
                         <option value="">Select Agency</option>
                         @foreach ($agency as $agencyname)
                             <option value="{{ $agencyname->id}}">{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
@@ -62,7 +62,7 @@
 
                       </select>
                 </div>
-                @error('company_id')
+                @error('agency_id')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>

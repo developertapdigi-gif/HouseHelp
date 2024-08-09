@@ -11,7 +11,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles;
-    CONST ROLE = ['admin'=>1,'company'=>2,'trader'=>3];
+    CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
 
@@ -28,13 +28,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function Company()
+    public function Agency()
     {
-        return $this->belongsTo(static::class, 'company_id');
+        return $this->belongsTo(static::class, 'agency_id');
     }
 
-    public static function getCompanyList(){
-        $agency = User::where('user_type',User::ROLE['company'])->get();
+    public static function getAgencyList(){
+        $agency = User::where('user_type',User::ROLE['agency'])->get();
         return $agency;
     }
 }

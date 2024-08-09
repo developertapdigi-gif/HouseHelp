@@ -14,7 +14,7 @@ use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
 
-class CompanyController extends Controller
+class AgencyController extends Controller
 {
     public function register(){
         return view('frontend.users.register');
@@ -34,12 +34,12 @@ class CompanyController extends Controller
             'abn_acn.unique'=>"This ABN/ACN already exists",
         ]);
         $input  = $request->all();
-        $input['user_type'] = User::ROLE['company'];
+        $input['user_type'] = User::ROLE['agency'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
 
         $user = User::create($input);
-        $user->assignRole('company');
+        $user->assignRole('agency');
 
         $token =    Str::random(40);
         DB::table('password_reset_tokens')->insert([
