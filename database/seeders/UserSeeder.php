@@ -19,6 +19,7 @@ class UserSeeder extends Seeder
             'mobile' => '7814075655',            
             'email_verified_at' => now(),
             'user_type' =>1,
+            'status' =>1,
             'password' => Hash::make('apr_800#'),
             'created_at' => now(),
             'updated_at' => now()
