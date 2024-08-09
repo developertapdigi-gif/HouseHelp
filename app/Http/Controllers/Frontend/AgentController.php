@@ -19,14 +19,7 @@ class AgentController extends Controller
      */
     public function index(Request $request)
     {
-        $condition = 'user_type='.User::ROLE['trader'];
-        if(!empty($request->query('query'))){
-            $query = $request->query('query');
-            $condition .= " and (first_name like '%$query%' or last_name like '%$query%')";
-        }
-        $agents = DB::table('users')->whereRaw($condition)->where(['company_id'=>Auth::user()->id])->paginate(10);
-       // echo'<pre>';print_r($agents);die;
-        return view('frontend.agents.index',['data'=>$agents]);
+        return view('frontend.agents.index');
     }
 
     /**
@@ -137,16 +130,13 @@ class AgentController extends Controller
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
-            ->whereRaw($condition)
-            #->where(['company_id'=>Auth::user()->id])
+            ->whereRaw($condition)           
             ->count();
         $totalRecordswithFilter = User::select('count(*) as allcount')
-                    ->whereRaw($condition)
-                    #->where(['company_id'=>Auth::user()->id])
+                    ->whereRaw($condition)                   
                     ->count();
         $collection = User::orderBy($columnName,$columnSortOrder)
-           ->whereRaw($condition)
-          # ->where(['company_id'=>Auth::user()->id])
+           ->whereRaw($condition)       
            ->select('users.*')
            ->skip($start)
            ->take($rowperpage)
