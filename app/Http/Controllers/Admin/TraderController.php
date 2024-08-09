@@ -69,7 +69,7 @@ class TraderController extends Controller
     {
         $model = User::where('id',$id)->with(['agency'])->get();
         $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
-        return view('admin.trader.show')->with(['model'=>$model[0],'ageny_name'=>$agencyName]);
+        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName]);
     }
 
     /**
@@ -109,8 +109,11 @@ class TraderController extends Controller
      */
     public function destroy(string $id)
     {
-        if(Auth::user()->user_type == User::ROLE['admin'])
-        $model = User::find($id)->delete();
+        if(Auth::user()->user_type == User::ROLE['admin']){
+            $model = User::find($id);
+            DB::table('password_reset_tokens')->where('email',$model->email)->delete();
+            $model->delete();
+        }
         return response()->json(['data' => true]);
     }
     public function fetchData(Request $request){
