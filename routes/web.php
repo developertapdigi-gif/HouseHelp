@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController};
-use App\Http\Controllers\Frontend\{AgencyController as FrontendAgency,CompanyboardController,AgentController};
+use App\Http\Controllers\Frontend\{AgencyController as Agency,CompanyboardController,AgentController};
 /** Admin Routes */
 Route::name('supanel.')
     ->prefix('supanel')
@@ -49,7 +49,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('profile', [FrontendAgency::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [FrontendAgency::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/changepassword', [FrontendAgency::class, 'changePassword'])->name('changepassword');
-    Route::get('agent/fetch-agents', [FrontendAgency::class, 'fetchData'])->name('fetch.agents');
-    Route::resource('agent',FrontendAgency::class);
+    Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
+    Route::resource('agent',AgentController::class);
 });
 
