@@ -7,7 +7,7 @@
   <div class="col-lg-12 mt-lg-0 mt-4">
     <div class="card mt-4">
      <div class="card-header">
-        <h5>Agency Information</h5>
+        <h5>Trader Information</h5>
       </div>
       <div class="card-body pt-0">
         <form id="createform" action="{{ route('supanel.trader.store') }}" method="POST" enctype="multipart/form-data">

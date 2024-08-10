@@ -105,8 +105,11 @@ class AgencyController extends Controller
      */
     public function destroy(string $id)
     {
-        if(Auth::user()->user_type == User::ROLE['admin'])
-        $model = User::find($id)->delete();
+        if(Auth::user()->user_type == User::ROLE['admin']){
+            $model = User::find($id);
+            DB::table('password_reset_tokens')->where('email',$model->email)->delete();
+            $model->delete();
+        }
         return response()->json(['data' => true]);
     }
     public function fetchData(Request $request){

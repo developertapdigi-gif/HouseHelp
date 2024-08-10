@@ -39,7 +39,7 @@
                             <form role="form" class="login-form" method="POST" action="{{ route('loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
-                                  <label for="email">Email</label>
+                                  <label for="email">Email Address</label>
                                   <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -70,17 +70,9 @@
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
+                                    <a href="/register" class="btn btn-primary btn-black text-decoration-none">Register</a>
                                  </div>
-                                 <div class="row">
-                                    <div class="col-12">
-                                        <div class="text-end">
-                                            <p>
-                                                Dont have an account? <a href="/register" class="text-decoration-none">Register</a>
-                                            </p>
-                                        </div>
-
-                                    </div>
-                                  </div>
+                                 
                               </form>
                         </div>
                     </div>

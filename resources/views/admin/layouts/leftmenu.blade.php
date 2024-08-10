@@ -8,7 +8,7 @@
         <span> Dashboard</span></a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('supanel.job.index') }}">
             <i class="jobs-icon"></i>
             <span class="fa fa-jobs"></span> jobs
         </a>

@@ -105,8 +105,10 @@ class AgentController extends Controller
     {
         if(Auth::user()->user_type == User::ROLE['agency']){
             $model = User::find($id);
-                if($model->agency_id == Auth::user()->id)
+                if($model->agency_id == Auth::user()->id){
+                    DB::table('password_reset_tokens')->where('email',$model->email)->delete();
                     $model->delete();
+                }
         }
         return response()->json(['data' => true]);
     }
