@@ -1,10 +1,4 @@
-html, body {
-    height: 100%;
-    background-color: #ecf1fa;
-  }
-.wrapper{
-    background-color: #ecf1fa;
-}
+
 @font-face {
     font-family: proximaNovaBold;
     src: url("../fonts/Proxima Nova Bold.otf") format("opentype");
@@ -12,6 +6,15 @@ html, body {
 @font-face {
     font-family: proximaNova;
     src: url("../fonts/Proxima Nova Reg.otf") format("opentype");
+}
+body {
+    height: 100%;
+    background-color: #ecf1fa;
+    font-family: proximaNova;
+}
+
+.wrapper{
+    background-color: #ecf1fa;
 }
 /************middle-content************/
 .middle-content{
@@ -1190,6 +1193,8 @@ ul.notification-list li div:first{
 
 .login-user-details{
     padding-top:71px;
+}
+.login-user-details .loginheading{    
     font-size: 29px;
     font-weight: bold;
     font-family: proximaNovaBold;

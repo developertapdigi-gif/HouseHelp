@@ -35,7 +35,7 @@
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            Log into your account
+                            <p class="loginheading">Log into your account</p>                            
                             <form role="form" class="login-form" method="POST" action="{{ route('loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
