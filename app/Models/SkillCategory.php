@@ -25,4 +25,9 @@ class SkillCategory extends Model
         else
         return 'Disable';
     }
+
+    public static function getAllSkillCategory(){
+        $skillcategory = SkillCategory::where('status','1')->get();
+        return $skillcategory;
+    }
 }

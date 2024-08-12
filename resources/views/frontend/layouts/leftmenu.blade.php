@@ -8,13 +8,13 @@
         <span> Dashboard</span></a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('job.create') }}">
             <i class="post-icon"></i>
             <span class="fa fa-jobs"></span> Post New Job
         </a>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
             <span class="fa fa-jobs"></span> Jobs
         </a>
