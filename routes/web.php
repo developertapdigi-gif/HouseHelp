@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController};
-use App\Http\Controllers\Frontend\{AgencyController as Agency,CompanyboardController,AgentController,JobController as Jobs};
+use App\Http\Controllers\Frontend\{AgencyController as Agency,HomeController,AgentController,JobController as Jobs};
 /** Admin Routes */
 Route::name('supanel.')
     ->prefix('supanel')
@@ -45,7 +45,8 @@ Route::group(['middleware' => ['guest']], function() {
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
-    Route::get('/', [CompanyboardController::class, 'index'])->name('company.dashboard');
+    Route::get('/', [HomeController::class, 'index']);
+    Route::get('dashboard', [Agency::class, 'dashboard'])->name('dashboard');
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
     Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');

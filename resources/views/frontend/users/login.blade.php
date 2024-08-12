@@ -35,7 +35,7 @@
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            <p class="loginheading">Log into your account</p>                            
+                            <p class="loginheading">Log into your account</p>
                             <form role="form" class="login-form" method="POST" action="{{ route('loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
@@ -72,7 +72,7 @@
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
                                     <a href="/register" class="btn btn-primary btn-black text-decoration-none">Register</a>
                                  </div>
-                                 
+
                               </form>
                         </div>
                     </div>
@@ -80,20 +80,20 @@
                 </div>
               </div>
         </main>
-            <script src="{{ asset('js/jquery.js') }}"></script> 
+            <script src="{{ asset('js/jquery.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <style type="text/css">
         .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
         @keyframes slideflash { 100% { top: 30px; }     }
         .error {width: 100%;color: red;margin-top: 5px;    }
-        @media screen and (max-width: 668px) 
+        @media screen and (max-width: 668px)
         {
             .alert{ left: 10px;right: 10px; }
-        }  
+        }
     </style>
     <script type="text/javascript">
         /* auto close flash message*/
-        $(document).ready(function(){  
+        $(document).ready(function(){
           setTimeout(function() { $(".alert").alert('close'); }, 3000);
         });
     </script>

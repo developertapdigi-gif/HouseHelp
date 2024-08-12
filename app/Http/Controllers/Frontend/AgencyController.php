@@ -16,6 +16,9 @@ use App\Models\User;
 
 class AgencyController extends Controller
 {
+    public function dashboard(){
+        return view('frontend.users.welcome');
+    }
     public function register(){
         return view('frontend.users.register');
     }
