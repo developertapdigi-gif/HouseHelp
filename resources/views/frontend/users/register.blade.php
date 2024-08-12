@@ -29,7 +29,7 @@
                     </div>
 
                 </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
+                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
                         <a href="/register">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
@@ -102,17 +102,9 @@
 
                                   <div class="submit-buttons">
                                      <button type="submit" class="btn btn-primary btn-right-margin">Register</button>
+                                     <span>Already Account? <a class="skill-link" href="/login">Login</a></span>
                                   </div>
-                                  <div class="row">
-                                    <div class="col-12">
-                                        <div class="text-end">
-                                            <p>
-                                                Already Account? <a href="/login" class="text-decoration-none">Login</a>
-                                            </p>
-                                        </div>
-
-                                    </div>
-                                  </div>
+                                  
                                </form>
                         </div>
                     </div>

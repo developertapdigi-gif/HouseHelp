@@ -6,6 +6,7 @@
     <link href="{{ asset('images/favicon.png') }}" rel="icon" type="image/x-icon">
     <title>{{config('app.name')}} - Login</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
     <body>
@@ -29,14 +30,14 @@
                     </div>
 
                 </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
+                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
                         <a href="/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            <p class="loginheading">Log into your account</p>                            
-                            <form role="form" class="login-form" method="POST" action="{{ route('loginpost') }}">
+                            Log into your account                     
+                            <form role="form" class="skill-login-form" method="POST" action="{{ route('loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
@@ -47,11 +48,17 @@
                                 </div>
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
-                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="Password" aria-label="Password">
-                                @error('password')
+                                  <div class="input-group">
+                                  <input type="password" name="password" id="password" class="form-control @error('password') is-invalid @enderror" value="WallaceLema" placeholder="enter your passsword">
+                                  <span class="input-group-addon" id="show_hide_password">
+                                    <i class="bi bi-eye-slash-fill" id="togglePassword" 
+                                   style="cursor: pointer"></i>
+                                   </span>
+                                    @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                                 </div>
+                            </div>
                                 <div class="row">
                                    <div class="col-6">
                                         <div class="form-check form-group form-login-group">
@@ -95,7 +102,23 @@
         /* auto close flash message*/
         $(document).ready(function(){  
           setTimeout(function() { $(".alert").alert('close'); }, 3000);
+
+          $("#show_hide_password").on('click', function(event) {
+        
+        event.preventDefault();
+        if($('#password').attr("type") == "text"){
+            $('#password').attr('type', 'password');
+            $('#show_hide_password i').addClass( "bi-eye-slash-fill" );
+            $('#show_hide_password i').removeClass( "bi-eye-fill" );
+        }else if($('#password').attr("type") == "password"){
+            $('#password').attr('type', 'text');
+            $('#show_hide_password i').removeClass( "bi-eye-slash-fill" );
+            $('#show_hide_password i').addClass( "bi-eye-fill" );
+        }
+    });
         });
+
     </script>
+   
     </body>
 </html>
