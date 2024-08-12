@@ -31,11 +31,11 @@ h2{
   margin-bottom: 0px;
 }
 .page-title i{
- 
-  display: inline-block;
-  content: "";
-  vertical-align: bottom;
-  margin-right: 6px;
+
+    display: inline-block;
+    content: "";
+    vertical-align: bottom;
+    margin-right: 6px;
 }
 .home-black{
   height: 24px;
@@ -43,9 +43,9 @@ h2{
   background: url('../images/icons/home-black.png') no-repeat;
 }
 .jobs-black{
-  height: 29px;
-  width: 26px;
-  background: url('../images/icons/Job.png') no-repeat;  
+    height: 29px;
+    width: 26px;
+    background: url('../../images/icons/Job.png') no-repeat;
 }
 .filter-block{
   display: inline-block;
@@ -71,18 +71,18 @@ h2{
   box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 .filter-text{
-  text-decoration: none;
-  font-weight: bold;
-  
+    text-decoration: none;
+    font-weight: bold;
+
 }
 .white-btn{
   color:#202124;
 }
 /*.filter-text:hover .white-btn{
-  background: #fff;
-  padding: 10px 20px;
-  border-radius: 5px;
-  
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+
 }*/
 .dropdown-menu-arrow::before {
   content: "";
@@ -188,17 +188,17 @@ h2{
   margin-right: 9px;
 }
 .page-link{
-  border-radius: 5px; 
-  color: #636364;
+    border-radius: 5px;
+    color: #636364;
 }
 .page-link.active{
   background-color: #004cae;
   color: #fff;
 }
 @media screen and (max-width:560px) {
-  .middle-content {
-      padding: 10px 10px;
-  }
+    .middle-content {
+        padding: 10px 10px;
+    }
 }
 @media screen and (max-width:500px) {
   .mobile-hide {
@@ -303,17 +303,17 @@ h2{
   font-size: 14px
 }
 #sidebar ul li a i{
-  display: block;
- 
-  margin-left:auto;
-  margin-right:auto;
-  margin-bottom: 8px;
+    display: block;
+
+    margin-left:auto;
+    margin-right:auto;
+    margin-bottom: 8px;
 }
 .dashboard-icon{
-  height: 24px;
-  width: 24px;
-  background: url('../images/icons/Dashboard.svg') no-repeat;
-  
+    height: 24px;
+    width: 24px;
+    background: url('../../images/icons/Dashboard.svg') no-repeat;
+
 }
 
 .jobs-icon{
@@ -565,8 +565,7 @@ a[data-toggle=collapse] {
   color: #444444;
 }
 .header-nav .nav-profile img {
-  height: 36px;
-  width: 36px;
+    max-height: 36px;
 }
 .nav-profile{
   color: #012970;
@@ -589,17 +588,17 @@ a[data-toggle=collapse] {
   color: #919191;
 }
 .badge {
-  --bs-badge-padding-x: 0.65em;
-  --bs-badge-padding-y: 0.35em;
-  --bs-badge-font-size: 0.75em;
-  --bs-badge-font-weight: 700;
-  --bs-badge-color: #fff;
-  --bs-badge-border-radius: var(--bs-border-radius);
-  display: inline-block;
- 
-  text-align: center;
-  white-space: nowrap;
-  vertical-align: baseline;
+    --bs-badge-padding-x: 0.65em;
+    --bs-badge-padding-y: 0.35em;
+    --bs-badge-font-size: 0.75em;
+    --bs-badge-font-weight: 700;
+    --bs-badge-color: #fff;
+    --bs-badge-border-radius: var(--bs-border-radius);
+    display: inline-block;
+
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
 }
 /******search top**********/
 .top-search-form{
@@ -748,242 +747,206 @@ background-color: transparent;
   padding-left:20px;
 
 }
-/***********Skill-table**********/
-.skill-table-heading{
-  background: #fff;
-  font-size: 17px;
-  color: #131b2c;
-  padding:22px;
-  font-weight: bold;
-  
-}
-.skill-table-list thead tr th{
-  font-size: 14px;
-  color:#202124;
-  padding: 15px 22px;
-  background: #f5f8fc;
-  border:none;
-}
-.skill-table-list td{
-  font-size: 14px;
-  color:636364;
-  padding:15px 22px;
-  background:#fff;
-}
-.skill-table-action{
-  background: #ecf1fa;
-  border-radius:50%;
-  color: #636364;
-  padding:9px 10px;
-  margin-right: 5px;
-}
-.skill-table-action:hover{
-  background: #034bad;
-  color:#fff;
-  margin-right: 5px;
-}
 @media screen and (max-width:1202px) and (min-width:992px) {
   .fix-height-table{
       height: 425px;
   }
 }
-
-
 /***********************table**********************/
 
 /*******************rating*************/
 #full-stars-example {
 
-  /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
-  .rating-group {
-    display: inline-flex;
-  }
-  
-  /* make hover effect work properly in IE */
-  .rating__icon {
-    pointer-events: none;
-  }
-  
-  /* hide radio inputs */
-  .rating__input {
-   position: absolute !important;
-   left: -9999px !important;
+    /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
+    .rating-group {
+      display: inline-flex;
+    }
+
+    /* make hover effect work properly in IE */
+    .rating__icon {
+      pointer-events: none;
+    }
+
+    /* hide radio inputs */
+    .rating__input {
+     position: absolute !important;
+     left: -9999px !important;
+    }
+
+    /* set icon padding and size */
+    .rating__label {
+      cursor: pointer;
+      padding: 0 0.1em;
+      font-size: 1rem;
+    }
+
+    /* set default star color */
+    .rating__icon--star {
+      color: orange;
+    }
+
+    /* set color of none icon when unchecked */
+    .rating__icon--none {
+      color: #eee;
+    }
+
+    /* if none icon is checked, make it red */
+    .rating__input--none:checked + .rating__label .rating__icon--none {
+      color: red;
+    }
+
+    /* if any input is checked, make its following siblings grey */
+    .rating__input:checked ~ .rating__label .rating__icon--star {
+      color: #ddd;
+    }
+
+    /* make all stars orange on rating group hover */
+    .rating-group:hover .rating__label .rating__icon--star {
+      color: orange;
+    }
+
+    /* make hovered input's following siblings grey on hover */
+    .rating__input:hover ~ .rating__label .rating__icon--star {
+      color: #ddd;
+    }
+
+    /* make none icon grey on rating group hover */
+    .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
+       color: #eee;
+    }
+
+    /* make none icon red on hover */
+    .rating__input--none:hover + .rating__label .rating__icon--none {
+      color: red;
+    }
   }
 
-  /* set icon padding and size */
-  .rating__label {
-    cursor: pointer;
-    padding: 0 0.1em;
-    font-size: 1rem;
-  }
-  
-  /* set default star color */
-  .rating__icon--star {
-    color: orange;
-  }
-  
-  /* set color of none icon when unchecked */
-  .rating__icon--none {
-    color: #eee;
+  #half-stars-example {
+
+    /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
+    .rating-group {
+      display: inline-flex;
+    }
+
+    /* make hover effect work properly in IE */
+    .rating__icon {
+      pointer-events: none;
+    }
+
+    /* hide radio inputs */
+    .rating__input {
+     position: absolute !important;
+     left: -9999px !important;
+    }
+
+    /* set icon padding and size */
+    .rating__label {
+      cursor: pointer;
+      /* if you change the left/right padding, update the margin-right property of .rating__label--half as well. */
+      padding: 0 0.1em;
+      font-size: 2rem;
+    }
+
+    /* add padding and positioning to half star labels */
+    .rating__label--half {
+      padding-right: 0;
+      margin-right: -0.6em;
+      z-index: 2;
+    }
+
+    /* set default star color */
+    .rating__icon--star {
+      color: orange;
+    }
+
+    /* set color of none icon when unchecked */
+    .rating__icon--none {
+      color: #eee;
+    }
+
+    /* if none icon is checked, make it red */
+    .rating__input--none:checked + .rating__label .rating__icon--none {
+      color: red;
+    }
+
+    /* if any input is checked, make its following siblings grey */
+    .rating__input:checked ~ .rating__label .rating__icon--star {
+      color: #ddd;
+    }
+
+    /* make all stars orange on rating group hover */
+    .rating-group:hover .rating__label .rating__icon--star,
+    .rating-group:hover .rating__label--half .rating__icon--star {
+      color: orange;
+    }
+
+    /* make hovered input's following siblings grey on hover */
+    .rating__input:hover ~ .rating__label .rating__icon--star,
+    .rating__input:hover ~ .rating__label--half .rating__icon--star {
+      color: #ddd;
+    }
+
+    /* make none icon grey on rating group hover */
+    .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
+       color: #eee;
+    }
+
+    /* make none icon red on hover */
+    .rating__input--none:hover + .rating__label .rating__icon--none {
+      color: red;
+    }
   }
 
-  /* if none icon is checked, make it red */
-  .rating__input--none:checked + .rating__label .rating__icon--none {
-    color: red;
-  }
+  #full-stars-example-two {
 
-  /* if any input is checked, make its following siblings grey */
-  .rating__input:checked ~ .rating__label .rating__icon--star {
-    color: #ddd;
-  }
+    /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
+    .rating-group {
+      display: inline-flex;
+    }
 
-  /* make all stars orange on rating group hover */
-  .rating-group:hover .rating__label .rating__icon--star {
-    color: orange;
-  }
+    /* make hover effect work properly in IE */
+    .rating__icon {
+      pointer-events: none;
+    }
 
-  /* make hovered input's following siblings grey on hover */
-  .rating__input:hover ~ .rating__label .rating__icon--star {
-    color: #ddd;
-  }
-  
-  /* make none icon grey on rating group hover */
-  .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
-     color: #eee;
-  }
+    /* hide radio inputs */
+    .rating__input {
+     position: absolute !important;
+     left: -9999px !important;
+    }
 
-  /* make none icon red on hover */
-  .rating__input--none:hover + .rating__label .rating__icon--none {
-    color: red;
-  }
-}
+    /* hide 'none' input from screenreaders */
+    .rating__input--none {
+      display: none
+    }
 
-#half-stars-example {
+    /* set icon padding and size */
+    .rating__label {
+      cursor: pointer;
+      padding: 0 0.1em;
+      font-size: 2rem;
+    }
 
-  /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
-  .rating-group {
-    display: inline-flex;
-  }
-  
-  /* make hover effect work properly in IE */
-  .rating__icon {
-    pointer-events: none;
-  }
-  
-  /* hide radio inputs */
-  .rating__input {
-   position: absolute !important;
-   left: -9999px !important;
-  }
+    /* set default star color */
+    .rating__icon--star {
+      color: orange;
+    }
 
-  /* set icon padding and size */
-  .rating__label {
-    cursor: pointer;
-    /* if you change the left/right padding, update the margin-right property of .rating__label--half as well. */
-    padding: 0 0.1em;
-    font-size: 2rem;
-  }
+    /* if any input is checked, make its following siblings grey */
+    .rating__input:checked ~ .rating__label .rating__icon--star {
+      color: #ddd;
+    }
 
-  /* add padding and positioning to half star labels */
-  .rating__label--half {
-    padding-right: 0;
-    margin-right: -0.6em;
-    z-index: 2;
-  }
-  
-  /* set default star color */
-  .rating__icon--star {
-    color: orange;
-  }
-  
-  /* set color of none icon when unchecked */
-  .rating__icon--none {
-    color: #eee;
-  }
+    /* make all stars orange on rating group hover */
+    .rating-group:hover .rating__label .rating__icon--star {
+      color: orange;
+    }
 
-  /* if none icon is checked, make it red */
-  .rating__input--none:checked + .rating__label .rating__icon--none {
-    color: red;
+    /* make hovered input's following siblings grey on hover */
+    .rating__input:hover ~ .rating__label .rating__icon--star {
+      color: #ddd;
+    }
   }
-
-  /* if any input is checked, make its following siblings grey */
-  .rating__input:checked ~ .rating__label .rating__icon--star {
-    color: #ddd;
-  }
-  
-  /* make all stars orange on rating group hover */
-  .rating-group:hover .rating__label .rating__icon--star,
-  .rating-group:hover .rating__label--half .rating__icon--star {
-    color: orange;
-  }
-
-  /* make hovered input's following siblings grey on hover */
-  .rating__input:hover ~ .rating__label .rating__icon--star,
-  .rating__input:hover ~ .rating__label--half .rating__icon--star {
-    color: #ddd;
-  }
-  
-  /* make none icon grey on rating group hover */
-  .rating-group:hover .rating__input--none:not(:hover) + .rating__label .rating__icon--none {
-     color: #eee;
-  }
-
-  /* make none icon red on hover */
-  .rating__input--none:hover + .rating__label .rating__icon--none {
-    color: red;
-  }
-}
-
-#full-stars-example-two {
-
-  /* use display:inline-flex to prevent whitespace issues. alternatively, you can put all the children of .rating-group on a single line */
-  .rating-group {
-    display: inline-flex;
-  }
-  
-  /* make hover effect work properly in IE */
-  .rating__icon {
-    pointer-events: none;
-  }
-  
-  /* hide radio inputs */
-  .rating__input {
-   position: absolute !important;
-   left: -9999px !important;
-  }
-  
-  /* hide 'none' input from screenreaders */
-  .rating__input--none {
-    display: none
-  }
-
-  /* set icon padding and size */
-  .rating__label {
-    cursor: pointer;
-    padding: 0 0.1em;
-    font-size: 2rem;
-  }
-  
-  /* set default star color */
-  .rating__icon--star {
-    color: orange;
-  }
-
-  /* if any input is checked, make its following siblings grey */
-  .rating__input:checked ~ .rating__label .rating__icon--star {
-    color: #ddd;
-  }
-  
-  /* make all stars orange on rating group hover */
-  .rating-group:hover .rating__label .rating__icon--star {
-    color: orange;
-  }
-
-  /* make hovered input's following siblings grey on hover */
-  .rating__input:hover ~ .rating__label .rating__icon--star {
-    color: #ddd;
-  }
-}
 /*************rating****************/
 /**************listing***********/
 .listing-title {
@@ -1037,12 +1000,12 @@ background-color: transparent;
   margin-bottom: 20px;
 }
 .listing-item small {
-  font-size: 12px;
-  color: #636364;
-  top: 20%;
-  position: absolute;
-  right: 26px;
-}  
+    font-size: 12px;
+    color: #636364;
+    top: 20%;
+    position: absolute;
+    right: 26px;
+}
 /*********************tiles*************/
 .stat-card {
   margin-bottom: 30px;
@@ -1158,10 +1121,10 @@ ul.notification-list li{
   margin-bottom: 20px;
 }
 .bi-bell-title::before {
-  height: 24px;
-  width: 21px;
-  background: url(../images/icons/belltitle.png) no-repeat;
-  content: "";
+    height: 24px;
+    width: 21px;
+    background: url(../../images/icons/belltitle.png) no-repeat;
+    content: "";
 }
 ul.notification-list li:nth-child(3n){
   border-left: 3px solid #202124;
@@ -1183,52 +1146,16 @@ ul.notification-list li p{
   color: #636364;
 }
 ul.notification-list li div:first{
-  width: 80%;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
+    width: 80%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
 }
-
-/***********************************/
-.skill-form label{
-  font-size: 18px;
-  color: #636364;
-  font-weight: normal;
-  line-height: 18px; 
-  margin-bottom: .5rem;
-}
-.skill-form  .form-group {
-  margin-bottom: 30px;
-}
-.skill-form  .form-control {
-  border: none;
-  border-bottom: 1px solid #e7e7e7;
-  border-radius: 0;
-  padding: 5px 5px 9px 0px;
-  min-height: 40px;
-  font-size: 18px;
-  font-weight: normal;
-  background: transparent;
-  font-size: 20px;
-  color: #202124;
-}
-.skill-table-pagintion{
-  background: #fff;
-}
-.skill-table-list{
-  margin-bottom: 0px;
-}
-a {
-  color: unset;
-  text-decoration: none;
-}
-html, body {
-    height: 100%;
-  }
+/************************************************/
 .left-login-section{
-    padding:80px; 
+    padding:80px;
     text-align: center;
-    background: url(../images/psd-images/rectangle_1_copy.jpg);
+    background: url('../../images/psd-images/rectangle_1_copy.jpg');
     background-position: center; /* Center the image */
     background-repeat: no-repeat; /* Do not repeat the image */
     background-size: cover; /* Resize the background image to cover the entire container */
@@ -1255,7 +1182,7 @@ html, body {
 
 .right-login-section{
     background: #fff;
-    padding:80px; 
+    padding:80px;
 }
 
 .login-logo{
@@ -1268,12 +1195,10 @@ html, body {
 .login-user-details{
     padding-top:71px;
 }
-.login-user-details::first-line{
-  font-size: 29px;
-  font-weight: bold;
-}
-.login-user-details .login-form {
-  margin-top: 40px;
+.login-user-details .loginheading{
+    font-size: 29px;
+    font-weight: bold;
+    font-family: proximaNovaBold;
 }
 .form-login-group .form-control {
     border: none;
@@ -1293,7 +1218,7 @@ html, body {
 
 }
 .form-control:focus{
-  box-shadow: 0 0 0 .1rem rgba(13, 110, 253, .25) !important; 
+  box-shadow: 0 0 0 .1rem rgba(13, 110, 253, .25) !important;
   padding-left: 5px !important;
   transition: 0.3s;
 }
@@ -1444,22 +1369,22 @@ header{
   .header .logo {
     line-height: 1;
   }
-  
-  
+
+
   .header .logo h1 {
     font-size: 24px;
     margin: 0;
     font-weight: 600;
     color: var(--heading-color);
   }
-  
+
   .header .logo span {
     color: var(--accent-color);
     font-size: 24px;
     font-weight: 600;
     padding-left: 3px;
   }
-  
+
   .header .btn-getstarted,
   .header .btn-getstarted:focus {
     color: var(--contrast-color);
@@ -1470,32 +1395,32 @@ header{
     border-radius: 4px;
     transition: 0.3s;
   }
-  
+
   .header .btn-getstarted:hover,
   .header .btn-getstarted:focus:hover {
     color: var(--contrast-color);
     background: color-mix(in srgb, var(--accent-color), transparent 15%);
   }
-  
+
   @media (max-width: 1200px) {
     .header .logo {
       order: 1;
     }
-  
+
     .header .btn-getstarted {
       order: 2;
       padding: 6px 20px;
     }
-  
+
     .header .navmenu {
       order: 3;
     }
   }
-  
+
   .scrolled .header {
     box-shadow: 0 0 30px 10px rgba(0, 0, 0, 0.1);
   }
-  
+
   /* Index Page Header
   ------------------------------*/
   .index-page .header {
@@ -1504,7 +1429,7 @@ header{
     --nav-color: rgba(255, 255, 255, 0.5);
     --nav-hover-color: #ffffff;
   }
-  
+
   /* Index Page Header on Scroll
   ------------------------------*/
   .index-page.scrolled .header {
@@ -1513,7 +1438,7 @@ header{
     --nav-color: #3a3939;
     --nav-hover-color: #e84545;
   }
-  
+
   /*--------------------------------------------------------------
   # Navigation Menu
   --------------------------------------------------------------*/
@@ -1522,7 +1447,7 @@ header{
     .navmenu {
       padding: 0;
     }
-  
+
     .navmenu ul {
       margin: 0;
       padding: 0;
@@ -1530,11 +1455,11 @@ header{
       list-style: none;
       align-items: center;
     }
-  
+
     .navmenu li {
       position: relative;
     }
-  
+
     .navmenu a,
     .navmenu a:focus {
       color: #202124;
@@ -1547,9 +1472,9 @@ header{
       white-space: nowrap;
       transition: 0.3s;
       text-decoration: none;
-      
+
     }
-  
+
     .navmenu a i,
     .navmenu a:focus i {
       font-size: 12px;
@@ -1557,18 +1482,18 @@ header{
       margin-left: 5px;
       transition: 0.3s;
     }
-  
+
     .navmenu li:last-child a {
       padding-right: 0;
     }
-  
+
     .navmenu li:hover>a,
     .navmenu .active,
     .navmenu .active:focus {
       color: #004aad;
       border-bottom: 3px solid #004aad;
     }
-  
+
     .navmenu .dropdown ul {
       margin: 0;
       padding: 10px 0;
@@ -1583,43 +1508,41 @@ header{
       z-index: 99;
       box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
     }
-  
+
     .navmenu .dropdown ul li {
       min-width: 200px;
     }
-  
+
     .navmenu .dropdown ul a {
       padding: 10px 20px;
       font-size: 15px;
       text-transform: none;
       color: #202124;
     }
-  
+
     .navmenu .dropdown ul a i {
       font-size: 12px;
     }
-  
+
     .navmenu .dropdown ul a:hover,
     .navmenu .dropdown ul .active:hover,
     .navmenu .dropdown ul li:hover>a {
       color: #004aad;
     }
-  
+
     .navmenu .dropdown:hover>ul {
       opacity: 1;
       top: 100%;
       visibility: visible;
       background: #fff;
     }
-    .btn-primary:hover,.skill-primary-btn:hover{
-    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
-  }
+
     .navmenu .dropdown .dropdown ul {
       top: 0;
       left: -90%;
       visibility: hidden;
     }
-  
+
     .navmenu .dropdown .dropdown:hover>ul {
       opacity: 1;
       top: 0;
@@ -1627,7 +1550,7 @@ header{
       visibility: visible;
     }
   }
-  
+
   /* Navmenu - Mobile */
   @media (max-width: 1199px) {
     .mobile-nav-toggle {
@@ -1637,12 +1560,12 @@ header{
       cursor: pointer;
       transition: color 0.3s;
     }
-  
+
     .navmenu {
       padding: 0;
       z-index: 9997;
     }
-  
+
     .navmenu ul {
       display: none;
       position: absolute;
@@ -1656,7 +1579,7 @@ header{
       z-index: 9998;
       box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
     }
-  
+
     .navmenu a,
     .navmenu a:focus {
       color:#202124;
@@ -1669,7 +1592,7 @@ header{
       white-space: nowrap;
       transition: 0.3s;
     }
-  
+
     .navmenu a i,
     .navmenu a:focus i {
       font-size: 12px;
@@ -1684,26 +1607,26 @@ header{
       transition: 0.3s;
       background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
     }
-  
+
     .navmenu a i:hover,
     .navmenu a:focus i:hover {
       background-color: var(--accent-color);
       color: #202124;
     }
-  
+
     .navmenu a:hover,
     .navmenu .active,
     .navmenu .active:focus {
       color: #202124;
     }
-  
+
     .navmenu .active i,
     .navmenu .active:focus i {
       background-color: var(--accent-color);
       color: #202124;
       transform: rotate(180deg);
     }
-  
+
     .navmenu .dropdown ul {
       position: static;
       display: none;
@@ -1715,20 +1638,20 @@ header{
       box-shadow: none;
       transition: all 0.5s ease-in-out;
     }
-  
+
     .navmenu .dropdown ul ul {
       background-color: rgba(33, 37, 41, 0.1);
     }
-  
+
     .navmenu .dropdown>.dropdown-active {
       display: block;
       background-color: rgba(33, 37, 41, 0.03);
     }
-  
+
     .mobile-nav-active {
       overflow: hidden;
     }
-  
+
     .mobile-nav-active .mobile-nav-toggle {
       color: #fff;
       position: absolute;
@@ -1738,7 +1661,7 @@ header{
       margin-right: 0;
       z-index: 9999;
     }
-  
+
     .mobile-nav-active .navmenu {
       position: fixed;
       overflow: hidden;
@@ -1746,17 +1669,17 @@ header{
       background: rgba(33, 37, 41, 0.8);
       transition: 0.3s;
     }
-  
+
     .mobile-nav-active .navmenu>ul {
       display: block;
     }
   }
-  
+
 @media (max-width: 992px) {
-    .right-login-section, .left-login-section { 
-        padding:50px 5px;
+    .right-login-section, .left-login-section {
+        padding:50px  20px;
     }
-  
+
 }
 @media (max-width: 991.9px) {
     .reserved {
@@ -1781,14 +1704,14 @@ header{
     .desktop-logo{
         display: none;
     }
-    .empower-tools{ 
+    .empower-tools{
     max-width: 540px !important;
     }
     .mobile-logo{
         display: inline;
         margin-bottom: 10px;
     }
-    
+
     .login-user-details{
             padding-top:0px !important;
     }
@@ -1808,23 +1731,17 @@ header{
     margin-bottom: auto;
     align-items: center;
     padding: 0px 20px;
-    background: url(../images/Home-banner.png) no-repeat; 
+    background: url('../../images/Home-banner.png') no-repeat;
     background-size: contain;
     min-height: 645px;
     background-position: right;
 }
-.banner h1,.skill-title h1{
-    font-size: 56px;  
-    color:#202124; 
+.banner h1{
+    font-size: 56px;
+    color:#202124;
     font-family: proximaNovaBold;
     font-weight: bold;
-    
-}
-.skill-title{
-  margin-top:75px;
-}
-.skill-title h3{
-  font-size: 40px;
+
 }
 .banner h3{
   color: #004aad;
@@ -1855,569 +1772,4 @@ header{
   background-color: #fff2d6;
   border-radius: 50%;
   margin-right: 20px
-}
-.mid-title{
-  font-size: 35px;
-  color: #202124;
-  text-align: center;
-  font-family: proximaNovaBold;
-}
-.empower-tools{
-  margin:99px auto 0 auto;
-}
-.empower-tools h2{
-  padding: 0px 18%;
-  
-}
-.banner-outer{
-  margin-top: 100px;
-}
-.empower-images{
-  padding-top:70px;
-  padding-bottom:90px;
-  text-align: center;
-}
-
-.empower-images p{
-  color: #636364;
-  font-weight: bold;
-  font-size: 16px;
-  padding-top:30px;
-  
-}
-
-.blue-footer{
-  background-color: #004aad;
-  padding:64px 15px;
-  margin-top:61px;
-  align-items: center;
-}
-.blue-footer{
-  color: #fff;
-  justify-content: center;
-}
-.blue-footer h3{
-  font-size: 32px;
-  font-family: proximaNovaBold;
-  }
-  .blue-footer p{
-    font-size: 24px;
-    margin-top:20px;
-  }
-.skill-primary-btn{
-    padding:    10px 30px;
-    border-radius: 9px;
-    min-width:135px;
- }
-  .white-btn{
-    background-color: #fff !important;
-    color:  #004aad;
-    font-size: 24px;
-    padding: 8px 30px;
-  }
-  .blue-footer button p{
-    border-radius: 50%;
-    background: #004aad;
-    padding: 8px;
-}
-
-.strt-now{
-  display: flex;
-  padding: 6px 24px;
-  width:215px;
-  float: right;
-}
-.strt-now p{
-  padding: 3px;
-  margin:0 0 0 20px;
-  height: 42px;
-}
-.strt-now p img{
-  margin-top: -12px;
-  margin-left: -2px;
-}
-.skill-sub-footer-icons p{
-  padding:4px 13px 7px 13px;
-  border-radius: 50%;
-  border:1px solid #636364;
-  margin-right: 5px;
-}
-.skill-website-footer{
-  border-top:1px solid #dedfe0;
-  font-size: 15px;
-  color: #636364;
-  padding: 35px 0 65px 0;
-}
-.footer-text-right{
-  font-size: 18px;
-  float: right;
-}
-.footer-text-left{
-  font-size: 18px;
-  float: left;
-}
-.skill-sub-footer{
-  padding: 35px 0;
-}
-.skill-sub-footer p{
-  font-size: 18px;
-  color: #636364;
-}
-.skill-sub-footer p b{
-  color: #202124 !important;
-  font-family: proximaNovaBold;
-}
-.skill-sub-footer-icons{
-  justify-content: right;
-  display: flex;
-}
-.skill-sub-footer-icons p{
-    padding:4px 13px 7px 13px;
-    border-radius: 50%;
-    border:1px solid #636364;
-    margin-right: 5px;
-}
-.skill-sub-footer-icons p.blue-circle{
-  background-color: #004aad !important;
-  border-color:  #004aad !important;
-}
-.white-background{
-  background-color:#fff ;
-}
-
-.carousel-indicators{
-  bottom: -55px;
-  margin-top: 1rem;
-}
-.carousel-indicators [data-bs-target]{
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #034bad
-}
-.carousel-item.active .skil-slide:nth-child(2) img{
-  border:5px solid #202124;
-  border-radius: 15px;
-}
-.mobile-content{
-  display: none;
-}
-.mid-content h4{
-  font-size: 35px;
-  font-family: proximaNovaBold;
-}
-.empower-slider-section{
-    display: flex !important;
-    justify-content: center;
-    text-align: center;
-}
-.regular-grey-txt{
-  color: #636364;
-  font-size: 20px;
-}
-.contact-left-content{
-  padding-right: 10%;
-}
-.contact-left-content p{
-  color:#636364;
-}
-.skill-tiles{
-  background-color: #f9fbfd;
-  padding:21px 31px;
-  margin-bottom: 21px;
-}
-.skill-tiles p{
-  font-size: 20px;
-}
-.skill-tiles i{
-padding: 7px 30px;
-font-size: 34px;
-color: #004aad;
-}
-.no-label-form .form-control{
-  padding: 15px 20px;
-  border-radius:8px;
-  font-size: 22px;
-}
-.no-label-form .form-control::placeholder {
-  color: #202124;
-  opacity: 1; /* Firefox */
-}
-.social-media-banner{
-  width: 220px;
-  box-shadow: 0 0 30px 10px rgba(0, 0, 0, 0.1);
-}
-.service-section-margin {
-  margin-top:120px;
-}
-.service-right-sec{
-  margin-left:10%;
-}
-.service-right-sec .overlap-image {
-  position: absolute;
-  left: -14px !important;
-  bottom: 137px !important;
-  border: 8px solid;
-  border-radius: 26px;
-  scale: 1.3 !important;
-}
-
-@media (max-width: 1440px) {
-.banner h1, .skill-title h1 {
-  font-size: 54px;
-}
-.banner h3 {
-  font-size: 42px;
-}
-}
-
-
-  @media (min-width: 768px) {
-    .blue-footer .container{
-        max-width: 750px !important;
-    }
-}
-@media (min-width: 992px) {
-  .blue-footer .container{ 
-        max-width: 982px !important;
-    }
-  
-  }
-  @media (min-width: 1200px) {
-    .blue-footer .container{ 
-          max-width: 1190px !important;
-      }
-    }
-    @media (min-width: 1400px) {
-      .blue-footer .container{
-        max-width:1395px !important;
-      }
-    }
-
-@media (max-width: 1335px) {
-  .banner h1, .skill-title h1 {
-    font-size: 51px;
-  }
-  .banner h3 {
-    font-size: 40px;
-  }
-  }
-  @media (max-width: 1270px) {
-    .banner h1, .skill-title h1 {
-      font-size: 47px;
-    }
-    .banner h3 {
-      font-size: 36px;
-    }
-    }
-@media (max-width: 1170px) {
-  .empower-images img{
-    scale:0.9;
-  }
-  .banner h1, .skill-title h1 {
-    font-size: 44px;
-  }
-  .banner h3 {
-    font-size: 33px;
-  }
-  .social-media-banner {
-    width: 200px;
-  }
-  .empower-images p {
-    padding-top:8px;
-  }
-  .empower-images div{
-    margin-right: 0px !important;
-    max-width: min-content;
-  }
-  .empower-images{
-    padding-top:40px;
-    padding-bottom: 50px;
-  }
- .banner{
-  min-height: 511px;
- }
-  .banner h1 {
-    font-size: 42px;
-  }
-  .banner h3 {
-    font-size: 35px;
-  }
-  .empower-tools h2 {
-    padding: 0px;
-    margin-bottom: 20px;
-}
-}
-@media (max-width: 992px) {
-  .top-content {
-    padding: 12px 15px 0px 15px;
-}
-
-.social-media-banner{
-  width: 180px;
-}
-.banner h1, .skill-title h1 {
-  font-size: 45px;
-  margin-bottom: 0px;
-  line-height: 51px;
-}
-.banner h3 {
-  font-size: 30px;
-}
-.banner {
-  padding:0 18px;
-}
-}
-@media (max-width: 860px) {
-  .banner h1, .skill-title h1 {
-    font-size: 40px;
-    margin-bottom: 0px;
-    line-height: 51px;
-  }
-  .banner h3 {
-    font-size: 28px;
-  }
-}
-
-  @media (max-width: 767.9px) {
-  .desktop-content{
-    display:none !important;
-  }
-  .skill-sub-footer .row div{
-    margin-bottom: 20px;
-   }
-  .banner{
-    background: none;
-    text-align: center;
-    padding-right: 0px !important;
-    background-color: #f2f5fa;
-    padding-top: 48px !important;
-    align-items: unset;
-    min-height: auto !important;
-    padding-bottom: 40px;
-    
-  }
-  .card-img img {
-    height: auto !important;
-    max-width: 100% !important;
-}
-.carousel-item2.active{
-  justify-content: center;
-}
-  .banner h1{
-    font-size: 42px;
-  }
-  .empower-tools h2{
-     padding: 0px 15px;
-     margin-bottom: 40px;
-  }
-  .blue-footer{
-    display: block;
-    padding: 20px;
-    text-align: center;
-  }
-  .blue-footer button{
-    margin-left: 0px !important;
-  }
-  .strt-now{
-    float: none;
-  }
-  .skill-sub-footer,.skill-sub-footer-icons{
-    text-align: center;
-  }
-  .skill-sub-footer-icons{
-    display: inline-block;
-    display: ruby;
-  }
-  
-}
-.skill-breadcrumbs li{  
-  padding:10px 10px 10px 5px;
-  list-style: none;
-  background: #fff;
-}
-.skill-breadcrumbs li:first-child{
-  padding-left: 20px;
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
-}
-.skill-breadcrumbs li:last-child{
-  padding-right: 20px;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-}
-.skill-breadcrumbs li i{ 
-  margin-left: 10px;
-
-}
-.skill-breadcrumbs li i::before{
-  color:#004aad;
-  font-weight: bold !important;
-  font-size: 1.2rem;
-}
-.skill-breadcrumbs{
-  list-style-type: none;
-  margin-top: 30px;
-  margin-bottom: 57px;
-}
-.overlap-image{
-    position: absolute;
-    left: 70px;
-    bottom: -30px;
-}
-/********About Page***************/
-.about-left-banner{
-  position: relative;
-}
-.about-detail{
-  margin-top: 30px;
-}
-.about-detail h5{
-  font-size: 22px;
-  color: #202124;
-  font-family: proximaNovaBold; 
-}
-.about-detail p{
-  font-size: 18px;
-  color: #636364;
-  margin-top:10px;
-  margin-bottom:20px;
-}
-.clients-ads{
-  margin-top:100px;
-  font-size: 22px;
-}
-.client-logo-section{
-  margin-top: 34px;
-}
-.client-logo{
-  border:1px solid #a3a3a5;
-  padding: 43px 0px;
-  text-align: center;
-  margin: 0px 0px 27px;
-  border-radius: 15px;
-}
-.sub-heading-logo{
-  padding:0 15%;
-}
-.about-blue-footer{
-  background: url(../images/blue-backgroud-mobile.png) no-repeat;
-  background-size: cover;
-  color: #fff;
-}
-.about-blue-footer-right{
-  padding:90px;
-}
-.about-blue-footer p {
-  font-size: 24px;
-  margin-top: 20px;
-}
-.about-blue-footer h3 {
-  font-size: 32px;
-  font-family: proximaNovaBold;
-}
-.unorderd-list i{
-  font-size: 28px;
-  color: #004aad;
-  padding:10px 25px 10px 0px;
-}
-@media (max-width: 1294px) {
-  .overlap-image {
-    left: 52px;
-    bottom: -107px;
-    scale: 0.93;
-  }
-  }
-@media (max-width: 1132px) {
-.overlap-image {
-  position: absolute;
-  left: 48px;
-  bottom: -107px;
-  scale: 0.8;
-}
-}
-@media (max-width: 1070px) {
-  .overlap-image {
-    left: 28px;
-    bottom: -107px;
-    scale: 0.79;
-  }
-  }
-@media (max-width: 992px) {
-  .about-mobile-background{
-    background: url(../images/about-mobile-background.png) no-repeat;
-    background-size: cover;
-  }
-  .about-mobile-background{
-    padding-right: 0px;
-  }
-  .skill-about-content h4{
-    margin-top:20px;
-  }
-  .overlap-image {
-      position: unset;
-      margin-left: auto;
-      margin-right: auto;
-      display: block;
-  }
-  .desktop-image{
-    display: none;
-  }
-  }
-@media (max-width: 767.9px) {
-  .mobile-hide{
-    display: none;
-  }
-  .contact-left-content {
-    padding-right: 10px;
-}
-.skill-title {
-   margin-top: 15px; 
-}
-.mid-content{
-  padding-top:50px;
-}
-.skill-tiles {
-  padding: 21px 0px;
-}
-  .mobile-content{
-    display: block;
-  }
-  #carouselExampleControls{
-    max-width: 275px;
-    margin-left: auto;
-    margin-right: auto;
-
-  }
-  .empower-slider-section .carousel-item div p{
-    width: 246px !important;
-  }
-  .bi-chevron-compact-right::before,.bi-chevron-compact-left::before{
-    font-size: 54px;
-    color: #000;
-    font-weight: bold;
-  }
-  .empower-slider-section{
-    display: unset !important;
-  }
-  .carousel-control-prev {
-    left: 0;
-    margin-left: -62px;
-}
-.carousel-control-prev-icon,.carousel-control-next-icon{
-  background: none;
-}
-}
-
-.mobile-content1{
-  display: none;
-}
-@media (max-width :767.9px){
-  
-  .desktop-content1{
-    display: none;
-  }
-    .mobile-content1{
-      display: block;
-    }
 }
