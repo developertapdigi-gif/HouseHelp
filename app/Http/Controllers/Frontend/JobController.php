@@ -24,17 +24,16 @@ class JobController extends Controller
     public function create()
     {
         $status = Job::STATUS;
-        $skill_categories =SkillCategory::getAllSkillCategory();
-        $agency = User::getAgencyList();
-        return view('frontend.job.create',['status'=>$status,'skill_categories'=>$skill_categories,'agency'=>$agency]);
+        $categories =SkillCategory::getAllSkillCategory();
+        $agencies = User::getAgencyList();
+        return view('frontend.job.create',['status'=>$status,'categories'=>$categories,'agencies'=>$agencies]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        echo'<pre>';print_r($request->all());die;
+    {        
         $request->validate([
             'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
@@ -48,9 +47,13 @@ class JobController extends Controller
             'minimum_price'=> 'required',
             'maximum_price'=> 'required'
         ]);
-
         $input = $request->all();
-
+        if($request->hasfile('image'))
+        {
+            $fileName = time().'.'.$request->image->extension();
+            $request->image->move(public_path('uploads/jobs'), $fileName);
+            $input['image'] = 'uploads/jobs/'.$fileName;
+        }
         $model = Job::create($input);
         return redirect('/job')->with('success', 'Job has been created successfully!');
     }
