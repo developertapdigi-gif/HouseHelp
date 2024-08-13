@@ -34,7 +34,8 @@ Route::name('supanel.')
     });
 });
 Route::group(['middleware' => ['guest']], function() {
-    Route::get('register',[Agency::class,'register']);
+    Route::get('/', [HomeController::class, 'index']);
+    Route::get('register',[Agency::class,'register'])->name('register');
     Route::post('registerpost',[Agency::class,'registerpost'])->name('registerpost');
     Route::get('password/forgot', [Agency::class, 'showForgotForm'])->name('forgot');
     Route::post('password/email', [Agency::class, 'postResetForm'])->name('reset.email');
@@ -45,7 +46,6 @@ Route::group(['middleware' => ['guest']], function() {
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
-    Route::get('/', [HomeController::class, 'index']);
     Route::get('dashboard', [Agency::class, 'dashboard'])->name('dashboard');
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
     Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
