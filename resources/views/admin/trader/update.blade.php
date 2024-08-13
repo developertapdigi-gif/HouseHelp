@@ -76,3 +76,33 @@
   </div>
 </div>
 @endsection
+@section('script')
+<script type="text/javascript">
+    var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            first_name: {
+                required: true,
+                minlength: 3,
+            },
+            last_name:{
+                required: true
+            },
+            email:{
+                required: true
+            },
+            mobile:{
+                required: true
+            },
+            agency_id:{
+                required:true,
+            }
+        },
+
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
+</script>
+@endsection

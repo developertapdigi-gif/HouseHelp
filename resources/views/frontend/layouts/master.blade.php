@@ -32,6 +32,7 @@
 <script src="{{ asset('js/sweetalert.min.js') }}"></script>
 <script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('js/custom.js') }}"></script>
+<script src="{{asset('js/jquery.validate.min.js')}}"></script>
 @yield('script')
 <style type="text/css">
     .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }

@@ -4,14 +4,14 @@
 @endsection
 @section('content')
 <div class="row mx-3">
-  <div class="col-lg-12 mt-lg-0 mt-4">  
-    <div class="card mt-4">      
+  <div class="col-lg-12 mt-lg-0 mt-4">
+    <div class="card mt-4">
      <div class="card-header">
         <h5>Agent Information</h5>
       </div>
       <div class="card-body pt-0">
         <form id="createform" action="{{ route('agent.store') }}" method="POST" enctype="multipart/form-data">
-          @csrf         
+          @csrf
             <div class="row">
               <div class="col-6">
                 <label class="form-label">First Name<span class="text-danger">*</span></label>
@@ -30,7 +30,7 @@
                 @error('last_name')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
-              </div> 
+              </div>
             <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Email<span class="text-danger">*</span></label>
@@ -50,11 +50,39 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-            </div>  
+            </div>
             <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
           </form>
-        </div>      
-    </div> 
+        </div>
+    </div>
   </div>
 </div>
+@endsection
+@section('script')
+
+<script type="text/javascript">
+    var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            first_name: {
+                required: true,
+                minlength: 3,
+            },
+            last_name:{
+                required: true
+            },
+            email:{
+                required: true
+            },
+            mobile:{
+                required: true
+            },
+        },
+
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
+</script>
 @endsection

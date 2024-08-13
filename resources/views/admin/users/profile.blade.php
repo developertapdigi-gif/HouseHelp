@@ -5,10 +5,10 @@
 @section('content')
 <div class="container-fluid">
   <div class="page-title">
-     <h2 class="mobile-hide"><i class="home-black"></i>Profile</h2>     
+     <h2 class="mobile-hide"><i class="home-black"></i>Profile</h2>
   </div>
   <div class="row bg-light py-5">
-    <div class="col-lg-8 mx-auto">         
+    <div class="col-lg-8 mx-auto">
       <form id="createform" action="{{ route('supanel.profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
@@ -57,15 +57,15 @@
               <div class="form-group">
                  <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
               </div>
-          </div>      
+          </div>
           <div class="submit-buttons">
             <button type="submit" class="btn btn-primary btn-right-margin">Update Profile</button>
          </div>
-        </form>         
+        </form>
     </div>
   </div>
   <div class="row bg-light py-5 mt-3">
-    <div class="col-lg-8 mx-auto">          
+    <div class="col-lg-8 mx-auto">
       <form action="{{ route('supanel.changepassword') }}" method="POST">
         @csrf
         <input style="display: none;" type="password"  autocomplete="new-password" />
@@ -89,7 +89,7 @@
         </div>
         @error('new_confirm_password')
             <div class="alert alert-danger">{{ $message }}</div>
-        @enderror      
+        @enderror
         <div class="submit-buttons">
             <button type="submit" class="btn btn-primary btn-right-margin">Update password</button>
          </div>
@@ -97,4 +97,31 @@
     </div>
   </div>
 </div>
+@endsection
+@section('script')
+<script type="text/javascript">
+    var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            first_name: {
+                required: true,
+                minlength: 3,
+            },
+            last_name:{
+                required: true
+            },
+            email:{
+                required: true
+            },
+            mobile:{
+                required: true
+            },
+        },
+
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
+</script>
 @endsection

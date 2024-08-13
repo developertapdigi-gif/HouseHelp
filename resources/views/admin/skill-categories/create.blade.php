@@ -50,3 +50,22 @@
   </div>
 </div>
 @endsection
+@section('script')
+<script type="text/javascript">
+    var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            name: {
+                required: true,
+                minlength: 3,
+            },
+
+        },
+
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
+</script>
+@endsection
