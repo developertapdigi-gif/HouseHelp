@@ -33,7 +33,7 @@ class JobController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {        
+    {
         $request->validate([
             'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
@@ -88,5 +88,73 @@ class JobController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function fetchData(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $userType = User::ROLE['agency'];
+        $condition = "(agency_id = $user->id)";
+        if($searchValue){
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+        }
+        $totalRecords = Job::select('count(*) as allcount')
+            ->whereRaw($condition)
+            ->count();
+        $totalRecordswithFilter = Job::select('count(*) as allcount')
+                    ->whereRaw($condition)
+                    ->count();
+        $collection = Job::orderBy($columnName,$columnSortOrder)
+           ->whereRaw($condition)
+           ->select('tasks.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+
+        foreach ($collection as $key => $value) {
+            $buttons = '';
+            if ($user) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+            }
+            if ($user) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+            }
+            if ($user) {
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
+            }
+            /* $agency = 'N/A';
+            if($value->agency){
+                $agency = $value->agency->first_name.' '.$value->agency->last_name;
+            } */
+           print_r($value);die;
+            $data_arr[] = array(
+              "id" => $value->id,
+              "first_name" => $value->first_name.' '.$value->last_name,
+              "email" => $value->email,
+              "mobile"=> $value->mobile,
+              //"agency_id" => $agency,
+              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "buttons"=>$buttons
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
     }
 }

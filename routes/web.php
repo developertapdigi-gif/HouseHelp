@@ -54,5 +54,6 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
     Route::resource('agent',AgentController::class);
     Route::resource('job',Jobs::class);
+    Route::get('job/fetch-jobs', [Jobs::class, 'fetchData'])->name('fetch.jobs');
 });
 
