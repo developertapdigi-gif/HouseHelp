@@ -44,30 +44,21 @@
                 @enderror
               </div>
               <div class="col-4">
-                <label class="form-label">Agency<span class="text-danger">*</span></label>
+                <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                 <div class="input-group">
-                    <select name="agency_id" class="form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
-                        <option value="">Select Agency</option>
-                        @foreach ($agencies as $agency)
-                            <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
+                    <select name="experiance_range" class="form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                        @foreach ($experience_range as $key=>$experiance)
+                            <option value="{{ $key }}" @if($key == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance }}</option>
                         @endforeach
 
                       </select>
-                </div>
-                @error('agency_id')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-            <div class="row">
-              <div class="col-6">
-                <label class="form-label">Experience Range<span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <input id="experiance_range" name="experiance_range" class="form-control @error('experiance_range') is-invalid @enderror" type="number" value="{{ old('experiance_range') }}">
                 </div>
                 @error('experiance_range')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+            <div class="row">
+
               <div class="col-6">
                 <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -93,31 +84,31 @@
                   </div>
             </div>
             <div class="row">
-                <div class="col-6">                   
+                <div class="col-6">
                     <label for="date" class="col-form-label">Start Date</label>
                     <div class="col-5">
                       <div class="input-group date" id="start_date_div">
-                        <input type="text" class="form-control datepicker" id="start_date" name="start_date"/>
-                        <span class="input-group-append">
+                        <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''/>
+                        <!--span class="input-group-append">
                           <span class="input-group-text bg-light d-block">
                             <i class="fa fa-calendar"></i>
                           </span>
-                        </span>
+                        </span-->
                       </div>
-                    </div>                    
+                    </div>
                 </div>
-                <div class="col-6">                   
+                <div class="col-6">
                     <label for="date" class="col-form-label">End Date</label>
                     <div class="col-5">
                       <div class="input-group date" id="end_date_div">
-                        <input type="text" class="form-control datepicker" id="end_date" name="end_date" />
-                        <span class="input-group-append">
+                        <input type="date" class="form-control" id="end_date" name="end_date" />
+                        <!--span class="input-group-append">
                           <span class="input-group-text bg-light d-block">
                             <i class="fa fa-calendar"></i>
                           </span>
-                        </span>
+                        </span-->
                       </div>
-                    </div>                  
+                    </div>
                 </div>
             </div>
             <div class="row">
@@ -144,8 +135,8 @@
 </div>
 @endsection
 @section('script')
-<script src="{{asset('js/jquery.validate.min.js')}}"></script> 
-<script src="{{asset('js/additional-methods.min.js')}}"></script> 
+<script src="{{asset('js/jquery.validate.min.js')}}"></script>
+<script src="{{asset('js/additional-methods.min.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">
@@ -156,14 +147,14 @@ function initialize() {
         country: ["in","ae"],
     });
     autocomplete.addListener('place_changed', function() {
-        const place = autocomplete.getPlace();                  
-        $('#latitude').val(place.geometry.location.lat());   
-        $('#longitude').val(place.geometry.location.lng());    
+        const place = autocomplete.getPlace();
+        $('#latitude').val(place.geometry.location.lat());
+        $('#longitude').val(place.geometry.location.lng());
     });
 }
 $(function() {
     $( ".datepicker" ).datepicker({ dateFormat: "yyyy-mm-dd" });
-}); 
+});
 /********* Validation start from here ***********/
  var createform = $('#createform');
     createform.validate({
@@ -171,14 +162,11 @@ $(function() {
         rules: {
             title: {
                 required: true,
-                minlength: 3  
+                minlength: 3
             },
             skill_category:{
                 required: true
             },
-            agency_id:{
-                required: true
-            },        
             latitude:{
                 required: false
             },
@@ -187,19 +175,19 @@ $(function() {
             },
             location:{
                 required: true
-            },   
+            },
             start_date:{
                 required: true
-            },   
+            },
             end_date:{
                 required: true
-            },   
+            },
             experiance_range:{
                 required: true
-            },   
+            },
             number_of_employees:{
                 required: true
-            }     
+            }
         },
         submitHandler: function(form) {
            form.submit();

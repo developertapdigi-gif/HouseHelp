@@ -11,4 +11,5 @@ class Job extends Model
     protected $table = 'tasks';
     protected $guarded = [];
     CONST STATUS = ['Pending','Approved','Rejected'];
+    CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 }

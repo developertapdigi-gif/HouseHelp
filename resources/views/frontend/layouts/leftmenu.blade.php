@@ -1,9 +1,9 @@
-<h1><a href="index.html" class="logo">
+<h1><a href="/" class="logo">
     <img src="{{ asset('images/logo-small.png') }}" /></a>
 </h1>
 <ul class="list-unstyled components mb-5">
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
-        <a href="/">
+        <a href="/dashbaord">
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>

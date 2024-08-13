@@ -183,7 +183,7 @@ use Illuminate\Support\Facades\Auth;
 
 
         <!-----------------new slider--------->
-        <section class="center slider screen-slider">
+        <section class="center_slider slider">
           <div>
             <img src="{{ asset('images/slider-img-1.png') }}">
           </div>
@@ -192,18 +192,6 @@ use Illuminate\Support\Facades\Auth;
           </div>
           <div>
             <img src="{{ asset('images/slider-img-3.png') }}">
-          </div>
-          <div>
-            <img src="{{ asset('images/slider-img-1.png') }}">
-          </div>
-          <div>
-            <img src="{{ asset('images/slider-img-2.png') }}">
-          </div>
-          <div>
-            <img src="{{ asset('images/slider-img-3.png') }}">
-          </div>
-          <div>
-            <img src="{{ asset('images/slider-img-1.png') }}">
           </div>
 
         </section>
@@ -269,18 +257,18 @@ use Illuminate\Support\Facades\Auth;
 <!-- Main JS File -->
 <script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
-<script src="{{ asset('js/slider/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
+<script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
 
 <script>
 $(document).on('ready', function() {
-   $(".center").slick({
+   $(".center_slider").slick({
         dots: true,
         infinite: true,
         centerMode: true,
         slidesToShow: 1,
-        slidesToScroll: 7,
+        slidesToScroll: 1,
         autoplay: true,
-        autoplaySpeed: 1000,
+        autoplaySpeed: 5000,
         variableWidth: true
       });
     });

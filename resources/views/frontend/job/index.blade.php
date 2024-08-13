@@ -2,7 +2,6 @@
 @section('title','Jobs')
 @section('content')
 
-    <div id="content" class="">
 
         <div class="container-fluid middle-content dashboard-content">
             <div class="page-title mobile-page-title">
@@ -19,42 +18,12 @@
 <b>Filter</b></a> | &nbsp;
                     Showing 246 Results
 
-                    <ul id="collapseExample" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
-                        <li class="dropdown-header">
-                            <div class="form-check filter-block">
-                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                                <label class="form-check-label" for="flexCheckDefault">
-                                  List View
-                                </label>
-                            </div>
-                            <div class="form-check filter-block">
-                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                                <label class="form-check-label" for="flexCheckDefault">
-                                  Grid View
-                                </label>
-                            </div>
-
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li class="notification-item">
-                            <div>
-                                <b>Skill Category</b>
-                                <select class="form-select mt-1">
-                                    <option>Painter</option>
-                                  </select>
-
-                            </div>
-                        </li>
-                    </ul>
 
                 </div>
             </div>
             <div class="skill-table-heading">Ongoing Jobs</div>
             <div class="table-responsive-lg">
-            <table class="table skill-table-list">
+            <table class="table skill-table-list" id="ajax_table">
                 <thead>
                   <tr>
                     <th>Job Name</th>
@@ -65,21 +34,6 @@
                     <th>Payment Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Wall Painting</td>
-                    <td>2 May 2024</td>
-                    <td>28 May 2024</td>
-                    <td>675 Street ABC</td>
-                    <td>1500</td>
-                    <td>
-                        <i class="skill-table-action bi bi-geo-alt-fill"></i>
-                        <i class="skill-table-action bi bi-eye-fill"></i>
-
-                    </td>
-                  </tr>
-
-                </tbody>
 
               </table>
             </div>
@@ -109,3 +63,5 @@ $(document).ready(function() {
     });
    // ajax_table.column( 0 ).visible( false );
 });
+</script>
+@endsection

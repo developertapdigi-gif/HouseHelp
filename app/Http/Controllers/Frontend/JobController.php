@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\SkillCategory;
@@ -26,7 +27,8 @@ class JobController extends Controller
         $status = Job::STATUS;
         $categories =SkillCategory::getAllSkillCategory();
         $agencies = User::getAgencyList();
-        return view('frontend.job.create',['status'=>$status,'categories'=>$categories,'agencies'=>$agencies]);
+        $experience_range = Job::EXPERIENCE_RANGE;
+        return view('frontend.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies]);
     }
 
     /**
@@ -37,23 +39,31 @@ class JobController extends Controller
         $request->validate([
             'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
-            'agency_id'=> 'required',
             'skill_category'=> 'required',
             'experiance_range'=> 'required',
             'number_of_employees'=> 'required',
             'location'=> 'required',
-            'start_date'=> 'required',
-            'end_date'=> 'required',
+            'start_date'=> 'required|date|after:tomorrow',
+            'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required'
+        ],
+        [
+            'start_date.after' => 'Please select current date or greater than current date',
+            'end_date.after' => 'Please select greater than Start Date',
         ]);
         $input = $request->all();
+        $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
+        $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
+        $input['agency_id'] =Auth::user()->id;
         if($request->hasfile('image'))
         {
             $fileName = time().'.'.$request->image->extension();
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
         }
+
+    //echo'<pre>';print_r($input);die;
         $model = Job::create($input);
         return redirect('/job')->with('success', 'Job has been created successfully!');
     }
@@ -71,7 +81,19 @@ class JobController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $model = Job::find($id);
+        $status = Job::STATUS;
+        $experience_range = Job::EXPERIENCE_RANGE;
+        $categories =SkillCategory::getAllSkillCategory();
+        $agencies = User::getAgencyList();
+        return view('frontend.job.update',
+            [
+            'model'=>$model,
+            'experience_range'=>$experience_range,
+            'status'=>$status,
+            'categories'=>$categories,
+            'agencies'=>$agencies
+        ]);
     }
 
     /**
@@ -105,10 +127,8 @@ class JobController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['agency'];
-        $condition = "(agency_id = $user->id)";
-        if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
-        }
+        $condition = "agency_id = $user->id";
+
         $totalRecords = Job::select('count(*) as allcount')
             ->whereRaw($condition)
             ->count();
@@ -124,27 +144,14 @@ class JobController extends Controller
 
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
-            }
-            if ($user) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            }
-            if ($user) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
-            }
-            /* $agency = 'N/A';
-            if($value->agency){
-                $agency = $value->agency->first_name.' '.$value->agency->last_name;
-            } */
-           print_r($value);die;
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
+              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
             $data_arr[] = array(
-              "id" => $value->id,
-              "first_name" => $value->first_name.' '.$value->last_name,
-              "email" => $value->email,
-              "mobile"=> $value->mobile,
-              //"agency_id" => $agency,
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "id" => $value->title,
+              "start_date" => $value->start_date,
+              "end_date" => $value->end_date,
+              "location"=> $value->location,
+              "number_of_employees"=> $value->number_of_employees,
               "buttons"=>$buttons
             );
         }
