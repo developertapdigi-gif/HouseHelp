@@ -93,7 +93,7 @@ class JobController extends Controller
             'status'=>$status,
             'categories'=>$categories,
             'agencies'=>$agencies
-        ]);
+            ]);
     }
 
     /**
@@ -101,7 +101,34 @@ class JobController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $model  = Job::find($id);
+        $request->validate([
+            'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'title'=>'required',
+            'skill_category'=> 'required',
+            'experiance_range'=> 'required',
+            'number_of_employees'=> 'required',
+            'location'=> 'required',
+            'start_date'=> 'required|date|after:tomorrow',
+            'end_date'=> 'required|date|after:start_date',
+            'minimum_price'=> 'required',
+            'maximum_price'=> 'required'
+        ],
+        [
+            'start_date.after' => 'Please select current date or greater than current date',
+            'end_date.after' => 'Please select greater than Start Date',
+        ]);
+        $input       = $request->all();
+        if($request->hasfile('image'))
+        {
+            $fileName = time().'.'.$request->image->extension();
+            $request->image->move(public_path('uploads/jobs'), $fileName);
+            $input['image'] = 'uploads/jobs/'.$fileName;
+        }else{
+            $input['image'] = $model->image;
+        }
+        $model->update($input);
+        return redirect('job')->with('success', 'Job has been updated successfully!');
     }
 
     /**
@@ -109,7 +136,13 @@ class JobController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        if(Auth::user()->user_type == User::ROLE['agency']){
+            $model = Job::find($id);
+                if($model->agency_id == Auth::user()->id){
+                    $model->delete();
+                }
+        }
+        return response()->json(['data' => true]);
     }
 
     public function fetchData(Request $request){
@@ -146,6 +179,8 @@ class JobController extends Controller
             $buttons = '';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
               $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+              $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             $data_arr[] = array(
               "id" => $value->title,
               "start_date" => $value->start_date,

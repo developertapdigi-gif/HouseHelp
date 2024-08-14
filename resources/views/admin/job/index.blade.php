@@ -1,431 +1,107 @@
 @extends('admin.layouts.master')
 @section('title','Jobs')
 @section('content')
-<div class="container-fluid middle-content dashboard-content">
-    <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
-        <div class="middle-title job-middle-title">
-            <button class="primary-btn white-button">Ongoing</button>
-            <button class="primary-btn white-button">Upcoming</button>
-            <button class="primary-btn white-button">New</button>
-            <button class="primary-btn blue-button">Completed</button>
-        </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
-        <div class="right-filter job-right-filter">
-<a data-bs-toggle="collapse" href="#collapseExample" class="filter-text" aria-expanded="false" aria-controls="collapseExample"><i class="bi bi-sliders"></i>
-<b class="white-btn">Filter</b></a> | &nbsp;
-            Showing 246 Results
 
-            <ul id="collapseExample" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
-                <li class="dropdown-header">
-                    <div class="form-check filter-block">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
-                          List View
-                        </label>
-                    </div>
-                    <div class="form-check filter-block">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
-                          Grid View
-                        </label>
-                    </div>
 
-                </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>Painter</option>
-                          </select>
-
-                    </div>
-                </li>
-            </ul>
-
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
+        <div class="container-fluid middle-content dashboard-content">
+            <div class="page-title mobile-page-title">
+                <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
+                <div class="middle-title job-middle-title">
+                    <button class="primary-btn blue-button">Ongoing</button>
+                    <button class="primary-btn white-button">Upcoming</button>
+                    <button class="primary-btn white-button">New</button>
+                    <button class="primary-btn white-button">Completed</button>
                 </div>
+                <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
+                <div class="right-filter job-right-filter">
+        <a data-bs-toggle="collapse" href="#collapseExample" class="filter-text" aria-expanded="false" aria-controls="collapseExample"><i class="bi bi-sliders"></i>
+<b>Filter</b></a> | &nbsp;
+                    Showing 246 Results
 
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
+
                 </div>
             </div>
+            <div class="skill-table-heading">Ongoing Jobs</div>
+            <div class="table-responsive-lg">
+            <table class="table skill-table-list" id="ajax_table">
+                <thead>
+                  <tr>
+                    <th>Job Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Loaction</th>
+                    <th>No of Employees</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
 
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
+              </table>
             </div>
 
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
 
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
 
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="job-listing">
-                <div class="d-flex justify-content-between align-items-start">
-
-                    <div>
-                        <h3>Wall Painting</h3>
-                        <p>Start Date - <b>24 May 2024</b></p>
-                        <p>End Date - <b>27 May 2024</b></p>
-                    </div>
-                    <img title="job logo" src="../../images/icons/job-list1.png" />
-                </div>
-
-                <div class="amount">$1400 - $25000</div>
-                <p>No of employees - <b>20 employess</b></p>
-                <div class="address"><img src="../../images/icons/address.png" />47 W 13th St, New York, NY
-                    10011, USA</div>
-                <p class="job-rating">Rating - &nbsp;
-                <div id="full-stars-example" class="d-inline-block">
-                    <div class="rating-group">
-                        <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                            checked>
-                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                class="rating__icon rating__icon--star fa fa-star"></i></label>
-                        <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                    </div>
-                </div>
-                </p>
-                <hr />
-                <div class="d-flex justify-content-between align-items-center view-detail">
-                    <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-                    <i class="bi bi-arrow-down-right-circle-fill"></i>
-                </div>
-            </div>
-
-        </div>
-        <nav aria-label="Page navigation example">
-            <ul class="pagination justify-content-center">
-              <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-left"></i></a></li>
-              <li class="page-item"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link active" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-right"></i></a></li>
-            </ul>
-          </nav>
-    </div>
+@endsection
+@section('script')
+<script type="text/javascript">
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.jobs')}}",
+          },
+          columns: [
+            { data: 'id' },
+            { data: 'start_date' },
+            { data: 'end_date' },
+            { data: 'location' },
+            { data: 'number_of_employees' },
+            { data: 'buttons' }
+        ]
+    });
+   // ajax_table.column( 0 ).visible( false );
+});
+function deleteRecord(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to delete ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Delete!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('job.destroy', ':id') }}";
+                url = url.replace(':id', id);
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "DELETE",
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.data) {
+                            Swal.fire("Done!", "Deleted Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "This row cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+</script>
 @endsection

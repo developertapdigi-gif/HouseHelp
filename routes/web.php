@@ -27,6 +27,7 @@ Route::name('supanel.')
         Route::resource('trader',TraderController::class);
         Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
         Route::resource('skill-categories',SkillCategoriesController::class);
+        Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::resource('job',JobController::class);
         Route::group(['middleware' => ['role:admin']], function () {
 
