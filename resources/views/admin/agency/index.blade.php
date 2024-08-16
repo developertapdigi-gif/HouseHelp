@@ -16,10 +16,11 @@
                         <table class="table align-middle table-row-dashed fs-6 gy-5 " id="ajax_table">
                             <thead>
                                 <tr>
+                                    <th></th>
                                     <th>Id</th>
                                     <th>Agency Name</th>
                                     <th>Email</th>
-                                    <th>Mobile</th>
+                                    <th>Location</th>
                                     <th>Created On</th>
                                     <th>Action</th>
                                 </tr>
@@ -44,6 +45,7 @@
                 url:"{{route('supanel.fetch.agencies')}}",
               },
               columns: [
+                { data: 'logo' },
                 { data: 'id' },
                 { data: 'first_name' },
                 { data: 'email' },

@@ -203,14 +203,18 @@ class AgencyController extends Controller
         $model = User::findOrFail(Auth::id());
         $request->validate([
         'agency_name' => 'required',
-        //'logo' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+        'address'=>'required',
+        'latitude'=>'required',
+        'longitude'=>'required',
+        'logo' => ['nullable']
     ]);
     $model->update($request->all());
     if($request->hasfile('logo')){
-        $fileName = time().'.'.$request->profile_picture->extension();
+        $fileName = time().'.'.$request->logo->extension();
         $request->logo->move(public_path('uploads/logo'), $fileName);
         $request->request->remove('logo');
         $model->logo = 'uploads/logo/'.$fileName;
+        //print_r($model->logo);die;
         $model->save();
     }
     return redirect()

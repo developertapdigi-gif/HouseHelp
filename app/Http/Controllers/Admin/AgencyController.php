@@ -154,12 +154,18 @@ class AgencyController extends Controller
             if ($user->can('admin-agency-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             }
-
+            $url = '';
+            if($value->logo){
+            $url .= '<img src="'.asset($value->logo).'" height="30px">';
+            }else{
+                $url .= "N/A";
+            }
             $data_arr[] = array(
+              "logo"=>$url,
               "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
               "email" => $value->email,
-              "mobile"=> $value->mobile,
+              "mobile"=> ($value->address)?$value->address:"N/A",
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "buttons"=>$buttons
             );
