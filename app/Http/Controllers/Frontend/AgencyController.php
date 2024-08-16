@@ -199,4 +199,24 @@ class AgencyController extends Controller
           ->with('status','Profile has been updated successfully!');
     }
 
+    public function updateAgency(Request $request){
+        $model = User::findOrFail(Auth::id());
+        $request->validate([
+        'agency_name' => 'required',
+        //'logo' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+    ]);
+    $model->update($request->all());
+    if($request->hasfile('logo')){
+        $fileName = time().'.'.$request->profile_picture->extension();
+        $request->logo->move(public_path('uploads/logo'), $fileName);
+        $request->request->remove('logo');
+        $model->logo = 'uploads/logo/'.$fileName;
+        $model->save();
+    }
+    return redirect()
+          ->route('profile')
+          ->with('status','Agency Detasils has been updated successfully!');
+    }
+
+
 }

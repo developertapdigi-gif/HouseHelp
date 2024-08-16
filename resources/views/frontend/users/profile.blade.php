@@ -64,6 +64,38 @@
         </form>
     </div>
   </div>
+
+  <div class="row bg-light py-5 mt-3">
+    <div class="col-lg-8 mx-auto">
+      <form action="{{ route('updateagency') }}" method="POST">
+        @csrf
+        <div class="row">
+            <div class="col-6">
+              <label class="form-label">Agency Name</label>
+              <div class="form-group">
+                <input id="agency_name" name="agency_name" class="form-control @error('agency_name') is-invalid @enderror" type="text" value="{{ $model->agency_name }}">
+              </div>
+              @error('agency_name')
+                  <div class="alert alert-danger">{{ $message }}</div>
+              @enderror
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-8">
+                <label for="logo">Agency Logo</label>
+                 <div class="form-group">
+                    <input type="file" class="form-control @error('logo') is-invalid @enderror" name="logo" accept="image/*">
+                 </div>
+             </div>
+        </div>
+
+        <div class="submit-buttons">
+            <button type="submit" class="btn btn-primary btn-right-margin">Update Agency Details</button>
+         </div>
+      </form>
+    </div>
+  </div>
+
   <div class="row bg-light py-5 mt-3">
     <div class="col-lg-8 mx-auto">
       <form action="{{ route('changepassword') }}" method="POST">

@@ -51,6 +51,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
     Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
+    Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
     Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
     Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
     Route::resource('agent',AgentController::class);
