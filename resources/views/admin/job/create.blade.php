@@ -3,14 +3,19 @@
   Add new Job
 @endsection
 @section('content')
-<div class="row mx-3">
-  <div class="col-lg-12 mt-lg-0 mt-4">
-    <div class="card mt-4">
-     <div class="card-header">
-        <h5>Post New Job</h5>
-      </div>
-      <div class="card-body pt-0">
-        <form id="createform" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
+
+    <div class="container-fluid middle-content dashboard-content">
+        <div class="page-title">
+            <h2 class="desktop-content"><i class="newjob-black"></i>Post New Job</h2>
+
+            <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
+            <div class="right-title">
+                <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
+
+            </div>
+        </div>
+      <div class="skill-reg-form">
+        <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
           <div class="row mt-3">
             <label for="image">Upload Picture</label>
@@ -31,7 +36,7 @@
               <div class="col-4">
                 <label class="form-label">Skill Categories<span class="text-danger">*</span></label>
                 <div class="input-group">
-                    <select name="skill_category" id="skill_category" class="form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
+                    <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
                         <option value="">Select Skill Category</option>
                         @foreach ($categories as $_cat)
                             <option value="{{ $_cat->id}}" @if($_cat->id == old('skill_category')) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
@@ -46,7 +51,7 @@
               <div class="col-4">
                 <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
-                    <select name="agency_id" class="form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                    <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
                     @foreach ($agencies as $agency)
                             <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
                         @endforeach
@@ -64,7 +69,7 @@
                 <div class="col-6">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                     <div class="input-group">
-                        <select name="experiance_range" class="form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                        <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
                             @foreach ($experience_range as $key=>$experiance)
                                 <option value="{{ $key }}" @if($key == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance }}</option>
                             @endforeach
@@ -100,55 +105,56 @@
                   </div>
             </div>
             <div class="row">
-                <div class="col-6">
+
+                <div class="col-md-4">
                     <label for="date" class="col-form-label">Start Date</label>
-                    <div class="col-5">
                       <div class="input-group date" id="start_date_div">
                         <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''/>
-                        <!--span class="input-group-append">
-                          <span class="input-group-text bg-light d-block">
-                            <i class="fa fa-calendar"></i>
-                          </span>
-                        </span-->
+
                       </div>
                     </div>
-                </div>
-                <div class="col-6">
-                    <label for="date" class="col-form-label">End Date</label>
-                    <div class="col-5">
+                    <div class="col-md-4">
+                         <label for="date" class="col-form-label">End Date</label>
                       <div class="input-group date" id="end_date_div">
                         <input type="date" class="form-control" id="end_date" name="end_date" />
-                        <!--span class="input-group-append">
-                          <span class="input-group-text bg-light d-block">
-                            <i class="fa fa-calendar"></i>
-                          </span>
-                        </span-->
+
                       </div>
                     </div>
+                    <div class="col-md-4">
+                        <label for="payment" class="form-label">Payment Range</label>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="input-group">
+                                    <input id="minimum_price" name="minimum_price" class="form-control @error('minimum_price') is-invalid @enderror" type="number" value="{{ old('minimum_price') }}">
+                                    <span class="input-group-text">$</span>
+                                </div>
+                            </div>
+                            <div class="col-md-1 from-border">-</div>
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input id="maximum_price" name="maximum_price" class="form-control @error('maximum_price') is-invalid @enderror" type="number" value="{{ old('maximum_price') }}">
+                                    <span class="input-group-text">$</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <label for="exampleFormControlTextarea1" class="form-label">Additional Note</label>
+                    <textarea class="form-control" id="note" name="note" rows="6\4"></textarea>
                 </div>
             </div>
-            <div class="row">
-                <div class = "col-6">
-                    <label class="form-label">Payment Range<span class="text-danger">*</span></label>
-                    <div class="input-group">
-                      <input id="minimum_price" name="minimum_price" class="form-control @error('minimum_price') is-invalid @enderror" type="number" value="{{ old('minimum_price') }}">
-                      <input id="maximum_price" name="maximum_price" class="form-control @error('maximum_price') is-invalid @enderror" type="number" value="{{ old('maximum_price') }}">
-                    </div>
-                    @error('location')
-                        <div class="alert alert-danger">{{ $message }}</div>
-                    @enderror
-                  </div>
+            <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Post New Job</button>
+                <a href="{{ route('supanel.job.index') }}" class="btn btn-primary black-button">Cancel</a>
             </div>
-            <div class="mb-3">
-                <label for="exampleFormControlTextarea1" class="form-label">Additional Note</label>
-                <textarea class="form-control" id="note" name="note" rows="3"></textarea>
-              </div>
-            <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
           </form>
         </div>
     </div>
-  </div>
-</div>
+
 @endsection
 @section('script')
 <script src="{{asset('js/additional-methods.min.js')}}"></script>
