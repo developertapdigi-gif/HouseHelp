@@ -49,23 +49,37 @@
                 @enderror
               </div>
               <div class="col-4">
-                <label class="form-label">Experience Range<span class="text-danger">*</span></label>
+                <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
-                    <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
-                        @foreach ($experience_range as $key=>$experiance)
-                            <option value="{{ $key }}" @if($key == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance }}</option>
+                    <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                    @foreach ($agencies as $agency)
+                            <option value="{{ $agency->id}}" @if($agency->id == $model->agency_id) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
                         @endforeach
 
                       </select>
                 </div>
-                @error('experiance_range')
+                @error('agency_id')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
-              </div>
+            </div>
+
 
             </div>
             <div class="row">
+                <div class="col-6">
+                    <label class="form-label">Experience Range<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                            @foreach ($experience_range as $key=>$experiance)
+                                <option value="{{ $key }}" @if($key == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance }}</option>
+                            @endforeach
 
+                          </select>
+                    </div>
+                    @error('experiance_range')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                  </div>
               <div class="col-6">
                 <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
                 <div class="input-group">
