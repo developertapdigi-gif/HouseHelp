@@ -104,24 +104,23 @@ class JobController extends Controller
     {
         $model  = Job::find($id);
         $request->validate([
-            'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
             'skill_category'=> 'required',
             'experiance_range'=> 'required',
             'number_of_employees'=> 'required',
             'location'=> 'required',
-            'start_date'=> 'required|date|after:tomorrow',
+            'start_date'=> 'required|date|after:today',
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required'
         ],
-        [
-            'start_date.after' => 'Please select current date or greater than current date',
-            'end_date.after' => 'Please select greater than Start Date',
-        ]);
+        );
+        //echo'<pre>';print_r($request->all());die;
+
         $input       = $request->all();
         if($request->hasfile('image'))
         {
+
             $fileName = time().'.'.$request->image->extension();
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;

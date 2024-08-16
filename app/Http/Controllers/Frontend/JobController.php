@@ -110,7 +110,7 @@ class JobController extends Controller
             'experiance_range'=> 'required',
             'number_of_employees'=> 'required',
             'location'=> 'required',
-            'start_date'=> 'required|date|after:tomorrow',
+            'start_date'=> 'required|date|after:today',
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required'
