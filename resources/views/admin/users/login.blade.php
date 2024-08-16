@@ -73,7 +73,7 @@
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">Copyright © {{date('Y')}} {{config('app.name')}}</div>
+                    <div class="reserved">All Rights Reserved by Skill House</div>
                 </div>
               </div>
         </main>
