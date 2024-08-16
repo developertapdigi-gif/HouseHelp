@@ -4,8 +4,8 @@
     <div class="page-title">
        <h2 class="mobile-hide"><i class="home-black"></i>Dashboard</h2>
        <div class="right-title">
-          <button class="primary-btn blue-button"><i class="icon-plus"></i>New Jobs</button>
-          <button class="primary-btn black-button"><i class="icon-eye"></i>Jobs</button>
+          <a href="{{ route('job.create') }}"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Jobs</button></a>
+          <a href="{{ route('job.index') }}"><button class="primary-btn black-button"><i class="icon-eye"></i>Jobs</button></a>
        </div>
     </div>
     <!-- First Row -->

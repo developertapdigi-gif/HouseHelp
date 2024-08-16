@@ -43,15 +43,12 @@ class JobController extends Controller
             'experiance_range'=> 'required',
             'number_of_employees'=> 'required',
             'location'=> 'required',
-            'start_date'=> 'required|date|after:tomorrow',
-            'end_date'=> 'required|date|after:start_date',
+            'start_date'=> 'required|date',
+            'end_date'=> 'required|date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required'
         ],
-        [
-            'start_date.after' => 'Please select current date or greater than current date',
-            'end_date.after' => 'Please select greater than Start Date',
-        ]);
+        );
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));

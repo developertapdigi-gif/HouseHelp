@@ -3,7 +3,7 @@
 </h1>
 <ul class="list-unstyled components mb-5">
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
-        <a href="/dashbaord">
+        <a href="{{ route('dashboard') }}">
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
