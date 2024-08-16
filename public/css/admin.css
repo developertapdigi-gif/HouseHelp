@@ -3560,3 +3560,467 @@
   }
 
   }
+
+  /*****************13_08*******************/
+
+.skill-reg-form{
+    background: #fff;
+    padding: 0px 22px 22px 22px;
+  }
+  .regular-form label{
+    font-size: 17px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    padding-top:22px
+  }
+  .regular-form .form-control{
+    font-size: 17px;
+    padding: .75rem 1.35rem;
+  }
+  .grey-button{
+    background-color: #8d9aaa;
+    color: #fff;
+    border-color: #8d9aaa;
+  }
+  .regular-form .btn-primary{
+    margin-right: 12px;
+  }
+
+
+  .upload_dropZone {
+    color: #212529;
+    outline: 2px dashed var(--colorPrimaryHalf, #ced4da);
+    transition:
+      outline-offset 0.2s ease-out,
+      outline-color 0.3s ease-in-out,
+      background-color 0.2s ease-out;
+      margin-bottom: 0px  !important;
+      border-radius: 5px;
+
+  }
+  .upload_dropZone label{
+      padding-top:8px;
+  }
+  i.bold-upload{
+    display: block;
+      font-weight: bold;
+      text-align: center;
+      justify-content: center;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 40px;
+      color: #d8d8d8;
+  }
+  .skill-reg-form .btn-upload{
+    font-weight: normal;
+    color:#636363;
+  }
+  .newjob-black{
+    height: 29px;
+    width: 43px;
+    background: url('../images/icons/PostOverWall_black.svg') no-repeat;
+  }
+  .btn-eye{
+    vertical-align: top !important;
+    font-size: 16px;
+  }
+  .regular-form .form-control:focus{
+    padding-left: 1.3rem !important;
+  }
+  .regular-form .input-group-text{
+    font-size: 1.5rem;
+    color:#636363;
+  }
+  .from-border{
+    font-size: 65px;
+    padding: 11px;
+    line-height: 17px;
+    font-stretch: extra-expanded !important;
+    font-family: system-ui;
+    font-weight: 100;
+    color: #636363;
+
+  }
+  .border-right{
+    border-right: 1px solid #f2f3f8;
+  }
+  .company-detail{
+    text-align: center;
+    padding: 32px 0 24px 0;
+  }
+  .company-detail img{
+    border: 5px solid #0035a3;
+    border-radius: 50%;
+  }
+  .company-detail p{
+    font-size: 16px;
+  }
+  .bi-star-fill{
+    font-size: 22px;
+    margin-right: 5px;
+    color: #fcaa00;
+  }
+    .company-detail h4{
+    font-size: 20px;
+    margin-top: 19px;
+    font-weight: bold;
+  }
+  .company-detail p{
+    margin-bottom:0.8rem;
+  }
+  .company-social-icons{
+    justify-content: center;
+    scale: 0.9;
+  }
+  .company-detail-1, .job-desc{
+    padding: 0px 25px;
+  }
+  .company-detail-1{
+    font-size: 15px;
+  }
+  .company-detail-1 h4, .job-desc h4{
+    margin-top: 22px;
+    font-size: 19px;
+    font-weight: bold;
+  }
+  .company-detail-1 .row b {
+    line-height: 31px;
+  }
+  .company-detail-1 div.row {
+    border-bottom: 1px solid #f2f3f8;
+  }
+  .no-border{
+    border:0px !important;
+  }
+  .job-listing p {
+    padding-bottom: 10px;
+    margin-bottom: 0px;
+  }
+  .job-listing .listing-item::before{
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: #e2e6ed;
+    content: " ";
+    display: block;
+    margin-left: -8px;
+    top: -23px;
+  }
+
+  .job-listing .listing-item::after {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e2e6ed;
+    content: " ";
+    display: block;
+    margin-left: -8px;
+    top: 33px;
+    left: -4px;
+  }
+  .first-listing::before{
+    height: 0% !important;
+  }
+  .job-listing .listing-item.last-listing::before{
+    height: 0% !important;
+  }
+
+  .job-listing .listing-item.blue::after{
+    background: #0035a3 !important;
+  }
+  .job-listing .listing-item.blue::before{
+    background: #0035a3 !important;
+  }
+  .job-listing .listing-item {
+    padding-top: 12px;
+    margin-top:0px;
+  }
+  a[title]:hover::after {
+    content: attr(title);
+    font-size: 14px;
+    color: white;
+    background-color: #0035a3;
+    padding: 5px 10px;
+    border-radius: 5px;
+    position: absolute;
+    margin-top:28px;
+    margin-left:-45px;
+
+  }
+  .job-listing .listing-item img {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .job-listing .listing-item h4{
+    margin-left: 35px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+  }
+  .job-listing .listing-title{
+    padding-left:0px;
+    padding-right:0px;
+  }
+  .job-listing .listing-item p {
+    margin-left: 35px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .job-listing  .listing-item small{
+    right:7px;
+  }
+  .grey-background{
+    background: #f5f8fc;
+    padding: 61px 5%;
+    margin:0 -12px;
+  }
+  .sub-service{
+    padding: 35px 26px;
+    background: #fff;
+    border: 1px solid #dce1e7;
+    margin-right: 18px;
+    margin-left: 10px;
+    border-radius: 25px;
+    height: 100%;
+    display: ruby-text;
+  }
+  .sub-service .title{
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 41px;
+  }
+  .sub-service h3{
+    font-size: 36px;
+      font-family: proximaNovaBold;
+      margin-bottom: 0px;
+  }
+  .sub-service .title i{
+      padding: 6px 10px 4px 12px;
+      border-radius: 50%;
+      font-size: 22px;
+      margin-right: 15px;
+  }
+  .yellow-tag{
+    color: #fcb942;
+    border: 4px solid #fcb942;
+  }
+  .blue-tag{
+    color: #004aad;
+    border: 4px solid #004aad;
+  }
+  .green-tag{
+    color: #41afba;
+    border: 4px solid #41afba;
+  }
+  .bi-crown{
+  padding: 0px 6px 6px 8px !important;
+  }
+  .skill-subscriptions{
+    background: #f5f8fc;
+    padding-bottom: 100px;
+    text-align: center;
+  }
+  .subscription-btn{
+    padding: 15px 30px;
+    min-width: 135px;
+    border:0px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'proximaNovaBold';
+    margin-right: 0px;
+    margin-bottom: 43px;;
+  }
+  .subscription-btn.blue-button{
+    background-color: #004aad;
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
+  }
+  .subscription-btn.white-btn{
+    background: #fff;
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+  }
+  .skill-subscriptions h4{
+    font-size: 35px;
+
+  }
+  .skill-subscriptions p{
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+  .package-detail p{
+    margin-bottom: 0px;
+    color: #636364;
+    text-align: left;
+  }
+  .package-detail{
+    height: 68%;
+  }
+
+    .package-detail div{
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  .package-detail i::before{
+    padding:  3px;
+
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  .yellow-plan-detail i::before{
+    color: #fcb942;
+    background-color: #fff5de;
+  }
+  .blue-plan-detail i::before{
+    color: #004aad;
+    background-color: #dfe8f5;
+  }
+  .green-plan-detail i::before{
+    color: #41afba;
+    background-color: #eefafa;
+  }
+  .package-bottom-detail{
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .package-bottom-detail button{
+    border:none;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+    .package-bottom-detail p{
+    color: #636364;
+    margin-bottom: 30px;
+  }
+    .package-bottom-detail b{
+    font-size: 45px;
+   line-height: 50px;
+
+    font-family: proximaNovaBold;
+  }
+  .yellow-plan-desc b{
+    color: #fcb942;
+  }
+  .yellow-plan-desc button{
+    color: #fcb942;
+    background-color: #fff5de;
+  }
+  .green-plan-desc b{
+    color: #41afba;
+  }
+  .green-plan-desc button{
+    color: #41afba;
+    background-color: #eefafa;
+  }
+  .blue-plan-desc b{
+    color: #004aad;
+  }
+  .notification-list img{
+    height: fit-content;
+  }
+  @media (max-width :992px) {
+    .job-detail-second-section .col-md-12{
+      padding-right: 0px;
+      padding-left: 0px;
+    }
+    }
+@media (max-width :1368px) {
+        .job-listing .listing-item::after {
+          margin-left: 0px;
+        }
+        .job-listing .listing-item::before {
+          margin-left: 0px;
+        }
+      }
+      @media (max-width :1200px) {
+        .package-detail {
+          height: 74%;
+        }
+        }
+        @media (max-width :1040px) {
+          .package-detail {
+            height: 81%;
+          }
+          }
+          @media (max-width :991.9px) {
+            .service-right-sec .overlap-image {
+              scale:1 !important;
+              bottom: 80px !important;
+              margin-left: auto;
+              margin-right: auto;
+              left:unset !important;
+              width: 88%;
+            }
+          }
+            @media (max-width :767.9px) {
+            .skill-subscriptions .equal-height-row>div{
+              margin-bottom: 30px;
+
+            }
+            .sub-service{
+              height: auto;
+            }
+            .service-right-sec .overlap-image {
+              scale:1 !important;
+              bottom: 80px !important;
+              left:-5% !important;
+              width: unset;
+
+
+            }
+            }
+
+            @media (max-width :436px) {
+
+          .job-listing .listing-item h4{
+            margin-left: 0px;
+          }
+          .job-listing .listing-title{
+            padding-left:0px;
+          }
+          .job-listing .listing-item p {
+            margin-left: 0px;
+          }
+          .job-listing .listing-item::before{
+            display: none;
+          }
+          .job-listing .listing-item::after{
+            display: none;
+          }
+        }
+          @media (max-width :800px){
+            .slick-slide img {
+              width: 80% !important;
+              margin: 0 auto;
+            }
+            }
+            @media (max-width :700px){
+              .slick-slide img {
+                width: 72% !important;
+                margin: 0 auto;
+              }
+              }
+              @media (max-width :585px){
+                .slick-slide img {
+                  width: 60% !important;
+                  margin: 0 auto;
+                }
+                }
+          @media (max-width :500px){
+          .slick-slide img {
+            width: 50% !important;
+            margin: 0 auto;
+          }
+          }
+        @media (max-width :400px){
+          .slick-slide img {
+            width: 43% !important;
+            margin: 0 auto;
+          }
+          }

@@ -65,7 +65,7 @@ class JobController extends Controller
 
     //echo'<pre>';print_r($input);die;
         $model = Job::create($input);
-        return redirect('/job')->with('success', 'Job has been created successfully!');
+        return redirect('supanel/job')->with('success', 'Job has been created successfully!');
     }
 
     /**
@@ -86,7 +86,7 @@ class JobController extends Controller
         $experience_range = Job::EXPERIENCE_RANGE;
         $categories =SkillCategory::getAllSkillCategory();
         $agencies = User::getAgencyList();
-        return view('frontend.job.update',
+        return view('admin.job.update',
             [
             'model'=>$model,
             'experience_range'=>$experience_range,
@@ -128,7 +128,7 @@ class JobController extends Controller
             $input['image'] = $model->image;
         }
         $model->update($input);
-        return redirect('job')->with('success', 'Job has been updated successfully!');
+        return redirect('supanel/job')->with('success', 'Job has been updated successfully!');
     }
 
     /**
@@ -168,15 +168,15 @@ class JobController extends Controller
                     ->count();
         $collection = Job::orderBy($columnName,$columnSortOrder)
            //->whereRaw($condition)
-           ->select('task1s.*')
+           ->select('tasks.*')
            ->skip($start)
            ->take($rowperpage)
            ->get();
-print_r($totalRecordswithFilter);die;
+print_r($collection);die;
         foreach ($collection as $key => $value) {
             $buttons = '';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
-              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+             // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
               $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
               $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             $data_arr[] = array(

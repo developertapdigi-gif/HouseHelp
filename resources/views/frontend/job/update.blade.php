@@ -12,6 +12,7 @@
       <div class="card-body pt-0">
         <form id="createform" action="{{ route('job.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
+          @method('PUT')
           <div class="row mt-3">
             <label for="image">Upload Picture</label>
              <div class="form-group">

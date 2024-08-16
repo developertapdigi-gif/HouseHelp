@@ -73,7 +73,8 @@ class JobController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = Job::find($id);
+        return view('frontend.job.show')->with(['model'=>$model]);
     }
 
     /**
@@ -103,7 +104,7 @@ class JobController extends Controller
     {
         $model  = Job::find($id);
         $request->validate([
-            'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            //'image'=> ['image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
             'skill_category'=> 'required',
             'experiance_range'=> 'required',
@@ -121,6 +122,9 @@ class JobController extends Controller
         $input       = $request->all();
         if($request->hasfile('image'))
         {
+            $request->validate([
+                'image'=> ['image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            ]);
             $fileName = time().'.'.$request->image->extension();
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
@@ -136,13 +140,15 @@ class JobController extends Controller
      */
     public function destroy(string $id)
     {
+       //print_r(User::ROLE['agency']);die;
         if(Auth::user()->user_type == User::ROLE['agency']){
             $model = Job::find($id);
                 if($model->agency_id == Auth::user()->id){
                     $model->delete();
                 }
+                return response()->json(['data' => true]);
         }
-        return response()->json(['data' => true]);
+
     }
 
     public function fetchData(Request $request){
@@ -178,7 +184,7 @@ class JobController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
-              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+              //$buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
               $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
               $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             $data_arr[] = array(
