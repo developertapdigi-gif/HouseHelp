@@ -50,7 +50,7 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('fetch.jobs')}}",
+            url:"{{route('supanel.fetch.jobs')}}",
           },
           columns: [
             { data: 'id' },
@@ -78,7 +78,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('job.destroy', ':id') }}";
+                var url = "{{ route('supanel.job.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {
