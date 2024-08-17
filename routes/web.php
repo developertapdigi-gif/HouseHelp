@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController};
 use App\Http\Controllers\Frontend\{AgencyController as Agency,HomeController,AgentController,JobController as Jobs};
 /** Admin Routes */
 Route::name('supanel.')
@@ -30,7 +30,8 @@ Route::name('supanel.')
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::resource('job',JobController::class);
         Route::group(['middleware' => ['role:admin']], function () {
-
+            Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
+            Route::resource('role',RoleController::class);
         });
     });
 });
