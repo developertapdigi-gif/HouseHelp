@@ -146,7 +146,7 @@ class AgencyController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             if ($user->can('admin-agency-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.agency.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord(' . $value->id . ','.$value->status.')"><i class="fas fa-check"></i></button>';
             }
             if ($user->can('admin-agency-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
@@ -163,10 +163,11 @@ class AgencyController extends Controller
             $data_arr[] = array(
               "logo"=>$url,
               "id" => $value->id,
-              "first_name" => $value->first_name.' '.$value->last_name,
+              "first_name" => ($value->agency_name)?$value->agency_name:'NA',
               "email" => $value->email,
               "mobile"=> ($value->address)?$value->address:"N/A",
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
         }

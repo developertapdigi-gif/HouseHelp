@@ -84,7 +84,7 @@
             <div>
                 <label class="form-label">Location<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->location }}">
+                  <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->address }}">
                   <input type="hidden" id="latitude" name="latitude" value="{{$model->latitude }}">
                   <input type="hidden" id="longitude" name="longitude" value="{{ $model->longitude }}">
                 </div>

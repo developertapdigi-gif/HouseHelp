@@ -37,4 +37,12 @@ class User extends Authenticatable
         $agency = User::where('user_type',User::ROLE['agency'])->get();
         return $agency;
     }
+
+    public function getStatus($status){
+        if($status == 1){
+            return "<a class='skill-activate'>Activate</a>";
+        }else{
+            return "<a class='skill-deactivate'>Deactivate</a>";
+        }
+    }
 }

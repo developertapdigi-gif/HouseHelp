@@ -22,6 +22,7 @@
                                     <th>Email</th>
                                     <th>Location</th>
                                     <th>Created On</th>
+                                    <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -51,6 +52,7 @@
                 { data: 'email' },
                 { data: 'mobile' },
                 { data: 'created_at' },
+                { data:'status' },
                 { data: 'buttons' }
             ]
         });
@@ -94,6 +96,14 @@
                 });
             }
         });
+    }
+}
+
+function activateRecord(id,status){
+    if(id){
+        if(status == 0){
+            
+        }
     }
 }
   </script>
