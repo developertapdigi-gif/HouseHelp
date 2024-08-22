@@ -180,4 +180,16 @@ class AgencyController extends Controller
         echo json_encode($response);
         exit;
     }
+
+    public function changeStatus($id){
+        $model = User::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return response()->json(['data' => true]);
+    }
 }

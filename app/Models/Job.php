@@ -21,4 +21,13 @@ class Job extends Model
     public function skill(){
         return $this->hasOne(SkillCategory::class,'id','skill_category');
     }
+    public function getStatusValue($value){
+        if($value == 1)
+        return 'Approved';
+        elseif($value== 2)
+        return 'Rejected';
+        else
+        return 'Pending';
+
+    }
 }

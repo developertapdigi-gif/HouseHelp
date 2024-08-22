@@ -127,14 +127,13 @@
               data-popper-placement="bottom-end"
               style="position: absolute; inset: 0px 0px auto auto; margin: 0px; transform: translate(-16px, 38px);">
               <li class="dropdown-header">
-                 <h6>Kevin Anderson</h6>
-                 <span>Web Designer</span>
+                 <h6>{{ Auth::user() ? Auth::user()->first_name : "Kevin Anderson" }}</h6>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                 <a class="dropdown-item d-flex align-items-center" href="{{ route('supanel.profile') }}">
                  <i class="bi bi-person"></i>
                  <span>My Profile</span>
                  </a>
@@ -143,16 +142,7 @@
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
-                 <i class="bi bi-gear"></i>
-                 <span>Account Settings</span>
-                 </a>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
-              <li>
-                 <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
+                 <a class="dropdown-item d-flex align-items-center" href="#">
                  <i class="bi bi-question-circle"></i>
                  <span>Need Help?</span>
                  </a>
@@ -161,10 +151,13 @@
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="#">
+                 <a class="dropdown-item d-flex align-items-center" href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                  <i class="bi bi-box-arrow-right"></i>
                  <span>Sign Out</span>
                  </a>
+                 <form id="logout-form" action="{{ route('supanel.logout') }}" method="POST" style="display: none;">
+                @csrf
+            </form>
               </li>
            </ul>               
         </li>

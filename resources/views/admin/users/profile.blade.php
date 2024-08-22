@@ -9,7 +9,7 @@
   </div>
   <div class="row bg-light py-5">
     <div class="col-lg-8 mx-auto">
-      <form id="createform" action="{{ route('supanel.profile.update') }}" method="POST" enctype="multipart/form-data">
+      <form id="createform" class="regular-form" action="{{ route('supanel.profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
           <div class="row">
@@ -58,15 +58,17 @@
                  <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
               </div>
           </div>
-          <div class="submit-buttons">
-            <button type="submit" class="btn btn-primary btn-right-margin">Update Profile</button>
-         </div>
+          <div class="row">
+              <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Update Profile</button>
+              </div>
+          </div>
         </form>
     </div>
   </div>
   <div class="row bg-light py-5 mt-3">
     <div class="col-lg-8 mx-auto">
-      <form action="{{ route('supanel.changepassword') }}" method="POST">
+      <form class="regular-form" action="{{ route('supanel.changepassword') }}" method="POST">
         @csrf
         <input style="display: none;" type="password"  autocomplete="new-password" />
         <label class="form-label">Current password</label>
@@ -90,9 +92,11 @@
         @error('new_confirm_password')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
-        <div class="submit-buttons">
-            <button type="submit" class="btn btn-primary btn-right-margin">Update password</button>
-         </div>
+        <div class="row">
+              <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Update password</button>
+              </div>
+          </div>
       </form>
     </div>
   </div>

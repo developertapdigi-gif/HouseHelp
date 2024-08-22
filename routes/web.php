@@ -22,6 +22,7 @@ Route::name('supanel.')
         Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
         Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
+        Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
         Route::resource('agency',AgencyController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::resource('trader',TraderController::class);

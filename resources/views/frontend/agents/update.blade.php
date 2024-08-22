@@ -10,7 +10,7 @@
         <h5>Agent Information</h5>
       </div>
       <div class="card-body pt-0">
-          <form id="createform" action="{{ route('agent.update',$model->id) }}" method="POST" enctype="multipart/form-data">
+          <form id="createform" class="regular-form" action="{{ route('agent.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf         
           @method('PUT')
             <div class="row">
@@ -52,7 +52,11 @@
                 @enderror
               </div>
             </div>
-            <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
+            <div class="row">
+              <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Update Agent</button>
+              </div>
+            </div>
           </form>
         </div>      
     </div> 
