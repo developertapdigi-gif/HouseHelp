@@ -4,6 +4,8 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ApproveJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\SkillCategory;
@@ -146,6 +148,9 @@ class JobController extends Controller
         $model->status = 2;
         $model->save();
         /* Send email to Agency*/
+        $name = $model->agency->agency_name;
+        $agency_email = $model->agency->email;
+        Mail::to($agency_email)->send(new ApproveJobPost($name));
         return response()->json(['status' => true]);
     }
     public function fetchData(Request $request){

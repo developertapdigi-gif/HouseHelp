@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\JobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\SkillCategory;
@@ -63,7 +65,9 @@ class JobController extends Controller
         $model = Job::create($input);
         #send email to admin
         if($request->status==1){
-
+            $name = $model->agency->agency_name;
+            $admin_user = User::where(['user_type'=>User::ROLE['admin']])->first();
+            Mail::to($admin_user->email)->send(new JobPost($name));
         }
         return redirect('/job')->with('success', 'Job has been created successfully!');
     }
@@ -105,7 +109,7 @@ class JobController extends Controller
         $model  = Job::find($id);
         $oldStatus = $model->status;
         $request->validate([
-            //'image'=> ['image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'image'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
             'skill_category'=> 'required',
             'experiance_range'=> 'required',
@@ -124,9 +128,7 @@ class JobController extends Controller
         $input       = $request->all();
         if($request->hasfile('image'))
         {
-            $request->validate([
-                'image'=> ['image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            ]);
+            
             $fileName = time().'.'.$request->image->extension();
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
@@ -136,7 +138,9 @@ class JobController extends Controller
         $model->update($input);
         # sned email to admin 
         if($oldStatus ==0 && $request->status==1){
-
+            $name = $model->agency->agency_name;
+            $user = User::where(['user_type'=>User::ROLE['admin']])->first();
+            Mail::to($user->email)->send(new JobPost($name));
         }
         return redirect('job')->with('success', 'Job has been updated successfully!');
     }

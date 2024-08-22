@@ -79,7 +79,7 @@
                     <div class="input-group">
                         <select name="status" class="form-control form-select @error('status') is-invalid @enderror" aria-label="status" id="status">                       
                             @foreach ([0=>'Draft',1=>'Submit For Approval'] as $key=> $_status)
-                                <option value="{{ $key }}" @if($model->status == old('status')) {{ 'selected' }} @endif>{{ $_status }}</option>
+                                <option value="{{ $key }}" @if($model->status == $key) {{ 'selected' }} @endif>{{ $_status }}</option>
                             @endforeach
 
                           </select>
