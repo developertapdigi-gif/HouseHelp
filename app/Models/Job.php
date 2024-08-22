@@ -10,9 +10,17 @@ class Job extends Model
     use HasFactory;
     protected $table = 'tasks';
     protected $guarded = [];
-    CONST STATUS = ['Pending','Approved','Rejected'];
+    CONST STATUS = [
+        0=>'Draft',
+        1=>'Pending approval',
+        2=>'Approved',
+        3=>'Rejected'
+    ];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 
+    public function skill(){
+        return $this->hasOne(SkillCategory::class,'id','skill_category');
+    }
     public function getStatusValue($value){
         if($value == 1)
         return 'Approved';
@@ -20,6 +28,7 @@ class Job extends Model
         return 'Rejected';
         else
         return 'Pending';
+
     }
     public function agency()
     {

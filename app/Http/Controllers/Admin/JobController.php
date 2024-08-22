@@ -63,8 +63,6 @@ class JobController extends Controller
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
         }
-
-    //echo'<pre>';print_r($input);die;
         $model = Job::create($input);
         return redirect('supanel/job')->with('success', 'Job has been created successfully!');
     }
@@ -143,7 +141,13 @@ class JobController extends Controller
         }
         return response()->json(['data' => true]);
     }
-
+    public function approveJob(Request $request){
+        $model = Job::find($request->id);
+        $model->status = 2;
+        $model->save();
+        /* Send email to Agency*/
+        return response()->json(['status' => true]);
+    }
     public function fetchData(Request $request){
         $user = Auth::user();
         $data_arr = array();
@@ -158,34 +162,35 @@ class JobController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
-        $userType = User::ROLE['admin'];
-        //$condition = "agency_id = $user->id";
+        $userType = User::ROLE['admin'];      
 
-        $totalRecords = Job::select('count(*) as allcount')
-            //->whereRaw($condition)
+        $totalRecords = Job::select('count(*) as allcount')         
             ->count();
-        $totalRecordswithFilter = Job::select('count(*) as allcount')
-                    //->whereRaw($condition)
+        $totalRecordswithFilter = Job::select('count(*) as allcount')                  
                     ->count();
-        $collection = Job::orderBy($columnName,$columnSortOrder)
-           //->whereRaw($condition)
+        $collection = Job::orderBy($columnName,$columnSortOrder)     
            ->select('tasks.*')
            ->skip($start)
            ->take($rowperpage)
            ->get();
-//print_r($collection);die;
         foreach ($collection as $key => $value) {
+            
             $buttons = '';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
-              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-              $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
+
+            if($value->status==1){
+                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
+            }
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
+            
             $data_arr[] = array(
               "id" => $value->title,
               "start_date" => $value->start_date,
               "end_date" => $value->end_date,
-              "location"=> $value->location,
+              "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
         }
