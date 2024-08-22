@@ -138,7 +138,6 @@
                  <span>My Profile</span>
                  </a>
               </li>
-              
               <li>
                  <hr class="dropdown-divider">
               </li>
