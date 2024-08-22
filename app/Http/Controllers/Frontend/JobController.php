@@ -46,7 +46,8 @@ class JobController extends Controller
             'start_date'=> 'required|date',
             'end_date'=> 'required|date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required'
+            'maximum_price'=> 'required',
+            'status'=> 'required'
         ],
         );
         $input = $request->all();
@@ -59,9 +60,11 @@ class JobController extends Controller
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
         }
-
-    //echo'<pre>';print_r($input);die;
         $model = Job::create($input);
+        #send email to admin
+        if($request->status==1){
+
+        }
         return redirect('/job')->with('success', 'Job has been created successfully!');
     }
 
@@ -100,6 +103,7 @@ class JobController extends Controller
     public function update(Request $request, string $id)
     {
         $model  = Job::find($id);
+        $oldStatus = $model->status;
         $request->validate([
             //'image'=> ['image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
@@ -110,7 +114,8 @@ class JobController extends Controller
             'start_date'=> 'required|date',
             'end_date'=> 'required|date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required'
+            'maximum_price'=> 'required',
+            'status'=> 'required'
         ],
         [
             'start_date.after' => 'Please select current date or greater than current date',
@@ -129,6 +134,10 @@ class JobController extends Controller
             $input['image'] = $model->image;
         }
         $model->update($input);
+        # sned email to admin 
+        if($oldStatus ==0 && $request->status==1){
+
+        }
         return redirect('job')->with('success', 'Job has been updated successfully!');
     }
 
@@ -188,8 +197,9 @@ class JobController extends Controller
               "id" => $value->title,
               "start_date" => $value->start_date,
               "end_date" => $value->end_date,
-              "location"=> $value->location,
+              "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              "status"=> Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
         }

@@ -65,16 +65,29 @@
 
             </div>
             <div class="row">
-
-              <div class="col-6">
-                <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <input id="number_of_employees" name="number_of_employees" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ $model->number_of_employees }}">
+                <div class="col-6">
+                    <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="number_of_employees" name="number_of_employees" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ $model->number_of_employees }}">
+                    </div>
+                    @error('number_of_employees')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
                 </div>
-                @error('number_of_employees')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
+                <div class="col-6">
+                    <label class="form-label">Status<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="status" class="form-control form-select @error('status') is-invalid @enderror" aria-label="status" id="status">                       
+                            @foreach ([0=>'Draft',1=>'Submit For Approval'] as $key=> $_status)
+                                <option value="{{ $key }}" @if($model->status == old('status')) {{ 'selected' }} @endif>{{ $_status }}</option>
+                            @endforeach
+
+                          </select>
+                    </div>
+                    @error('status')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
 
             </div>
             <div class="row">

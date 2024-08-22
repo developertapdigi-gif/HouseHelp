@@ -28,6 +28,7 @@ Route::name('supanel.')
         Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
+        Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
         Route::resource('job',JobController::class);
         Route::group(['middleware' => ['role:admin']], function () {
             Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');

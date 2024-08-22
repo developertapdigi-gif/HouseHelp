@@ -29,8 +29,9 @@
                     <th>Job Name</th>
                     <th>Start Date</th>
                     <th>End Date</th>
-                    <th>Loaction</th>
+                    <th>Skill</th>
                     <th>No of Employees</th>
+                    <th>Status</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -56,13 +57,53 @@ $(document).ready(function() {
             { data: 'id' },
             { data: 'start_date' },
             { data: 'end_date' },
-            { data: 'location' },
+            { data: 'skill_category' },
             { data: 'number_of_employees' },
+            { data: 'status' },
             { data: 'buttons' }
         ]
-    });
-   // ajax_table.column( 0 ).visible( false );
+    });   
 });
+function approveJob(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to approve ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('supanel.job.approve') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Job approved Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "Job cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error approving!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
 function deleteRecord(id) {
     if (id) {
         Swal.fire({
