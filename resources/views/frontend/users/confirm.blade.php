@@ -36,7 +36,7 @@
                         </a>
                         <div class="login-user-details">
                             Set a New Password
-                            <form role="form" class="text-start" method="POST" action="{{ route('createNewPass') }}">
+                            <form role="form" class="text-start regular-form" method="POST" action="{{ route('createNewPass') }}">
                                 @csrf
                                 <input type="hidden" name="token" value="{{request()->route('token')}}">
                                  <div class="form-group form-login-group mb-4">

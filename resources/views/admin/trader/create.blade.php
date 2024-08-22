@@ -10,7 +10,7 @@
         <h5>Trader Information</h5>
       </div>
       <div class="card-body pt-0">
-        <form id="createform" action="{{ route('supanel.trader.store') }}" method="POST" enctype="multipart/form-data">
+        <form id="createform" class="regular-form" action="{{ route('supanel.trader.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
             <div class="row">
               <div class="col-6">
@@ -67,7 +67,12 @@
                 @enderror
               </div>
             </div>
-            <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button>
+            <div class="row">
+              <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Save</button>
+              </div>
+            </div>
+            <!-- <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button> -->
           </form>
         </div>
     </div>

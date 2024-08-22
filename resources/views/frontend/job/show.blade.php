@@ -1,4 +1,9 @@
-            <div class="container-fluid middle-content dashboard-content">
+@extends('frontend.layouts.master')
+@section('title')
+ Job Detail
+@endsection
+@section('content')
+<div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="newjob-black"></i>Job Detail</h2>
 
@@ -85,7 +90,7 @@
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> Registered Agencies</b>
+                                    <b> Hired Employees</b>
                                     <button class="transparent-button">View All</button>
                                 </div>
                                 <table class="table mb-0">
@@ -170,7 +175,7 @@
                         <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-0">
                             <div class="dashboard-listing job-listing">
                                 <div class="listing-title">
-                                    <b> Registered Agencies</b>
+                                    <b> Recent Activities</b>
                                     <button class="transparent-button">View All</button>
                                 </div>
                                 <div class="listing-item  clearfix first-listing blue">
@@ -226,3 +231,4 @@
         </div>
     </div>
 
+@endsection

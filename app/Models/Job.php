@@ -12,4 +12,13 @@ class Job extends Model
     protected $guarded = [];
     CONST STATUS = ['Pending','Approved','Rejected'];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
+
+    public function getStatusValue($value){
+        if($value == 1)
+        return 'Approved';
+        elseif($value== 2)
+        return 'Rejected';
+        else
+        return 'Pending';
+    }
 }
