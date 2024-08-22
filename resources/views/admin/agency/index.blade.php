@@ -101,9 +101,38 @@
 
 function activateRecord(id,status){
     if(id){
-        if(status == 0){
-            
-        }
+        Swal.fire({
+            text: "{{ __('Are you sure you want to change the status ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Change!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('supanel.agency.changestatus', ':id') }}";
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.data) {
+                            Swal.fire("Done!", "Changed Successfully.", "success");
+                        } else {
+                            Swal.fire("Error!", "This row cannot be chnaged",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
     }
 }
   </script>
