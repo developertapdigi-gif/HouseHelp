@@ -144,7 +144,7 @@
             <div class="row">
                 <div class="mb-3">
                     <label for="exampleFormControlTextarea1" class="form-label">Additional Note</label>
-                    <textarea class="form-control" id="note" name="note" rows="6\4" value="{{  $model->note }}"></textarea>
+                    <textarea class="form-control" id="note" name="note" rows="6\4" value="{{  $model->note }}">{{$model->note}}</textarea>
                 </div>
             </div>
             <div class="mt-5">

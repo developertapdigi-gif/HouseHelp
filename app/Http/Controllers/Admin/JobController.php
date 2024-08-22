@@ -74,7 +74,8 @@ class JobController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = Job::find($id);
+        return view('admin.job.show')->with(['model'=>$model]);
     }
 
     /**
@@ -176,7 +177,7 @@ class JobController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';
-             // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+              $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
               $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
               $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             $data_arr[] = array(

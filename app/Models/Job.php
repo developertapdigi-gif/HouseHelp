@@ -21,4 +21,8 @@ class Job extends Model
         else
         return 'Pending';
     }
+    public function agency()
+    {
+        return $this->hasOne(User::class, 'id', 'agency_id');
+    }
 }

@@ -9,8 +9,7 @@
 
                     <h2 class="mobile-content"><i class="newjob-black"></i>Job Detail</h2>
                     <div class="right-title me-0">
-                        <button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button>
-
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
                     </div>
                 </div>
                 <div class="post-job">
@@ -18,9 +17,9 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                    <img src="../images/company-name.png" />
-                                    <h4>Ironworks Contractors</h4>
-                                    <p><i class="bi bi-geo-alt-fill me-1"></i>California, United States</p>
+                                    <img src="{{asset($model->agency->logo)}}" height="100px" width="100px" />
+                                    <h4>{{$model->agency->agency_name}}</h4>
+                                    <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                                             class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
                                     <div class="skill-sub-footer-icons company-social-icons">
@@ -41,37 +40,37 @@
                                 <div class="row">
                                     <div class="col-md-6 col-sm-6">
                                         <b>Job Name</b>
-                                        <p>Wall Paintor</p>
+                                        <p>{{ $model->title }}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <b>Job Status</b>
-                                        <p>Inprogress</p>
+                                        <p>{{ $model->getStatusValue($model->status)}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-6 col-sm-6">
                                         <b>Start Date</b>
-                                        <p>28 June 2024</p>
+                                        <p>{{$model->start_date}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <b>End Date</b>
-                                        <p>5 July 2024</p>
+                                        <p>{{$model->end_date}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-12">
                                         <b>Address</b>
-                                        <p>47 W 13th St, New York, NY 10011, USA</p>
+                                        <p>{{$model->location}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3 no-border">
                                     <div class="col-md-6 col-sm-6">
                                         <b>No ofemployees</b>
-                                        <p>28</p>
+                                        <p>{{$model->number_of_employees}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <b>Payment </b>
-                                        <p>$14,000 - $25,000</p>
+                                        <p>${{$model->minimum_price}} - ${{$model->maximum_price}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -79,10 +78,7 @@
                         </div>
                         <div class="col-md-12 col-lg-5 job-desc">
                             <h4> Job Detail</h4>
-                            <p>Ironworks Contractors is a premier construction and metal fabrication firm dedicated to delivering high-quality,
-                                 innovative, and sustainable building solutions. Established in 2008, Ironworks has grown to become a trusted
-                                  partner for clients across various industries, including commercial, residential, industrial, and
-                                   infrastructure projects. With a commitment to excellence, safety, and customer satisfaction, Ironworks Contractors stands at the forefront of the construction industry. </br>Our mission is to provide exceptional construction and metal fabrication services that exceed client expectations through innovation, integrity, and a relentless pursuit of excellence. We strive to build lasting relationships with our clients., partners, and communities by delivering projects that are not only functional and aesthetically pleasing but also sustainable and environmentally responsible.</p>
+                            <p>{{$model->note}}</p>
                         </div>
                     </div>
                     <div class="row mt-3 job-detail-second-section">
@@ -226,9 +222,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="footer"> All Rights Reserved by Skill House @ 2024</div>
-            </div>
-        </div>
-    </div>
+                
 
 @endsection
