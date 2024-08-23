@@ -142,7 +142,7 @@
             </div>
             <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Post New Job</button>
-                <a href="{{ route('supanel.job.index') }}" class="btn btn-primary black-button">Cancel</a>
+                <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
             </div>
         </form>
     </div>
