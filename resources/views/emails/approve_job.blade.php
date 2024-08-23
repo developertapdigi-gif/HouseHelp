@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html>
+   <head>
+      <title>{{ config('app.name') }}</title>
+   </head>
 <body>
    <table cellspacing="0" cellpadding="0" border="0px" align="center"
       style="max-width: 600px; font-family:Verdana, Geneva, Tahoma, sans-serif; width: 100%;">
