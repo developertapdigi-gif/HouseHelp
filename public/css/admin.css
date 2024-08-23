@@ -66,12 +66,12 @@ a {
 
 .login-user-details {
 	padding-top: 71px;
-	font-family: proximaNovaBold;
 }
 
 .login-user-details::first-line {
 	font-size: 29px;
 	font-weight: bold;
+  font-family: proximaNovaBold;
 }
 
 .login-user-details .loginheading {
@@ -879,7 +879,7 @@ header {
 
 .strt-now p img {
 
-	margin-top: -12px;
+	margin-top: -0px;
 
 	margin-left: -2px;
 
@@ -4217,6 +4217,10 @@ ul.leftnav-deepmenu>li>a {
 
 .leftnav .dropdown:hover>ul {
 	background: rgba(236, 241, 250, 0.9);
+}
+/*****************************************/
+.slick-slide{
+  height: auto !important;
 }
 
 @media (max-width :992px) {
