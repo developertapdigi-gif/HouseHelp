@@ -14,7 +14,7 @@ Route::name('supanel.')
     Route::get('password/reset/{token}', [UserController::class, 'showNewPassForm'])->name('reset.token');
     Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
 
-    Route::group(['middleware' => ['auth']], function() {
+     Route::group(['middleware' => ['role:admin']], function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('logout', [UserController::class, 'logout'])->name('logout');
         // profile
@@ -30,11 +30,10 @@ Route::name('supanel.')
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
-        Route::resource('job',JobController::class);
-        Route::group(['middleware' => ['role:admin']], function () {
-            Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
-            Route::resource('role',RoleController::class);
-        });
+        Route::resource('job',JobController::class);       
+        Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
+        Route::resource('role',RoleController::class);
+       
     });
 });
 Route::group(['middleware' => ['guest']], function() {
