@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController};
 use App\Http\Controllers\Frontend\{AgencyController as Agency,HomeController,AgentController,JobController as Jobs};
 /** Admin Routes */
@@ -14,7 +15,7 @@ Route::name('supanel.')
     Route::get('password/reset/{token}', [UserController::class, 'showNewPassForm'])->name('reset.token');
     Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
 
-     Route::group(['middleware' => ['role:admin']], function () {
+    Route::group(['middleware' => ['auth']], function() {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('logout', [UserController::class, 'logout'])->name('logout');
         // profile
@@ -30,10 +31,11 @@ Route::name('supanel.')
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
-        Route::resource('job',JobController::class);       
-        Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
-        Route::resource('role',RoleController::class);
-       
+        Route::resource('job',JobController::class);
+        Route::group(['middleware' => ['role:admin']], function () {
+            Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
+            Route::resource('role',RoleController::class);
+        });
     });
 });
 Route::group(['middleware' => ['guest']], function() {
@@ -49,15 +51,18 @@ Route::group(['middleware' => ['guest']], function() {
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
-    Route::get('dashboard', [Agency::class, 'dashboard'])->name('dashboard');
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
     Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
     Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
-    Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
-    Route::resource('agent',AgentController::class);
-    Route::get('job/fetch-jobs', [Jobs::class, 'fetchData'])->name('fetch.jobs');
-    Route::resource('job',Jobs::class);
+    
+    Route::middleware([AgencyStatus::class])->group(function () {
+        Route::get('dashboard', [Agency::class, 'dashboard'])->name('dashboard');
+        Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
+        Route::resource('agent',AgentController::class);
+        Route::get('job/fetch-jobs', [Jobs::class, 'fetchData'])->name('fetch.jobs');
+        Route::resource('job',Jobs::class);
+    });
 });
 
