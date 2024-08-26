@@ -35,7 +35,7 @@
                         </a>
                         <div class="login-user-details">
                             Log into your account
-                            <form role="form" class="login-form" method="POST" action="{{ route('supanel.loginpost') }}">
+                            <form role="form" class="skill-login-form" method="POST" action="{{ route('supanel.loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>

@@ -2,7 +2,7 @@
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <form class="top-search-form d-flex align-items-center" method="POST" action="#">
+     <form class="top-search-form d-flex align-items-center" action="#">
         <input type="text" name="query" placeholder="Search" title="Enter search keyword">
         <button type="submit" title="Search"><i class="bi bi-search"></i></button>
      </form>
