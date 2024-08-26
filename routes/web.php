@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController};
 use App\Http\Controllers\Frontend\{AgencyController as Agency,HomeController,AgentController,JobController as Jobs};
 /** Admin Routes */
 Route::name('supanel.')
@@ -32,6 +32,8 @@ Route::name('supanel.')
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
         Route::resource('job',JobController::class);
+        Route::get('setting/create',[SettingController::class,'create']);
+        Route::post('setting/store',[SettingController::class,'store'])->name('setting.store');
         Route::group(['middleware' => ['role:admin']], function () {
             Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
             Route::resource('role',RoleController::class);
