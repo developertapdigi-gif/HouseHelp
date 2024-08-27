@@ -13,7 +13,7 @@
             <b>Filter</b></a>
         </div>
     </div>
-    <div class="skill-table-heading">Ongoing Jobs</div>
+    <div class="skill-table-heading"></div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list" id="ajax_table">
             <thead>

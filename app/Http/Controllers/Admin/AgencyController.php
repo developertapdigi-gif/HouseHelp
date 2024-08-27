@@ -129,7 +129,7 @@ class AgencyController extends Controller
         $userType = User::ROLE['agency'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+             $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
