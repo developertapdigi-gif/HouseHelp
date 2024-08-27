@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController};
 use App\Http\Controllers\Frontend\{AgencyController as Agency,HomeController,AgentController,JobController as Jobs};
+
+Route::get('/', [HomeController::class, 'index']);
+
 /** Admin Routes */
 Route::name('supanel.')
     ->prefix('supanel')
@@ -42,8 +45,8 @@ Route::name('supanel.')
         });
     });
 });
-Route::group(['middleware' => ['guest']], function() {
-    Route::get('/', [HomeController::class, 'index']);
+
+Route::group(['middleware' => ['guest']], function() {    
     Route::get('register',[Agency::class,'register'])->name('register');
     Route::post('registerpost',[Agency::class,'registerpost'])->name('registerpost');
     Route::get('password/forgot', [Agency::class, 'showForgotForm'])->name('forgot');
