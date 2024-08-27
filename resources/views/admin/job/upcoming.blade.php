@@ -5,8 +5,8 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
-            <button class="primary-btn blue-button">Ongoing</button>
-            <button class="primary-btn white-button">Upcoming</button>
+            <button class="primary-btn white-button">Ongoing</button>
+            <button class="primary-btn blue-button">Upcoming</button>
             <button class="primary-btn white-button">New</button>
             <button class="primary-btn white-button">Completed</button>
         </div>
@@ -16,7 +16,7 @@
             <b>Filter</b></a>
         </div>
     </div>
-    <div class="skill-table-heading">Ongoing Jobs</div>
+    <div class="skill-table-heading">Upcoming Jobs</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list" id="ajax_table">
             <thead>
