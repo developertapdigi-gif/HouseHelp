@@ -19,9 +19,9 @@ return new class extends Migration
             $table->string('address');
             $table->string('latitude');
             $table->string('longitude');
-            $table->string('fb_link');
-            $table->string('twitter_link');
-            $table->string('instagram_link');
+            $table->string('fb_link')->nullable();
+            $table->string('twitter_link')->nullable();
+            $table->string('instagram_link')->nullable();
             $table->timestamps();
         });
     }

@@ -32,8 +32,8 @@ Route::name('supanel.')
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
         Route::resource('job',JobController::class);
-        Route::get('setting/create',[SettingController::class,'create']);
-        Route::post('setting/store',[SettingController::class,'store'])->name('setting.store');
+        Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
+        Route::resource('setting',SettingController::class);
         Route::group(['middleware' => ['role:admin']], function () {
             Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
             Route::resource('role',RoleController::class);

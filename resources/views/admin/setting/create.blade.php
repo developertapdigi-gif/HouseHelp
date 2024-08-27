@@ -11,10 +11,10 @@
             <h2 class="mobile-content"><i class="newjob-black"></i>Settings</h2>
         </div>
       <div class="skill-reg-form">
-        <form id="createform" class="regular-form" action="{{ route('setting.store') }}" method="POST" enctype="multipart/form-data">
+        <form id="createform" class="regular-form" action="{{ route('supanel.setting.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
           <div class="row mt-3">
-            <label for="image">Website Logo</label>
+            <label for="site_logo">Website Logo</label>
              <div class="form-group">
                 <input type="file" class="form-control @error('site_logo') is-invalid @enderror" name="site_logo" accept="image/*">
              </div>
@@ -47,7 +47,7 @@
                 <div>
                     <label class="form-label">Location<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="location" name="location" class="form-control @error('location') is-invalid @enderror" type="text" value="{{ old('location') }}">
+                      <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ old('address') }}">
                       <input type="hidden" id="latitude" name="latitude" value="{{ old('latitude') }}">
                       <input type="hidden" id="longitude" name="longitude" value="{{ old('longitude') }}">
                     </div>
@@ -102,7 +102,7 @@
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">
 function initialize() {
-        const input = document.getElementById('location');
+        const input = document.getElementById('address');
         const autocomplete = new google.maps.places.Autocomplete(input);
         autocomplete.setComponentRestrictions({
         country: ["in","ae"],
