@@ -24,6 +24,6 @@ class AgencyStatus
                 return redirect('profile')->with('error', 'Please complete your profile.');
             }
         }
-        abort(403);
+        return $next($request);
     }
 }

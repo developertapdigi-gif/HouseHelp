@@ -31,6 +31,8 @@ Route::name('supanel.')
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
+        Route::get('job/upcoming',[JobController::class,'upcoming'])->name('job.upcoming');
+        Route::get('job/fetch-upcoming-jobs', [JobController::class, 'fetchUpcomingData'])->name('fetch.upcomingjobs');
         Route::resource('job',JobController::class);
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);

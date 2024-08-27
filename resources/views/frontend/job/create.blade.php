@@ -1,7 +1,5 @@
 @extends('frontend.layouts.master')
-@section('title')
-  Add new Job
-@endsection
+@section('title','Add new Job')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
