@@ -21,7 +21,7 @@ class AgencyStatus
             if ($user->agency_name) {
                 return $next($request);
             } else {
-                return redirect('profile')->with('error', 'Please complete your profile.');
+                return redirect('profile');
             }
         }
         return $next($request);
