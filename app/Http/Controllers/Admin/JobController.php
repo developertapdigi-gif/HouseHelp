@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\admin;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -49,7 +49,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'image'=> ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'image'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'title'=>'required',
             'skill_category'=> 'required',
             'agency_id'=> 'required',
@@ -57,9 +57,9 @@ class JobController extends Controller
             'number_of_employees'=> 'required',
             'location'=> 'required',
             'start_date'=> 'required|date',
-            'end_date'=> 'required|date',
+            'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required'
+            'maximum_price'=> 'required|gt:minimum_price'
         ],
         [
             'start_date.after' => 'Please select current date or greater than current date',
@@ -76,7 +76,7 @@ class JobController extends Controller
             $input['image'] = 'uploads/jobs/'.$fileName;
         }
         $model = Job::create($input);
-        return redirect('supanel/job')->with('success', 'Job has been created successfully!');
+        return redirect('job')->with('success', 'Job has been created successfully!');
     }
 
     /**
@@ -121,9 +121,9 @@ class JobController extends Controller
             'number_of_employees'=> 'required',
             'location'=> 'required',
             'start_date'=> 'required|date',
-            'end_date'=> 'required|date',
+            'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required'
+            'maximum_price'=> 'required|gt:minimum_price'
         ],
         );
         //echo'<pre>';print_r($request->all());die;
@@ -139,7 +139,7 @@ class JobController extends Controller
             $input['image'] = $model->image;
         }
         $model->update($input);
-        return redirect('supanel/job')->with('success', 'Job has been updated successfully!');
+        return redirect('job')->with('success', 'Job has been updated successfully!');
     }
 
     /**
@@ -177,13 +177,21 @@ class JobController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
-        $userType = User::ROLE['admin'];      
-
-        $totalRecords = Job::select('count(*) as allcount')         
+        $userType = User::ROLE['admin'];
+       // $condition = '';      
+        if($user->user_type == User::ROLE['agency']){
+            $condition = " (agency_id = '$user->id')";
+        }elseif($user->user_type == User::ROLE['admin']){
+            $condition = "(status != 0)";
+        }
+        $totalRecords = Job::select('count(*) as allcount')  
+            ->whereRaw($condition)        
             ->count();
-        $totalRecordswithFilter = Job::select('count(*) as allcount')                  
+        $totalRecordswithFilter = Job::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
                     ->count();
-        $collection = Job::orderBy($columnName,$columnSortOrder)     
+        $collection = Job::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
            ->select('tasks.*')
            ->skip($start)
            ->take($rowperpage)
@@ -195,9 +203,9 @@ class JobController extends Controller
             if($value->status==1){
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
@@ -221,6 +229,7 @@ class JobController extends Controller
     }
   ///////////Upcoming data //////////////
     public function fetchUpcomingData(Request $request){
+        $user = Auth::user();
         $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
@@ -235,7 +244,11 @@ class JobController extends Controller
         $searchValue = $search_arr['value']; // Search value  
         $currentDate = date('Y-m-d');  
         $condition = "(start_date > '$currentDate')";
-        //print_r($condition);die;
+        if($user->user_type == User::ROLE['agency']){
+            $condition .= "and (agency_id = '$user->id')";
+        }else{
+            $condition .= "and (status = 1 or status =2)";
+        }
         $totalRecords = Job::select('count(*) as allcount') 
             ->whereRaw($condition)        
             ->count();
@@ -255,9 +268,9 @@ class JobController extends Controller
             if($value->status==1){
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
@@ -281,6 +294,7 @@ class JobController extends Controller
     }
     ////////////////Ongoing Data ///////////////
     public function fetchOngoingData(Request $request){
+        $user = Auth::user();
         $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
@@ -295,6 +309,11 @@ class JobController extends Controller
         $searchValue = $search_arr['value']; // Search value  
         $currentDate = date('Y-m-d');  
         $condition = "(start_date <= '$currentDate' and end_date >= '$currentDate')";
+        if($user->user_type == User::ROLE['agency']){
+            $condition .= "and (agency_id = '$user->id')";
+        }else{
+            $condition .= "and (status =2)";
+        }
         //print_r($condition);die;
         $totalRecords = Job::select('count(*) as allcount') 
             ->whereRaw($condition)        
@@ -315,9 +334,9 @@ class JobController extends Controller
             if($value->status==1){
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
@@ -341,6 +360,7 @@ class JobController extends Controller
     }
     ///////////Completed data //////////////
     public function fetchCompletedData(Request $request){
+        $user = Auth::user();
         $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
@@ -355,7 +375,11 @@ class JobController extends Controller
         $searchValue = $search_arr['value']; // Search value  
         $currentDate = date('Y-m-d');  
         $condition = "(end_date < '$currentDate')";
-        //print_r($condition);die;
+        if($user->user_type == User::ROLE['agency']){
+            $condition .= "and (agency_id = '$user->id')";
+        }else{
+           // $condition .= "and (status =2)";
+        }
         $totalRecords = Job::select('count(*) as allcount') 
             ->whereRaw($condition)        
             ->count();
@@ -375,9 +399,9 @@ class JobController extends Controller
             if($value->status==1){
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(

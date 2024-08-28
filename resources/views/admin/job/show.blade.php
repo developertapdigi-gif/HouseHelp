@@ -9,7 +9,7 @@
 
                     <h2 class="mobile-content"><i class="newjob-black"></i>Job Detail</h2>
                     <div class="right-title me-0">
-                        <a href="{{ route('supanel.job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
                     </div>
                 </div>
                 <div class="post-job">

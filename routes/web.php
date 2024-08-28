@@ -31,15 +31,7 @@ Route::name('supanel.')
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::resource('trader',TraderController::class);
         
-        Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
-        Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
-        Route::get('job/upcoming',[JobController::class,'upcoming'])->name('job.upcoming');
-        Route::get('job/fetch-upcoming-jobs', [JobController::class, 'fetchUpcomingData'])->name('fetch.upcomingjobs');
-        Route::get('job/ongoing',[JobController::class,'ongoing'])->name('job.ongoing');
-        Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
-        Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
-        Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
-        Route::resource('job',JobController::class);
+        
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
         Route::group(['middleware' => ['role:admin']], function () {
@@ -68,13 +60,23 @@ Route::group(['middleware' => ['auth']], function() {
     Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
     Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
+
+        Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
+        Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
+        Route::get('job/upcoming',[JobController::class,'upcoming'])->name('job.upcoming');
+        Route::get('job/fetch-upcoming-jobs', [JobController::class, 'fetchUpcomingData'])->name('fetch.upcomingjobs');
+        Route::get('job/ongoing',[JobController::class,'ongoing'])->name('job.ongoing');
+        Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
+        Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
+        Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
+        Route::resource('job',JobController::class);
     
     Route::middleware([AgencyStatus::class])->group(function () {
         Route::get('dashboard', [Agency::class, 'dashboard'])->name('dashboard');
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::resource('agent',AgentController::class);
-        Route::get('job/fetch-jobs', [Jobs::class, 'fetchData'])->name('fetch.jobs');
-        Route::resource('job',Jobs::class);
+        //Route::get('job/fetch-jobs', [Jobs::class, 'fetchData'])->name('fetch.jobs');
+       // Route::resource('job',Jobs::class);
     });
 });
 

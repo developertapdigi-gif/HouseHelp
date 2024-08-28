@@ -5,10 +5,10 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
-            <button class="primary-btn blue-button">Ongoing</button>
-            <button class="primary-btn white-button">Upcoming</button>
-            <button class="primary-btn white-button">New</button>
-            <button class="primary-btn white-button">Completed</button>
+            <a href="{{ route('job.index') }}"><button class="primary-btn white-button">New</button></a>
+            <a href="{{ route('job.ongoing') }}"><button class="primary-btn blue-button">Ongoing</button></a>
+            <a href="{{ route('job.upcoming') }}"><button class="primary-btn white-button">Upcoming</button></a>
+            <a href="{{ route('job.completed') }}"><button class="primary-btn white-button">Completed</button></a>
         </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
@@ -44,7 +44,7 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('supanel.fetch.ongoingjobs')}}",
+            url:"{{route('fetch.ongoingjobs')}}",
           },
           columns: [
             { data: 'id' },
@@ -72,7 +72,7 @@ function approveJob(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.job.approve') }}";               
+                var url = "{{ route('job.approve') }}";               
                 $.ajax({
                     headers: {
                         "X-CSRF-Token": "{{ csrf_token() }}",
@@ -112,7 +112,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.job.destroy', ':id') }}";
+                var url = "{{ route('job.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {
