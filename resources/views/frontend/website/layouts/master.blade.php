@@ -36,9 +36,9 @@ use Illuminate\Support\Facades\Auth;
         <nav id="navmenu" class="navmenu">
           <ul>
             <li><a href="index.html#hero" class="active">Home</a></li>
-            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="#">About Us</a></li>
             <li class="dropdown"><a href="#"><span>Services</span></a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="#">Contact</a></li>
             @php
             if(Auth::id()){
             @endphp
@@ -130,7 +130,7 @@ use Illuminate\Support\Facades\Auth;
 </body>
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <!-- Main JS File -->
-<script src="{{ asset('js/main.js') }}"></script>
+<!--script src="{{ asset('js/main.js') }}"></script-->
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
 <script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
 
