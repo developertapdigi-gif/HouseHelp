@@ -19,7 +19,17 @@ Route::name('supanel.')
     Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
 
     Route::group(['middleware' => ['auth']], function() {
-        
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::post('logout', [UserController::class, 'logout'])->name('logout');
+        // profile
+        Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
+        Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
+        Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
+        Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
+        Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
+        Route::resource('agency',AgencyController::class);
+        Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
+        Route::resource('trader',TraderController::class);
         
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
