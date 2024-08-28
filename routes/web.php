@@ -19,31 +19,24 @@ Route::name('supanel.')
     Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
 
     Route::group(['middleware' => ['auth']], function() {
-        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-        Route::post('logout', [UserController::class, 'logout'])->name('logout');
-        // profile
-        Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
-        Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
-        Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
-        Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
-        Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
-        Route::resource('agency',AgencyController::class);
-        Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
-        Route::resource('trader',TraderController::class);
-        Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
-        Route::resource('skill-categories',SkillCategoriesController::class);
+        
+        
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
         Route::get('job/upcoming',[JobController::class,'upcoming'])->name('job.upcoming');
         Route::get('job/fetch-upcoming-jobs', [JobController::class, 'fetchUpcomingData'])->name('fetch.upcomingjobs');
         Route::get('job/ongoing',[JobController::class,'ongoing'])->name('job.ongoing');
         Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
+        Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
+        Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
         Route::resource('job',JobController::class);
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
         Route::group(['middleware' => ['role:admin']], function () {
             Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
             Route::resource('role',RoleController::class);
+            Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
+            Route::resource('skill-categories',SkillCategoriesController::class);
         });
     });
 });

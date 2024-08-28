@@ -5,8 +5,8 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
-            <button class="primary-btn blue-button">Ongoing</button>
-            <button class="primary-btn white-button">Upcoming</button>
+            <a href="{{ route('supanel.job.ongoing') }}"><button class="primary-btn blue-button">Ongoing</button></a>
+            <a href="{{ route('supanel.job.upcoming') }}"><button class="primary-btn white-button">Upcoming</button></a>
             <button class="primary-btn white-button">New</button>
             <button class="primary-btn white-button">Completed</button>
         </div>
