@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
   <meta content="" name="keywords">
 
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/bootstrap/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
   <link href="{{ asset('css/slider.css') }}" rel="stylesheet">
 
@@ -128,7 +128,7 @@ use Illuminate\Support\Facades\Auth;
 
 
 </body>
-<script src="{{ asset('js/bootstrap/bootstrap.min.js') }}"></script>
+<script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <!-- Main JS File -->
 <script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
