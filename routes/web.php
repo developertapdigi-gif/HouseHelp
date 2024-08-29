@@ -55,8 +55,8 @@ Route::group(['middleware' => ['guest']], function() {
         Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
         Route::get('register',[UserController::class,'register'])->name('register');
         Route::post('registerpost',[UserController::class,'registerpost'])->name('registerpost');
-        Route::get('confirm/{token}', [UserController::class, 'ConfirmPasswordForm'])->name('confirm.token');
-        Route::post('confirm', [UserController::class, 'createNewPass'])->name('createNewPass');
+        //Route::get('confirm/{token}', [UserController::class, 'ConfirmPasswordForm'])->name('confirm.token');
+        //Route::post('confirm', [UserController::class, 'createNewPass'])->name('createNewPass');
     });
     //Route::get('login',[Agency::class,'login'])->name('login');
     //Route::post('user/loginpost', [Agency::class, 'loginPost'])->name('loginpost');
