@@ -38,12 +38,11 @@ Route::name('supanel.')
 });
 
 Route::group(['middleware' => ['guest']], function() {    
-    Route::get('register',[Agency::class,'register'])->name('register');
-    Route::post('registerpost',[Agency::class,'registerpost'])->name('registerpost');
-    Route::get('password/forgot', [Agency::class, 'showForgotForm'])->name('forgot');
-    Route::post('password/email', [Agency::class, 'postResetForm'])->name('reset.email');
-    Route::get('confirm/{token}', [Agency::class, 'ConfirmPasswordForm'])->name('confirm.token');
-    Route::post('confirm', [Agency::class, 'createNewPass'])->name('createNewPass');
+   
+    //Route::get('password/forgot', [Agency::class, 'showForgotForm'])->name('forgot');
+    //Route::post('password/email', [Agency::class, 'postResetForm'])->name('reset.email');
+    //Route::get('confirm/{token}', [Agency::class, 'ConfirmPasswordForm'])->name('confirm.token');
+    //Route::post('confirm', [Agency::class, 'createNewPass'])->name('createNewPass');
     
     Route::name('user.')
     ->prefix('user')
@@ -54,6 +53,10 @@ Route::group(['middleware' => ['guest']], function() {
         Route::post('password/email', [UserController::class, 'postResetForm'])->name('reset.email');
         Route::get('password/reset/{token}', [UserController::class, 'showNewPassForm'])->name('reset.token');
         Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
+        Route::get('register',[UserController::class,'register'])->name('register');
+        Route::post('registerpost',[UserController::class,'registerpost'])->name('registerpost');
+        Route::get('confirm/{token}', [UserController::class, 'ConfirmPasswordForm'])->name('confirm.token');
+        Route::post('confirm', [UserController::class, 'createNewPass'])->name('createNewPass');
     });
     //Route::get('login',[Agency::class,'login'])->name('login');
     //Route::post('user/loginpost', [Agency::class, 'loginPost'])->name('loginpost');

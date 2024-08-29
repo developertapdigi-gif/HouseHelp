@@ -69,6 +69,7 @@
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
+                                    <a href="register" class="btn btn-primary btn-black text-decoration-none">Register</a>
                                  </div>
                               </form>
                         </div>

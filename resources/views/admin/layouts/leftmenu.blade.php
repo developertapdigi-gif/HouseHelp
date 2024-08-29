@@ -21,7 +21,7 @@
             <span class="fa fa-jobs"></span> Post New Job
         </a>
     </li>
-    <li>
+    <li class="{{Str::contains(url()->current(), 'job') ? 'active' : '' }}">
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
             <span class="fa fa-jobs"></span> jobs

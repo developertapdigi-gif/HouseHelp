@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Notifications\Notification;
+use App\Mail\Confirmation;
 use App\Notifications\EmailVerification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -21,6 +22,42 @@ use App\Mail\PasswordReset;
 
 class UserController extends Controller
 {
+
+    public function register(){
+        return view('admin.users.register');
+    }
+    public function registerpost(Request $request){
+        $request->validate([
+            'first_name' =>'required',
+            'last_name' =>'required',
+            'email' => 'required|email|unique:users',
+            'mobile' =>'required|unique:users',
+            'abn_acn' => 'required|unique:users',
+        ],[
+            'email.required'=>"Please enter valid username",
+            'abn_acn.required'=>"The ABN or ACN field is required",
+            'email.unique'=>"This email address already exists",
+            'mobile.unique'=>"This mobile number already exists",
+            'abn_acn.unique'=>"This ABN/ACN already exists",
+        ]);
+        $input  = $request->all();
+        $input['user_type'] = User::ROLE['agency'];
+        $input['status']    = 1;
+        $input['password']  = Hash::make('apr_800#');
+
+        $user = User::create($input);
+        $user->assignRole('agency');
+
+        $token =    Str::random(40);
+        DB::table('password_reset_tokens')->insert([
+            'email' => $request->email,
+            'token' => $token,
+            'created_at' => Carbon::now()
+        ]);
+            $name = $user->first_name.' '.$user->last_name;
+            Mail::to($user->email)->send(new PasswordReset($name,$token));
+        return redirect('user/register')->with('success', 'Please check your email for password reset link.');
+    }
 
     public function login(){
         return view('admin.users.login');
