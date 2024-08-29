@@ -91,6 +91,7 @@ a {
 	padding: 5px 5px 9px 5px;
 	min-height: 40px;
 	font-size: 18px;
+	margin-top:5px;
 	font-weight: normal;
 
 	&::placeholder {
@@ -697,7 +698,7 @@ header {
 .banner h3 {
 	color: #004aad;
 	font-size: 45px;
-	margin-bottom: 30px;
+	margin-bottom: 45px;
 }
 
 .banner-card1 {
@@ -789,7 +790,7 @@ header {
 
 	background-color: #004aad;
 
-	padding: 64px 15px;
+	padding: 64px 15px 49px 15px;
 
 	margin-top: 61px;
 
@@ -841,6 +842,7 @@ header {
 	font-size: 24px;
 
 	padding: 8px 30px;
+    border: 0px;
 
 }
 
@@ -850,7 +852,7 @@ header {
 
 	background: #004aad;
 
-	padding: 8px;
+	padding: 10px 10px 8px 7px;
 
 }
 
@@ -4222,6 +4224,7 @@ ul.leftnav-deepmenu>li>a {
 .slick-slide{
   height: auto !important;
 }
+
 /******************27 aug start****************************/
 .table-responsive-lg #ajax_table_wrapper .dataTables_length, #ajax_table_wrapper .dataTables_filter {
 	padding:16px;
@@ -4291,9 +4294,6 @@ table.dataTable.no-footer{
 	color: #212529;
 }
 
-.page-title i{
-	vertical-align: text-bottom;
-}
 .right-arrow.dropdown-menu-left-arrow::before{
 	left:auto !important;
 }
@@ -4312,8 +4312,19 @@ table.dataTable.no-footer{
 	background-color: #034bad;
     color: #fff;
 }
+.login-form .submit-buttons span{
+	float: right;
+	margin-top: 20px;
+}
 html{
 	height:100%;
+}
+.blue-footer .white-btn:hover{
+ background-color: #DCDFEE !important;
+}
+.strt-now text{
+	margin-top: 3px;
+    color: #004aad !important;
 }
 /******************27 aug end****************************/
 

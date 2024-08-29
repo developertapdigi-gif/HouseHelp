@@ -40,19 +40,19 @@
   </div>
   <section class="empower-tools container">
     <h2 class="mid-title">
-      Empowering the community with the tools to thrive in todays competition
+      Empowering the community with the tools to thrive in today's competition
     </h2>
     <div class="empower-images  justify-content-center desktop-content1 row">
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/screen_1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob1.png') }}" />
         <p>Get connected to people</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/screen_1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob2.png') }}" />
         <p>Showcase your Craft</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/screen_1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob3.png') }}" />
         <p>Find jobs effortlessly and receive real time notifications</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/screen_1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob4.png') }}" />
         <p>Get connected to people</p>
       </div>
     </div>
@@ -62,25 +62,25 @@
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="100000000">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/screen_1.png') }}"  />
+            <img class="d-block" src="{{ asset('images/psd-images/mob1.png') }}"  />
             <p>Find jobs effortlessly and receive real time notifications</p>
           </div>
         </div>
         <div class="carousel-item" data-bs-interval="100000000">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/screen_1.png') }}" />
+            <img class="d-block" src="{{ asset('images/psd-images/mob2.png') }}" />
             <p>Find jobs effortlessly and receive real time notifications</p>
           </div>
         </div>
         <div class="carousel-item" data-bs-interval="100000000">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/screen_1.png') }}"/>
+            <img class="d-block" src="{{ asset('images/psd-images/mob3.png') }}"/>
             <p>Find jobs effortlessly and receive real time notifications</p>
           </div>
         </div>
         <div class="carousel-item" data-bs-interval="100000000">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/screen_1.png') }}"/>
+            <img class="d-block" src="{{ asset('images/psd-images/mob4.png') }}"/>
             <p>Get connected to people</p>
           </div>
         </div>

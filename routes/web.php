@@ -21,10 +21,7 @@ Route::name('supanel.')
     Route::group(['middleware' => ['auth']], function() {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('logout', [UserController::class, 'logout'])->name('logout');
-        // profile
-        Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
-        Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
-        Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
+        
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
         Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
         Route::resource('agency',AgencyController::class);
@@ -56,10 +53,15 @@ Route::group(['middleware' => ['guest']], function() {
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
-    Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
-    Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
+    //Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
+    //Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
-    Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
+    //Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
+
+    // profile
+    Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
+    Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
+    Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
 
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');

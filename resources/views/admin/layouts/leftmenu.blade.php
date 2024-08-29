@@ -7,19 +7,26 @@
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
+    <li class="{{Str::contains(url()->current(), 'job/create') ? 'active' : '' }}">
+        <a href="{{ route('job.create') }}">
+            <i class="post-icon"></i>
+            <span class="fa fa-jobs"></span> Post New Job
+        </a>
+    </li>
     <li>
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
             <span class="fa fa-jobs"></span> jobs
         </a>
     </li>
-    <li>
-        <a href="{{ route('supanel.trader.index') }}">
-            <i class="employees-icon"></i>
-            <span class="fa fa-jobs"></span> Traders Employees
-        </a>
-    </li>
-    <li>
+    @hasrole('admin')
+        <li>
+            <a href="{{ route('supanel.trader.index') }}">
+                <i class="employees-icon"></i>
+                <span class="fa fa-jobs"></span> Traders Employees
+            </a>
+        </li>
+        <li>
         <a href="{{ route('supanel.agency.index') }}">
             <i class="agencies-icon"></i>
             <span class="fa fa-jobs"></span> Agencies
@@ -31,12 +38,30 @@
             <span class="fa fa-jobs"></span> Post Over Wall
         </a>
     </li>
+    @else
+    <li>
+        <a href="#">
+            <i class="agencies-icon"></i>
+            <span class="fa fa-jobs"></span> Endrosement Posts
+        </a>
+    </li>
+    <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
+        <a href="{{route('agent.index')}}">
+            <i class="employees-icon"></i>
+            <span class="fa fa-jobs"></span> Agents
+        </a>
+    </li>
+    @endhasrole
+    
+    
+   
     <li>
         <a href="#">
             <i class="subsription-icon"></i>
             <span class="fa fa-jobs"></span> Subscription
         </a>
     </li>
+    @hasrole('admin')
     <li>
         <a href="{{ route('supanel.skill-categories.index') }}">
             <i class="skill-icon"></i>
@@ -49,8 +74,10 @@
             <span class="fa fa-jobs"></span> Badges
         </a>
     </li>
+    @else
+    @endhasrole
     <li>
-        <a href="{{ route('supanel.profile') }}">
+        <a href="{{ route('profile') }}">
             <i class="profile-icon"></i>
             <span class="fa fa-jobs"></span> Profile
         </a>

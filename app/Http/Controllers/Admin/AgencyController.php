@@ -158,14 +158,14 @@ class AgencyController extends Controller
             if($value->logo){
             $url .= '<img src="'.asset($value->logo).'" height="30px">';
             }else{
-                $url .= "N/A";
+                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
             $data_arr[] = array(
               "logo"=>$url,
-              "id" => $value->id,
+              //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
               "email" => $value->email,
-              "mobile"=> ($value->address)?$value->address:"N/A",
+              "mobile"=> ($value->address)?$value->address:"NA",
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "status" => $value->getStatus($value->status),
               "buttons"=>$buttons

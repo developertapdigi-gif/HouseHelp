@@ -35,7 +35,7 @@ use Illuminate\Support\Facades\Auth;
 
         <nav id="navmenu" class="navmenu">
           <ul>
-            <li><a href="index.html#hero" class="active">Home</a></li>
+            <li><a href="" class="active">Home</a></li>
             <li><a href="#">About Us</a></li>
             <li class="dropdown"><a href="#"><span>Services</span></a></li>
             <li><a href="#">Contact</a></li>
@@ -83,7 +83,7 @@ use Illuminate\Support\Facades\Auth;
           <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
         </div>
         <div class="col-xl-3 col-md-4">
-         <a href="#"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
+         <a href="#"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
                 src="{{ asset('images/icons/start-now.png') }}" /></p></button></a>
 
         </div>

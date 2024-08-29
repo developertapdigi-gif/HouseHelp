@@ -1,20 +1,29 @@
 @extends('admin.layouts.master')
 @section('title','Skill Categories')
 @section('content')
-<div class="container-fluid mx-3">
+<div class="container-fluid middle-content dashboard-content">
 <div class="row">
 <div class="col-12">
-  <div class="card shadow">
+  <!-- <div class="card shadow">
     <div class="card-header bg-primary border-0 ">
      <a href="{{ route('supanel.skill-categories.create') }}" class="text-white">
           <i class="ni ni-fat-add"></i>
           <span>Add New Skill Category</span>
       </a>
 
-    </div>
-    <div class="card-body">
-        <div class="table-responsive2">
-            <table class="table align-middle table-row-dashed fs-6 gy-5 " id="ajax_table">
+    </div> -->
+    <div class="page-title">
+                    <h2 class="desktop-content"><i class="agency-black"></i>Skill Category</h2>
+                    
+                    <h2 class="mobile-content"><i class="agency-black"></i>Skill Category</h2>
+                    <div class="right-title  me-0">
+                    <a href="{{ route('supanel.skill-categories.create') }}" class="text-white">
+                        <button class="primary-btn blue-button"><i class="icon-plus"></i>New Skill Category</button>
+                    </a>
+                    </div>
+                </div>
+        <div class="table-responsive-lg">
+            <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
                 <thead>
                     <tr>
                         <th>Id</th>
@@ -26,9 +35,9 @@
                 </thead>
             </table>
         </div>
-      </div>
+      
 
-  </div>
+  
 </div>
 </div>
 </div>

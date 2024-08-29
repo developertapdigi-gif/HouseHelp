@@ -9,7 +9,7 @@
   </div>
   <div class="row bg-light py-5">
     <div class="col-lg-8 mx-auto">
-      <form id="createform" class="regular-form" action="{{ route('supanel.profile.update') }}" method="POST" enctype="multipart/form-data">
+      <form id="createform" class="regular-form" action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
           <div class="row">
@@ -66,9 +66,60 @@
         </form>
     </div>
   </div>
+  @hasrole('admin')
+  @else
+  <div class="row bg-light py-5 mt-3">
+    <div class="col-lg-10 mx-auto">
+      <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        <div class="row">
+            <div class="col-6">
+              <label class="form-label">Agency Name</label>
+              <div class="form-group">
+                <input id="agency_name" name="agency_name" class="form-control @error('agency_name') is-invalid @enderror" type="text" value="{{ $model->agency_name }}">
+              </div>
+              @error('agency_name')
+                  <div class="alert alert-danger">{{ $message }}</div>
+              @enderror
+            </div>
+        </div>
+        <div class="row">
+            <div>
+                <label class="form-label">Location<span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->address }}">
+                  <input type="hidden" id="latitude" name="latitude" value="{{$model->latitude }}">
+                  <input type="hidden" id="longitude" name="longitude" value="{{ $model->longitude }}">
+                </div>
+                @error('address')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+        </div>
+        <div class="row">
+            <div class="col-8">
+                <label for="logo">Agency Logo</label>
+                 <div class="form-group">
+                    <input type="file" class="form-control @error('logo') is-invalid @enderror" name="logo" accept="image/*">
+                 </div>
+             </div>
+        </div>
+        <div class="row">
+              <div class="mt-5">
+                <button class="btn btn-primary" type="submit">Update Agency Details</button>
+              </div>
+          </div>
+        <!-- <div class="submit-buttons">
+            <button type="submit" class="btn btn-primary">Update Agency Details</button>
+         </div> -->
+      </form>
+    </div>
+  </div>
+
+  @endhasrole
   <div class="row bg-light py-5 mt-3">
     <div class="col-lg-8 mx-auto">
-      <form class="regular-form" action="{{ route('supanel.changepassword') }}" method="POST">
+      <form class="regular-form" action="{{ route('changepassword') }}" method="POST">
         @csrf
         <input style="display: none;" type="password"  autocomplete="new-password" />
         <label class="form-label">Current password</label>

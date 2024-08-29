@@ -4,20 +4,24 @@
 <div class="container-fluid mx-3">
     <div class="row">
         <div class="col-12">
-            <div class="card shadow">
-                <div class="card-header bg-primary border-0 text-white">
-                <a href="{{ route('supanel.agency.create') }}" class="text-white">
-                    <i class="ni ni-fat-add"></i>
-                    <span>Add New Agency</span>
-                </a>
+            
+                
+                <div class="page-title">
+                    <h2 class="desktop-content"><i class="agency-black"></i>Agency</h2>
+                    
+                    <h2 class="mobile-content"><i class="agency-black"></i>Agency</h2>
+                    <div class="right-title  me-0">
+                    <a href="{{ route('supanel.agency.create') }}" class="text-white">
+                        <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agency</button>
+                    </a>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <div class="table-responsive2">
-                        <table class="table align-middle table-row-dashed fs-6 gy-5 " id="ajax_table">
+                    <div class="table-responsive-lg">
+                        <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
                             <thead>
                                 <tr>
-                                    <th></th>
-                                    <th>Id</th>
+                                    <th>Logo</th>
+                                    <!-- <th>Id</th> -->
                                     <th>Agency Name</th>
                                     <th>Email</th>
                                     <th>Location</th>
@@ -28,8 +32,7 @@
                             </thead>
                         </table>
                     </div>
-                </div>
-            </div>
+             
         </div>
     </div>
 </div>
@@ -47,7 +50,7 @@
               },
               columns: [
                 { data: 'logo' },
-                { data: 'id' },
+                
                 { data: 'first_name' },
                 { data: 'email' },
                 { data: 'mobile' },

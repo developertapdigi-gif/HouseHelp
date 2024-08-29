@@ -70,7 +70,7 @@
                                      </div>
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
-                                             <label for="Phone">phone</label>
+                                             <label for="Phone">Phone</label>
                                              <input type="text" name="mobile" id="phone" class="form-control" placeholder="Enter your Phone Number">
                                              @error('mobile')
                                                 <div class="alert alert-danger">{{ $message }}</div>
@@ -108,7 +108,9 @@
                                </form>
                         </div>
                     </div>
-                    <div class="reserved">Copyright © {{date('Y')}} {{config('app.name')}}</div>
+                    <div class="reserved">  
+                    <p>Terms and Conditions </p>
+                    <p>All Rights Reserved by Skill House </p></div>
                 </div>
               </div>
         </main>
