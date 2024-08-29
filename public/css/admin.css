@@ -47,7 +47,7 @@ a {
 }
 
 .left-login-banner {
-	padding-top: 79px;
+	padding-top: 25px;
 }
 
 
@@ -2399,14 +2399,14 @@ a[data-toggle=collapse] {
 	height: 21px;
 	width: 19px;
 	background: url('../images/icons/bell-icon.png') no-repeat;
-	content: "";
+	content: "" !important;
 }
 
 .bi-chat-left-text::before {
 	height: 21px;
 	width: 22px;
 	background: url('../images/icons/msz.png') no-repeat;
-	content: "";
+	content: "" !important;
 }
 
 .header-nav>ul {
@@ -2725,7 +2725,7 @@ a[data-toggle=collapse] {
 
 	color: #202124;
 
-	padding: 15px 22px;
+	padding: 15px 22px !important;
 
 	background: #f5f8fc;
 
@@ -4222,6 +4222,100 @@ ul.leftnav-deepmenu>li>a {
 .slick-slide{
   height: auto !important;
 }
+/******************27 aug start****************************/
+.table-responsive-lg #ajax_table_wrapper .dataTables_length, #ajax_table_wrapper .dataTables_filter {
+	padding:16px;
+}
+.table-responsive-lg #ajax_table_wrapper .dataTables_length select {
+	margin-left: 5px;
+	margin-right: 5px;
+	padding: 7px 3px;
+}
+.table-responsive-lg #ajax_table_wrapper .dataTables_length input {
+	margin-left: 5px;
+	padding: 7px 3px;
+}
+
+
+table.dataTable.no-footer{
+	border-bottom:0px;
+}
+.skill-table-list tbody{
+	vertical-align:middle !important;
+}
+.skill-table-list td {
+    border-bottom: 1px solid #dee2e6;
+}
+.skill-table-list td {
+	padding: 10px 22px !important;
+}
+
+.table-responsive-lg{
+	background-color: #fff;
+	margin-top: 2px;
+}
+ .dataTables_paginate{
+	padding: 14px !important;
+	color: #636364 !important;
+}
+.dataTables_info{
+	padding-top:16px !important;
+	padding-left:14px !important;
+	color: #636364 !important;
+}
+.paginate_button{
+	padding: .2rem .75rem !important;
+	border-radius: 5px !important;
+    color: #636364;
+	background-color: #fff ;
+}
+.dataTables_wrapper .dataTables_filter input{
+	margin-left: 7px;
+}
+.paginate_button.current{
+    background-color: #004cae !important;
+    color: #fff !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover{
+	color: #fff !important;
+}
+.btn-group-sm>.btn, .btn-sm {
+    padding: .25rem 0.3 !important;
+}
+
+.wrapper {
+    height:max-content;
+	min-height: 100%;
+}
+.filter-text{
+	color: #212529;
+}
+
+.page-title i{
+	vertical-align: text-bottom;
+}
+.right-arrow.dropdown-menu-left-arrow::before{
+	left:auto !important;
+}
+.skill-table-list{
+	width: 100% !important;
+    min-width: unset !important;
+}
+#filter-collapse{
+	top: 30px !important;
+    right: -43px !important;
+}
+.dropstart .dropdown-toggle::before{
+	display: none;
+}
+.white-button:hover{
+	background-color: #034bad;
+    color: #fff;
+}
+html{
+	height:100%;
+}
+/******************27 aug end****************************/
 
 @media (max-width :992px) {
 	.job-detail-second-section .col-md-12 {

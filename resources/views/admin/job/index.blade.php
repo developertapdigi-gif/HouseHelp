@@ -12,8 +12,9 @@
         </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#collapseExample" class="filter-text" ><i class="bi bi-sliders"></i>
-            <b>Filter</b></a>
+            <a data-bs-toggle="collapse" href="#" class="filter-text">
+                <i class="bi bi-sliders"></i><b>Filter</b>
+            </a>
         </div>
     </div>
     <div class="skill-table-heading">Ongoing Jobs</div>
