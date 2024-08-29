@@ -2,11 +2,19 @@
     <img src="{{ asset('images/logo-small.png') }}" /></a>
 </h1>
 <ul class="list-unstyled components mb-5">
+    @hasrole('admin')
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
         <a href="/supanel">
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
+    @else
+    <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
+        <a href="{{ route('dashboard') }}">
+        <i class="dashboard-icon"></i>
+        <span> Dashboard</span></a>
+    </li>
+    @endhasrole
     <li class="{{Str::contains(url()->current(), 'job/create') ? 'active' : '' }}">
         <a href="{{ route('job.create') }}">
             <i class="post-icon"></i>

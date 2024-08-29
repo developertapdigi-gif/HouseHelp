@@ -13,7 +13,7 @@
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -29,13 +29,13 @@
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Reset Password
                             <div class="sub-heading">Enter your email address and we'll send you a link to reset your password.</div>
-                           <form role="form" class="text-start skill-login-form" method="POST" action="{{ route('supanel.reset.email') }}">
+                           <form role="form" class="text-start skill-login-form" method="POST" action="{{ route('user.reset.email') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
@@ -52,7 +52,7 @@
                                     <div class="col-12">
                                         <div class="text-end">
                                             <p>
-                                                Remember your password? <a href="/supanel/login" class="text-decoration-none">Login</a>
+                                                Remember your password? <a href="/user/login" class="text-decoration-none">Login</a>
                                             </p>
                                         </div>
 

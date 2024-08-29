@@ -34,8 +34,9 @@ class UserController extends Controller
             'email.required'=>"Please enter valid username",
             'email.exists'=>"Please enter valid username and password",
         ]);
-        $checkUserRole = User::where('email',$request->email)->first();
-        if(!$checkUserRole || !$checkUserRole->hasanyrole('admin')){
+        $checkUserRole = User::where('email',$request->email)->whereIn('user_type',[1,2])->first();
+        
+        if(!$checkUserRole){
             return redirect()->back()
               ->withInput()
               ->withErrors(['email' => 'Wrong email or password.' ]);
@@ -49,14 +50,42 @@ class UserController extends Controller
         if( $request->rememberme){
             $remember = true;
         }
+        //echo'<pre>';print_r($checkUserRole->user_type);die;
+        if($checkUserRole->user_type == 1){
         if (Auth::attempt($data, $remember)) {
-            return redirect()->route('supanel.dashboard')->with('success','Login successfully');
-
+                return redirect()->route('supanel.dashboard')->with('success','Login successfully');
+        }}else{
+            if (Auth::attempt($data, $remember))
+            return redirect('/')->with('success','Login successfully');
         }
        // if unsuccessful -> redirect back
         return redirect()->back()
               ->withInput()
               ->withErrors(['email' => 'Wrong email or password.' ]);
+    }
+
+    public function updateAgency(Request $request){
+        $model = User::findOrFail(Auth::id());
+        //echo'<pre>';print_r($request->all());die;
+        $request->validate([
+        'agency_name' => 'required',
+        'address'=>'required',
+        'latitude'=>'required',
+        'longitude'=>'required',
+        'logo' => ['nullable']
+    ]);
+    $model->update($request->all());
+    if($request->hasfile('logo')){
+        $fileName = time().'.'.$request->logo->extension();
+        $request->logo->move(public_path('uploads/logo'), $fileName);
+        $request->request->remove('logo');
+        $model->logo = 'uploads/logo/'.$fileName;
+        //print_r($model->logo);die;
+        $model->save();
+    }
+    return redirect()
+          ->route('profile')
+          ->with('success','Agency Profile Detail has been updated successfully!');
     }
 
     public function  verifyEmail($token){
@@ -75,7 +104,7 @@ class UserController extends Controller
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('supanel/login');
+        return redirect('user/login');
     }
     public function changePassword(Request $request)
     {
@@ -87,8 +116,8 @@ class UserController extends Controller
 
         User::find(Auth::id())->update(['password'=> Hash::make($request->new_password)]);
         return redirect()
-              ->route('supanel.profile')
-              ->with('status','Password has been updated successfully!');
+              ->route('profile')
+              ->with('success','Password has been updated successfully!');
     }
     public function showResetForm(){
         return view('admin.users.forgot');
@@ -112,8 +141,8 @@ class UserController extends Controller
         #send email
         $name = $user->first_name.' '.$user->last_name;
         Mail::to($user->email)->send(new PasswordReset($name,$token));
-        return redirect('supanel/password/reset')
-              ->with('message',__("Please check your email for password reset link."));
+        return redirect('user/password/reset')
+              ->with('success',__("Please check your email for password reset link."));
     }
     public function showNewPassForm(){
         return view('admin.users.newpass');
@@ -140,7 +169,7 @@ class UserController extends Controller
         $user->save();
        //Delete the token
         DB::table('password_reset_tokens')->where('email', $user->email)->delete();
-       return redirect('supanel/login')->with('success', 'Password has been updated successfully!');
+       return redirect('user/login')->with('success', 'Password has been updated successfully!');
     }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());
@@ -165,7 +194,7 @@ class UserController extends Controller
         $model->save();
     }
     return redirect()
-          ->route('supanel.profile')
-          ->with('status','Profile has been updated successfully!');
+          ->route('profile')
+          ->with('success','Profile has been updated successfully!');
     }
 }

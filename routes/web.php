@@ -11,12 +11,9 @@ Route::get('/', [HomeController::class, 'index']);
 Route::name('supanel.')
     ->prefix('supanel')
     ->group(function () {
-    Route::get('login', [UserController::class, 'login'])->name('login');
-    Route::post('user/loginpost', [UserController::class, 'loginPost'])->name('loginpost');
-    Route::get('password/reset', [UserController::class, 'showResetForm'])->name('reset.form');
-    Route::post('password/email', [UserController::class, 'postResetForm'])->name('reset.email');
-    Route::get('password/reset/{token}', [UserController::class, 'showNewPassForm'])->name('reset.token');
-    Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
+   
+    
+    
 
     Route::group(['middleware' => ['auth']], function() {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -47,21 +44,33 @@ Route::group(['middleware' => ['guest']], function() {
     Route::post('password/email', [Agency::class, 'postResetForm'])->name('reset.email');
     Route::get('confirm/{token}', [Agency::class, 'ConfirmPasswordForm'])->name('confirm.token');
     Route::post('confirm', [Agency::class, 'createNewPass'])->name('createNewPass');
-    Route::get('login',[Agency::class,'login'])->name('login');
-    Route::post('user/loginpost', [Agency::class, 'loginPost'])->name('loginpost');
+    
+    Route::name('user.')
+    ->prefix('user')
+    ->group(function () {
+        Route::get('login', [UserController::class, 'login'])->name('login');
+        Route::post('loginpost', [UserController::class, 'loginPost'])->name('loginpost');
+        Route::get('password/reset', [UserController::class, 'showResetForm'])->name('reset.form');
+        Route::post('password/email', [UserController::class, 'postResetForm'])->name('reset.email');
+        Route::get('password/reset/{token}', [UserController::class, 'showNewPassForm'])->name('reset.token');
+        Route::post('password/reset', [UserController::class, 'setNewPass'])->name('reset.setpass');
+    });
+    //Route::get('login',[Agency::class,'login'])->name('login');
+    //Route::post('user/loginpost', [Agency::class, 'loginPost'])->name('loginpost');
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [Agency::class, 'logout'])->name('logout');
     //Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
     //Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
-    Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
+    //Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');
     //Route::post('profile/changepassword', [Agency::class, 'changePassword'])->name('changepassword');
 
     // profile
     Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
+    Route::post('profile/updateagency', [UserController::class, 'updateAgency'])->name('updateagency');
 
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');

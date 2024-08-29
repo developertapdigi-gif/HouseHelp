@@ -5,7 +5,7 @@
       style="max-width: 600px; font-family:Verdana, Geneva, Tahoma, sans-serif; width: 100%;">
       <tr>
          <td style="text-align: center; padding-bottom:20px;">
-            <a href="{{route('user.dashboard')}}" target="blank">
+            <a href="{{route('dashboard')}}" target="blank">
             	<img src="{{asset('images/logo-small.png')}}" alt="logo"
                   style="display: block; margin: 0 auto;" />
               </a>

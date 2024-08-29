@@ -13,7 +13,7 @@
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -29,12 +29,12 @@
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Set a New Password
-                           <form role="form" class="text-start" method="POST" action="{{ route('supanel.reset.setpass') }}">
+                           <form role="form" class="text-start" method="POST" action="{{ route('user.reset.setpass') }}">
                                @csrf 
                                <input type="hidden" name="token" value="{{request()->route('token')}}">
                                 <div class="form-group form-login-group mb-4">
