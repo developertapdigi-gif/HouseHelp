@@ -17,7 +17,7 @@ Route::name('supanel.')
 
     Route::group(['middleware' => ['auth']], function() {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-        Route::post('logout', [UserController::class, 'logout'])->name('logout');
+        //Route::post('logout', [UserController::class, 'logout'])->name('logout');
         
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
         Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
@@ -63,7 +63,7 @@ Route::group(['middleware' => ['guest']], function() {
 });
 /* Frontend Routes */
 Route::group(['middleware' => ['auth']], function() {
-    Route::post('logout', [Agency::class, 'logout'])->name('logout');
+    Route::post('logout', [UserController::class, 'logout'])->name('logout');
     //Route::get('profile', [Agency::class, 'getProfile'])->name('profile');
     //Route::put('profile/update', [Agency::class, 'updateProfile'])->name('profile.update');
     //Route::post('profile/updateagency', [Agency::class, 'updateAgency'])->name('updateagency');

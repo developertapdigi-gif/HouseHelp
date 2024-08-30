@@ -39,14 +39,14 @@
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
-                                  <input type="email" name="email" placeholder="Enter registered email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
+                                  <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Reset password</button>
-                                    <button type="button" class="btn btn-primary btn-black">Back</button>
+                                    <a href="/user/login" class="text-decoration-none"><button type="button" class="btn btn-primary btn-black">Back</button></a>
                                  </div>
                                     <div class="row">
                                     <div class="col-12">

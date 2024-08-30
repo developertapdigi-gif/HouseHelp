@@ -39,14 +39,14 @@
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
-                                  <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
+                                  <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
-                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="Password" aria-label="Password">
+                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
                                 @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror

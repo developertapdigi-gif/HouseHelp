@@ -47,7 +47,7 @@ use Illuminate\Support\Facades\Auth;
             }else{
             @endphp
             <li class="mobile-content"><a href="{{ route('user.login') }}">Login</a></li>
-            <li class="mobile-content"><a href="{{ route('register') }}">Register</a></li>
+            <li class="mobile-content"><a href="{{ route('user.register') }}">Register</a></li>
             @php
             }
             @endphp
@@ -64,7 +64,7 @@ use Illuminate\Support\Facades\Auth;
             }else{
             @endphp
             <a href="{{ route('user.login') }}"></ahref> <button type="button" class="btn btn-primary btn-right-margin">Login</button></a>
-            <a href="{{ route('register') }}"><button type="button" class="btn btn-primary btn-white">Register</button></a>
+            <a href="{{ route('user.register') }}"><button type="button" class="btn btn-primary btn-white">Register</button></a>
             @php
             }
             @endphp

@@ -39,14 +39,14 @@
                                <input type="hidden" name="token" value="{{request()->route('token')}}">
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Password</label>
-                                  <input type="password" name="password" placeholder="Password" class="form-control @error('password') is-invalid @enderror">
+                                  <input type="password" name="password" placeholder="" class="form-control @error('password') is-invalid @enderror">
                                    @error('password')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>     
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Confirm Password</label>
-                                  <input type="password" name="password_confirmation" placeholder="Confirm Password" class="form-control @error('password_confirmation') is-invalid @enderror">
+                                  <input type="password" name="password_confirmation" placeholder="" class="form-control @error('password_confirmation') is-invalid @enderror">
                                    @error('password_confirmation')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
