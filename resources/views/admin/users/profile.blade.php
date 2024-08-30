@@ -3,12 +3,27 @@
    My Profile
 @endsection
 @section('content')
-<div class="container-fluid">
+<div class="container pb-5">
   <div class="page-title">
      <h2 class="mobile-hide"><i class="home-black"></i>Profile</h2>
   </div>
+  @if(Auth::user()->hasRole('agency') && empty($model->agency_name) )
+   <div class="row">
+      <div class="col-12">
+        <div class="d-flex flex-column flex-sm-row bg-danger p-3 mb-3 text-white">
+           <span class="svg-icon svg-icon-2hx svg-icon-danger me-4 mb-5 mb-sm-0">
+             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="#ffffff" d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4zM18 14H6v-2h12zm0-3H6V9h12zm0-3H6V6h12z"/></svg>
+            </span>
+            <div class="d-flex flex-column pe-0 pe-sm-10">
+              <h4 class="fw-bold">Warning</h4>
+              <span>{{ __('Your account is incomplete, Please fill out all required fields.') }}</span>
+            </div>
+        </div>
+      </div>
+  </div>
+  @endif
   <div class="row bg-light py-5">
-    <div class="col-lg-8 mx-auto">
+    <div class="col-12 col-lg-10 m-auto">
       <form id="createform" class="regular-form" action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
