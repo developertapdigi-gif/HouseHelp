@@ -28,13 +28,13 @@
         </a>
     </li>
     @hasrole('admin')
-        <li>
+        <li class="{{Str::contains(url()->current(), 'trader') ? 'active' : '' }}">
             <a href="{{ route('trader.index') }}">
                 <i class="employees-icon"></i>
                 <span class="fa fa-jobs"></span> Traders Employees
             </a>
         </li>
-        <li>
+        <li class="{{Str::contains(url()->current(), 'agency') ? 'active' : '' }}">
         <a href="{{ route('agency.index') }}">
             <i class="agencies-icon"></i>
             <span class="fa fa-jobs"></span> Agencies
@@ -70,7 +70,7 @@
         </a>
     </li>
     @hasrole('admin')
-    <li>
+    <li class="{{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
         <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
             <span class="fa fa-jobs"></span> Skill Categories
@@ -84,7 +84,7 @@
     </li>
     @else
     @endhasrole
-    <li>
+    <li class="{{Str::contains(url()->current(), 'profile') ? 'active' : '' }}">
         <a href="{{ route('profile') }}">
             <i class="profile-icon"></i>
             <span class="fa fa-jobs"></span> Profile
