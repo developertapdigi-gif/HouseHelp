@@ -39,35 +39,25 @@ use Illuminate\Support\Facades\Auth;
             <li><a href="#">About Us</a></li>
             <li class="dropdown"><a href="#"><span>Services</span></a></li>
             <li><a href="#">Contact</a></li>
-            @php
-            if(Auth::id()){
-            @endphp
+            @auth
              <li class="mobile-content"><a href="{{  route('dashboard') }}">Dashboard</a></li>
-            @php
-            }else{
-            @endphp
+             @endauth
+             @guest
             <li class="mobile-content"><a href="{{ route('user.login') }}">Login</a></li>
             <li class="mobile-content"><a href="{{ route('user.register') }}">Register</a></li>
-            @php
-            }
-            @endphp
+            @endguest
 
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
         <div class="btn-getstarted mobile-hide">
-            @php
-            if(Auth::id()){
-            @endphp
+        @auth
                 <a href="{{ route('dashboard') }}"></ahref> <button type="button" class="btn btn-primary btn-right-margin">Dashboard</button></a>
-            @php
-            }else{
-            @endphp
+                @endauth
+             @guest
             <a href="{{ route('user.login') }}"></ahref> <button type="button" class="btn btn-primary btn-right-margin">Login</button></a>
             <a href="{{ route('user.register') }}"><button type="button" class="btn btn-primary btn-white">Register</button></a>
-            @php
-            }
-            @endphp
+            @endguest
          </div>
       </div>
     </div>

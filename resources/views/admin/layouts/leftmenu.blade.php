@@ -97,7 +97,7 @@
          <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <i class="logout-icon"></i>
             <span class="fa fa-jobs"></span> Logout</a>
-            <form id="logout-form" action="{{ route('supanel.logout') }}" method="POST" style="display: none;">
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                 @csrf
             </form>
     </li>
