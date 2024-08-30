@@ -4,7 +4,7 @@
 <ul class="list-unstyled components mb-5">
     @hasrole('admin')
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
-        <a href="/supanel">
+        <a href="/dashboard">
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
@@ -29,13 +29,13 @@
     </li>
     @hasrole('admin')
         <li>
-            <a href="{{ route('supanel.trader.index') }}">
+            <a href="{{ route('trader.index') }}">
                 <i class="employees-icon"></i>
                 <span class="fa fa-jobs"></span> Traders Employees
             </a>
         </li>
         <li>
-        <a href="{{ route('supanel.agency.index') }}">
+        <a href="{{ route('agency.index') }}">
             <i class="agencies-icon"></i>
             <span class="fa fa-jobs"></span> Agencies
         </a>
@@ -71,7 +71,7 @@
     </li>
     @hasrole('admin')
     <li>
-        <a href="{{ route('supanel.skill-categories.index') }}">
+        <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
             <span class="fa fa-jobs"></span> Skill Categories
         </a>

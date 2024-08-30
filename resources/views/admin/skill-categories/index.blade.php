@@ -4,20 +4,13 @@
 <div class="container-fluid middle-content dashboard-content">
 <div class="row">
 <div class="col-12">
-  <!-- <div class="card shadow">
-    <div class="card-header bg-primary border-0 ">
-     <a href="{{ route('supanel.skill-categories.create') }}" class="text-white">
-          <i class="ni ni-fat-add"></i>
-          <span>Add New Skill Category</span>
-      </a>
-
-    </div> -->
+  
     <div class="page-title">
                     <h2 class="desktop-content"><i class="agency-black"></i>Skill Category</h2>
                     
                     <h2 class="mobile-content"><i class="agency-black"></i>Skill Category</h2>
                     <div class="right-title  me-0">
-                    <a href="{{ route('supanel.skill-categories.create') }}" class="text-white">
+                    <a href="{{ route('skill-categories.create') }}" class="text-white">
                         <button class="primary-btn blue-button"><i class="icon-plus"></i>New Skill Category</button>
                     </a>
                     </div>
@@ -51,7 +44,7 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('supanel.fetch.skill-categories')}}",
+            url:"{{route('fetch.skill-categories')}}",
           },
           columns: [
             { data: 'id' },
@@ -78,7 +71,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.skill-categories.destroy', ':id') }}";
+                var url = "{{ route('skill-categories.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {

@@ -1,4 +1,4 @@
-@extends('frontend.website.layouts.master')
+@extends('website.layouts.master')
 
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">

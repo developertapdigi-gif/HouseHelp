@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Mail\Confirmation;
+use App\Mail\PasswordReset;
 class AgentController extends Controller
 {
     /**
@@ -19,7 +19,7 @@ class AgentController extends Controller
      */
     public function index(Request $request)
     {
-        return view('frontend.agents.index');
+        return view('admin.agents.index');
     }
 
     /**
@@ -28,7 +28,7 @@ class AgentController extends Controller
     public function create()
     {
         $status = User::STATUS;;
-        return view('frontend.agents.create',['status'=>$status]);
+        return view('admin.agents.create',['status'=>$status]);
     }
 
     /**
@@ -56,7 +56,7 @@ class AgentController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new Confirmation($model->first_name,$token));
+        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
         return redirect('agent')->with('success', 'Agent has been created successfully!');
     }
 
@@ -66,7 +66,7 @@ class AgentController extends Controller
     public function show(string $id)
     {
         $model = User::find($id);
-        return view('frontend.agents.show')->with(['model'=>$model]);
+        return view('admin.agents.show')->with(['model'=>$model]);
     }
 
     /**
@@ -75,7 +75,7 @@ class AgentController extends Controller
     public function edit(string $id)
     {
         $model = User::find($id);
-        return view('frontend.agents.update',
+        return view('admin.agents.update',
             [
             'model'=>$model
         ]);

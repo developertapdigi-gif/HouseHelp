@@ -35,7 +35,7 @@ class SettingController extends Controller
             $input['site_logo'] = 'uploads/logo/'.$fileName;
         }
         $model = Setting::create($input);
-        return redirect('supanel/setting/edit',['id'=>$model->id])->with('success', 'Setting has been updated successfully!');
+        return redirect('setting/edit',['id'=>$model->id])->with('success', 'Setting has been updated successfully!');
     }
 
     public function edit($id){
@@ -72,7 +72,7 @@ class SettingController extends Controller
             $input['site_logo'] = $model->site_logo;
         }
         $model->update($input);
-        return redirect('supanel/setting')->with('success', 'Settings has been updated successfully!');
+        return redirect('setting')->with('success', 'Settings has been updated successfully!');
     }
 
     public function fetchData(Request $request){
@@ -102,8 +102,8 @@ class SettingController extends Controller
             
             $buttons = '';
 
-           // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.setting.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.setting.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+           // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             
             $data_arr[] = array(
               "site_name" => $value->site_name,

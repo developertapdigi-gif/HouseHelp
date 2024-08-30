@@ -11,7 +11,7 @@
             <h2 class="mobile-content"><i class="newjob-black"></i>Settings</h2>
         </div>
       <div class="skill-reg-form">
-        <form id="createform" class="regular-form" action="{{ route('supanel.setting.store') }}" method="POST" enctype="multipart/form-data">
+        <form id="createform" class="regular-form" action="{{ route('setting.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
           <div class="row mt-3">
             <label for="site_logo">Website Logo</label>

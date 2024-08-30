@@ -10,7 +10,7 @@
         <h5>Skill Category Information</h5>
       </div>
       <div class="card-body pt-0">
-        <form id="createform" class="regular-form" action="{{ route('supanel.skill-categories.store') }}" method="POST" enctype="multipart/form-data">
+        <form id="createform" class="regular-form" action="{{ route('skill-categories.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
             <div class="row">
               <div class="col">

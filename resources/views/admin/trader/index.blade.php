@@ -10,7 +10,7 @@
                     
                     <h2 class="mobile-content"><i class="agency-black"></i>Trader</h2>
                     <div class="right-title  me-0">
-                    <a href="{{ route('supanel.skill-categories.create') }}" class="text-white">
+                    <a href="{{ route('trader.create') }}" class="text-white">
                         <button class="primary-btn blue-button"><i class="icon-plus"></i>New Trader</button>
                     </a>
                     </div>
@@ -45,7 +45,7 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('supanel.fetch.traders')}}",
+            url:"{{route('fetch.traders')}}",
           },
           columns: [
             { data: 'id' },
@@ -74,7 +74,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.trader.destroy', ':id') }}";
+                var url = "{{ route('trader.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {

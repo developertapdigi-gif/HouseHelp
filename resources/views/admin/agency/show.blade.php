@@ -38,7 +38,7 @@
 				</div>
 				 <div class="card-footer text-muted">
 					<div class="col-4 text-right">
-                        <a href="{{ route('supanel.agency.index') }}" class="btn btn-sm btn-primary">Back to list</a>
+                        <a href="{{ route('agency.index') }}" class="btn btn-sm btn-primary">Back to list</a>
                     </div>
   				</div>
 			</div>

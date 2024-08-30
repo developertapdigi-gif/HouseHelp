@@ -1,4 +1,4 @@
-@extends('frontend.layouts.master')
+@extends('admin.layouts.master')
 
 @section('title')
     {{ $model->first_name }} {{ $model->last_name }}

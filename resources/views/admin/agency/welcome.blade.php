@@ -1,4 +1,4 @@
-@extends('frontend.layouts.master')
+@extends('admin.layouts.master')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">

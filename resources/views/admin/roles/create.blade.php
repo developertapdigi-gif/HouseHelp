@@ -8,7 +8,7 @@
     $rp_arr = [];
 @endphp
 <div class="page_content">
-   <form action="{{ route('supanel.role.store') }}" method="POST" enctype="multipart/form-data">
+   <form action="{{ route('role.store') }}" method="POST" enctype="multipart/form-data">
       <div class="row">
          <div class="col-md-12">
             <div class="card">
@@ -65,7 +65,7 @@
                         ?>                        
                     </div>          
                   <div class="button-bottom float-right">
-                     <a href="{{route('supanel.role.index')}}" class="btn btn-secondary">Cancel</a>
+                     <a href="{{route('role.index')}}" class="btn btn-secondary">Cancel</a>
                      <button type="submit" class="btn btn-primary">save</button>
                   </div>
                </div>

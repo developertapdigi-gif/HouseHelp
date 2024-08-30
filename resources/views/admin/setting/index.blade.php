@@ -38,7 +38,7 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('supanel.fetch.settings')}}",
+            url:"{{route('fetch.settings')}}",
           },
           columns: [
             { data: 'site_name' },

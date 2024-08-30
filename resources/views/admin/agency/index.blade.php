@@ -11,7 +11,7 @@
                     
                     <h2 class="mobile-content"><i class="agency-black"></i>Agency</h2>
                     <div class="right-title  me-0">
-                    <a href="{{ route('supanel.agency.create') }}" class="text-white">
+                    <a href="{{ route('agency.create') }}" class="text-white">
                         <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agency</button>
                     </a>
                     </div>
@@ -46,7 +46,7 @@
               serverSide: true,
               order: [[0, 'desc']],
               ajax: {
-                url:"{{route('supanel.fetch.agencies')}}",
+                url:"{{route('fetch.agencies')}}",
               },
               columns: [
                 { data: 'logo' },
@@ -76,7 +76,7 @@
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.agency.destroy', ':id') }}";
+                var url = "{{ route('agency.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {
@@ -117,7 +117,7 @@ function activateRecord(id,status){
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.agency.changestatus', ':id') }}";
+                var url = "{{ route('agency.changestatus', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     url: url,

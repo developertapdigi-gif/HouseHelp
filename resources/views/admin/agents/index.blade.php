@@ -1,38 +1,37 @@
-@extends('frontend.layouts.master')
-@section('title','Jobs')
+@extends('admin.layouts.master')
+@section('title','Agents')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-    <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
-        <div class="middle-title job-middle-title">
-            <button class="primary-btn blue-button">Ongoing</button>
-            <button class="primary-btn white-button">Upcoming</button>
-            <button class="primary-btn white-button">New</button>
-            <button class="primary-btn white-button">Completed</button>
+<div class="row">
+<div class="col-12">
+   
+    <div class="page-title">
+                    <h2 class="desktop-content"><i class="agency-black"></i>Agent</h2>
+                    
+                    <h2 class="mobile-content"><i class="agency-black"></i>Agent</h2>
+                    <div class="right-title  me-0">
+                    <a href="{{ route('agent.create') }}" class="text-white">
+                        <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agent</button>
+                    </a>
+                    </div>
+                </div>
+        <div class="table-responsive-lg">
+            <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Created On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+            </table>
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
-        <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#" class="filter-text">
-                <i class="bi bi-sliders"></i><b>Filter</b>
-            </a>
-        </div>
-    </div>
-    <div class="skill-table-heading">Ongoing Jobs</div>
-    <div class="table-responsive-lg">
-        <table class="table skill-table-list" id="ajax_table">
-            <thead>
-              <tr>
-                <th>Job Name</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Skill</th>
-                <th>No of Employees</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-          </table>
-    </div>
+      
+</div>
+</div>
 </div>
 @endsection
 @section('script')
@@ -44,18 +43,18 @@ $(document).ready(function() {
           serverSide: true,
           order: [[0, 'desc']],
           ajax: {
-            url:"{{route('fetch.jobs')}}",
+            url:"{{route('fetch.agents')}}",
           },
           columns: [
             { data: 'id' },
-            { data: 'start_date' },
-            { data: 'end_date' },
-            { data: 'skill_category' },
-            { data: 'number_of_employees' },
-            { data: 'status' },
+            { data: 'first_name' },
+            { data: 'email' },
+            { data: 'mobile' },
+            { data: 'created_at' },
             { data: 'buttons' }
         ]
-    });  
+    });
+   // ajax_table.column( 0 ).visible( false );
 });
 function deleteRecord(id) {
     if (id) {
@@ -72,7 +71,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('job.destroy', ':id') }}";
+                var url = "{{ route('agent.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {
