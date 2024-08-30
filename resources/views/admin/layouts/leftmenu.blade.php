@@ -15,13 +15,13 @@
         <span> Dashboard</span></a>
     </li>
     @endhasrole
-    <li class="{{Str::contains(url()->current(), 'job/create') ? 'active' : '' }}">
+    <li class="{{Str::endSWith(url()->current(), 'job/create') ? 'active' : '' }}">
         <a href="{{ route('job.create') }}">
             <i class="post-icon"></i>
             <span class="fa fa-jobs"></span> Post New Job
         </a>
     </li>
-    <li class="{{Str::contains(url()->current(), 'job') ? 'active' : '' }}">
+    <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
             <span class="fa fa-jobs"></span> jobs

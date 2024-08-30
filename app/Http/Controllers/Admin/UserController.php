@@ -86,24 +86,17 @@ class UserController extends Controller
         $remember = false;
         if( $request->rememberme){
             $remember = true;
-        }
-        //echo'<pre>';print_r($checkUserRole->user_type);die;
-        if($checkUserRole->user_type == 1){
+        }        
         if (Auth::attempt($data, $remember)) {
-                return redirect()->route('supanel.dashboard')->with('success','Login successfully');
-        }}else{
-            if (Auth::attempt($data, $remember))
-            return redirect('/')->with('success','Login successfully');
-        }
-       // if unsuccessful -> redirect back
+            return redirect()->route('dashboard')->with('success','Login successfully');
+        }   
         return redirect()->back()
               ->withInput()
               ->withErrors(['email' => 'Wrong email or password.' ]);
     }
 
     public function updateAgency(Request $request){
-        $model = User::findOrFail(Auth::id());
-        //echo'<pre>';print_r($request->all());die;
+        $model = User::findOrFail(Auth::id());        
         $request->validate([
         'agency_name' => 'required',
         'address'=>'required',
@@ -116,8 +109,7 @@ class UserController extends Controller
         $fileName = time().'.'.$request->logo->extension();
         $request->logo->move(public_path('uploads/logo'), $fileName);
         $request->request->remove('logo');
-        $model->logo = 'uploads/logo/'.$fileName;
-        //print_r($model->logo);die;
+        $model->logo = 'uploads/logo/'.$fileName;       
         $model->save();
     }
     return redirect()
