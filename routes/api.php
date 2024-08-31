@@ -17,5 +17,7 @@ Route::group(['prefix' => 'v1'], function () {
     
     Route::group(['middleware' => 'auth:api'], function () { 
         Route::get('user/logout', [AuthController::class, 'logout']);    
+        Route::get('user/profile', [AuthController::class, 'getProfile']);
+        Route::post('password/update', [AuthController::class, 'passwordUpdate']);
     });
 });

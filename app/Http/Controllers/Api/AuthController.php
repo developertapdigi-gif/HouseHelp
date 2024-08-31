@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Rules\MatchOldPassword;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\PasswordReset;
@@ -116,14 +117,17 @@ class AuthController extends BaseController
      * Send email to reset password
      *       
     */
-    public function forgotPass(Request $request){
-        $request->validate([
+    public function forgotPass(Request $request){       
+        $validator = Validator::make($request->all(), [
            'email' => 'required|email|exists:users,email,user_type,3',
         ],[
             'email.required' => 'Email is required',
             'email.email' => 'Email is not valid',
             'email.exists' => __("Email doesn't exists in our system"),
         ]);
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+        }
         $user = User::where('email',$request->email)->first();
         $token =Str::random(40);
         DB::table('password_reset_tokens')->where('email',$request->email)->delete();
@@ -137,4 +141,36 @@ class AuthController extends BaseController
         Mail::to($user->email)->send(new PasswordReset($name,$token));
         return $this->responseApi([], true, 'Password reset successfully on your email', 200);
     }
+    public function getProfile(Request $request){
+        $user = $request->user();        
+        if($user){
+            $user_access_data = [
+                'first_name' => $user->first_name,
+                'last_name' => $user->last_name,
+                'email' => $user->email,
+                "mobile" => $user->mobile,          
+                "address" => $user->address,          
+                "abn_acn" => $user->abn_acn,          
+            ];
+            return $this->responseApi($user_access_data, true, 'Profile data fetched Successfully', 200);
+        } else {
+            return $this->responseApi([], false, __('Sorry, User does not exist'), 401);
+        }
+    }
+
+    public function passwordUpdate(Request $request){       
+        $validator = Validator::make($request->all(), [
+            'current_password' => ['required', new MatchOldPassword],
+            'password' => ['required'],
+            'confirm_password' => ['same:password'],
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+        }else{
+            $user = $request->user();
+            $user->update(['password'=> Hash::make($request->password)]);
+            return $this->responseApi([], true, 'Password updated Successfully', 200);
+        }
+    }
+
 }
