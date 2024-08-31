@@ -5,7 +5,7 @@ use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController};
 
-Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');
