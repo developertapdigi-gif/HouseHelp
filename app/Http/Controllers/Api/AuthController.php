@@ -2,9 +2,13 @@
 namespace App\Http\Controllers\Api;
 
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Mail\PasswordReset;
 use Carbon\Carbon;
 use App\Models\User;
 class AuthController extends BaseController
@@ -16,7 +20,7 @@ class AuthController extends BaseController
      * @param  [string] email
      * @return [string] password
     */
-    public function traderLogin(Request $request)
+    public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
@@ -65,7 +69,7 @@ class AuthController extends BaseController
      * @return [string] message
      * @return [int] status
      */
-    public function traderRegister(Request $request)
+    public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
@@ -81,6 +85,7 @@ class AuthController extends BaseController
         } else {
             $input = $request->all();           
             $input['password'] = Hash::make($input['password']);                 
+            $input['user_type'] = User::ROLE['trader'];                 
             $user = User::create($input);           
             $user->assignRole('trader');
             $tokenResult = $user->createToken('authToken');
@@ -103,8 +108,33 @@ class AuthController extends BaseController
      * Trader Logout (Revoke the token)
      *       
     */
-    public function traderLogout(Request $request){
+    public function logout(Request $request){
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
+    }
+    /**
+     * Send email to reset password
+     *       
+    */
+    public function forgotPass(Request $request){
+        $request->validate([
+           'email' => 'required|email|exists:users,email,user_type,3',
+        ],[
+            'email.required' => 'Email is required',
+            'email.email' => 'Email is not valid',
+            'email.exists' => __("Email doesn't exists in our system"),
+        ]);
+        $user = User::where('email',$request->email)->first();
+        $token =Str::random(40);
+        DB::table('password_reset_tokens')->where('email',$request->email)->delete();
+        DB::table('password_reset_tokens')->insert([
+            'email' => $request->email,
+            'token' => $token,
+            'created_at' => Carbon::now()
+        ]);
+        #send email
+        $name = $user->first_name.' '.$user->last_name;
+        Mail::to($user->email)->send(new PasswordReset($name,$token));
+        return $this->responseApi([], true, 'Password reset successfully on your email', 200);
     }
 }

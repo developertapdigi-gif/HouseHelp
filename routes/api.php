@@ -11,10 +11,11 @@ Route::get('/user', function (Request $request) {
 
 
 Route::group(['prefix' => 'v1'], function () {
-    Route::post('user/register', [AuthController::class, 'traderRegister']);    
-    Route::post('user/login', [AuthController::class, 'traderLogin']);   
+    Route::post('user/register', [AuthController::class, 'register']);    
+    Route::post('user/login', [AuthController::class, 'login']);   
+    Route::post('password/forgot', [AuthController::class, 'forgotPass']);   
     
     Route::group(['middleware' => 'auth:api'], function () { 
-        Route::get('user/logout', [AuthController::class, 'traderLogout']);    
+        Route::get('user/logout', [AuthController::class, 'logout']);    
     });
 });
