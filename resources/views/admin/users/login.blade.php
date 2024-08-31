@@ -13,7 +13,7 @@
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -30,23 +30,23 @@
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Log into your account
-                            <form role="form" class="login-form" method="POST" action="{{ route('supanel.loginpost') }}">
+                            <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}">
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
-                                  <input type="email" name="email" placeholder="Please enter your email" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
+                                  <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
-                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="Password" aria-label="Password">
+                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
                                 @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
@@ -54,7 +54,7 @@
                                 <div class="row">
                                    <div class="col-6">
                                         <div class="form-check form-group form-login-group">
-                                            <input class="form-check-input" name="rememberme" type="checkbox" id="rememberMe" checked="">
+                                            <input class="form-check-input" name="rememberme" type="checkbox" id="rememberMe" >
                                             <label class="form-check-label text-secondary" for="remember_me">
                                             Remember me
                                             </label>
@@ -62,13 +62,14 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="text-end">
-                                            <a href="/supanel/password/reset" class="link-secondary text-decoration-none">Forgot password?</a>
+                                            <a href="/user/password/reset" class="link-secondary text-decoration-none">Forgot password?</a>
                                         </div>
 
                                     </div>
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
+                                    <a href="register" class="btn btn-primary btn-black text-decoration-none">Register</a>
                                  </div>
                               </form>
                         </div>

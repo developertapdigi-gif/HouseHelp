@@ -12,7 +12,7 @@ foreach($role_has_permissions as $rp){
 }
 @endphp
 <div class="page_content">
-   <form action="{{ route('supanel.role.update',$model->id) }}" method="POST" enctype="multipart/form-data">
+   <form action="{{ route('role.update',$model->id) }}" method="POST" enctype="multipart/form-data">
        @csrf
         @method('PUT')
       <div class="row">
@@ -72,7 +72,7 @@ foreach($role_has_permissions as $rp){
                         
                     </div>          
                   <div class="button-bottom float-right mt-3">
-                     <a href="{{route('supanel.role.index')}}" class="btn btn-secondary">Cancel</a>
+                     <a href="{{route('role.index')}}" class="btn btn-secondary">Cancel</a>
                      <button type="submit" class="btn btn-primary">save</button>
                   </div>
                </div>

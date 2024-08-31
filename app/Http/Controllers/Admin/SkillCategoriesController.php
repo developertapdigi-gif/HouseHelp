@@ -43,7 +43,7 @@ class SkillCategoriesController extends Controller
         $input = $request->all();
         $model = SkillCategory::create($input);
 
-        return redirect('supanel/skill-categories')->with('success', 'Skill Categories has been created successfully!');
+        return redirect('skill-categories')->with('success', 'Skill Categories has been created successfully!');
     }
 
     /**
@@ -79,7 +79,7 @@ class SkillCategoriesController extends Controller
         ]);
         $input       = $request->all();
         $model->update($input);
-        return redirect('supanel/skill-categories')->with('success', 'Skill Category has been updated successfully!');
+        return redirect('skill-categories')->with('success', 'Skill Category has been updated successfully!');
     }
 
     /**
@@ -143,10 +143,10 @@ class SkillCategoriesController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             if ($user->can('admin-skillCategories-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.skill-categories.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
             }
             if ($user->can('admin-skillCategories-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.skill-categories.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-skillCategories-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';

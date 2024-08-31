@@ -13,7 +13,11 @@ class DashboardController extends Controller
 {
 
     public function index(){   
-        return view('admin.users.dashboard');
+        if(Auth::user()->hasRole('admin')){        
+            return view('admin.users.dashboard');
+        }else{
+        return view('admin.agency.welcome');
+        }
     }    
     
 }

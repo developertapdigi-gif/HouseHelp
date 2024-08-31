@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Mail\Confirmation;
+use App\Mail\PasswordReset;
 
 class TraderController extends Controller
 {
@@ -58,8 +58,8 @@ class TraderController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new Confirmation($model->first_name,$token));
-        return redirect('supanel/trader')->with('success', 'Trader has been created successfully!');
+        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        return redirect('trader')->with('success', 'Trader has been created successfully!');
     }
 
     /**
@@ -101,7 +101,7 @@ class TraderController extends Controller
         $input       = $request->all();
       # echo'<pre>';print_r($input);die;
         $model->update($input);
-        return redirect('supanel/trader')->with('success', 'Trader has been updated successfully!');
+        return redirect('trader')->with('success', 'Trader has been updated successfully!');
     }
 
     /**
@@ -150,10 +150,10 @@ class TraderController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             if ($user->can('admin-trader-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
             }
             if ($user->can('admin-trader-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-trader-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';

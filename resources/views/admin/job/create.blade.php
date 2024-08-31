@@ -17,12 +17,7 @@
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-          <div class="row mt-3">
-            <label for="image">Upload Picture</label>
-             <div class="form-group">
-                <input type="file" class="form-control @error('image') is-invalid @enderror" name="image" accept="image/*">
-             </div>
-         </div>
+          
             <div class="row">
               <div class="col-4">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
@@ -49,18 +44,24 @@
                 @enderror
               </div>
               <div class="col-4">
-                <label class="form-label">Agency<span class="text-danger">*</span></label>
-                <div class="input-group">
-                    <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
-                    @foreach ($agencies as $agency)
-                            <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
-                        @endforeach
+                    @hasrole('admin')
+                        <label class="form-label">Agency<span class="text-danger">*</span></label>
+                            <div class="input-group">
+                            <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                            @foreach ($agencies as $agency)
+                                <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
+                            @endforeach
 
-                      </select>
-                </div>
-                @error('agency_id')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
+                        </select>
+                        </div>
+                    @else
+                        <input type="hidden" id="agency_id" name="agency_id" value="{{Auth::user()->id}}">
+                    @endhasrole
+                    
+                    @error('agency_id')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror 
+                
             </div>
 
               </div>
@@ -147,9 +148,30 @@
                     <textarea class="form-control" id="note" name="note" rows="6\4"></textarea>
                 </div>
             </div>
+         <div class="row">
+                            <div class="col-md-12">
+                                <label for="upload" class="form-label">Upload Picture</label>
+                                <fieldset class="upload_dropZone text-center mb-3 p-4">
+
+                                    <legend class="visually-hidden">Image uploader</legend>
+
+                                    <i class="bi bi-upload bold-upload"></i>
+
+                                    
+                                    <input type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
+
+                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
+                                        </label>
+
+                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>
             <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Post New Job</button>
-                <a href="{{ route('supanel.job.index') }}" class="btn btn-primary black-button">Cancel</a>
+                <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
             </div>
           </form>
         </div>

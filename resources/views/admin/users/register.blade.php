@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="{{ asset('images/favicon.png') }}" rel="icon" type="image/x-icon">
+    <title>{{config('app.name')}} - Register</title>
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+</head>
+    <body>
+        @include('flash-message')
+        <main role="main" class="container-fluid full-height">
+            <div class="row full-height">
+                <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
+                    <div class="left-login-section">
+                        <a href="/">
+                            <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
+                        </a>
+                        <div class="left-login-top-text">
+                            <h1>
+                                Explore the Platform To Connect With Skilled Tradesmen
+                            </h1>
+                            <p>Discover a Hub to Connect with Right Fit Tradesmen for Your Projects</p>
+                        </div>
+                        <div class="left-login-banner">
+                            <img src="{{ asset('images/psd-images/macbook.png') }}" class="img-fluid"/>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
+                    <div class="right-login-section">
+                        <a href="/">
+                            <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
+                        </a>
+                        <div class="login-user-details">
+                            Register
+                            <form role="form" action="{{ route('user.registerpost') }}" method="POST" class="login-form">
+                                @csrf
+                                <div class="row">
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="fname">First Name</label>
+                                             <input type="text" name="first_name" id="fname" class="form-control" placeholder="" >
+                                             @error('first_name')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="lname">Last Name</label>
+                                             <input type="text" name="last_name" id="lname" class="form-control" placeholder="">
+                                             @error('last_name')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                 </div>
+                                 <div class="row">
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="email">Email</label>
+                                             <input type="email" name="email" id="email" class="form-control" placeholder="" placeholder="email@example.com">
+                                            @error('email')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="Phone">Phone</label>
+                                             <input type="text" name="mobile" id="phone" class="form-control" placeholder="">
+                                             @error('mobile')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                 </div>
+                                 <div class="row">
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="address">Address</label>
+                                             <input type="text" name="address" id="address" class="form-control" placeholder="">
+                                             <input type="hidden" id="latitude" name="latitude" value="">
+                                            <input type="hidden" id="longitude" name="longitude" value="">
+                                             @error('address')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                     <div class="col-lg-6 col-sm-12">
+                                         <div class="form-group form-login-group mb-4">
+                                             <label for="abnacn">ABN or ACN</label>
+                                             <input type="text" name="abn_acn" id="abnacn" class="form-control" placeholder="">
+                                             @error('abn_acn')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                            @enderror
+                                         </div>
+                                     </div>
+                                 </div>
+
+
+                                  <div class="submit-buttons">
+                                     <button type="submit" class="btn btn-primary btn-right-margin">Register</button>
+                                     <span>Already Account? <a class="skill-link" href="login">Login</a></span>
+                                  </div>
+
+                               </form>
+                        </div>
+                    </div>
+                    <div class="reserved">  
+                    <p>Terms and Conditions </p>
+                    <p>All Rights Reserved by Skill House </p></div>
+                </div>
+              </div>
+        </main>
+        <script src="{{ asset('js/jquery.js') }}"></script>
+        <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+        <style type="text/css">
+            .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
+            @keyframes slideflash { 100% { top: 30px; }     }
+            .error {width: 100%;color: red;margin-top: 5px;    }
+            @media screen and (max-width: 668px)
+            {
+                .alert{ left: 10px;right: 10px; }
+            }
+        </style>
+        <script type="text/javascript">
+            /* auto close flash message*/
+            $(document).ready(function(){
+              setTimeout(function() { $(".alert").alert('close'); }, 3000);
+            });
+        </script>
+        <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
+<script type="text/javascript">
+    function initialize() {
+            const input = document.getElementById('address');
+            const autocomplete = new google.maps.places.Autocomplete(input);
+            autocomplete.setComponentRestrictions({
+            country: ["in","ae"],
+        });
+        autocomplete.addListener('place_changed', function() {
+            const place = autocomplete.getPlace();
+            $('#latitude').val(place.geometry.location.lat());
+            $('#longitude').val(place.geometry.location.lng());
+        });
+    }
+</script>
+    </body>
+</html>

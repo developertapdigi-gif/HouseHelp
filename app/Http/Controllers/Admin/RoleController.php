@@ -58,7 +58,7 @@ class RoleController extends Controller
             }
         }
         Artisan::call('cache:clear');
-        return redirect()->route('supanel.role.index')->with('success','Role created successfully.');
+        return redirect()->route('role.index')->with('success','Role created successfully.');
     }
     public function edit($id)
     {  
@@ -93,7 +93,7 @@ class RoleController extends Controller
             }
         }
         Artisan::call('cache:clear');
-        return redirect()->route('supanel.role.index')->with('success','Role created successfully.');
+        return redirect()->route('role.index')->with('success','Role created successfully.');
     }
     /**
      * Remove the specified resource from storage.
@@ -142,7 +142,7 @@ class RoleController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';   
             if ($user->can('admin-role-update')) { 
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.role.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("role.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($value->id!==1 && $user->can('admin-role-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="removeFunc(' . $value->id . ')"><i class="fas fa-trash"></i>';

@@ -1,0 +1,125 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Setting;
+
+class SettingController extends Controller
+{
+    public function index(){
+            return view('admin.setting.index');
+    }
+    public function create(){
+       return view('admin.setting.create');
+    }
+    public function store (Request $request){
+       // echo'<pre>';print_r($request->all());die;
+        $request->validate([
+            'site_logo' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'site_name' => 'required',
+            'emails'=>'required',
+            'address' => 'required',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
+            'fb_link'=>'nullable',
+            'twitter_link'=>'nullable',
+            'instagram_link'=>'nullable'
+        ]);
+        $input = $request->all();
+        if($request->hasfile('site_logo'))
+        {
+            $fileName = time().'.'.$request->site_logo->extension();
+            $request->site_logo->move(public_path('uploads/logo'), $fileName);
+            $input['site_logo'] = 'uploads/logo/'.$fileName;
+        }
+        $model = Setting::create($input);
+        return redirect('setting/edit',['id'=>$model->id])->with('success', 'Setting has been updated successfully!');
+    }
+
+    public function edit($id){
+        $model = Setting::find($id);
+        return view('admin.setting.update',
+            [
+            'model'=>$model,
+            ]);
+    }
+    public function update(Request $request, string $id)
+    {
+        $model  = Setting::find($id);
+        $request->validate([
+            'site_logo' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'site_name' => 'required',
+            'emails'=>'required',
+            'address' => 'required',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
+            'fb_link'=>'nullable',
+            'twitter_link'=>'nullable',
+            'instagram_link'=>'nullable'
+        ]);
+        //echo'<pre>';print_r($request->all());die;
+
+        $input       = $request->all();
+        if($request->hasfile('site_logo'))
+        {
+
+            $fileName = time().'.'.$request->site_logo->extension();
+            $request->site_logo->move(public_path('uploads/jobs'), $fileName);
+            $input['site_logo'] = 'uploads/jobs/'.$fileName;
+        }else{
+            $input['site_logo'] = $model->site_logo;
+        }
+        $model->update($input);
+        return redirect('setting')->with('success', 'Settings has been updated successfully!');
+    }
+
+    public function fetchData(Request $request){
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value     
+
+        $totalRecords = Setting::select('count(*) as allcount')         
+            ->count();
+        $totalRecordswithFilter = Setting::select('count(*) as allcount')                  
+                    ->count();
+        $collection = Setting::orderBy($columnName,$columnSortOrder)     
+           ->select('settings.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+        foreach ($collection as $key => $value) {
+            
+            $buttons = '';
+
+           // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+            
+            $data_arr[] = array(
+              "site_name" => $value->site_name,
+              "address" => $value->address,
+              "emails" => $value->emails,
+              "buttons"=>$buttons
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
+    }
+}
+  

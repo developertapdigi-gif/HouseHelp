@@ -2,7 +2,7 @@
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <form class="top-search-form d-flex align-items-center" method="POST" action="#">
+     <form class="top-search-form d-flex align-items-center" action="#">
         <input type="text" name="query" placeholder="Search" title="Enter search keyword">
         <button type="submit" title="Search"><i class="bi bi-search"></i></button>
      </form>
@@ -120,7 +120,7 @@
         <li class="nav-item dropdown pe-3">
            <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#"
               data-bs-toggle="dropdown" aria-expanded="false">
-           <img src="../../images/profile-img.jpg" alt="Profile" class="rounded-circle">
+           <img src="{{ Auth::user() ? asset(Auth::user()->profile_picture): ''}}" alt="Profile" class="rounded-circle">
            <span class="d-none d-md-block bi bi-three-dots ps-2"></span>
            </a><!-- End Profile Iamge Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile"
@@ -133,7 +133,7 @@
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="{{ route('supanel.profile') }}">
+                 <a class="dropdown-item d-flex align-items-center" href="{{ route('profile') }}">
                  <i class="bi bi-person"></i>
                  <span>My Profile</span>
                  </a>
@@ -155,7 +155,7 @@
                  <i class="bi bi-box-arrow-right"></i>
                  <span>Sign Out</span>
                  </a>
-                 <form id="logout-form" action="{{ route('supanel.logout') }}" method="POST" style="display: none;">
+                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                 @csrf
             </form>
               </li>

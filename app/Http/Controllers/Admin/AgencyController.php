@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Mail\Confirmation;
+use App\Mail\PasswordReset;
 
 class AgencyController extends Controller
 {
@@ -58,8 +58,8 @@ class AgencyController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new Confirmation($model->first_name,$token));
-        return redirect('supanel/agency')->with('success', 'Agency has been created successfully!');
+        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        return redirect('agency')->with('success', 'Agency has been created successfully!');
     }
 
     /**
@@ -97,7 +97,7 @@ class AgencyController extends Controller
         ]);
         $input       = $request->all();
         $model->update($input);
-        return redirect('supanel/agency')->with('success', 'Agency has been updated successfully!');
+        return redirect('agency')->with('success', 'Agency has been updated successfully!');
     }
 
     /**
@@ -129,7 +129,7 @@ class AgencyController extends Controller
         $userType = User::ROLE['agency'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+             $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%')";
         }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
@@ -149,7 +149,7 @@ class AgencyController extends Controller
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord(' . $value->id . ','.$value->status.')"><i class="fas fa-check"></i></button>';
             }
             if ($user->can('admin-agency-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("supanel.agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-agency-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
@@ -158,14 +158,14 @@ class AgencyController extends Controller
             if($value->logo){
             $url .= '<img src="'.asset($value->logo).'" height="30px">';
             }else{
-                $url .= "N/A";
+                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
             $data_arr[] = array(
               "logo"=>$url,
-              "id" => $value->id,
+              //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
               "email" => $value->email,
-              "mobile"=> ($value->address)?$value->address:"N/A",
+              "mobile"=> ($value->address)?$value->address:"NA",
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "status" => $value->getStatus($value->status),
               "buttons"=>$buttons

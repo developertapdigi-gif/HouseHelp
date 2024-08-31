@@ -13,7 +13,7 @@
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -29,24 +29,24 @@
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
-                        <a href="/supanel/login">
+                        <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Set a New Password
-                           <form role="form" class="text-start" method="POST" action="{{ route('supanel.reset.setpass') }}">
+                           <form role="form" class="text-start" method="POST" action="{{ route('user.reset.setpass') }}">
                                @csrf 
                                <input type="hidden" name="token" value="{{request()->route('token')}}">
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Password</label>
-                                  <input type="password" name="password" placeholder="Password" class="form-control @error('password') is-invalid @enderror">
+                                  <input type="password" name="password" placeholder="" class="form-control @error('password') is-invalid @enderror">
                                    @error('password')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>     
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Confirm Password</label>
-                                  <input type="password" name="password_confirmation" placeholder="Confirm Password" class="form-control @error('password_confirmation') is-invalid @enderror">
+                                  <input type="password" name="password_confirmation" placeholder="" class="form-control @error('password_confirmation') is-invalid @enderror">
                                    @error('password_confirmation')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror

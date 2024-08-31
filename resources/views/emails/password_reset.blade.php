@@ -7,7 +7,7 @@
 				the password for your account. If you requested <br>
 				this change, set a new password by <br>
 			clicking below.</p>
-			<a href="{{ route('supanel.reset.token', ['token' => $token ]) }}" target="_blank" style="    color: #fff; text-decoration: none;font-size: 20px;background: #000;padding: 8px 20px;">Reset Password
+			<a href="{{ route('user.reset.token', ['token' => $token ]) }}" target="_blank" style="    color: #fff; text-decoration: none;font-size: 20px;background: #000;padding: 8px 20px;">Reset Password
 			</a>
 			<br>
 			<br>

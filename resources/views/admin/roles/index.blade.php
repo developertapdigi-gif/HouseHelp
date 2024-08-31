@@ -9,7 +9,7 @@
             <div class="card-header">               
                 <div class="card-toolbar">                     
                     <div class="d-flex justify-content-end">
-                        <a href="{{ route('supanel.role.create') }}" class="btn btn-primary">Add Role</a>                    
+                        <a href="{{ route('role.create') }}" class="btn btn-primary">Add Role</a>                    
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@ $(document).ready(function() {
           processing: true,
           serverSide: true,
           ajax: {
-             url:"{{route('supanel.fetch-role')}}",            
+             url:"{{route('fetch-role')}}",            
           },
           columns: [
             { data: 'id' },           
@@ -62,7 +62,7 @@ function removeFunc(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('supanel.role.destroy', ':id') }}";
+                var url = "{{ route('role.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {

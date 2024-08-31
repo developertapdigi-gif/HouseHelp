@@ -23,11 +23,17 @@ class Job extends Model
     }
     public function getStatusValue($value){
         if($value == 1)
+        return 'Pending approval';
+        elseif($value== 2)
         return 'Approved';
         elseif($value== 2)
         return 'Rejected';
         else
-        return 'Pending';
+        return 'Draft';
 
+    }
+    public function agency()
+    {
+        return $this->hasOne(User::class, 'id', 'agency_id');
     }
 }
