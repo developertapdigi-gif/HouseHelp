@@ -2,13 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController};
-/*
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-*/
-
+use App\Http\Controllers\Api\{AuthController,JobController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -19,5 +13,9 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('user/logout', [AuthController::class, 'logout']);    
         Route::get('user/profile', [AuthController::class, 'getProfile']);
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
+        Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
+
+        # Job APIS
+        Route::get('trader/jobs', [JobController::class, 'homeListing']);
     });
 });

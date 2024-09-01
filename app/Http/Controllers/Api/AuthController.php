@@ -48,6 +48,7 @@ class AuthController extends BaseController
                     'last_name' => $user->last_name,
                     'email' => $user->email,
                     "mobile" => $user->mobile,
+                    'profile_picture' => url($user->profile_picture),  
                     'token' => $tokenResult->accessToken,
                     'token_type' => 'Bearer',
                     'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
@@ -98,6 +99,7 @@ class AuthController extends BaseController
                 'last_name' => $user->last_name,
                 'email' => $user->email,
                 "mobile" => $user->mobile,
+                'profile_picture' => url($user->profile_picture),  
                 'token' => $tokenResult->accessToken,
                 'token_type' => 'Bearer',
                 'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
@@ -150,7 +152,8 @@ class AuthController extends BaseController
                 'email' => $user->email,
                 "mobile" => $user->mobile,          
                 "address" => $user->address,          
-                "abn_acn" => $user->abn_acn,          
+                "abn_acn" => $user->abn_acn,    
+                'profile_picture' => url($user->profile_picture),      
             ];
             return $this->responseApi($user_access_data, true, 'Profile data fetched Successfully', 200);
         } else {
@@ -170,6 +173,39 @@ class AuthController extends BaseController
             $user = $request->user();
             $user->update(['password'=> Hash::make($request->password)]);
             return $this->responseApi([], true, 'Password updated Successfully', 200);
+        }
+    }
+
+    public function updateProfileImage(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+            ],
+            [
+                'image.image' => 'The type of the uploaded file should be an image.',
+                'image.max' => 'Failed to upload an image. The image maximum size is 2 MB.',
+            ]
+        );
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 417);
+        } else {
+            $user       = $request->user();
+            $image      = $request->file('image');
+            $file_name  = strtolower($image->getClientOriginalName());
+            $file_name  = explode('.', $file_name)[0];
+            $file_name  = str_replace(' ', '-', $file_name);
+            $filename   = $file_name . '-' . time() . rand(0, 9999) . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path() . '/uploads/profile/',$filename);
+            $image_url = 'uploads/profile/' . $filename;
+            $user->profile_picture = $image_url;
+            $user->save();
+
+            $response = [
+                'profile_picture' => url($image_url),
+            ];
+            return $this->responseApi($response, true, 'Profile image uploaded successfully', 200);
         }
     }
 
