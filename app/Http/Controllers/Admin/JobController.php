@@ -210,8 +210,8 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
               "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
               "status"=>Job::STATUS[$value->status],
@@ -275,8 +275,8 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
               "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
               "status"=>Job::STATUS[$value->status],
@@ -341,8 +341,8 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
               "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
               "status"=>Job::STATUS[$value->status],
@@ -406,8 +406,8 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
               "skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
               "status"=>Job::STATUS[$value->status],
