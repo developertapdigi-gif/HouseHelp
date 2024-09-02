@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
@@ -20,6 +21,31 @@ class JobController extends Controller
     public function index()
     {
         return view('admin.job.index');
+    }
+    public function gridIndex(){
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $condition = " (agency_id = '$user->id')";
+        }elseif($user->user_type == User::ROLE['admin']){
+            $condition = "(status != 0)";
+        }
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
+       // print_r(count($model));die;
+        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
+    }
+
+    public function gridOngoingIndex(){
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $condition = " (agency_id = '$user->id')";
+        }elseif($user->user_type == User::ROLE['admin']){
+            $condition = "(status != 0)";
+        }
+        $currentDate = date('Y-m-d');  
+        $condition .= "(start_date <= '$currentDate' and end_date >= '$currentDate')";
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
+       // print_r(count($model));die;
+        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
     }
 
     public function upcoming(){
@@ -212,8 +238,10 @@ class JobController extends Controller
               "id" => $value->title,
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              "skill_category"=> $value->skill->name,
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -277,8 +305,10 @@ class JobController extends Controller
               "id" => $value->title,
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              "skill_category"=> $value->skill->name,
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -343,8 +373,10 @@ class JobController extends Controller
               "id" => $value->title,
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              "skill_category"=> $value->skill->name,
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -408,8 +440,10 @@ class JobController extends Controller
               "id" => $value->title,
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              "skill_category"=> $value->skill->name,
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );

@@ -162,14 +162,23 @@ class TraderController extends Controller
             $agency = 'N/A';
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
+                $url = '';
+                if($value->agency->logo){
+                    $url .= '<img src="'.asset($value->agency->logo).'" height="30px">';
+                    }else{
+                        $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                    }
             }
             $data_arr[] = array(
+                "logo"=> $url,
               "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
+              "address" => ($value->agency)?$value->agency->address:'NA',
               "email" => $value->email,
-              "mobile"=> $value->mobile,
+              //"mobile"=> $value->mobile,
               "agency_id" => $agency,
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
         }

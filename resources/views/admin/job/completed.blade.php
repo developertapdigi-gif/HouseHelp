@@ -24,8 +24,9 @@
                 <th>Job Name</th>
                 <th>Start Date</th>
                 <th>End Date</th>
-                <th>Skill</th>
+                <th>Location</th>
                 <th>No of Employees</th>
+                <th>Payment</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -50,8 +51,9 @@ $(document).ready(function() {
             { data: 'id' },
             { data: 'start_date' },
             { data: 'end_date' },
-            { data: 'skill_category' },
+            { data: 'location' },
             { data: 'number_of_employees' },
+            { data: 'payment' },
             { data: 'status' },
             { data: 'buttons' }
         ]

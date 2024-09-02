@@ -160,13 +160,35 @@ class AgencyController extends Controller
             }else{
                 $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
+            $rating = '<div id="full-stars-example" class="d-inline-block"><div class="rating-group">
+                                    <label aria-label="1 star" class="rating__label" for="rating-1"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
+                                    <label aria-label="2 stars" class="rating__label" for="rating-2"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
+                                    <label aria-label="3 stars" class="rating__label" for="rating-3"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
+                                        checked>
+                                    <label aria-label="4 stars" class="rating__label" for="rating-4"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
+                                    <label aria-label="5 stars" class="rating__label" for="rating-5"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
+                                </div></div>';
             $data_arr[] = array(
               "logo"=>$url,
               //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
-              "email" => $value->email,
-              "mobile"=> ($value->address)?$value->address:"NA",
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "address" => $value->address,
+              "hired_employee" => 'NA',
+              "no_of_jobs" => 'NA',
+              'rating' => $rating,
+              //"email" => $value->email,
+              //"mobile"=> ($value->address)?$value->address:"NA",
+              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
