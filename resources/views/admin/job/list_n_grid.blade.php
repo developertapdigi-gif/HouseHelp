@@ -15,7 +15,7 @@
             <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$jobs->total()}} Results
+        	</a> | &nbsp; Showing {{$jobs->total()}} for Job Results
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
@@ -60,7 +60,8 @@
                     <th>End Date</th>
                     <th>Loaction</th>
                     <th>No of Employees</th>
-                    <th>Payment Actions</th>
+                    <th>Payment</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -71,8 +72,9 @@
                     <td>{{ date('d M Y',strtotime($_job->end_date)) }}</td>
                     <td>{{ ucfirst($_job->location) }}</td>
                     <td>{{  $_job->number_of_employees }}</td>
+                    <td>N/A</td>
                     <td>
-                        <i class="skill-table-action bi bi-geo-alt-fill"></i>
+                    <a id="myAnchor" target="_blank" href="http://maps.google.com/maps?q={{urlencode($_job->location)}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
                         <a href="{{ route('job.show',$_job->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
                 </tr>
@@ -115,7 +117,7 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
 	                <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
-	                <i class="bi bi-arrow-down-right-circle-fill"></i>
+	                <a href="{{ route('job.show',$_job->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
 	                </div>
 	            </div>
 	        </div>
@@ -136,5 +138,6 @@ $(function(){
 	    $('#form_check').submit();
     });
 });
+console.log(`?x=${encodeURIComponent($('data-value').get())}`)
 </script>
 @endsection
