@@ -14,7 +14,10 @@ class Job extends Model
         0=>'Draft',
         1=>'Pending approval',
         2=>'Approved',
-        3=>'Rejected'
+        3=>'Rejected',
+        4=>'Ongoing',
+        5=>'Upcoming',
+        6=>'Completed',
     ];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 

@@ -25,12 +25,12 @@ class JobController extends Controller
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
-        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
-        if($request->query('mode')=='grid'){
-            return view('admin.job.grid',compact('jobs'));
-        }else{
-            return view('admin.job.list',compact('jobs'));
+        if($request->status){
+            $condition .= " and status = {$request->status}";
         }
+        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        
+        return view('admin.job.list_n_grid',compact('jobs'));
         
     }
     public function gridIndex(){
