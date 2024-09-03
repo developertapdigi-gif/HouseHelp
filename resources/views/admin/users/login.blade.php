@@ -47,6 +47,10 @@
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
                                   <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
+                                  <span class="input-group-addon" id="show_hide_password">
+                                    <i class="bi bi-eye-slash-fill" id="togglePassword"
+                                   style="cursor: pointer"></i>
+                                   </span>
                                 @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
@@ -78,6 +82,37 @@
                 </div>
               </div>
         </main>
-        <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('js/jquery.js') }}"></script>
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+    <style type="text/css">
+        .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
+        @keyframes slideflash { 100% { top: 30px; }     }
+        .error {width: 100%;color: red;margin-top: 5px;    }
+        @media screen and (max-width: 668px)
+        {
+            .alert{ left: 10px;right: 10px; }
+        }
+    </style>
+    <script type="text/javascript">
+        /* auto close flash message*/
+        $(document).ready(function(){
+          setTimeout(function() { $(".alert").alert('close'); }, 3000);
+
+          $("#show_hide_password").on('click', function(event) {
+
+        event.preventDefault();
+        if($('#password').attr("type") == "text"){
+            $('#password').attr('type', 'password');
+            $('#show_hide_password i').addClass( "bi-eye-slash-fill" );
+            $('#show_hide_password i').removeClass( "bi-eye-fill" );
+        }else if($('#password').attr("type") == "password"){
+            $('#password').attr('type', 'text');
+            $('#show_hide_password i').removeClass( "bi-eye-slash-fill" );
+            $('#show_hide_password i').addClass( "bi-eye-fill" );
+        }
+    });
+        });
+
+    </script>
     </body>
 </html>

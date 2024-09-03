@@ -120,7 +120,7 @@
         <li class="nav-item dropdown pe-3">
            <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#"
               data-bs-toggle="dropdown" aria-expanded="false">
-           <img src="{{ Auth::user() ? asset(Auth::user()->profile_picture): ''}}" alt="Profile" class="rounded-circle">
+           <img src="{{ Auth::user()->profile_picture ? asset(Auth::user()->profile_picture):asset('images/icons/profile.svg') }}" alt="Profile" class="rounded-circle">
            <span class="d-none d-md-block bi bi-three-dots ps-2"></span>
            </a><!-- End Profile Iamge Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile"
