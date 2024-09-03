@@ -79,6 +79,7 @@
                         <div class="col-md-12 col-lg-5 job-desc">
                             <h4> Job Detail</h4>
                             <p>{{$model->note}}</p>
+                            <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
                         </div>
                     </div>
                     <div class="row mt-3 job-detail-second-section">
