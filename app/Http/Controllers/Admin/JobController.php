@@ -18,9 +18,20 @@ class JobController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.job.index');
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+        }
+        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        if($request->query('mode')=='grid'){
+            return view('admin.job.grid',compact('jobs'));
+        }else{
+            return view('admin.job.list',compact('jobs'));
+        }
+        
     }
     public function gridIndex(){
         $user = Auth::user();
