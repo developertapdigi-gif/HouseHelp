@@ -4,7 +4,9 @@
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Agencies</h2>
-        
+        <div class="middle-title job-middle-title">
+           	
+        </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
             <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
