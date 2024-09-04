@@ -120,7 +120,7 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
 	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="fas fa-check"></i></button>
-	                <a href="{{ route('job.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
+	                <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
 	                </div>
 	            </div>
 	        </div>
