@@ -15,14 +15,24 @@ use App\Mail\PasswordReset;
 
 class AgencyController extends Controller
 {
+    
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
-        $condition = 'user_type='.User::ROLE['agency'];
+       /*  $condition = 'user_type='.User::ROLE['agency'];
         $agency = DB::table('users')->whereRaw($condition)->paginate(10);
-        return view('admin.agency.index',['data'=>$agency]);
+        return view('admin.agency.index',['data'=>$agency]); */
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+        }
+        $condition .= ' and user_type='.User::ROLE['agency'];
+        $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(4)->withQueryString();       
+        
+        return view('admin.agency.list_n_grid',compact('agencies'));
     }
 
     /**
