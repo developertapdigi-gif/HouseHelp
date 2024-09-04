@@ -210,6 +210,6 @@ class TraderController extends Controller
             $model->status = 1;
         $model->save();
         }
-        return response()->json(['data' => true]);
+        return response()->json(['data' => true,]);
     }
 }

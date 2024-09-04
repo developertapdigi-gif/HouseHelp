@@ -83,7 +83,11 @@
 	                    </div>
                     </td>
                     <td>
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})"><i class="fas fa-check"></i></button>
+                    
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                        <i class="fas fa-window-close {{($_trader->status == 1? 'd-none' : '')}}" id="close" ></i>
+                        <i class="fas fa-check {{($_trader->status == 0? 'd-none' : '')}}" id="check"></i>
+                    </button>
                         <a href="{{ route('trader.show',$_trader->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
                 </tr>
@@ -125,7 +129,14 @@
 	                </p>
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})"><i class="fas fa-check"></i></button>
+	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                        @if($_trader->status == 1)
+                        <i class="fas fa-window-close"></i>
+                        @else
+                        <i class="fas fa-check"></i>
+                        @endif
+                        
+                    </button>
 	                <a href="{{ route('trader.show',$_trader->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
 	                </div>
 	            </div>
@@ -167,7 +178,14 @@ function activateRecord(id,status){
                 $.ajax({
                     url: url,
                     success: function(response) {
-                        ajax_table.ajax.reload();
+                        if(status == 1){
+                            $("#close").removeClass("d-none");
+                            $("#check").addClass("d-none");
+                        }else{
+                            $("#check").removeClass("d-none");
+                            $("#close").addClass("d-none");
+                        }
+                        //ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
