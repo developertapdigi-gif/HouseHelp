@@ -27,7 +27,7 @@ class AgencyController extends Controller
         $condition = 'id>0';
         if(!empty($request->query('query'))){
             $query = $request->query('query');
-            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+            $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['agency'];
         $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(4)->withQueryString();       
