@@ -112,6 +112,13 @@ class AgencyController extends Controller
         ]);
         $input       = $request->all();
         $model->update($input);
+        if($request->hasfile('profile_picture')){
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $request->request->remove('profile_picture');
+            $model->profile_picture = 'uploads/profile/'.$fileName;
+            $model->save();
+        }
         return redirect('agency')->with('success', 'Agency has been updated successfully!');
     }
 
