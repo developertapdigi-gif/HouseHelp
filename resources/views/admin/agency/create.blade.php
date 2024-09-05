@@ -12,7 +12,7 @@
       <div class="card-body pt-0">
         <form id="createform" class="regular-form" action="{{ route('agency.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-            <div class="row">
+            <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">First Name<span class="text-danger">*</span></label>
                 <div class="input-group">

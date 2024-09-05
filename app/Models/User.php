@@ -40,9 +40,11 @@ class User extends Authenticatable
 
     public function getStatus($status){
         if($status == 1){
-            return "<a class='skill-activate'>Activate</a>";
+            return "<a class='skill-activate'>Approve</a>";
+        }elseif($status == 2){
+            return "<a class='skill-deactivate'>Blocked</a>";
         }else{
-            return "<a class='skill-deactivate'>Deactivate</a>";
+            return "<a class='skill-deactivate'>Pending</a>";
         }
     }
 }

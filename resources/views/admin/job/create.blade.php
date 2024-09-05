@@ -19,7 +19,7 @@
           @csrf
           <div class="row">
                             <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
+                                <label for="image" class="form-label">Upload Picture</label>
                                 <fieldset class="upload_dropZone text-center mb-3 p-4">
 
                                     <legend class="visually-hidden">Image uploader</legend>
@@ -27,7 +27,7 @@
                                     <i class="bi bi-upload bold-upload"></i>
 
                                     
-                                    <input type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
+                                    <input id="upload_image_background" type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
 
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
                                         </label>

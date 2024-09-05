@@ -48,17 +48,25 @@ class TraderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'agency_id'=>'required'
-        ]);
+            'agency_id'=>'required',
+            'location'=>'required'
+        ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
+        if($request->hasfile('profile_picture'))
+        {
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $input['profile_picture'] = 'uploads/profile/'.$fileName;
+        }
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
