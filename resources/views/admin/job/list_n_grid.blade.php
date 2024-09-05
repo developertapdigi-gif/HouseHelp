@@ -74,7 +74,7 @@
                     <td>{{  $_job->number_of_employees }}</td>
                     <td>N/A</td>
                     <td>
-                    <a id="myAnchor" target="_blank" href="http://maps.google.com/maps?q={{urlencode($_job->location)}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
+                    <a id="myAnchor" target="_blank" href="https://www.google.com/maps/search/?api=1&query={{$_job->latitude}},{{$_job->longitude}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
                         <a href="{{ route('job.show',$_job->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
                 </tr>
@@ -116,7 +116,7 @@
 	                </p>
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
-	                <div><i class="bi bi-map-fill"></i><a> View Map</a></div>
+	                <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps/search/?api=1&query={{$_job->latitude}},{{$_job->longitude}}"> View Map</a></div>
 	                <a href="{{ route('job.show',$_job->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
 	                </div>
 	            </div>
