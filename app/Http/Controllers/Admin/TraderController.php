@@ -47,15 +47,16 @@ class TraderController extends Controller
      */
     public function store(Request $request)
     {
+       // echo'<pre>';print_r($request->all());die;
         $request->validate([
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'agency_id'=>'required',
-            'location'=>'required'
+            'location'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
