@@ -47,4 +47,14 @@ class User extends Authenticatable
             return "<a class='skill-deactivate'>Pending</a>";
         }
     }
+
+    public function getStatusShow($status){
+        if($status == 1){
+            return "Approve";
+        }elseif($status == 2){
+            return "Blocked";
+        }else{
+            return "Pending";
+        }
+    }
 }

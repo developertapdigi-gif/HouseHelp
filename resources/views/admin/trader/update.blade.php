@@ -59,6 +59,19 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+              <div class="row">
+                <div>
+                    <label class="form-label">Location<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->address }}">
+                      <input type="hidden" id="latitude" name="latitude" value="{{ $model->latitude }}">
+                      <input type="hidden" id="longitude" name="longitude" value="{{ $model->longitude }}">
+                    </div>
+                    @error('location')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                  </div>
+            </div>
             <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Email<span class="text-danger">*</span></label>
@@ -122,8 +135,7 @@
           </form>
         </div>
     </div>
-  </div>
-</div>
+  
 @endsection
 @section('script')
 <script type="text/javascript">
@@ -153,5 +165,20 @@
            form.submit();
         }
     });
+</script>
+<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
+<script type="text/javascript">
+    function initialize() {
+            const input = document.getElementById('address');
+            const autocomplete = new google.maps.places.Autocomplete(input);
+            autocomplete.setComponentRestrictions({
+            country: ["in","ae"],
+        });
+        autocomplete.addListener('place_changed', function() {
+            const place = autocomplete.getPlace();
+            $('#latitude').val(place.geometry.location.lat());
+            $('#longitude').val(place.geometry.location.lng());
+        });
+    }
 </script>
 @endsection
