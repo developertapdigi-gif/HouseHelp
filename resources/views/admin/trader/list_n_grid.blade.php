@@ -84,7 +84,7 @@
                     </td>
                     <td>
                     
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                        <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
                         <i class="fas fa-window-close {{($_trader->status == 1? 'd-none' : '')}}" id="close" ></i>
                         <i class="fas fa-check {{($_trader->status == 0? 'd-none' : '')}}" id="check"></i>
                     </button>
@@ -129,14 +129,20 @@
 	                </p>
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
+                    @if($_trader->status == 1)
 	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                        @if($_trader->status == 1)
+                       
                         <i class="fas fa-window-close"></i>
+                        </button>
                         @else
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                       
                         <i class="fas fa-check"></i>
+                        </button>
+                        
                         @endif
                         
-                    </button>
+                    
 	                <a href="{{ route('trader.show',$_trader->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
 	                </div>
 	            </div>
@@ -160,8 +166,13 @@ $(function(){
 });
 function activateRecord(id,status){
     if(id){
+    if(status == 1){
+        popMessage = "Do you want to approve this account?";
+    }else{
+        popMessage = "Do you want to block this account?";
+    }
         Swal.fire({
-            text: "{{ __('Are you sure you want to change the status ?') }}",
+            text:  popMessage,
             icon: "warning",
             showCancelButton: !0,
             buttonsStyling: !1,
@@ -181,9 +192,11 @@ function activateRecord(id,status){
                         if(status == 1){
                             $("#close").removeClass("d-none");
                             $("#check").addClass("d-none");
+                            $("#button-attribute").attr("data", status);
                         }else{
                             $("#check").removeClass("d-none");
                             $("#close").addClass("d-none");
+                            $("#button-attribute").attr("data", status);
                         }
                         //ajax_table.ajax.reload();
                         if (response.data) {
