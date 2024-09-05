@@ -54,7 +54,9 @@ class AgencyController extends Controller
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
-            'user_type' => 'nullable'
+            'user_type' => 'nullable',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency'];
@@ -89,7 +91,8 @@ class AgencyController extends Controller
         $model = User::find($id);
         return view('admin.agency.update',
             [
-            'model'=>$model
+            'model'=>$model,
+            'status' => User::STATUS
         ]);
     }
 
@@ -104,6 +107,8 @@ class AgencyController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
         $model->update($input);

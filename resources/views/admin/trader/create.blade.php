@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Add new Agency
+  Add new Trader
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -40,8 +40,8 @@
                             </div>
                         </div>
               
-                        <div class="row mt-3">
-                        <div class="col-6">
+                <div class="row mt-3">
+                <div class="col-6">
                 <label class="form-label">First Name<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="first_name" name="first_name" class="form-control @error('first_name') is-invalid @enderror" type="text" value="{{ old('first_name') }}">
@@ -59,13 +59,13 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="row">
+              <div class="row mt-3">
             
                 <label class="form-label">Location<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text">
-                  <input type="hidden" id="latitude" name="latitude">
-                  <input type="hidden" id="longitude" name="longitude">
+                  <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ old('address') }}">
+                  <input type="hidden" id="latitude" name="latitude" value="{{ old('latitude') }}">
+                  <input type="hidden" id="longitude" name="longitude" value="{{ old('longitude') }}">
                 </div>
                 @error('address')
                     <div class="alert alert-danger">{{ $message }}</div>
@@ -95,10 +95,10 @@
                 <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select name="agency_id" class="form-select @error('agency_id') is-invalid @enderror" aria-label="Default select example" required>
+                    <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="Default select example" required>
                         <option value="">Select Agency</option>
                         @foreach ($agency as $agencyname)
-                            <option value="{{ $agencyname->id}}">{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
+                            <option value="{{ $agencyname->id}}" {{ (old('agency_id'))?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
                         @endforeach
 
                       </select>
@@ -111,10 +111,10 @@
                 <label class="form-label">Status<span class="text-danger"></span></label>
                 <div class="input-group">
 
-                    <select name="status" class="form-select" aria-label="Default select example">
+                    <select name="status" class="form-control form-select" aria-label="Default select example">
                         <!--option value="0">Select Status</option-->
                         @foreach ($status as $key =>$statusname)
-                            <option value="{{ $key}}">{{ $statusname }}</option>
+                            <option value="{{ $key}}" {{ (old('status'))?'selected':''}}>{{ $statusname }}</option>
                         @endforeach
 
                       </select>

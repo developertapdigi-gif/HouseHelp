@@ -55,7 +55,7 @@ class TraderController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'agency_id'=>'required',
-            'location'=>'required',
+            'address'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
@@ -99,7 +99,8 @@ class TraderController extends Controller
         return view('admin.trader.update',
             [
             'model'=>$model,
-            'agency' => $model->getAgencyList()
+            'agency' => $model->getAgencyList(),
+            'status' => User::STATUS
         ]);
     }
 
@@ -114,7 +115,9 @@ class TraderController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
-            'agency_id'=>'required'
+            'agency_id'=>'required',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
       # echo'<pre>';print_r($input);die;
