@@ -49,11 +49,11 @@
         </nav>
         <div class="btn-getstarted mobile-hide">
         @auth
-                <a href="{{ route('dashboard') }}"></ahref> <button type="button" class="btn btn-primary btn-right-margin">Dashboard</button></a>
+                <a href="{{ route('dashboard') }}" class="btn btn-primary btn-right-margin">Dashboard</a>
                 @endauth
              @guest
-            <a href="{{ route('user.login') }}"></ahref> <button type="button" class="btn btn-primary btn-right-margin">Login</button></a>
-            <a href="{{ route('user.register') }}"><button type="button" class="btn btn-primary btn-white">Register</button></a>
+            <a href="{{ route('user.login') }}" class="btn btn-primary btn-right-margin"><button type="button">Login</button></a>
+            <a href="{{ route('user.register') }}" class="btn btn-primary btn-white"><button type="button">Register</button></a>
             @endguest
          </div>
       </div>

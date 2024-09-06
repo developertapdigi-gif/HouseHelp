@@ -10,7 +10,7 @@
     
             <h2 class="mobile-content"><i class="post-icon"></i>Update Trader</h2>
             <div class="right-title">
-            <a href="{{ route('agency.index') }}">
+            <a href="{{ route('trader.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Traders</button>
 </a>
             </div>
