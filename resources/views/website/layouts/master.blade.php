@@ -117,7 +117,7 @@ use Illuminate\Support\Facades\Auth;
 
 
 
-</body>
+
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <!-- Main JS File -->
 <!--script src="{{ asset('js/main.js') }}"></script-->
@@ -140,5 +140,5 @@ $(document).on('ready', function() {
 
 
 </script>
-
+</body>
 </html>
