@@ -50,8 +50,50 @@
             </ul>
         </div>
     </div>
-@if(request()->mode=='list')
-    <div class="skill-table-heading">
+@if(request()->mode=='grid')
+<div class="row">
+	    @foreach($agencies as $_agency)
+	        <div class="col-md-6 col-lg-4 col-xl-3">
+	            <div class="job-listing">
+	                <div class="d-flex justify-content-between align-items-start">
+	                    <div>
+	                        <h3>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</h3>
+	                        <p>No of Jobs - <b>{{ ($_agency->no_of_jobs)?$_agency->no_of_jobs:'10'}}</b></p>
+	                    </div>
+	                    <img title="job logo" src="{{($_agency->logo)?asset($_agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
+	                </div>
+	                <div class="amount"></div>
+	                <p>Hired Employees - <b>{{ ($_agency->hired_employees)?$_agency->hired_employees:'10'}} employess</b></p>
+	                <div class="address">
+	                    <img src="../images/icons/address.png" />{{ ucfirst($_agency->address) }}
+	                </div>
+	                <p class="job-rating">Rating - &nbsp;
+	                    <div id="full-stars-example" class="d-inline-block">
+	                        <div class="rating-group">
+	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+	                        </div>
+	                    </div>
+	                </p>
+	                <hr />
+	                <div class="d-flex justify-content-between align-items-center view-detail">
+	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="fas fa-check"></i></button>
+	                <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
+	                </div>
+	            </div>
+	        </div>
+	    @endforeach
+    </div>       
+    <div class="row">
+        <div class="col-auto">
+            {{ $agencies->links() }}
+        </div>         
+    </div>
+@else
+<div class="skill-table-heading">
     <div class="d-flex">
         <div class="search-bar-table">
                         <form class="top-search-form d-flex align-items-center" method="POST" action="#">
@@ -110,49 +152,8 @@
     </div>
     <div class="skill-table-pagintion d-flex">       
         {{ $agencies->links() }}        
-    </div>   
-@else
-	<div class="row">
-	    @foreach($agencies as $_agency)
-	        <div class="col-md-6 col-lg-4 col-xl-3">
-	            <div class="job-listing">
-	                <div class="d-flex justify-content-between align-items-start">
-	                    <div>
-	                        <h3>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</h3>
-	                        <p>No of Jobs - <b>{{ ($_agency->no_of_jobs)?$_agency->no_of_jobs:'10'}}</b></p>
-	                    </div>
-	                    <img title="job logo" src="{{($_agency->logo)?asset($_agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
-	                </div>
-	                <div class="amount"></div>
-	                <p>Hired Employees - <b>{{ ($_agency->hired_employees)?$_agency->hired_employees:'10'}} employess</b></p>
-	                <div class="address">
-	                    <img src="../images/icons/address.png" />{{ ucfirst($_agency->address) }}
-	                </div>
-	                <p class="job-rating">Rating - &nbsp;
-	                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
-	                </p>
-	                <hr />
-	                <div class="d-flex justify-content-between align-items-center view-detail">
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="fas fa-check"></i></button>
-	                <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
-	                </div>
-	            </div>
-	        </div>
-	    @endforeach
-    </div>       
-    <div class="row">
-        <div class="col-auto">
-            {{ $agencies->links() }}
-        </div>         
-    </div>
+    </div> 
+	
 @endif     
 </div>
 @endsection
