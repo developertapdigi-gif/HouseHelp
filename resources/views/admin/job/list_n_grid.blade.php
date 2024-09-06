@@ -5,10 +5,10 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
-           	<a href="{{request()->fullUrlWithQuery(['status' =>1])}}" class="primary-btn @if(!in_array(request()->staus,[5,6,7])) blue-button @else white-button @endif">New</a>
-            <a href="{{request()->fullUrlWithQuery(['status' =>4])}}" class="primary-btn @if(request()->staus==4) blue-button  @else white-button @endif">Ongoing</a>
-            <a href="{{request()->fullUrlWithQuery(['status' =>5])}}" class="primary-btn @if(request()->staus==5) blue-button @else white-button @endif ">Upcoming</a>            
-            <a href="{{request()->fullUrlWithQuery(['status' => 7])}}" class="primary-btn @if(request()->staus==7) blue-button @else white-button @endif">Completed</a>
+           	<a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'new'])}}" class="primary-btn @if((request()->type=='new')) blue-button @else white-button @endif">New</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a>            
+            <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
         </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
@@ -21,6 +21,7 @@
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
                 		<input type="hidden" name="page" value="{{request()->page}}">
                 		<input type="hidden" name="status" value="{{request()->status}}">
+                        <input type="hidden" name="type" value="{{request()->type}}">
 	                    <div class="form-check filter-block">
 	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="list" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">

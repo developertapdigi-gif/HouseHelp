@@ -21,12 +21,26 @@ class JobController extends Controller
     public function index(Request $request)
     {
         $condition = 'id>0';
+        $currentDate = date('Y-m-d'); 
         if(!empty($request->query('query'))){
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
         if($request->status){
-            $condition .= " and status = {$request->status}";
+            if($request->type == "new"){
+                $condition .= " and id>0";
+            }else{
+                //$condition .= " and status = {$request->status}";
+                if($request->type == "ongoing"){                     
+                    $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'";
+                }elseif($request->type == "upcoming"){                     
+                    $condition = " start_date > '$currentDate'";
+                }elseif($request->type == "completed"){                     
+                    $condition = " end_date < '$currentDate'";
+                }
+                
+            }
+            
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
         
