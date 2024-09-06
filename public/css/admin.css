@@ -4350,8 +4350,33 @@ table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_a
 .center_slider .slick-arrow{
 	display: none !important;
 }
+.page-item.active .page-link{
+	background-color: #004cae;
+	color: #fff;
+}
 /******************27 aug end****************************/
-
+/******************5 sep start****************************/
+.search-bar-table .top-search-form input{
+    border: 1px solid #bdbdc7;
+	width: 285px;
+    border-radius: 4px;
+}
+.search-bar-table{
+	width: fit-content;
+}
+.search-bar-table .top-search-form{
+	padding-left: 0px !important;
+	margin-bottom: 10px;
+}
+.white-grey-btn{
+	border: 1px solid #dee2e6 !important;
+	background: #fff;
+	padding: 8px 10px !important;
+}
+.white-grey-btn i.bi-star{
+	vertical-align: text-bottom;
+}
+/******************5 sep end****************************/
 @media (max-width :992px) {
 	.job-detail-second-section .col-md-12 {
 		padding-right: 0px;

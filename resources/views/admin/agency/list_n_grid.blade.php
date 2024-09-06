@@ -46,7 +46,22 @@
         </div>
     </div>
 @if(request()->mode=='list')
-    <div class="skill-table-heading">Agencies</div>
+    <div class="skill-table-heading">
+    <div class="d-flex">
+        <div class="search-bar-table">
+                        <form class="top-search-form d-flex align-items-center" method="POST" action="#">
+                            <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+                            <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+                        </form>
+        </div>
+        <div class="sort-btns ms-auto">
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i>Rating <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i>Reports <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>Jobs <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i>Badge <i class="bi bi-chevron-down"></i></button>
+        </div>
+    </div>
+
     <div class="table-responsive-lg">
         <table class="table skill-table-list">
             <thead>
