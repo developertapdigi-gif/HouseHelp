@@ -4,45 +4,65 @@
     {{ $model->first_name }} {{ $model->last_name }}
 @endsection
 @section('content')
-<div class="container-fluid mt-3">
-      <!-- Table -->
-      <div class="row">
-        <div class="col">
-			<div class="card">
-				<div class="card-header bg-primary primary">
-				<div>
-					Employee: {{ $model->first_name }} {{ $model->last_name }}					
-				</div>				
-				</div>
-				<div class="card-body">
-					<div class="table-responsive detailpage">
-					  <table class="table text-left">				  	
-					 	<tr>
-					      <th>First Name</th>
-					      <td>{{$model->first_name}}</td>
-					    </tr>
-					    <tr>
-					      <th>Last Name</th>
-					      <td>{{$model->last_name}}</td>
-					    </tr>
-					    <tr>
-					      <th>Email</th>
-					      <td>{{$model->email}}</td>
-					    </tr>
-					     <tr>
-					      <th>Mobile</th>
-					      <td>{{$model->mobile}}</td>
-					    </tr>
-					  </table>
-					</div>
-				</div>
-				 <div class="card-footer text-muted">
-					<div class="col-4 text-right">
-                        <a href="{{ route('agent.index') }}" class="btn btn-sm btn-primary">Back to list</a>
+<div class="container-fluid middle-content dashboard-content">
+                <div class="page-title">
+                    <h2 class="desktop-content"><i class="newjob-black"></i>Agent Detail</h2>
+
+                    <h2 class="mobile-content"><i class="newjob-black"></i>Agent Detail</h2>
+                    <div class="right-title me-0">
+                        <a href="{{ route('agent.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agent</button></a>
                     </div>
-  				</div>
-			</div>
-        </div>
-      </div>
-  </div>
+                </div>
+                <div class="post-job">
+                    <div class="row white-background">
+                        <div class="col-md-12 col-lg-7 border-right">
+                            <div class="row">
+                                <div class="col-md-12 col-lg-5 border-right company-detail">
+                                    <img src="{{($model->agency->logo)?asset($model->agency->logo): asset('images/company-name.png')}}" />
+                                    <h4>{{$model->first_name}} {{$model->last_name}}</h4>
+                                    <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
+                                    <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                            class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
+                                    <div class="skill-sub-footer-icons company-social-icons">
+                                        <p class="blue-circle facebook-icn">
+                                            <a href="#"><i class="bi bi-only-facebook"></i></a>
+                                        </p>
+                                        <p class="twitter-icn">
+                                            <a href="#"><i class="bi bi-only-twitter"></i></a>
+                                        </p>
+                                        <p class="linkdin-icn">
+                                            <a href="#"><i class="bi bi-only-linkdin"></i></a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-lg-7 company-detail-1">
+                                    <h4> Agent Detail</h4>
+
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <b>Agent Name</b>
+                                        <p>{{ $model->first_name }}</p>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <b>Agent Status</b>
+                                        <p>{{ $model->getStatusShow($model->status) }}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-3">
+                                    <div class="col-md-12">
+                                        <b>Location</b>
+                                        <p>{{$model->address}}</p>
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                
+
 @endsection

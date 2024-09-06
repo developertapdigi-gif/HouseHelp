@@ -17,7 +17,7 @@
             <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$traders->total()}} for Traders Results
+        	</a> | &nbsp; Showing {{$traders->total()}} Traders Results
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
@@ -172,9 +172,9 @@ $(function(){
 function activateRecord(id,status){
     if(id){
     if(status == 1){
-        popMessage = "Do you want to approve this account?";
-    }else{
         popMessage = "Do you want to block this account?";
+    }else{
+        popMessage = "Do you want to approve this account?";
     }
         Swal.fire({
             text:  popMessage,
