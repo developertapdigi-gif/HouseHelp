@@ -3,11 +3,11 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Agents</h2>
+        <h2 class="desktop-content"><i class="jobs-black"></i>Agents/Sub Users</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Agents</h2>
+        <h2 class="mobile-content"><i class="jobs-black"></i>Agents/Sub Users</h2>
         <div class="right-title  me-0">
             <a href="{{ route('agent.create') }}" class="text-white">
                 <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agents</button>
@@ -51,18 +51,17 @@
         </div>
     </div>
 @if(request()->mode=='list')
-    <div class="skill-table-heading">Traders</div>
+    <div class="skill-table-heading">Sub Users</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">
             <thead>
                 <tr>
                     <th></th>
+                    <th>SR no.</th>
                     <th>Name</th>
-                    <th>Skill</th>
-                    <th>Job Completed</th>
-                    <th>Badge</th>
-                    <th>Loaction</th>
-                    <th>Rating</th>
+                    <th>Location</th>
+                    <th>Email Address</th>
+                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -70,27 +69,16 @@
             @foreach($agents as $_agent)
                 <tr>
                     <td><img title="job logo" src="{{($_agent->logo)?asset($_agent->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
+                    <td>{{ ucfirst($_agent->id) }}</td>
                     <td>{{ ucfirst(($_agent->agency_name)?$_agent->agency_name:$_agent->first_name) }}</td>
-                    <td>{{  ($_agent->number_of_employees)?$_agent->number_of_employees:'N/A' }}</td>
-                    <td>N/A</td>
-                    <td>Experience</td>
                     <td>{{ ucfirst($_agent->address) }}</td>
-                    <td>
-                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
-                    </td>
+                    <td>{{ ucfirst($_agent->email) }}</td>
+                    <td>{{$_agent->getStatusShow($_agent->status)}}</td>
                     <td>
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})" data = "{{$_agent->status}}">
-                        <i class="fas fa-window-close {{($_agent->status == 1? 'd-none' : '')}}" id="close" ></i>
-                        <i class="fas fa-check {{($_agent->status == 0? 'd-none' : '')}}" id="check"></i>
+                        <i class="fas fa-window-close {{($_agent->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <i class="fas fa-check {{($_agent->status == 1? 'd-none' : '')}}" id="check"></i>
                     </button>
                         <a href="{{ route('agent.show',$_agent->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>

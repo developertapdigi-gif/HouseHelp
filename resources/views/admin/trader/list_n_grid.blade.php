@@ -90,8 +90,8 @@
                     <td>
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
-                        <i class="fas fa-window-close {{($_trader->status == 1? 'd-none' : '')}}" id="close" ></i>
-                        <i class="fas fa-check {{($_trader->status == 0? 'd-none' : '')}}" id="check"></i>
+                        <i class="fas fa-window-close {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <i class="fas fa-check {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
                     </button>
                         <a href="{{ route('trader.show',$_trader->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
