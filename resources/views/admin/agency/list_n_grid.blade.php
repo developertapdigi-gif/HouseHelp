@@ -5,9 +5,14 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Agencies</h2>
         <div class="middle-title job-middle-title">
-           	
+        	
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
+        <h2 class="mobile-content"><i class="jobs-black"></i>Agencies</h2>
+        <div class="right-title  me-0">
+            <a href="{{ route('agency.create') }}" class="text-white">
+                <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agency</button>
+            </a>
+        </div>
         <div class="right-filter job-right-filter">
             <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
