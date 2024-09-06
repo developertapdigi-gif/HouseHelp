@@ -188,7 +188,7 @@ function activateRecord(id,status){
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('trader.changestatus', ':id') }}";
+                var url = "{{ route('agent.changestatus', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     url: url,

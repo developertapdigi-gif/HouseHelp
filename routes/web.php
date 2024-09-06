@@ -39,6 +39,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('job/grid-index',[JobController::class, 'gridIndex']);
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
+        Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
      
     });
