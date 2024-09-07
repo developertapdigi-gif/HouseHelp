@@ -124,7 +124,7 @@
 	    @endforeach
     </div>       
     <div class="row">
-        <div class="col-auto">
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
             {{ $jobs->links() }}
         </div>         
     </div>

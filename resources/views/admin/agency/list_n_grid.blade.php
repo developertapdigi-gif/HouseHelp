@@ -2,18 +2,26 @@
 @section('title','Agencies')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-    <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Agencies</h2>
+    <div class="page-title mobile-page-title pb-3">
+        <h2 class="desktop-content"><i class="agency-black"></i>Agencies</h2>
         <div class="middle-title job-middle-title">
            	
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
+        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>
+        
         <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+        <a class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>
+         
+        </div>
+     
+    </div>
+    <div class="d-flex justify-content-end pb-2">
+         <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$agencies->total()}} for Agencies Results
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
+        </a> | &nbsp; Showing {{$agencies->total()}} for Agencies Results
+            
+            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-5 dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
                 		<input type="hidden" name="page" value="{{request()->page}}">
@@ -43,8 +51,7 @@
                     </div>
                 </li>
             </ul>
-        </div>
-    </div>
+    </div>        
 @if(request()->mode=='list')
     <div class="skill-table-heading">
     <div class="d-flex">
@@ -55,10 +62,29 @@
                         </form>
         </div>
         <div class="sort-btns ms-auto">
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i>Rating <i class="bi bi-chevron-down"></i></button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i>Reports <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i> 
+        <select class="no-border">
+            <option> Rating</option>
+            <option> 1 star</option>
+            <option> 2 star</option>
+            <option> 3 star</option>
+        </select> </button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i> 
+        <select class="no-border">
+            <option> Reports</option>
+            <option>Low to High</option>
+            <option> High to Low</option>
+        </select>
+    </button>
         <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>Jobs <i class="bi bi-chevron-down"></i></button>
-        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i>Badge <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i> 
+        <select class="no-border">
+        <option> Badge</option>
+            <option>Junior</option>
+            <option> Intermediate</option>
+            <option> Expierenced</option>
+            </select>
+        </button>
         </div>
     </div>
 
@@ -144,7 +170,7 @@
 	    @endforeach
     </div>       
     <div class="row">
-        <div class="col-auto">
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
             {{ $agencies->links() }}
         </div>         
     </div>
