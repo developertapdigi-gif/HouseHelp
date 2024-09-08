@@ -9,12 +9,14 @@
         </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Traders</h2>
         <div class="right-title  me-0">
-            <a href="{{ route('trader.create') }}" class="text-white">
-                <button class="primary-btn blue-button"><i class="icon-plus"></i>New Trader</button>
+            <a href="{{ route('trader.create') }}" class="btn-primary">
+                <i class="bi bi-plus-lg"></i>New Trader
             </a>
         </div>
-        <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+        
+    </div>
+    <div class="d-flex justify-content-end pb-2">
+    <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
         	</a> | &nbsp; Showing {{$traders->total()}} Traders Results
@@ -48,10 +50,9 @@
                     </div>
                 </li>
             </ul>
-        </div>
-    </div>
+</div>
 @if(request()->mode=='list')
-    <div class="skill-table-heading">Traders</div>
+    <div class="skill-table-heading ps-4">Traders</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">
             <thead>
@@ -155,7 +156,7 @@
 	    @endforeach
     </div>       
     <div class="row">
-        <div class="col-auto">
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
             {{ $traders->links() }}
         </div>         
     </div>
