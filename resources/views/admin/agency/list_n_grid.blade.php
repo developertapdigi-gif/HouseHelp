@@ -7,10 +7,13 @@
         <div class="middle-title job-middle-title">
             
         </div>
-        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>        
+        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>
+        
         <div class="right-filter job-right-filter">
-            <a class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>         
-        </div>     
+        <a class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>
+         
+        </div>
+     
     </div>
     <div class="d-flex justify-content-end pb-2">
          <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
