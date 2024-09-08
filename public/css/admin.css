@@ -1894,14 +1894,22 @@ h2 {
 .jobs-black {
 	height: 29px;
 	width: 26px;
-	background: url('../../images/icons/Job.png') no-repeat;
+	background: url('../../images/icons/Jobs-black.svg') no-repeat;
 }
 
 .agency-black {
 
 	height: 29px;
 
-	width: 43px;
+	width: 26px;
+
+	background: url('../images/icons/Agencies-black.svg') no-repeat;
+}
+.traders-black {
+
+	height: 29px;
+
+	width: 33px;
 
 	background: url('../images/icons/Traders_black.svg') no-repeat;
 }
@@ -1929,7 +1937,7 @@ h2 {
 	padding: 10px;
 	margin-top: 10px;
 	border: 0px;
-	right: 10px;
+	right: 70px;
 	box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
@@ -2055,7 +2063,8 @@ h2 {
 
 .black-button {
 	background-color: #202124;
-	color: #fff;
+    color: #fff;
+    border: #202124;
 }
 
 .right-title {
@@ -2716,9 +2725,11 @@ a[data-toggle=collapse] {
 
 	color: #131b2c;
 
-	padding: 22px;
+	padding: 22px 0px;
 
 	font-weight: bold;
+	border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
 }
 
 .skill-table-list thead tr th {
@@ -4256,6 +4267,8 @@ table.dataTable.no-footer{
 .table-responsive-lg{
 	background-color: #fff;
 	margin-top: 2px;
+	border-bottom-left-radius: 5px;
+	border-bottom-right-radius: 5px;
 }
  .dataTables_paginate{
 	padding: 14px !important;
@@ -4326,8 +4339,77 @@ html{
 	margin-top: 3px;
     color: #004aad !important;
 }
+table.dataTable thead>tr>th.sorting:before, table.dataTable thead>tr>th.sorting_asc:before, table.dataTable thead>tr>th.sorting_desc:before, table.dataTable thead>tr>th.sorting_asc_disabled:before, table.dataTable thead>tr>th.sorting_desc_disabled:before, table.dataTable thead>tr>td.sorting:before, table.dataTable thead>tr>td.sorting_asc:before, table.dataTable thead>tr>td.sorting_desc:before, table.dataTable thead>tr>td.sorting_asc_disabled:before, table.dataTable thead>tr>td.sorting_desc_disabled:before{
+	content: "\f286";
+	font-family: bootstrap-icons !important;
+}
+table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_asc:after, table.dataTable thead>tr>th.sorting_desc:after, table.dataTable thead>tr>th.sorting_asc_disabled:after, table.dataTable thead>tr>th.sorting_desc_disabled:after, table.dataTable thead>tr>td.sorting:after, table.dataTable thead>tr>td.sorting_asc:after, table.dataTable thead>tr>td.sorting_desc:after, table.dataTable thead>tr>td.sorting_asc_disabled:after, table.dataTable thead>tr>td.sorting_desc_disabled:after{
+	content: "\f282";
+	font-family: bootstrap-icons !important;
+}
+.center_slider .slick-arrow{
+	display: none !important;
+}
+.page-item.active .page-link{
+	background-color: #004cae;
+	color: #fff;
+}
 /******************27 aug end****************************/
+/******************5 sep start****************************/
+.search-bar-table .top-search-form input{
+    border: 1px solid #bdbdc7;
+	width: 285px;
+    border-radius: 4px;
+}
+.search-bar-table{
+	width: fit-content;
+}
+.search-bar-table .top-search-form{
+	padding-left: 0px !important;
+	margin-bottom: 10px;
+}
+.white-grey-btn{
+	border: 1px solid #dee2e6 !important;
+	background: #fff;
+	padding: 8px 10px !important;
+}
+.white-grey-btn i.bi-star{
+	vertical-align: text-bottom;
+}
+.small.text-muted{
+	margin: auto 10px;
+}
 
+.skill-table-pagintion, .grid-pagintion{
+	position: relative;
+}
+.result-count{
+	position: absolute;
+    left: 0px;
+}
+.btn-secondary {
+    color: #fff;
+    background-color: #6c757d !important;
+}
+.grid-pagintion{
+	background-color: transparent !important;
+	margin-left: 1px !important;
+}
+.bi-arrow-down-right-circle-fill::before{
+    rotate: -45deg;
+}
+.skill-table-heading>div:first-child{
+	padding-left: 20px;
+	padding-right: 20px;
+}
+select.no-border{
+	border:0px;
+	width:70px;
+}
+select.no-border :focus,select.no-border :active{
+	border:0px !important;
+}
+/******************5 sep end****************************/
 @media (max-width :992px) {
 	.job-detail-second-section .col-md-12 {
 		padding-right: 0px;

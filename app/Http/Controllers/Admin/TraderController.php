@@ -18,9 +18,18 @@ class TraderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.trader.index');
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
+        }
+        $condition .= ' and user_type='.User::ROLE['trader'];
+        $traders = User::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        
+        return view('admin.trader.list_n_grid',compact('traders'));
+        //return view('admin.trader.index');
     }
 
     /**
@@ -38,18 +47,27 @@ class TraderController extends Controller
      */
     public function store(Request $request)
     {
+       // echo'<pre>';print_r($request->all());die;
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'agency_id'=>'required'
-        ]);
+            'agency_id'=>'required',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+        ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
+        if($request->hasfile('profile_picture'))
+        {
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $input['profile_picture'] = 'uploads/profile/'.$fileName;
+        }
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -81,7 +99,8 @@ class TraderController extends Controller
         return view('admin.trader.update',
             [
             'model'=>$model,
-            'agency' => $model->getAgencyList()
+            'agency' => $model->getAgencyList(),
+            'status' => User::STATUS
         ]);
     }
 
@@ -96,11 +115,20 @@ class TraderController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
-            'agency_id'=>'required'
+            'agency_id'=>'required',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
       # echo'<pre>';print_r($input);die;
         $model->update($input);
+        if($request->hasfile('profile_picture')){
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $request->request->remove('profile_picture');
+            $model->profile_picture = 'uploads/profile/'.$fileName;
+            $model->save();
+        }
         return redirect('trader')->with('success', 'Trader has been updated successfully!');
     }
 
@@ -162,14 +190,23 @@ class TraderController extends Controller
             $agency = 'N/A';
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
+                $url = '';
+                if($value->agency->logo){
+                    $url .= '<img src="'.asset($value->agency->logo).'" height="30px">';
+                    }else{
+                        $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                    }
             }
             $data_arr[] = array(
+                "logo"=> $url,
               "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
+              "address" => ($value->agency)?$value->agency->address:'NA',
               "email" => $value->email,
-              "mobile"=> $value->mobile,
+              //"mobile"=> $value->mobile,
               "agency_id" => $agency,
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
         }
@@ -181,5 +218,17 @@ class TraderController extends Controller
         );
         echo json_encode($response);
         exit;
+    }
+
+    public function changeStatus($id){
+        $model = User::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return response()->json(['data' => true,]);
     }
 }

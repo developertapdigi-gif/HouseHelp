@@ -24,7 +24,7 @@
                             <p>Discover a Hub to Connect with Right Fit Tradesmen for Your Projects</p>
                         </div>
                         <div class="left-login-banner">
-                            <img src="{{ asset('images/psd-images/macbook.png') }}" class="img-fluid"/>
+                            <img src="{{ asset('images/psd-images/mobile.png') }}" class="img-fluid"/>
                         </div>
                     </div>
 

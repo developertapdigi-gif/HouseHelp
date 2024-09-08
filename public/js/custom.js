@@ -13,3 +13,20 @@
   });
 })(jQuery);
 
+
+$(window).resize(function(){
+
+if(window.innerWidth < 991.98){
+    $('#sidebar').addClass('active');
+}
+
+
+});
+$(document).ready(function() {
+
+    if(window.innerWidth < 991.98){
+        $('#sidebar').addClass('active');
+    }
+   
+
+    });

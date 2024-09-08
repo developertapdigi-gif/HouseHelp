@@ -84,7 +84,7 @@
   @hasrole('admin')
   @else
   <div class="row bg-light py-5 mt-3">
-    <div class="col-lg-10 mx-auto">
+    <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="row">
@@ -133,7 +133,7 @@
 
   @endhasrole
   <div class="row bg-light py-5 mt-3">
-    <div class="col-lg-8 mx-auto">
+    <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('changepassword') }}" method="POST">
         @csrf
         <input style="display: none;" type="password"  autocomplete="new-password" />

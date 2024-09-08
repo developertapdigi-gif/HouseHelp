@@ -22,10 +22,11 @@
                                 <tr>
                                     <th>Logo</th>
                                     <!-- <th>Id</th> -->
-                                    <th>Agency Name</th>
-                                    <th>Email</th>
+                                    <th>Name</th>
                                     <th>Location</th>
-                                    <th>Created On</th>
+                                    <th>Hired Employee</th>
+                                    <th>No of Jobs</th>
+                                    <th>Rating</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -52,9 +53,13 @@
                 { data: 'logo' },
                 
                 { data: 'first_name' },
-                { data: 'email' },
-                { data: 'mobile' },
-                { data: 'created_at' },
+                { data: 'address' },
+                { data: 'hired_employee' },
+                { data: 'no_of_jobs' },
+                { data: 'rating'},
+                //{ data: 'email' },
+                //{ data: 'mobile' },
+               // { data: 'created_at' },
                 { data:'status' },
                 { data: 'buttons' }
             ]

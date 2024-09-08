@@ -19,12 +19,12 @@
               <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
                   <thead>
                       <tr>
-                          <th>Id</th>
+                        <th></th>
+                          <th>SR no.</th>
                           <th>Name</th>
+                          <th>Location</th>
                           <th>Email</th>
-                          <th>Mobile</th>
-                          <th>Agency</th>
-                          <th>Created On</th>
+                          <th>Status</th>
                           <th>Action</th>
                       </tr>
                   </thead>
@@ -48,12 +48,13 @@ $(document).ready(function() {
             url:"{{route('fetch.traders')}}",
           },
           columns: [
+            { data: "logo" },
             { data: 'id' },
             { data: 'first_name' },
+            { data: 'address' },
             { data: 'email' },
-            { data: 'mobile' },
-            { data: 'agency_id' },
-            { data: 'created_at' },
+           // { data: 'mobile' },
+            { data: 'status' },
             { data: 'buttons' }
         ]
     });

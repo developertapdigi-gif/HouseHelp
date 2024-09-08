@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
@@ -17,9 +18,45 @@ class JobController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.job.index');
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+        }
+        if($request->status){
+            $condition .= " and status = {$request->status}";
+        }
+        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        
+        return view('admin.job.list_n_grid',compact('jobs'));
+        
+    }
+    public function gridIndex(){
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $condition = " (agency_id = '$user->id')";
+        }elseif($user->user_type == User::ROLE['admin']){
+            $condition = "(status != 0)";
+        }
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
+       // print_r(count($model));die;
+        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
+    }
+
+    public function gridOngoingIndex(){
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $condition = " (agency_id = '$user->id')";
+        }elseif($user->user_type == User::ROLE['admin']){
+            $condition = "(status != 0)";
+        }
+        $currentDate = date('Y-m-d');  
+        $condition .= "(start_date <= '$currentDate' and end_date >= '$currentDate')";
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
+       // print_r(count($model));die;
+        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
     }
 
     public function upcoming(){
@@ -204,16 +241,18 @@ class JobController extends Controller
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
-              "skill_category"=> $value->skill->name,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -269,16 +308,18 @@ class JobController extends Controller
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
-              "skill_category"=> $value->skill->name,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -341,10 +382,12 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
-              "skill_category"=> $value->skill->name,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );
@@ -400,16 +443,18 @@ class JobController extends Controller
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
               "id" => $value->title,
-              "start_date" => $value->start_date,
-              "end_date" => $value->end_date,
-              "skill_category"=> $value->skill->name,
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              "end_date" => date('Y-m-d',strtotime($value->end_date)),
+              'location'=>$value->location,
+              //"skill_category"=> $value->skill->name,
               "number_of_employees"=> $value->number_of_employees,
+              'payment'=>'NA',
               "status"=>Job::STATUS[$value->status],
               "buttons"=>$buttons
             );

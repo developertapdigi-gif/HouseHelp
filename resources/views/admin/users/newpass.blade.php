@@ -23,7 +23,7 @@
                             <p>Discover a Hub to Connect with Right Fit Tradesmen for Your Projects</p>
                         </div>
                         <div class="left-login-banner">
-                            <img src="{{ asset('images/psd-images/macbook.png') }}" class="img-fluid"/>
+                            <img src="{{ asset('images/psd-images/mobile.png') }}" class="img-fluid"/>
                         </div>
                     </div>
                 </div>
@@ -34,7 +34,7 @@
                         </a>
                         <div class="login-user-details">
                             Set a New Password
-                           <form role="form" class="text-start" method="POST" action="{{ route('user.reset.setpass') }}">
+                           <form role="form" class="text-start skill-login-form" method="POST" action="{{ route('user.reset.setpass') }}">
                                @csrf 
                                <input type="hidden" name="token" value="{{request()->route('token')}}">
                                 <div class="form-group form-login-group mb-4">
@@ -57,7 +57,7 @@
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">Copyright © {{date('Y')}} {{config('app.name')}}</div>
+                    <div class="reserved">All Rights Reserved by Skill House  </div>
                 </div>
               </div>
         </main>

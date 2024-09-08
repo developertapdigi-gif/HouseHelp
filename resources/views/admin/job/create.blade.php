@@ -6,9 +6,9 @@
 
     <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="newjob-black"></i>Post New Job</h2>
+            <h2 class="desktop-content"><i class="jobs-black"></i>Post New Job</h2>
 
-            <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
+            <h2 class="mobile-content"><i class="jobs-black"></i>Post New Job</h2>
             <div class="right-title">
                 <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
 
@@ -17,7 +17,27 @@
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-          
+          <div class="row">
+                            <div class="col-md-12">
+                                <label for="image" class="form-label">Upload Picture</label>
+                                <fieldset class="upload_dropZone text-center mb-3 p-4">
+
+                                    <legend class="visually-hidden">Image uploader</legend>
+
+                                    <i class="bi bi-upload bold-upload"></i>
+
+                                    
+                                    <input id="upload_image_background" type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
+
+                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
+                                        </label>
+
+                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>
             <div class="row">
               <div class="col-4">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
@@ -148,30 +168,11 @@
                     <textarea class="form-control" id="note" name="note" rows="6\4"></textarea>
                 </div>
             </div>
-         <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-                        </div>
+         
             <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Post New Job</button>
                 <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
+                <a href="" class="btn btn-primary btn-secondary">Reset</a>
             </div>
           </form>
         </div>

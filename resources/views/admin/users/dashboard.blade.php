@@ -27,7 +27,7 @@
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="card green-card">
+                <div class="stat-card green-card">
                    <i class="jobs-tile"></i>
                    <div class="stat-card-text">Jobs Posted</div>
                    <div class="stat-card-number">43</div>

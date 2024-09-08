@@ -11,11 +11,45 @@
             <button class="primary-btn white-button">Completed</button>
         </div>
         <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
-        <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#" class="filter-text">
-                <i class="bi bi-sliders"></i><b>Filter</b>
-            </a>
-        </div>
+        <div class="right-filter job-right-filter dropdown btn-group dropstart">
+                        <a class="filter-text dropdown-toggle"href="#" role="button" id="filter" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-sliders"></i>
+                            <b>Filter</b>
+                        </a>
+
+                        <ul id="filter-collapse" aria-labelledby="filter"
+                            class="dropdown-menu   dropdown-menu-arrow">
+                            <li class="dropdown-header">
+                                <div class="form-check filter-block">
+                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                    <label class="form-check-label" for="flexCheckDefault">
+                                        List View
+                                    </label>
+                                </div>
+                                <div class="form-check filter-block">
+                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                    <label class="form-check-label" for="flexCheckDefault">
+                                        Grid View
+                                    </label>
+                                </div>
+
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li class="notification-item">
+                                <div>
+                                    <b>Skill Category</b>
+                                    <select class="form-select mt-1">
+                                        <option>Painter</option>
+                                    </select>
+
+                                </div>
+                            </li>
+                        </ul>
+
+                    </div>
     </div>
     <div class="skill-table-heading">Ongoing Jobs</div>
     <div class="table-responsive-lg">
@@ -25,8 +59,9 @@
                 <th>Job Name</th>
                 <th>Start Date</th>
                 <th>End Date</th>
-                <th>Skill</th>
+                <th>Location</th>
                 <th>No of Employees</th>
+                <th>Payment</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -51,8 +86,9 @@ $(document).ready(function() {
             { data: 'id' },
             { data: 'start_date' },
             { data: 'end_date' },
-            { data: 'skill_category' },
+            { data: 'location' },
             { data: 'number_of_employees' },
+            { data: 'payment'},
             { data: 'status' },
             { data: 'buttons' }
         ]

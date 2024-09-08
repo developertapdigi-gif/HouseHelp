@@ -15,14 +15,24 @@ use App\Mail\PasswordReset;
 
 class AgencyController extends Controller
 {
+    
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
-        $condition = 'user_type='.User::ROLE['agency'];
+       /*  $condition = 'user_type='.User::ROLE['agency'];
         $agency = DB::table('users')->whereRaw($condition)->paginate(10);
-        return view('admin.agency.index',['data'=>$agency]);
+        return view('admin.agency.index',['data'=>$agency]); */
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
+        }
+        $condition .= ' and user_type='.User::ROLE['agency'];
+        $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(4)->withQueryString();       
+        
+        return view('admin.agency.list_n_grid',compact('agencies'));
     }
 
     /**
@@ -44,7 +54,9 @@ class AgencyController extends Controller
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
-            'user_type' => 'nullable'
+            'user_type' => 'nullable',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency'];
@@ -79,7 +91,8 @@ class AgencyController extends Controller
         $model = User::find($id);
         return view('admin.agency.update',
             [
-            'model'=>$model
+            'model'=>$model,
+            'status' => User::STATUS
         ]);
     }
 
@@ -94,9 +107,18 @@ class AgencyController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
         $model->update($input);
+        if($request->hasfile('profile_picture')){
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $request->request->remove('profile_picture');
+            $model->profile_picture = 'uploads/profile/'.$fileName;
+            $model->save();
+        }
         return redirect('agency')->with('success', 'Agency has been updated successfully!');
     }
 
@@ -160,13 +182,35 @@ class AgencyController extends Controller
             }else{
                 $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
+            $rating = '<div id="full-stars-example" class="d-inline-block"><div class="rating-group">
+                                    <label aria-label="1 star" class="rating__label" for="rating-1"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
+                                    <label aria-label="2 stars" class="rating__label" for="rating-2"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
+                                    <label aria-label="3 stars" class="rating__label" for="rating-3"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
+                                        checked>
+                                    <label aria-label="4 stars" class="rating__label" for="rating-4"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
+                                    <label aria-label="5 stars" class="rating__label" for="rating-5"><i
+                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                    <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
+                                </div></div>';
             $data_arr[] = array(
               "logo"=>$url,
               //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
-              "email" => $value->email,
-              "mobile"=> ($value->address)?$value->address:"NA",
-              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "address" => $value->address,
+              "hired_employee" => 'NA',
+              "no_of_jobs" => 'NA',
+              'rating' => $rating,
+              //"email" => $value->email,
+              //"mobile"=> ($value->address)?$value->address:"NA",
+              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
