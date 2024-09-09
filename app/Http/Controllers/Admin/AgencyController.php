@@ -20,16 +20,13 @@ class AgencyController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {
-       /*  $condition = 'user_type='.User::ROLE['agency'];
-        $agency = DB::table('users')->whereRaw($condition)->paginate(10);
-        return view('admin.agency.index',['data'=>$agency]); */
-        $condition = 'id>0';
+    {      
+        $condition = 'user_type='.User::ROLE['agency'];
         if(!empty($request->query('query'))){
             $query = $request->query('query');
-            $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
+            $condition .= " and (agency_name like '%$query%' or first_name like '%$query%') ";
         }
-        $condition .= ' and user_type='.User::ROLE['agency'];
+        
         $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.agency.list_n_grid',compact('agencies'));
