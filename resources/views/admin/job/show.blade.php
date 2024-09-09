@@ -50,11 +50,11 @@
                                 <div class="row mt-3">
                                     <div class="col-md-6 col-sm-6">
                                         <b>Start Date</b>
-                                        <p>{{$model->start_date}}</p>
+                                        <p>{{date('d M Y',strtotime($model->start_date))}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <b>End Date</b>
-                                        <p>{{$model->end_date}}</p>
+                                        <p>{{date('d M Y',strtotime($model->end_date))}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3">

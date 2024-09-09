@@ -39,7 +39,15 @@
                             </div>
                         </div>
             <div class="row">
-              <div class="col-4">
+            @php  
+                    $col = '';             
+                           if(Auth::user()->user_type == '1'){
+                              $col = 'col-4';
+                           }else{
+                              $col = 'col-6';
+                           }                           
+                        @endphp
+              <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="title" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ $model->title }}">
@@ -48,7 +56,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              <div class="{{$col}}">
                 <label class="form-label">Skill Categories<span class="text-danger">*</span></label>
                 <div class="input-group">
                     <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
@@ -63,7 +71,8 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              
+              <div class="{{$col}}">
               @hasrole('admin')
               <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
