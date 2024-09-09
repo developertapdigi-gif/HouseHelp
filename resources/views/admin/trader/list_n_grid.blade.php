@@ -120,14 +120,13 @@
 	                        <h3>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</h3>
 	                        <p>Job Completed - <b>{{ ($_trader->no_of_jobs)?$_trader->no_of_jobs:'10'}}</b></p>
 	                    </div>
-                        @foreach($traders as $_trader)
-                        @php               
-                            if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
-                                $thumbnail = asset($_trader->agency->logo);
-                            }else{
-                                $thumbnail = url('/').'/images/company-name.png';
-                            }                           
-                        @endphp
+                            @php               
+                                if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
+                                    $thumbnail = asset($_trader->agency->logo);
+                                }else{
+                                    $thumbnail = url('/').'/images/company-name.png';
+                                }                           
+                            @endphp
 	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
 	                </div>
 	                <div class="amount"></div>
