@@ -71,7 +71,7 @@
                     <td><img title="job logo" src="{{($_agent->logo)?asset($_agent->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
                     <td>{{ ucfirst($_agent->id) }}</td>
                     <td>{{ ucfirst(($_agent->agency_name)?$_agent->agency_name:$_agent->first_name) }}</td>
-                    <td>{{ ucfirst($_agent->address) }}</td>
+                    <td>{{ mb_strimwidth(ucfirst($_agent->address),0,30,'...') }}</td>
                     <td>{{ ucfirst($_agent->email) }}</td>
                     <td>{{$_agent->getStatusShow($_agent->status)}}</td>
                     <td>

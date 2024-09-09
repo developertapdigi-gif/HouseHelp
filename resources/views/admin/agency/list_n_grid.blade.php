@@ -10,7 +10,7 @@
         <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>
         
         <div class="right-filter job-right-filter">
-        <a class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>
+        <a href="{{ route('agency.create') }}" class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>
          
         </div>
      
@@ -106,7 +106,7 @@
                 <tr>
                     <td><img title="job logo" src="{{($_agency->logo)?asset($_agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
                     <td>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</td>
-                    <td>{{ ucfirst($_agency->address) }}</td>
+                    <td>{{ mb_strimwidth(ucfirst($_agency->address),0,30,'...') }}</td>
                     <td>{{  ($_agency->number_of_employees)?$_agency->number_of_employees:'N/A' }}</td>
                     <td>N/A</td>
                     <td>
