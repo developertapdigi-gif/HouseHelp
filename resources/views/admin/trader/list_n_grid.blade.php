@@ -51,7 +51,7 @@
                 </li>
             </ul>
 </div>
-@if(request()->mode=='list')
+@if(!request()->mode)
     <div class="skill-table-heading ps-4">Traders</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">

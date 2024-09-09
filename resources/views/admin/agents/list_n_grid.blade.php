@@ -50,7 +50,7 @@
             </ul>
         </div>
     </div>
-@if(request()->mode=='list')
+@if(!request()->mode)
     <div class="skill-table-heading">Sub Users</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">

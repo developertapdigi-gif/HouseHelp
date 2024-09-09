@@ -52,7 +52,7 @@
                 </li>
             </ul>
     </div>        
-@if(request()->mode=='list')
+@if(!request()->mode)
     <div class="skill-table-heading">
     <div class="d-flex">
         <div class="search-bar-table">
