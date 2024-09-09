@@ -9,7 +9,15 @@
 
                     <h2 class="mobile-content"><i class="newjob-black"></i>Job Detail</h2>
                     <div class="right-title me-0">
-                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
+                        @php
+                        $style= "";
+                        if(strtotime($model->end_date) >= strtotime(date('Y-m-d'))){
+                            $style= "";
+                        }else{
+                            $style= "pointer-events: none;";
+                        }
+                        @endphp
+                        <a href="{{ route('job.edit',$model->id) }}" style="{{$style}}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
                     </div>
                 </div>
                 <div class="post-job">
@@ -17,7 +25,14 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                    <img src="{{($model->agency->logo)?asset($model->agency->logo): asset('images/company-name.png')}}" />
+                                @php               
+                                    if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
+                                        $thumbnail = asset($model->agency->logo);
+                                    }else{
+                                        $thumbnail = url('/').'/images/company-name.png';
+                                    }                           
+                                @endphp
+                                    <img src="{{$thumbnail}}" />
                                     <h4>{{$model->agency->agency_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
