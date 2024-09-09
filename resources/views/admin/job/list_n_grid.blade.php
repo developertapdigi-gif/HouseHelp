@@ -71,8 +71,8 @@
                     <th>Start Date</th>
                     <th>End Date</th>
                     <th>Location</th>
-                    <th>No of Employees</th>
-                    <th>Payment</th>
+                    <th class="text-center">No of Employees</th>
+                    <th class="text-center">Payment</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -83,8 +83,8 @@
                     <td>{{ date('d M Y',strtotime($_job->start_date)) }}</td>
                     <td>{{ date('d M Y',strtotime($_job->end_date)) }}</td>
                     <td>{{ mb_strimwidth($_job->location,0,30,'...') }}</td>
-                    <td>{{  $_job->number_of_employees }}</td>
-                    <td>N/A</td>
+                    <td class="text-center">{{  $_job->number_of_employees }}</td>
+                    <td class="text-center">N/A</td>
                     <td>
                     <a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
                         <a href="{{ route('job.show',$_job->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>

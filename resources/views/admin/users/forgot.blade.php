@@ -33,7 +33,7 @@
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            Reset Password
+                            Forgot Password
                             <div class="sub-heading">Enter your email address and we'll send you a link to reset your password.</div>
                            <form role="form" class="text-start skill-login-form" method="POST" action="{{ route('user.reset.email') }}">
                                @csrf

@@ -60,7 +60,7 @@
                     <th></th>
                     <th>Name</th>                    
                     <th>Skill</th>
-                    <th>Job Completed</th>
+                    <th class="text-center">Job Completed</th>
                     <th>Badge</th>
                     <th>Location</th>
                     <th>Rating</th>
@@ -80,7 +80,7 @@
                     <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
                     <td>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</td>
                     <td>{{  ($_trader->number_of_employees)?$_trader->number_of_employees:'N/A' }}</td>
-                    <td>N/A</td>
+                    <td class="text-center" >N/A</td>
                     <td>Experience</td>
                     <td>{{ mb_strimwidth(ucfirst($_trader->address),0,30,'...') }}</td>
                     <td>

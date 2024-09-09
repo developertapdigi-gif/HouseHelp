@@ -65,7 +65,7 @@
                                 </div>
                                 <div class="row mt-3 no-border">
                                     <div class="col-md-6 col-sm-6">
-                                        <b>No ofemployees</b>
+                                        <b>No of employees</b>
                                         <p>{{$model->number_of_employees}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">

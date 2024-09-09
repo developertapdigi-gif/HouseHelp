@@ -284,7 +284,8 @@
                   <div class="bar-chart">
                      <div class="table-title">
                         <b> Job Status</b>
-                        <button class="transparent-button">View All</button>
+                        <!-- <button class="transparent-button">View All</button> -->
+                        <span class="chart-total">$25,000</span>
                      </div>
                      <canvas id="myChart" width="900" height="600"></canvas>
                   </div>
