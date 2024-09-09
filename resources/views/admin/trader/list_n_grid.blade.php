@@ -20,7 +20,7 @@
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
         	</a> | &nbsp; Showing {{$traders->total()}} Traders Results
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
+            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-4 dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
                 		<input type="hidden" name="page" value="{{request()->page}}">
