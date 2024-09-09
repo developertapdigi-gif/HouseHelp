@@ -70,7 +70,7 @@
                     <th>Job Name</th>
                     <th>Start Date</th>
                     <th>End Date</th>
-                    <th>Loaction</th>
+                    <th>Location</th>
                     <th>No of Employees</th>
                     <th>Payment</th>
                     <th>Actions</th>

@@ -94,7 +94,7 @@
                 <tr>
                     <th></th>
                     <th>Name</th>
-                    <th>Loaction</th>
+                    <th>Location</th>
                     <th>Hired Employees</th>
                     <th>No of Jobs</th>
                     <th>Rating</th>

@@ -62,7 +62,7 @@
                     <th>Skill</th>
                     <th>Job Completed</th>
                     <th>Badge</th>
-                    <th>Loaction</th>
+                    <th>Location</th>
                     <th>Rating</th>
                     <th>Actions</th>
                 </tr>
