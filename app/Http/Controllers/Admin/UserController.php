@@ -162,6 +162,9 @@ class UserController extends Controller
 
         $user = User::where('email',$request->email)->first();
         $token =Str::random(40);
+        $data_token = DB::table('password_reset_tokens')->where(['email'=>$request->email]);
+        if($data_token)
+        $data_token->delete();
         DB::table('password_reset_tokens')->insert([
             'email' => $request->email,
             'token' => $token,
