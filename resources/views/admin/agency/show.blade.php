@@ -6,9 +6,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="newjob-black"></i>Agency Detail</h2>
+                    <h2 class="desktop-content"><i class="agency-black"></i>Agency Detail</h2>
 
-                    <h2 class="mobile-content"><i class="newjob-black"></i>Agency Detail</h2>
+                    <h2 class="mobile-content"><i class="agency-black"></i>Agency Detail</h2>
                     <div class="right-title me-0">
                         <a href="{{ route('trader.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agency</button></a>
                     </div>

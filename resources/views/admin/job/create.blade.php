@@ -6,9 +6,9 @@
 
     <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="jobs-black"></i>Post New Job</h2>
+            <h2 class="desktop-content"><i class="newjob-black"></i>Post New Job</h2>
 
-            <h2 class="mobile-content"><i class="jobs-black"></i>Post New Job</h2>
+            <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
                 <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
 

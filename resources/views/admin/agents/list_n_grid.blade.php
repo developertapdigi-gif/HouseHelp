@@ -3,11 +3,11 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Agents/Sub Users</h2>
+        <h2 class="desktop-content"><i class="employees-icon"></i>Agents/Sub Users</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Agents/Sub Users</h2>
+        <h2 class="mobile-content"><i class="employees-icon"></i>Agents/Sub Users</h2>
         <div class="right-title  me-0">
             <a href="{{ route('agent.create') }}" class="text-white">
                 <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agents</button>
