@@ -75,7 +75,7 @@
                     <td>{{  ($_trader->number_of_employees)?$_trader->number_of_employees:'N/A' }}</td>
                     <td>N/A</td>
                     <td>Experience</td>
-                    <td>{{ ucfirst($_trader->address) }}</td>
+                    <td>{{ mb_strimwidth(ucfirst($_trader->address),0,30,'...') }}</td>
                     <td>
                     <div id="full-stars-example" class="d-inline-block">
 	                        <div class="rating-group">
@@ -135,14 +135,15 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_trader->status == 1)
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
                        
-                        <i class="fas fa-window-close"></i>
+                        <i class="fas fa-check"></i>
                         </button>
+	                
                         @else
                         <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
                        
-                        <i class="fas fa-check"></i>
+                        <i class="fas fa-window-close"></i>
                         </button>
                         
                         @endif
