@@ -24,7 +24,7 @@ class AgentController extends Controller
             $query = $request->query('query');
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
-        $condition .= ' and user_type='.User::ROLE['trader'];
+        $condition .= ' and user_type='.User::ROLE['trader'] .' and agency_id = '.Auth::user()->id;
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.agents.list_n_grid',compact('agents'));
