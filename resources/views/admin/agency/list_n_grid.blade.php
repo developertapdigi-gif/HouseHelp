@@ -104,7 +104,14 @@
             <tbody>
             @foreach($agencies as $_agency)
                 <tr>
-                    <td><img title="job logo" src="{{($_agency->logo)?asset($_agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
+                    @php               
+                           if($_agency->logo && (File::exists(public_path($_agency->logo)))){
+                              $thumbnail = asset($_agency->logo);
+                           }else{
+                              $thumbnail = url('/').'/images/icons/job-list1.png';
+                           }                           
+                        @endphp
+                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
                     <td>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</td>
                     <td>{{ mb_strimwidth(ucfirst($_agency->address),0,30,'...') }}</td>
                     <td>{{  ($_agency->number_of_employees)?$_agency->number_of_employees:'N/A' }}</td>
