@@ -175,11 +175,9 @@ class AgentController extends Controller
             $buttons = '';
             if ($user) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
-            }
-            if ($user) {
+           
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            }
-            if ($user) {
+           
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             }
             $agency = 'N/A';
