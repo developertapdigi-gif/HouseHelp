@@ -127,7 +127,7 @@ class UserController extends Controller
         $model->save();
         $name = $model->first_name.' '.$model->last_name;
         Mail::to($model->email)->send(new Welcome($name));
-        return redirect(route('login'))->with('success', 'Page has been verified successfully!');
+        return redirect(route('user.login'))->with('success', 'Page has been verified successfully!');
     }
     public function logout(Request $request){
         Auth::guard('web')->logout();

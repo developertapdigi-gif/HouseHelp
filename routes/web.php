@@ -7,6 +7,10 @@ use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileContro
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('login', function() {
+    return redirect(route('user.login'));
+})->name('login');
+
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');
         Route::post('loginpost', [UserController::class, 'loginPost'])->name('loginpost');
