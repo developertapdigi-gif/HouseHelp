@@ -178,8 +178,9 @@
             </div>
             
             <div class="mt-5">
-                <button class="btn btn-primary" type="submit">Save</button>
+                <button class="btn btn-primary" type="submit">Update Post Job</button>
                 <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
+                <a href="" class="btn btn-primary btn-secondary">Reset</a>
             </div>
           </form>
         </div>
