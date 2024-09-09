@@ -27,7 +27,7 @@
                                     <i class="bi bi-upload bold-upload"></i>
 
                                     
-                                    <input id="upload_image_background" type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
+                                    <input id="upload_image_background" type="file" class="@error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
 
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
                                         </label>

@@ -10,7 +10,8 @@
             <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a>            
             <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
+        <h2 class="mobile-content">
+            <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
             <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
             	<i class="bi bi-sliders"></i>
@@ -50,8 +51,18 @@
             </ul>
         </div>
     </div>
-@if(!request()->mode)
-    <div class="skill-table-heading">Ongoing Jobs</div>
+@if(!request()->mode || request()->mode=='list')
+    <div class="skill-table-heading ps-3">              
+        @if(request()->type=='upcoming')
+            Upcoming Jobs
+        @elseif(request()->type=='completed')
+            Completed Jobs
+        @elseif(request()->type=='ongoing')
+            Ongoing Jobs
+        @else
+            New Jobs
+        @endif
+    </div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">
             <thead>
