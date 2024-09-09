@@ -69,8 +69,15 @@
             </thead>
             <tbody>
             @foreach($traders as $_trader)
+            @php               
+                if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
+                    $thumbnail = asset($_trader->agency->logo);
+                }else{
+                    $thumbnail = url('/').'/images/company-name.png';
+                }                           
+            @endphp
                 <tr>
-                    <td><img title="job logo" src="{{($_trader->logo)?asset($_trader->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
+                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
                     <td>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</td>
                     <td>{{  ($_trader->number_of_employees)?$_trader->number_of_employees:'N/A' }}</td>
                     <td>N/A</td>
@@ -113,7 +120,15 @@
 	                        <h3>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</h3>
 	                        <p>Job Completed - <b>{{ ($_trader->no_of_jobs)?$_trader->no_of_jobs:'10'}}</b></p>
 	                    </div>
-	                    <img title="job logo" src="{{($_trader->agency->logo)?asset($_trader->agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
+                        @foreach($traders as $_trader)
+                        @php               
+                            if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
+                                $thumbnail = asset($_trader->agency->logo);
+                            }else{
+                                $thumbnail = url('/').'/images/company-name.png';
+                            }                           
+                        @endphp
+	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
 	                </div>
 	                <div class="amount"></div>
 	                <p>Skill - <b>{{ ($_trader->hired_employees)?$_trader->hired_employees:'Painter'}}</b></p>

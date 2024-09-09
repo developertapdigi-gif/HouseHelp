@@ -18,7 +18,14 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                    <img src="{{($model->agency->logo)?asset($model->agency->logo): asset('images/company-name.png')}}" />
+                                @php               
+                                    if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
+                                        $thumbnail = asset($model->agency->logo);
+                                    }else{
+                                        $thumbnail = url('/').'/images/company-name.png';
+                                    }                           
+                                @endphp
+                                    <img src="{{$thumbnail}}" />
                                     <h4>{{$model->first_name}} {{$model->last_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i

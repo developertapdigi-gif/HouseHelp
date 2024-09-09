@@ -108,7 +108,7 @@
                            if($_agency->logo && (File::exists(public_path($_agency->logo)))){
                               $thumbnail = asset($_agency->logo);
                            }else{
-                              $thumbnail = url('/').'/images/icons/job-list1.png';
+                              $thumbnail = url('/').'/images/company-name.png';
                            }                           
                         @endphp
                     <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
@@ -149,7 +149,14 @@
                             <h3>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</h3>
                             <p>No of Jobs - <b>{{ ($_agency->no_of_jobs)?$_agency->no_of_jobs:'10'}}</b></p>
                         </div>
-                        <img title="job logo" src="{{($_agency->logo)?asset($_agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
+                        @php               
+                           if($_agency->logo && (File::exists(public_path($_agency->logo)))){
+                              $thumbnail = asset($_agency->logo);
+                           }else{
+                              $thumbnail = url('/').'/images/company-name.png';
+                           }                           
+                        @endphp
+                        <img title="job logo" src="{{$thumbnail}}" height="50px" />
                     </div>
                     <div class="amount"></div>
                     <p>Hired Employees - <b>{{ ($_agency->hired_employees)?$_agency->hired_employees:'10'}} employess</b></p>

@@ -68,7 +68,14 @@
             <tbody>
             @foreach($agents as $_agent)
                 <tr>
-                    <td><img title="job logo" src="{{($_agent->logo)?asset($_agent->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
+                @php               
+                           if($_agent->logo && (File::exists(public_path($_agent->logo)))){
+                              $thumbnail = asset($_agent->logo);
+                           }else{
+                              $thumbnail = url('/').'/images/company-name.png';
+                           }                           
+                        @endphp
+                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
                     <td>{{ ucfirst($_agent->id) }}</td>
                     <td>{{ ucfirst(($_agent->agency_name)?$_agent->agency_name:$_agent->first_name) }}</td>
                     <td>{{ mb_strimwidth(ucfirst($_agent->address),0,30,'...') }}</td>
@@ -100,7 +107,14 @@
 	                        <h3>{{ ucfirst(($_agent->agency_name)?$_agent->agency_name:$_agent->first_name) }}</h3>
 	                        <p>Job Completed - <b>{{ ($_agent->no_of_jobs)?$_agent->no_of_jobs:'10'}}</b></p>
 	                    </div>
-	                    <img title="job logo" src="{{($_agent->agency->logo)?asset($_agent->agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
+                        @php               
+                           if($_agent->logo && (File::exists(public_path($_agent->logo)))){
+                              $thumbnail = asset($_agent->logo);
+                           }else{
+                              $thumbnail = url('/').'/images/company-name.png';
+                           }                           
+                        @endphp
+	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
 	                </div>
 	                <div class="amount"></div>
 	                <p>Skill - <b>{{ ($_agent->hired_employees)?$_agent->hired_employees:'Painter'}}</b></p>
