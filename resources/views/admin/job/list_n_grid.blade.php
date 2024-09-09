@@ -82,7 +82,7 @@
                     <td>{{ ucfirst($_job->title) }}</td>
                     <td>{{ date('d M Y',strtotime($_job->start_date)) }}</td>
                     <td>{{ date('d M Y',strtotime($_job->end_date)) }}</td>
-                    <td>{{ ucfirst($_job->location) }}</td>
+                    <td>{{ mb_strimwidth($_job->location,0,30,'...') }}</td>
                     <td>{{  $_job->number_of_employees }}</td>
                     <td>N/A</td>
                     <td>
