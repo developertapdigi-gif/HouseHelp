@@ -25,7 +25,7 @@ class AgentController extends Controller
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['trader'];
-        $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.agents.list_n_grid',compact('agents'));
         //return view('admin.trader.index');

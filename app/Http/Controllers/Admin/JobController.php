@@ -42,7 +42,7 @@ class JobController extends Controller
             }
             
         }
-        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.job.list_n_grid',compact('jobs'));
         

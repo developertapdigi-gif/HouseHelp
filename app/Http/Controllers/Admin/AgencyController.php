@@ -30,7 +30,7 @@ class AgencyController extends Controller
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['agency'];
-        $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(4)->withQueryString();       
+        $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.agency.list_n_grid',compact('agencies'));
     }
