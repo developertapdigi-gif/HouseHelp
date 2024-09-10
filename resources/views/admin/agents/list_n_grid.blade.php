@@ -90,8 +90,8 @@
                         <i class="skill-table-action bi bi-check skill-tooltip {{($_agent->status == 1? 'd-none' : '')}}" id="check"></i>
                     </button>
                         <a href="{{ route('agent.show',$_agent->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                        <a class="btn btn-icon btn-sm btn-color-dark" href="{{ route('agent.edit',$_agent->id) }}"><i class="fas fa-edit"></i></a>
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i></button>
+                        <a class="btn btn-icon btn-sm btn-color-dark" href="{{ route('agent.edit',$_agent->id) }}"><i class="skill-table-action bi-pencil-square"></i></a>
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i></button>
                     </td>
                 </tr>
                @endforeach

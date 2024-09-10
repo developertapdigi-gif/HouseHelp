@@ -56,7 +56,7 @@
     <div class="skill-table-heading">
     <div class="d-flex">
         <div class="search-bar-table">
-                        <form class="top-search-form d-flex align-items-center" method="POST" action="#">
+                        <form class="top-search-form d-flex align-items-center" method="" action="#">
                             <input type="text" name="query" placeholder="Search" title="Enter search keyword">
                             <button type="submit" title="Search"><i class="bi bi-search"></i></button>
                         </form>
