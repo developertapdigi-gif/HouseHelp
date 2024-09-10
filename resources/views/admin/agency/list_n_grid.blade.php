@@ -2,7 +2,7 @@
 @section('title','Agencies')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-    <div class="page-title mobile-page-title pb-3">
+    <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="agency-black"></i>Agencies</h2>
         <div class="middle-title job-middle-title">
             

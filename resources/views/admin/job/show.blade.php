@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="newjob-black"></i>Job Detail</h2>
+                    <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
 
-                    <h2 class="mobile-content"><i class="newjob-black"></i>Job Detail</h2>
+                    <h2 class="mobile-content"><i class="jobs-black"></i>Job Detail</h2>
                     <div class="right-title me-0">
                         @php
                         $style= "";
