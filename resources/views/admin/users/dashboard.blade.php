@@ -60,7 +60,7 @@
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Registered Agencies</b>
-                <button class="transparent-button">View All</button>
+                <a href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
@@ -293,7 +293,7 @@
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Registered Tradesmen</b>
-                        <button class="transparent-button">View All</button>
+                        <a href="{{ route('trader.index') }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table">
                         <thead>
