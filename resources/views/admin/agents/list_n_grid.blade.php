@@ -64,7 +64,7 @@
                     <th>Location</th>
                     <th>Email Address</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -83,7 +83,7 @@
                     <td>{{ mb_strimwidth(ucfirst($_agent->address),0,30,'...') }}</td>
                     <td>{{ ucfirst($_agent->email) }}</td>
                     <td>{{$_agent->getStatusShow($_agent->status)}}</td>
-                    <td>
+                    <td class="text-center">
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})" data = "{{$_agent->status}}">
                         <i class="skill-table-action bi bi-x-lg {{($_agent->status == 0? 'd-none' : '')}}" id="close" ></i>

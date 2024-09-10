@@ -64,7 +64,7 @@
                     <th>Badge</th>
                     <th>Location</th>
                     <th>Rating</th>
-                    <th>Actions</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -94,7 +94,7 @@
 	                        </div>
 	                    </div>
                     </td>
-                    <td>
+                    <td class="text-center">
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
                         <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>

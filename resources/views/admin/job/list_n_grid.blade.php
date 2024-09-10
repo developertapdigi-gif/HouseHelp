@@ -73,7 +73,7 @@
                     <th>Location</th>
                     <th class="text-center">No of Employees</th>
                     <th class="text-center">Payment</th>
-                    <th>Actions</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -85,7 +85,7 @@
                     <td>{{ mb_strimwidth($_job->location,0,30,'...') }}</td>
                     <td class="text-center">{{  $_job->number_of_employees }}</td>
                     <td class="text-center">N/A</td>
-                    <td>
+                    <td class="text-center">
                     <a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
                         <a href="{{ route('job.show',$_job->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>

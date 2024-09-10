@@ -98,7 +98,7 @@
                     <th>Hired Employees</th>
                     <th>No of Jobs</th>
                     <th>Rating</th>
-                    <th>Actions</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -127,7 +127,7 @@
                             </div>
                         </div>
                     </td>
-                    <td>
+                    <td class="text-center">
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip" id="check"></i></button>
                         <a href="{{ route('agency.show',$_agency->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
