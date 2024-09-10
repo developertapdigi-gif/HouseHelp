@@ -13,7 +13,7 @@
         <h2 class="mobile-content">
             <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+            <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
         	</a> | &nbsp; Showing {{$jobs->total()}} Jobs Results
@@ -24,13 +24,13 @@
                 		<input type="hidden" name="status" value="{{request()->status}}">
                         <input type="hidden" name="type" value="{{request()->type}}">
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="list" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            List View
 	                        </label>
 	                    </div>
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="grid" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            Grid View
 	                        </label>

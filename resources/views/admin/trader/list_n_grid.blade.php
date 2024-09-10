@@ -16,7 +16,7 @@
         
     </div>
     <div class="d-flex justify-content-end pb-2">
-    <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+    <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
         	</a> | &nbsp; Showing {{$traders->total()}} Traders Results
@@ -25,13 +25,13 @@
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
                 		<input type="hidden" name="page" value="{{request()->page}}">
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="list" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            List View
 	                        </label>
 	                    </div>
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="grid" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            Grid View
 	                        </label>
