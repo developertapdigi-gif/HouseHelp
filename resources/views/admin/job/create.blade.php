@@ -150,7 +150,7 @@
                       </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="payment" class="form-label">Payment Range</label>
+                        <label for="payment" class="col-form-label">Payment Range</label>
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="input-group">
