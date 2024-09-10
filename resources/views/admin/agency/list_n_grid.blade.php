@@ -19,7 +19,7 @@
         <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
                 <i class="bi bi-sliders"></i>
                 <b>Filter</b>
-        </a> | &nbsp; Showing {{$agencies->total()}} for Agencies Results
+        </a> &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Agencies Results
             
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-5 dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
@@ -128,7 +128,7 @@
                         </div>
                     </td>
                     <td>
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="fas fa-check"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip" id="check"></i></button>
                         <a href="{{ route('agency.show',$_agency->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
                 </tr>
@@ -176,7 +176,7 @@
                     </p>
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="fas fa-check"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
                     <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
 
                     <h2 class="mobile-content"><i class="agency-black"></i>Agency Detail</h2>
                     <div class="right-title me-0">
-                        <a href="{{ route('trader.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agency</button></a>
+                        <a href="{{ route('agency.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agency</button></a>
                     </div>
                 </div>
                 <div class="post-job">
@@ -43,7 +43,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12 col-lg-7 company-detail-1">
-                                    <h4> Trader Detail</h4>
+                                    <h4> Agency Detail</h4>
 
                                 <div class="row">
                                     <div class="col-md-6 col-sm-6">

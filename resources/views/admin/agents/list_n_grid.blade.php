@@ -19,7 +19,7 @@
         <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$agents->total()}} Agents Results
+        	</a> &nbsp;  | &nbsp; Showing {{$agents->total()}} Agents Results
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
@@ -86,8 +86,8 @@
                     <td>
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})" data = "{{$_agent->status}}">
-                        <i class="fas fa-window-close {{($_agent->status == 0? 'd-none' : '')}}" id="close" ></i>
-                        <i class="fas fa-check {{($_agent->status == 1? 'd-none' : '')}}" id="check"></i>
+                        <i class="skill-table-action bi bi-x-lg {{($_agent->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <i class="skill-table-action bi bi-check skill-tooltip {{($_agent->status == 1? 'd-none' : '')}}" id="check"></i>
                     </button>
                         <a href="{{ route('agent.show',$_agent->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                         <a class="btn btn-icon btn-sm btn-color-dark" href="{{ route('agent.edit',$_agent->id) }}"><i class="fas fa-edit"></i></a>
@@ -142,12 +142,12 @@
                     @if($_agent->status == 1)
 	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
                        
-                        <i class="fas fa-window-close"></i>
+                        <i class="skill-table-action bi bi-x-lg"></i>
                         </button>
                         @else
                         <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
                        
-                        <i class="fas fa-check"></i>
+                        <i class="skill-table-action bi bi-check skill-tooltip"></i>
                         </button>
                         
                         @endif

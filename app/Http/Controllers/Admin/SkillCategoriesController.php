@@ -143,13 +143,13 @@ class SkillCategoriesController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             if ($user->can('admin-skillCategories-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
             }
             if ($user->can('admin-skillCategories-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a  href="' . route("skill-categories.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
             }
             if ($user->can('admin-skillCategories-delete')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i>';
             }
             $data_arr[] = array(
               "id" => $value->id,

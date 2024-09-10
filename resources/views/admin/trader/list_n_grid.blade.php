@@ -19,7 +19,7 @@
     <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$traders->total()}} Traders Results
+        	</a> &nbsp;  | &nbsp; Showing {{$traders->total()}} Traders Results
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-4 dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
@@ -97,8 +97,8 @@
                     <td>
                     
                         <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
-                        <i class="fas fa-window-close {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
-                        <i class="fas fa-check {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
+                        <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <i class="skill-table-action bi bi-check skill-tooltip {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
                     </button>
                         <a href="{{ route('trader.show',$_trader->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
                     </td>
@@ -150,14 +150,14 @@
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_trader->status == 1)
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                       
-                        <i class="fas fa-check"></i>
+                    <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <!-- <i class="fas fa-check"></i> -->
                         </button>
 	                
                         @else
                         <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                       
-                        <i class="fas fa-window-close"></i>
+                        <i class="skill-table-action bi bi-check skill-tooltip {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
+                        <!-- <i class="fas fa-window-close"></i> -->
                         </button>
                         
                         @endif
