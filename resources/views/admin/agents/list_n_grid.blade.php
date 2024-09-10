@@ -3,17 +3,19 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="employees-icon"></i>Agents/Sub Users</h2>
+        <h2 class="desktop-content"><i class="traders-black"></i>Agents/Sub Users</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="employees-icon"></i>Agents/Sub Users</h2>
+        <h2 class="mobile-content"><i class="traders-black"></i>Agents/Sub Users</h2>
         <div class="right-title  me-0">
-            <a href="{{ route('agent.create') }}" class="text-white">
-                <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agents</button>
+        <a href="{{ route('agent.create') }}" class="btn-primary">
+                <i class="bi bi-plus-lg"></i>New Agents
             </a>
+            
         </div>
-        <div class="right-filter job-right-filter">
+</div>
+        <div class="d-flex justify-content-end pb-2">
         <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
@@ -49,9 +51,9 @@
                 </li>
             </ul>
         </div>
-    </div>
+   
 @if(!request()->mode || request()->mode=='list')
-    <div class="skill-table-heading">Sub Users</div>
+    <div class="skill-table-heading ps-4">Sub Users</div>
     <div class="table-responsive-lg">
         <table class="table skill-table-list">
             <thead>
