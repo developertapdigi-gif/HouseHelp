@@ -55,7 +55,7 @@
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">Sub Users</div>
     <div class="table-responsive-lg">
-        <table class="table skill-table-list">
+        <table class="table skill-table-list" id="ajax_table">
             <thead>
                 <tr>
                     <th></th>
@@ -67,35 +67,7 @@
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
-            <tbody>
-            @foreach($agents as $_agent)
-                <tr>
-                @php               
-                           if($_agent->logo && (File::exists(public_path($_agent->logo)))){
-                              $thumbnail = asset($_agent->logo);
-                           }else{
-                              $thumbnail = url('/').'/images/company-name.png';
-                           }                           
-                        @endphp
-                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
-                    <td>{{ ucfirst($_agent->id) }}</td>
-                    <td>{{ ucfirst(($_agent->agency_name)?$_agent->agency_name:$_agent->first_name) }}</td>
-                    <td>{{ mb_strimwidth(ucfirst($_agent->address),0,30,'...') }}</td>
-                    <td>{{ ucfirst($_agent->email) }}</td>
-                    <td>{{$_agent->getStatusShow($_agent->status)}}</td>
-                    <td class="text-center">
-                    
-                        <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})" data = "{{$_agent->status}}">
-                        <i class="skill-table-action bi bi-x-lg {{($_agent->status == 0? 'd-none' : '')}}" id="close" ></i>
-                        <i class="skill-table-action bi bi-check skill-tooltip {{($_agent->status == 1? 'd-none' : '')}}" id="check"></i>
-                    </button>
-                        <a href="{{ route('agent.show',$_agent->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                        <a class="btn btn-icon btn-sm btn-color-dark" href="{{ route('agent.edit',$_agent->id) }}"><i class="skill-table-action bi-pencil-square"></i></a>
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i></button>
-                    </td>
-                </tr>
-               @endforeach
-            </tbody>
+            
         </table>
     </div>
     <div class="skill-table-pagintion d-flex">       
@@ -169,6 +141,28 @@
 @endsection
 @section('script')
 <script type="text/javascript">
+    var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.agents')}}",
+          },
+          columns: [
+            { data: "logo" },
+            { data: 'id' },
+            { data: 'first_name' },
+            { data: 'address' },
+            { data: 'email' },
+           // { data: 'mobile' },
+            { data: 'status' },
+            { data: 'buttons' }
+        ]
+    });
+   // ajax_table.column( 0 ).visible( false );
+});
 $(function(){
     $(".mode_radio").change(function(){
 	    $('#form_check').submit();

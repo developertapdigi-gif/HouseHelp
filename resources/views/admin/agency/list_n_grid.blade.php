@@ -89,53 +89,22 @@
     </div>
 
     <div class="table-responsive-lg">
-        <table class="table skill-table-list">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Name</th>
-                    <th>Location</th>
-                    <th>Hired Employees</th>
-                    <th>No of Jobs</th>
-                    <th>Rating</th>
-                    <th class="text-center">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach($agencies as $_agency)
-                <tr>
-                    @php               
-                           if($_agency->logo && (File::exists(public_path($_agency->logo)))){
-                              $thumbnail = asset($_agency->logo);
-                           }else{
-                              $thumbnail = url('/').'/images/company-name.png';
-                           }                           
-                        @endphp
-                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
-                    <td>{{ ucfirst(($_agency->agency_name)?$_agency->agency_name:$_agency->first_name) }}</td>
-                    <td>{{ mb_strimwidth(ucfirst($_agency->address),0,30,'...') }}</td>
-                    <td>{{  ($_agency->number_of_employees)?$_agency->number_of_employees:'N/A' }}</td>
-                    <td>N/A</td>
-                    <td>
-                    <div id="full-stars-example" class="d-inline-block">
-                            <div class="rating-group">
-                                <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-                                <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-                                <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-                                <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-                                <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="text-center">
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip" id="check"></i></button>
-                        <a href="{{ route('agency.show',$_agency->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                    </td>
-                </tr>
-               @endforeach
-            </tbody>
-        </table>
-    </div>
+                        <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+                            <thead>
+                                <tr>
+                                    <th>Logo</th>
+                                    <!-- <th>Id</th> -->
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Hired Employee</th>
+                                    <th>No of Jobs</th>
+                                    <th>Rating</th>
+                                    <!-- <th>Status</th> -->
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
     <div class="skill-table-pagintion d-flex">       
         {{ $agencies->links() }}        
     </div>   
@@ -193,6 +162,31 @@
 @endsection
 @section('script')
 <script type="text/javascript">
+     var ajax_table;
+    $(document).ready(function() {
+        ajax_table = $('#ajax_table').DataTable({
+              processing: true,
+              serverSide: true,
+              order: [[0, 'desc']],
+              ajax: {
+                url:"{{route('fetch.agencies')}}",
+              },
+              columns: [
+                { data: 'logo' },
+                
+                { data: 'first_name' },
+                { data: 'address' },
+                { data: 'hired_employee' },
+                { data: 'no_of_jobs' },
+                { data: 'rating'},
+                //{ data: 'email' },
+                //{ data: 'mobile' },
+               // { data: 'created_at' },
+                { data: 'buttons' }
+            ]
+        });
+       // ajax_table.column( 0 ).visible( false );
+    });
 $(function(){
     $(".mode_radio").change(function(){
         $('#form_check').submit();
@@ -200,6 +194,11 @@ $(function(){
 });
 function activateRecord(id,status){
     if(id){
+        if(status == 1){
+        popMessage = "Do you want to block this account?";
+    }else{
+        popMessage = "Do you want to approve this account?";
+    }
         Swal.fire({
             text: "{{ __('Are you sure you want to change the status ?') }}",
             icon: "warning",

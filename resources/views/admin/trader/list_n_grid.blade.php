@@ -54,59 +54,21 @@
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">Traders</div>
     <div class="table-responsive-lg">
-        <table class="table skill-table-list">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Name</th>                    
-                    <th>Skill</th>
-                    <th class="text-center">Job Completed</th>
-                    <th>Badge</th>
-                    <th>Location</th>
-                    <th>Rating</th>
-                    <th class="text-center">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach($traders as $_trader)
-            @php               
-                if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
-                    $thumbnail = asset($_trader->agency->logo);
-                }else{
-                    $thumbnail = url('/').'/images/company-name.png';
-                }                           
-            @endphp
-                <tr>
-                    <td><img title="job logo" src="{{$thumbnail}}" height="50px" /></td>
-                    <td>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</td>
-                    <td>{{  ($_trader->number_of_employees)?$_trader->number_of_employees:'N/A' }}</td>
-                    <td class="text-center" >N/A</td>
-                    <td>Experience</td>
-                    <td>{{ mb_strimwidth(ucfirst($_trader->address),0,30,'...') }}</td>
-                    <td>
-                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
-                    </td>
-                    <td class="text-center">
-                    
-                        <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
-                        <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
-                        <i class="skill-table-action bi bi-check skill-tooltip {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
-                    </button>
-                        <a href="{{ route('trader.show',$_trader->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                    </td>
-                </tr>
-               @endforeach
-            </tbody>
-        </table>
-    </div>
+              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+                  <thead>
+                      <tr>
+                        <th></th>
+                          <th>Name</th>
+                          <th>Skill</th>
+                          <th>Job Completed</th>
+                          <th>Location</th>
+                          <th>Rating</th>
+                          <!-- <th>Status</th> -->
+                          <th>Action</th>
+                      </tr>
+                  </thead>
+              </table>
+          </div>
     <div class="skill-table-pagintion d-flex">       
         {{ $traders->links() }}        
     </div>   
@@ -209,16 +171,7 @@ function activateRecord(id,status){
                 $.ajax({
                     url: url,
                     success: function(response) {
-                        if(status == 1){
-                            $("#close").removeClass("d-none");
-                            $("#check").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }else{
-                            $("#check").removeClass("d-none");
-                            $("#close").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }
-                        //ajax_table.ajax.reload();
+                        ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
@@ -234,5 +187,28 @@ function activateRecord(id,status){
         });
     }
 }
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.traders')}}",
+          },
+          columns: [
+            { data: "logo" },
+           // { data: 'id' },
+            { data: 'first_name' },
+            { data: 'skill'},
+            { data: 'Completed_job'},
+            { data: 'address' },
+           // { data: 'mobile' },
+            { data: 'rating'},
+            { data: 'buttons' }
+        ]
+    });
+   // ajax_table.column( 0 ).visible( false );
+});
 </script>
 @endsection

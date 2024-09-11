@@ -164,39 +164,39 @@ class AgencyController extends Controller
            ->get();
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user->can('admin-agency-view')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord(' . $value->id . ','.$value->status.')"><i class="fas fa-check"></i></button>';
+            if($value->status == 1){
+                if ($user->can('admin-agency-view')) {
+                    $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord(' . $value->id . ','.$value->status.')"><i class="skill-table-action bi bi-x-lg"></i></button>';
+                }
+            }else{
+                if ($user->can('admin-agency-view')) {
+                    $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord(' . $value->id . ','.$value->status.')"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>';
+                }
             }
-            if ($user->can('admin-agency-update')) {
+            if ($user->can('admin-agency-view')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';            
+            }
+            /* if ($user->can('admin-agency-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-agency-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
-            }
+            } */
             $url = '';
             if($value->logo){
             $url .= '<img src="'.asset($value->logo).'" height="30px">';
             }else{
                 $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
-            $rating = '<div id="full-stars-example" class="d-inline-block"><div class="rating-group">
-                                    <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                    <input class="rating__input" name="rating" id="rating-1" value="1" type="radio">
-                                    <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                    <input class="rating__input" name="rating" id="rating-2" value="2" type="radio">
-                                    <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                    <input class="rating__input" name="rating" id="rating-3" value="3" type="radio"
-                                        checked>
-                                    <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                    <input class="rating__input" name="rating" id="rating-4" value="4" type="radio">
-                                    <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                            class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                    <input class="rating__input" name="rating" id="rating-5" value="5" type="radio">
-                                </div></div>';
+            $rating = '<div id="full-stars-example" class="d-inline-block">
+	                        <div class="rating-group">
+	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+	                        </div>
+	                    </div>';
             $data_arr[] = array(
               "logo"=>$url,
               //"id" => $value->id,
@@ -208,7 +208,7 @@ class AgencyController extends Controller
               //"email" => $value->email,
               //"mobile"=> ($value->address)?$value->address:"NA",
               //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
-              "status" => $value->getStatus($value->status),
+              //"status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
         }
