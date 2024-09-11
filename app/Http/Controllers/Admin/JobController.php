@@ -260,14 +260,13 @@ class JobController extends Controller
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
-              "id" => $value->title,
+              "id" =>$value->id,
+              "title" =>ucfirst($value->title),
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              'location'=>$value->location,
-              //"skill_category"=> $value->skill->name,
+              'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',
-              "status"=>Job::STATUS[$value->status],
+              'payment'=>'NA',          
               "buttons"=>$buttons
             );
         }
