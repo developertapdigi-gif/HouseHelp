@@ -15,15 +15,15 @@ class SkillCategory extends Model
     ];
 
     public static function getStatus(){
-        $array= [0=>'Disable',1=>'Enable'];
+        $array= [0=>'Deactivate',1=>'Activate'];
         return $array;
     }
 
     public function getStatusValue($value){
         if($value == 1)
-        return 'Enable';
+        return 'Activate';
         else
-        return 'Disable';
+        return 'Deactivate';
     }
 
     public static function getAllSkillCategory(){

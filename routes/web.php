@@ -49,6 +49,7 @@ Route::group(['middleware' => ['auth']], function() {
     });
     Route::group(['middleware' => ['role:admin']], function () {
         Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
+        Route::get('skill-categories/changestatus/{id}',[SkillCategoriesController::class, 'changeStatus'])->name('skill-categories.changestatus');
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');

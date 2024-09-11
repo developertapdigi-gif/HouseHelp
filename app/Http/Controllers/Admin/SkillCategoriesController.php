@@ -14,10 +14,19 @@ class SkillCategoriesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $skill_categories = SkillCategory::paginate(10);
-        return view('admin.skill-categories.index',['data'=>$skill_categories]);
+        /* $skill_categories = SkillCategory::paginate(10);
+        return view('admin.skill-categories.index',['data'=>$skill_categories]); */
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+        }
+       
+        $skill_categories = SkillCategory::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
+        
+        return view('admin.skill-categories.list_n_grid',compact('skill_categories'));
     }
 
     /**
@@ -88,7 +97,7 @@ class SkillCategoriesController extends Controller
     public function destroy(string $id)
     {
         if(Auth::user()->user_type == User::ROLE['admin'])
-        $model = SkillCategory::find($id)->delete();
+        //$model = SkillCategory::find($id)->delete();
         return response()->json(['data' => true]);
     }
 
@@ -142,9 +151,9 @@ class SkillCategoriesController extends Controller
         }
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user->can('admin-skillCategories-view')) {
+            /* if ($user->can('admin-skillCategories-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
-            }
+            } */
             if ($user->can('admin-skillCategories-update')) {
                 $buttons .= ' <a  href="' . route("skill-categories.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
             }
@@ -167,5 +176,16 @@ class SkillCategoriesController extends Controller
         );
         echo json_encode($response);
         exit;
+    }
+    public function changeStatus($id){
+        $model = SkillCategory::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return redirect('skill-categories');
     }
 }
