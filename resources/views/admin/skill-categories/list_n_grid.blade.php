@@ -78,7 +78,7 @@
 @else
     <div class="row">
         @foreach($skill_categories as $_skill)
-        <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="col-md-6 col-lg-4 col-xl-3" id="delete-{{$_skill->id}}">
                         <div class="job-listing">
                             <div class="d-flex justify-content-between align-items-start">
 
@@ -134,42 +134,6 @@ $(function(){
         $('#form_check').submit();
     });
 });
-function activateRecord(id,status){
-    if(id){
-        Swal.fire({
-            text: "{{ __('Are you sure you want to change the status ?') }}",
-            icon: "warning",
-            showCancelButton: !0,
-            buttonsStyling: !1,
-            confirmButtonText: "Yes, Change!",
-            cancelButtonText: "No, Cancel",
-            customClass: {
-                confirmButton: "btn fw-bold btn-danger",
-                cancelButton: "btn fw-bold btn-secondary",
-            },
-        }).then((result) => {
-            if (result.isConfirmed) {
-                var url = "{{ route('agency.changestatus', ':id') }}";
-                url = url.replace(':id', id);
-                $.ajax({
-                    url: url,
-                    success: function(response) {
-                        ajax_table.ajax.reload();
-                        if (response.data) {
-                            Swal.fire("Done!", "Changed Successfully.", "success");
-                        } else {
-                            Swal.fire("Error!", "This row cannot be chnaged",
-                                "error");
-                        }
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-                });
-            }
-        });
-    }
-}
 function deleteRecord(id) {
     if (id) {
         Swal.fire({
@@ -195,6 +159,8 @@ function deleteRecord(id) {
                     type: "DELETE",
                     success: function(response) {
                         ajax_table.ajax.reload();
+                        $('#delete-'+id).remove();
+                        //console.log(('#delete-'+id))
                         if (response.data) {
                             Swal.fire("Done!", "Deleted Successfully.", "success");
                            
