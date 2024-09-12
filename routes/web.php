@@ -40,6 +40,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
         Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
         Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
+        Route::get('job/hired-employees', [JobController::class, 'hiredEmployee'])->name('fetch.hiredemployees');
         Route::get('job/grid-index',[JobController::class, 'gridIndex']);
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
+use App\Models\JobApplication;
 use App\Models\SkillCategory;
 use App\Models\User;
 use Carbon\Carbon;
@@ -302,4 +303,51 @@ class JobController extends Controller
         echo json_encode($response);
         exit;
     }  
+
+    public function hiredEmployee(Request $request){
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $condition = "task_id  = '$request->job_id'";
+        $totalRecords = JobApplication::select('count(*) as allcount')  
+            ->whereRaw($condition)        
+            ->count();
+        $totalRecordswithFilter = JobApplication::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
+                    ->count();
+        $collection = JobApplication::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('task_applications.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+            foreach ($collection as $key => $value) {
+                $buttons = '';
+                $data_arr[] = array(
+                    "id" =>$value->id,
+                    "name" =>$value->trader->first_name,
+                    "location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
+                    "payment" => '$12',
+                             
+                    "buttons"=>$buttons
+                  );
+            }
+            $response = array(
+                "draw" => intval($draw),
+                "iTotalRecords" => $totalRecords,
+                "iTotalDisplayRecords" => $totalRecordswithFilter,
+                "aaData" => $data_arr
+            );
+        echo json_encode($response);
+        exit;
+    }
 }
