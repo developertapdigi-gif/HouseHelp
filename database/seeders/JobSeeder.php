@@ -47,8 +47,8 @@ class JobSeeder extends Seeder
                 'number_of_employees'=>$faker->numberBetween(1, 10),
                 'minimum_price'=>$faker->numberBetween(10, 100),
                 'maximum_price'=>$faker->numberBetween(10, 100),
-                'start_date'=>$faker->date,
-                'end_date'=>$faker->date,
+                'start_date'=>'2024-9-12',
+                'end_date'=>'2024-12-12',
                 'image'=>$faker->imageUrl(),
                 'note'=>$faker->text,
             ]);
