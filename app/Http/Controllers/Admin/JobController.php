@@ -32,7 +32,7 @@ class JobController extends Controller
         }
         if($request->status){
             if($request->type == "new"){
-                $condition .= " and is_hired!=1 and end_date > $currentDate";
+                $condition .= " and is_hired!=1 and end_date > '$currentDate'";
             }else{
                 //$condition .= " and status = {$request->status}";
                 if($request->type == "ongoing"){                     
