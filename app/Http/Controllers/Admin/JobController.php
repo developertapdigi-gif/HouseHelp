@@ -230,26 +230,29 @@ class JobController extends Controller
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['admin'];
         $today  = date('Y-m-d 00:00:00');
-        
+
         if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
+            $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
+            $condition = "status != 0";
+        }
+
+        if($searchValue){
+            $condition .= " and (title like '%$searchValue%' or location like '%$searchValue%')";
         }
        
         # Job Tab filter starts from here        
-        if($request->job_status=='new'){
+       if($request->job_status=='ongoing'){
+            $condition .= " and DATE(end_date) >= '$today' and DATE(end_date) <= '$today' and is_hired=1";
+        }else if($request->job_status=='upcoming'){
+            $condition .= " and DATE(start_date) > '$today'";
+        
+        }else if($request->job_status=='completed'){
+            $condition .= " and status = 6";
+        }else{
+            $condition .= " and DATE(end_date) > '$today'";
+        }
 
-        }
-        if($request->job_status=='ongoing'){
-
-        }
-        if($request->job_status=='upcoming'){
-            $condition .= " and  DATE(start_date) > '$today'";
-        }
-        if($request->job_status=='completed'){
-            
-        }
         $totalRecords = Job::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();
