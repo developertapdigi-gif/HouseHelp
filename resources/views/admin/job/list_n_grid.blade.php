@@ -5,11 +5,18 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
+            @if(request()->mode=='grid')
+            <a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'new'])}}" class="primary-btn @if(request()->type=='new' || !request()->type) blue-button @else white-button @endif">New</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a>            
+            <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
+            @else
             <a href="#" class="jobtab primary-btn blue-button" data-status="new">New</a>
             <a href="#" class="jobtab primary-btn white-button" data-status="ongoing">Ongoing</a>
             <a href="#" class="jobtab primary-btn white-button" data-status="upcoming">Upcoming</a>            
             <a href="#" class="jobtab primary-btn white-button" data-status="completed">Completed</a>
-            <input type="hidden" name="job_status" id="job_status" value="new">            
+            <input type="hidden" name="job_status" id="job_status" value="new">  
+            @endif          
         </div>
         <h2 class="mobile-content">
             <i class="jobs-black"></i>Jobs</h2>

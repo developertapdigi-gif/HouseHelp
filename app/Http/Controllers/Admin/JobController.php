@@ -20,23 +20,27 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
-        $condition = 'id>0 ';
         $currentDate = date('Y-m-d'); 
+        if($request->type)
+        $condition = 'id>0';
+        else
+        $condition = "id>0 and is_hired!=1 and end_date > '$currentDate'";
+       
         if(!empty($request->query('query'))){
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
         if($request->status){
             if($request->type == "new"){
-                $condition .= " and id>0 and is_hired!=1";
+                $condition .= " and is_hired!=1 and end_date > $currentDate";
             }else{
                 //$condition .= " and status = {$request->status}";
                 if($request->type == "ongoing"){                     
-                    $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'";
+                    $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'  and is_hired=1";
                 }elseif($request->type == "upcoming"){                     
-                    $condition = " start_date > '$currentDate'";
+                    $condition = " start_date > '$currentDate'  and is_hired=1";
                 }elseif($request->type == "completed"){                     
-                    $condition = " end_date < '$currentDate'";
+                    $condition = " status = 6";
                 }
                 
             }
@@ -234,7 +238,8 @@ class JobController extends Controller
         if($user->user_type == User::ROLE['agency']){
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "status != 0";
+            //$condition = "status != 0";
+            $condition = 'id>0';
         }
 
         if($searchValue){
@@ -243,9 +248,9 @@ class JobController extends Controller
        
         # Job Tab filter starts from here        
        if($request->job_status=='ongoing'){
-            $condition .= " and DATE(start_date) >= '$today' and DATE(end_date) <= '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
         }else if($request->job_status=='upcoming'){
-            $condition .= " and DATE(start_date) > '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
         
         }else if($request->job_status=='completed'){
             $condition .= " and status = 6";
