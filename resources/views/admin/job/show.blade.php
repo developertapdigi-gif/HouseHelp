@@ -17,7 +17,7 @@
                             $style= "pointer-events: none;";
                         }
                         @endphp
-                        <a href="{{ route('job.edit',$model->id) }}" style="{{$style}}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
                     </div>
                 </div>
                 <div class="post-job">
@@ -111,8 +111,8 @@
                                             <th scope="col"></th>
                                             <th scope="col">Name</th>
                                             <th scope="col">Location</th>
-                                            <th scope="col">Requirement</th>
-                                            <th scope="col">Rating</th>
+                                            <th scope="col">Payment</th>
+                                            <th scope="col">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -120,7 +120,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
                                             <td>Steelbird</td>
                                             <td>800 Howard Ave, New Haven,..</td>
-                                            <td>101</td>
+                                            <td>$101</td>
 
                                             <td><a href="" title="view"><i class="fa fa-eye view-entry active"></i></a></td>
                                         </tr>
@@ -128,7 +128,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo2.png"></th>
                                             <td>Brick &amp; Mortar</td>
                                             <td>c1/210 Willoughby Rd, St Leonards...</td>
-                                            <td>20</td>
+                                            <td>$20</td>
 
                                             <td><i class="fa fa-eye view-entry"></i></td>
                                         </tr>
@@ -136,7 +136,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
                                             <td>Solid Solutions</td>
                                             <td>Grand Commercial Tower, ...</td>
-                                            <td>50</td>
+                                            <td>$50</td>
 
                                             <td><i class="fa fa-eye view-entry"></i></td>
                                         </tr>
@@ -144,7 +144,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
                                             <td>Ironworks</td>
                                             <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                            <td>10</td>
+                                            <td>$10</td>
 
                                             <td><i class="fa fa-eye view-entry"></i></td>
                                         </tr>
@@ -152,7 +152,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo4.png"></th>
                                             <td>Rock Solid Builders</td>
                                             <td>03/251 Oxford St, Bondi Junction..</td>
-                                            <td>5</td>
+                                            <td>$5</td>
 
                                             <td><i class="fa fa-eye view-entry"></i></td>
                                         </tr>
@@ -160,7 +160,7 @@
                                             <th scope="row"><img src="../images/icons/brand-logo3.png"></th>
                                             <td>Larry the Bird</td>
                                             <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                            <td>80</td>
+                                            <td>$80</td>
 
                                             <td><i class="fa fa-eye view-entry"></i></td>
                                         </tr>

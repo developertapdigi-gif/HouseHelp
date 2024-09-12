@@ -1,4 +1,4 @@
-<h1><a href="#" class="logo">
+<h1><a href="{{url('/')}}" class="logo">
     <img src="{{ asset('images/logo-small.png') }}" /></a>
 </h1>
 <ul class="list-unstyled components mb-5">
