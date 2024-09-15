@@ -14,10 +14,17 @@ class SkillCategoriesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $skill_categories = SkillCategory::paginate(10);
-        return view('admin.skill-categories.index',['data'=>$skill_categories]);
+    public function index(Request $request)
+    {  
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+        }
+       
+        $skill_categories = SkillCategory::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
+        
+        return view('admin.skill-categories.list_n_grid',compact('skill_categories'));
     }
 
     /**
@@ -25,8 +32,7 @@ class SkillCategoriesController extends Controller
      */
     public function create()
     {
-        $status = SkillCategory::getStatus();
-        //print_r($status);die;
+        $status = SkillCategory::getStatus(); 
         return view('admin.skill-categories.create',['status'=>$status]);
     }
 
@@ -142,14 +148,14 @@ class SkillCategoriesController extends Controller
         }
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user->can('admin-skillCategories-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
-            }
+            /* if ($user->can('admin-skillCategories-view')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
+            } */
             if ($user->can('admin-skillCategories-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a  href="' . route("skill-categories.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
             }
             if ($user->can('admin-skillCategories-delete')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i>';
             }
             $data_arr[] = array(
               "id" => $value->id,
@@ -167,5 +173,16 @@ class SkillCategoriesController extends Controller
         );
         echo json_encode($response);
         exit;
+    }
+    public function changeStatus($id){
+        $model = SkillCategory::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return redirect('skill-categories');
     }
 }

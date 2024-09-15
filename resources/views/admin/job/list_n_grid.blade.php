@@ -5,34 +5,44 @@
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
-           	<a href="{{request()->fullUrlWithQuery(['status' =>1])}}" class="primary-btn @if(!in_array(request()->staus,[5,6,7])) blue-button @else white-button @endif">New</a>
-            <a href="{{request()->fullUrlWithQuery(['status' =>4])}}" class="primary-btn @if(request()->staus==4) blue-button  @else white-button @endif">Ongoing</a>
-            <a href="{{request()->fullUrlWithQuery(['status' =>5])}}" class="primary-btn @if(request()->staus==5) blue-button @else white-button @endif ">Upcoming</a>            
-            <a href="{{request()->fullUrlWithQuery(['status' => 7])}}" class="primary-btn @if(request()->staus==7) blue-button @else white-button @endif">Completed</a>
+            @if(request()->mode=='grid')
+            <a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'new'])}}" class="primary-btn @if(request()->type=='new' || !request()->type) blue-button @else white-button @endif">New</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>
+            <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a>            
+            <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
+            @else
+            <a href="#" class="jobtab primary-btn blue-button" data-status="new">New</a>
+            <a href="#" class="jobtab primary-btn white-button" data-status="ongoing">Ongoing</a>
+            <a href="#" class="jobtab primary-btn white-button" data-status="upcoming">Upcoming</a>            
+            <a href="#" class="jobtab primary-btn white-button" data-status="completed">Completed</a>
+            <input type="hidden" name="job_status" id="job_status" value="new">  
+            @endif          
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Jobs</h2>
+        <h2 class="mobile-content">
+            <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
-            <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
-            	<i class="bi bi-sliders"></i>
-            	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$jobs->total()}} for Job Results
+            <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
+                <i class="bi bi-sliders"></i>
+                <b>Filter</b>
+            </a> | <span id="job_count">&nbsp; Showing 0 Jobs Results</span>
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
-                	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                		<input type="hidden" name="page" value="{{request()->page}}">
-                		<input type="hidden" name="status" value="{{request()->status}}">
-	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="list" id="flexCheckDefault">
-	                        <label class="form-check-label" for="flexCheckDefault">
-	                            List View
-	                        </label>
-	                    </div>
-	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="grid" id="flexCheckDefault">
-	                        <label class="form-check-label" for="flexCheckDefault">
-	                            Grid View
-	                        </label>
-	                    </div>
+                    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
+                        <input type="hidden" name="page" value="{{request()->page}}">
+                        <input type="hidden" name="status" value="{{request()->status}}">
+                        <input type="hidden" name="type" value="{{request()->type}}">
+                        <div class="form-check filter-block">
+                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
+                            <label class="form-check-label" for="flexCheckDefault">
+                                List View
+                            </label>
+                        </div>
+                        <div class="form-check filter-block">
+                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
+                            <label class="form-check-label" for="flexCheckDefault">
+                                Grid View
+                            </label>
+                        </div>
                     </form>
                 </li>
                 <li>
@@ -49,79 +59,71 @@
             </ul>
         </div>
     </div>
-@if(request()->mode=='list')
-    <div class="skill-table-heading">Ongoing Jobs</div>
-    <div class="table-responsive-lg">
-        <table class="table skill-table-list">
+@if(!request()->mode || request()->mode=='list')
+    <div class="skill-table-heading ps-3">              
+        @if(request()->type=='upcoming')
+            Upcoming Jobs
+        @elseif(request()->type=='completed')
+            Completed Jobs
+        @elseif(request()->type=='ongoing')
+            Ongoing Jobs
+        @else
+            New Jobs
+        @endif
+    </div>
+    <div class="table-responsive-lg">    
+        <table class="table skill-table-list" id="ajax_table">
             <thead>
                 <tr>
+                    <th>ID</th>
                     <th>Job Name</th>
                     <th>Start Date</th>
                     <th>End Date</th>
-                    <th>Loaction</th>
-                    <th>No of Employees</th>
-                    <th>Payment</th>
-                    <th>Actions</th>
+                    <th>Location</th>
+                    <th class="text-center">No of Employees</th>
+                    <th class="text-center">Payment</th>
+                    <th class="text-center">Actions</th>
                 </tr>
-            </thead>
-            <tbody>
-            @foreach($jobs as $_job)
-                <tr>
-                    <td>{{ ucfirst($_job->title) }}</td>
-                    <td>{{ date('d M Y',strtotime($_job->start_date)) }}</td>
-                    <td>{{ date('d M Y',strtotime($_job->end_date)) }}</td>
-                    <td>{{ ucfirst($_job->location) }}</td>
-                    <td>{{  $_job->number_of_employees }}</td>
-                    <td>N/A</td>
-                    <td>
-                    <a id="myAnchor" target="_blank" href="https://www.google.com/maps/search/?api=1&query={{$_job->latitude}},{{$_job->longitude}}" data-value="{{($_job->location)}}"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>
-                        <a href="{{ route('job.show',$_job->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                    </td>
-                </tr>
-               @endforeach
-            </tbody>
+            </thead>       
         </table>
-    </div>
-    <div class="skill-table-pagintion d-flex">       
-        {{ $jobs->links() }}        
-    </div>   
+    </div>      
 @else
-	<div class="row">
-	    @foreach($jobs as $_job)
-	        <div class="col-md-6 col-lg-4 col-xl-3">
-	            <div class="job-listing">
-	                <div class="d-flex justify-content-between align-items-start">
-	                    <div>
-	                        <h3>{{ ucfirst($_job->title) }}</h3>
-	                        <p>Start Date - <b>{{ date('d M Y',strtotime($_job->start_date)) }}</b></p>
-	                        <p>End Date - <b>{{ date('d M Y',strtotime($_job->end_date)) }}</b></p>
-	                    </div>
-	                    <img title="job logo" src="../images/icons/job-list1.png" />
-	                </div>
-	                <div class="amount">${{$_job->minimum_price}} - ${{$_job->maximum_price}}</div>
-	                <p>No of employees - <b>{{ $_job->number_of_employees}} employess</b></p>
-	                <div class="address">
-	                    <img src="../images/icons/address.png" />{{ ucfirst($_job->location) }}
-	                </div>
-	                <p class="job-rating">Rating - &nbsp;
-	                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
-	                </p>
-	                <hr />
-	                <div class="d-flex justify-content-between align-items-center view-detail">
-	                <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps/search/?api=1&query={{$_job->latitude}},{{$_job->longitude}}"> View Map</a></div>
-	                <a href="{{ route('job.show',$_job->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
-	                </div>
-	            </div>
-	        </div>
-	    @endforeach
+    <div class="row">
+        @foreach($jobs as $_job)
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="job-listing">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h3>{{ ucfirst($_job->title) }}</h3>
+                            <p>Start Date - <b>{{ date('d M Y',strtotime($_job->start_date)) }}</b></p>
+                            <p>End Date - <b>{{ date('d M Y',strtotime($_job->end_date)) }}</b></p>
+                        </div>
+                        <img title="job logo" src="../images/icons/job-list1.png" />
+                    </div>
+                    <div class="amount">${{$_job->minimum_price}} - ${{$_job->maximum_price}}</div>
+                    <p>No of employees - <b>{{ $_job->number_of_employees}} employess</b></p>
+                    <div class="address">
+                        <img src="../images/icons/address.png" />{{ ucfirst($_job->location) }}
+                    </div>
+                    <p class="job-rating">Rating - &nbsp;
+                        <div id="full-stars-example" class="d-inline-block">
+                            <div class="rating-group">
+                                <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+                                <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+                                <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+                                <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+                                <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+                            </div>
+                        </div>
+                    </p>
+                    <hr />
+                    <div class="d-flex justify-content-between align-items-center view-detail">
+                    <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}"> View Map</a></div>
+                    <a href="{{ route('job.show',$_job->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+        @endforeach
     </div>       
     <div class="row">
         <div class="skill-table-pagintion grid-pagintion  d-flex">
@@ -133,11 +135,42 @@
 @endsection
 @section('script')
 <script type="text/javascript">
-$(function(){
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.jobs')}}",
+            data: function(data){                
+                data.job_status  = $('#job_status').val();              
+            }
+          },
+          columns: [          
+            { data: 'id' },
+            { data: 'title' },
+            { data: 'start_date' },
+            { data: 'end_date' },
+            { data: 'location' },
+            { data: 'number_of_employees' },
+            { data: 'payment'},         
+            { data: 'buttons' }
+        ],
+        columnDefs: [          
+            { className: 'text-center', targets: [5,6,7] },
+        ],
+    });  
+    ajax_table.column( 0 ).visible( false );  
+    $('.jobtab').click(function(){       
+        $('#job_status').val($(this).attr('data-status'));
+        $('.jobtab').addClass('white-button');
+        $(this).removeClass('white-button').addClass('blue-button');
+        ajax_table.draw(); 
+    });
     $(".mode_radio").change(function(){
-	    $('#form_check').submit();
+        $('#form_check').submit();
     });
 });
-console.log(`?x=${encodeURIComponent($('data-value').get())}`)
 </script>
 @endsection

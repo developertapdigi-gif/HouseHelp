@@ -6,9 +6,9 @@
 
     <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="jobs-black"></i>Post New Job</h2>
+            <h2 class="desktop-content"><i class="newjob-black"></i>Post New Job</h2>
 
-            <h2 class="mobile-content"><i class="jobs-black"></i>Post New Job</h2>
+            <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
                 <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
 
@@ -27,7 +27,7 @@
                                     <i class="bi bi-upload bold-upload"></i>
 
                                     
-                                    <input id="upload_image_background" type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
+                                    <input id="upload_image_background" type="file" class="@error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
 
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
                                         </label>
@@ -39,7 +39,15 @@
                             </div>
                         </div>
             <div class="row">
-              <div class="col-4">
+                    @php  
+                    $col = '';             
+                           if(Auth::user()->user_type == '1'){
+                              $col = 'col-4';
+                           }else{
+                              $col = 'col-6';
+                           }                           
+                        @endphp
+              <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="title" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}">
@@ -48,7 +56,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              <div class="{{$col}}">
                 <label class="form-label">Skill Categories<span class="text-danger">*</span></label>
                 <div class="input-group">
                     <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
@@ -63,7 +71,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              <div class="{{$col}}">
                     @hasrole('admin')
                         <label class="form-label">Agency<span class="text-danger">*</span></label>
                             <div class="input-group">
@@ -142,7 +150,7 @@
                       </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="payment" class="form-label">Payment Range</label>
+                        <label for="payment" class="col-form-label">Payment Range</label>
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="input-group">

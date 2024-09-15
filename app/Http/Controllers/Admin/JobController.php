@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
+use App\Models\JobApplication;
 use App\Models\SkillCategory;
 use App\Models\User;
 use Carbon\Carbon;
@@ -20,15 +21,33 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
+        $currentDate = date('Y-m-d'); 
+        if($request->type)
         $condition = 'id>0';
+        else
+        $condition = "id>0 and is_hired!=1 and end_date > '$currentDate'";
+       
         if(!empty($request->query('query'))){
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
         if($request->status){
-            $condition .= " and status = {$request->status}";
+            if($request->type == "new"){
+                $condition .= " and is_hired!=1 and end_date > '$currentDate'";
+            }else{
+                //$condition .= " and status = {$request->status}";
+                if($request->type == "ongoing"){                     
+                    $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'  and is_hired=1";
+                }elseif($request->type == "upcoming"){                     
+                    $condition = " start_date > '$currentDate'  and is_hired=1";
+                }elseif($request->type == "completed"){                     
+                    $condition = " status = 6";
+                }
+                
+            }
+            
         }
-        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.job.list_n_grid',compact('jobs'));
         
@@ -215,12 +234,31 @@ class JobController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['admin'];
-       // $condition = '';      
+        $today  = date('Y-m-d 00:00:00');
+
         if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
+            $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
+            //$condition = "status != 0";
+            $condition = 'id>0';
         }
+
+        if($searchValue){
+            $condition .= " and (title like '%$searchValue%' or location like '%$searchValue%')";
+        }
+       
+        # Job Tab filter starts from here        
+       if($request->job_status=='ongoing'){
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
+        }else if($request->job_status=='upcoming'){
+            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
+        
+        }else if($request->job_status=='completed'){
+            $condition .= " and status = 6";
+        }else{
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+        }
+
         $totalRecords = Job::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();
@@ -246,14 +284,13 @@ class JobController extends Controller
             $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             
             $data_arr[] = array(
-              "id" => $value->title,
+              "id" =>$value->id,
+              "title" =>ucfirst($value->title),
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              'location'=>$value->location,
-              //"skill_category"=> $value->skill->name,
+              'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',
-              "status"=>Job::STATUS[$value->status],
+              'payment'=>'NA',          
               "buttons"=>$buttons
             );
         }
@@ -265,10 +302,9 @@ class JobController extends Controller
         );
         echo json_encode($response);
         exit;
-    }
-  ///////////Upcoming data //////////////
-    public function fetchUpcomingData(Request $request){
-        $user = Auth::user();
+    }  
+
+    public function hiredEmployee(Request $request){
         $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
@@ -280,191 +316,37 @@ class JobController extends Controller
         $columnIndex = $columnIndex_arr[0]['column']; // Column index
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
-        $searchValue = $search_arr['value']; // Search value  
-        $currentDate = date('Y-m-d');  
-        $condition = "(start_date > '$currentDate')";
-        if($user->user_type == User::ROLE['agency']){
-            $condition .= "and (agency_id = '$user->id')";
-        }else{
-            $condition .= "and (status = 1 or status =2)";
-        }
-        $totalRecords = Job::select('count(*) as allcount') 
+        $searchValue = $search_arr['value']; // Search value
+        $condition = "task_id  = '$request->job_id'";
+        $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();
-        $totalRecordswithFilter = Job::select('count(*) as allcount')
-                    ->whereRaw($condition)                  
+        $totalRecordswithFilter = JobApplication::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
                     ->count();
-        $collection = Job::orderBy($columnName,$columnSortOrder)  
-           ->whereRaw($condition)   
-           ->select('tasks.*')
+        $collection = JobApplication::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('task_applications.*')
            ->skip($start)
            ->take($rowperpage)
            ->get();
-        foreach ($collection as $key => $value) {
-            
-            $buttons = '';
-
-            if($value->status==1){
-                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
+            foreach ($collection as $key => $value) {
+                $buttons = '';
+                $data_arr[] = array(
+                    "id" =>$value->id,
+                    "name" =>$value->trader->first_name,
+                    "location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
+                    "payment" => '$12',
+                             
+                    "buttons"=>$buttons
+                  );
             }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-            $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
-            
-            $data_arr[] = array(
-              "id" => $value->title,
-              "start_date" => date('Y-m-d',strtotime($value->start_date)),
-              "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              'location'=>$value->location,
-              //"skill_category"=> $value->skill->name,
-              "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',
-              "status"=>Job::STATUS[$value->status],
-              "buttons"=>$buttons
+            $response = array(
+                "draw" => intval($draw),
+                "iTotalRecords" => $totalRecords,
+                "iTotalDisplayRecords" => $totalRecordswithFilter,
+                "aaData" => $data_arr
             );
-        }
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordswithFilter,
-            "aaData" => $data_arr
-        );
-        echo json_encode($response);
-        exit;
-    }
-    ////////////////Ongoing Data ///////////////
-    public function fetchOngoingData(Request $request){
-        $user = Auth::user();
-        $data_arr = array();
-        $draw = $request->get('draw');
-        $start = $request->get("start");
-        $rowperpage = $request->get("length"); // Rows display per page
-        $columnIndex_arr = $request->get('order');
-        $columnName_arr = $request->get('columns');
-        $order_arr = $request->get('order');
-        $search_arr = $request->get('search');
-        $columnIndex = $columnIndex_arr[0]['column']; // Column index
-        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
-        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
-        $searchValue = $search_arr['value']; // Search value  
-        $currentDate = date('Y-m-d');  
-        $condition = "(start_date <= '$currentDate' and end_date >= '$currentDate')";
-        if($user->user_type == User::ROLE['agency']){
-            $condition .= "and (agency_id = '$user->id')";
-        }else{
-            $condition .= "and (status =2)";
-        }
-        //print_r($condition);die;
-        $totalRecords = Job::select('count(*) as allcount') 
-            ->whereRaw($condition)        
-            ->count();
-        $totalRecordswithFilter = Job::select('count(*) as allcount')
-                    ->whereRaw($condition)                  
-                    ->count();
-        $collection = Job::orderBy($columnName,$columnSortOrder)  
-           ->whereRaw($condition)   
-           ->select('tasks.*')
-           ->skip($start)
-           ->take($rowperpage)
-           ->get();
-        foreach ($collection as $key => $value) {
-            
-            $buttons = '';
-
-            if($value->status==1){
-                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
-            }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href=""><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-            $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
-            
-            $data_arr[] = array(
-              "id" => $value->title,
-              "start_date" => date('Y-m-d',strtotime($value->start_date)),
-              "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              'location'=>$value->location,
-              //"skill_category"=> $value->skill->name,
-              "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',
-              "status"=>Job::STATUS[$value->status],
-              "buttons"=>$buttons
-            );
-        }
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordswithFilter,
-            "aaData" => $data_arr
-        );
-        echo json_encode($response);
-        exit;
-    }
-    ///////////Completed data //////////////
-    public function fetchCompletedData(Request $request){
-        $user = Auth::user();
-        $data_arr = array();
-        $draw = $request->get('draw');
-        $start = $request->get("start");
-        $rowperpage = $request->get("length"); // Rows display per page
-        $columnIndex_arr = $request->get('order');
-        $columnName_arr = $request->get('columns');
-        $order_arr = $request->get('order');
-        $search_arr = $request->get('search');
-        $columnIndex = $columnIndex_arr[0]['column']; // Column index
-        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
-        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
-        $searchValue = $search_arr['value']; // Search value  
-        $currentDate = date('Y-m-d');  
-        $condition = "(end_date < '$currentDate')";
-        if($user->user_type == User::ROLE['agency']){
-            $condition .= "and (agency_id = '$user->id')";
-        }else{
-           // $condition .= "and (status =2)";
-        }
-        $totalRecords = Job::select('count(*) as allcount') 
-            ->whereRaw($condition)        
-            ->count();
-        $totalRecordswithFilter = Job::select('count(*) as allcount')
-                    ->whereRaw($condition)                  
-                    ->count();
-        $collection = Job::orderBy($columnName,$columnSortOrder)  
-           ->whereRaw($condition)   
-           ->select('tasks.*')
-           ->skip($start)
-           ->take($rowperpage)
-           ->get();
-        foreach ($collection as $key => $value) {
-            
-            $buttons = '';
-
-            if($value->status==1){
-                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
-            }
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-            $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
-            
-            $data_arr[] = array(
-              "id" => $value->title,
-              "start_date" => date('Y-m-d',strtotime($value->start_date)),
-              "end_date" => date('Y-m-d',strtotime($value->end_date)),
-              'location'=>$value->location,
-              //"skill_category"=> $value->skill->name,
-              "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',
-              "status"=>Job::STATUS[$value->status],
-              "buttons"=>$buttons
-            );
-        }
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordswithFilter,
-            "aaData" => $data_arr
-        );
         echo json_encode($response);
         exit;
     }

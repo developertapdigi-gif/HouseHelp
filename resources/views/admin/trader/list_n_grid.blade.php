@@ -3,11 +3,11 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="jobs-black"></i>Traders</h2>
+        <h2 class="desktop-content"><i class="traders-black"></i>Traders</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="jobs-black"></i>Traders</h2>
+        <h2 class="mobile-content"><i class="traders-black"></i>Traders</h2>
         <div class="right-title  me-0">
             <a href="{{ route('trader.create') }}" class="btn-primary">
                 <i class="bi bi-plus-lg"></i>New Trader
@@ -16,22 +16,22 @@
         
     </div>
     <div class="d-flex justify-content-end pb-2">
-    <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+    <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> | &nbsp; Showing {{$traders->total()}} for Traders Results
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
+        	</a> &nbsp;  | &nbsp; Showing {{$traders->total()}} Traders Results
+            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-4 dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                 	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
                 		<input type="hidden" name="page" value="{{request()->page}}">
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="list" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            List View
 	                        </label>
 	                    </div>
 	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="radio" name="mode" value="grid" id="flexCheckDefault">
+	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
 	                        <label class="form-check-label" for="flexCheckDefault">
 	                            Grid View
 	                        </label>
@@ -51,56 +51,24 @@
                 </li>
             </ul>
 </div>
-@if(request()->mode=='list')
+@if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">Traders</div>
     <div class="table-responsive-lg">
-        <table class="table skill-table-list">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Name</th>
-                    
-                    <th>Skill</th>
-                    <th>Job Completed</th>
-                    <th>Badge</th>
-                    <th>Loaction</th>
-                    <th>Rating</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach($traders as $_trader)
-                <tr>
-                    <td><img title="job logo" src="{{($_trader->logo)?asset($_trader->logo):asset('/images/icons/job-list1.png')}}" height="50px" /></td>
-                    <td>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</td>
-                    <td>{{  ($_trader->number_of_employees)?$_trader->number_of_employees:'N/A' }}</td>
-                    <td>N/A</td>
-                    <td>Experience</td>
-                    <td>{{ ucfirst($_trader->address) }}</td>
-                    <td>
-                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
-                    </td>
-                    <td>
-                    
-                        <button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})" data = "{{$_trader->status}}">
-                        <i class="fas fa-window-close {{($_trader->status == 1? 'd-none' : '')}}" id="close" ></i>
-                        <i class="fas fa-check {{($_trader->status == 0? 'd-none' : '')}}" id="check"></i>
-                    </button>
-                        <a href="{{ route('trader.show',$_trader->id) }}"><i class="skill-table-action bi bi-eye-fill"></i></a>
-                    </td>
-                </tr>
-               @endforeach
-            </tbody>
-        </table>
-    </div>
+              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+                  <thead>
+                      <tr>
+                        <th></th>
+                          <th>Name</th>
+                          <th>Skill</th>
+                          <th>Job Completed</th>
+                          <th>Location</th>
+                          <th>Rating</th>
+                          <!-- <th>Status</th> -->
+                          <th>Action</th>
+                      </tr>
+                  </thead>
+              </table>
+          </div>
     <div class="skill-table-pagintion d-flex">       
         {{ $traders->links() }}        
     </div>   
@@ -114,7 +82,14 @@
 	                        <h3>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</h3>
 	                        <p>Job Completed - <b>{{ ($_trader->no_of_jobs)?$_trader->no_of_jobs:'10'}}</b></p>
 	                    </div>
-	                    <img title="job logo" src="{{($_trader->agency->logo)?asset($_trader->agency->logo):asset('/images/icons/job-list1.png')}}" height="50px" />
+                            @php               
+                                if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
+                                    $thumbnail = asset($_trader->agency->logo);
+                                }else{
+                                    $thumbnail = url('/').'/images/company-name.png';
+                                }                           
+                            @endphp
+	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
 	                </div>
 	                <div class="amount"></div>
 	                <p>Skill - <b>{{ ($_trader->hired_employees)?$_trader->hired_employees:'Painter'}}</b></p>
@@ -136,14 +111,15 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_trader->status == 1)
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                       
-                        <i class="fas fa-window-close"></i>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                    <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
+                        <!-- <i class="fas fa-check"></i> -->
                         </button>
+	                
                         @else
                         <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                       
-                        <i class="fas fa-check"></i>
+                        <i class="skill-table-action bi bi-check skill-tooltip {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
+                        <!-- <i class="fas fa-window-close"></i> -->
                         </button>
                         
                         @endif
@@ -173,9 +149,9 @@ $(function(){
 function activateRecord(id,status){
     if(id){
     if(status == 1){
-        popMessage = "Do you want to approve this account?";
-    }else{
         popMessage = "Do you want to block this account?";
+    }else{
+        popMessage = "Do you want to approve this account?";
     }
         Swal.fire({
             text:  popMessage,
@@ -195,16 +171,7 @@ function activateRecord(id,status){
                 $.ajax({
                     url: url,
                     success: function(response) {
-                        if(status == 1){
-                            $("#close").removeClass("d-none");
-                            $("#check").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }else{
-                            $("#check").removeClass("d-none");
-                            $("#close").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }
-                        //ajax_table.ajax.reload();
+                        ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
@@ -220,5 +187,28 @@ function activateRecord(id,status){
         });
     }
 }
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.traders')}}",
+          },
+          columns: [
+            { data: "logo" },
+           // { data: 'id' },
+            { data: 'first_name' },
+            { data: 'skill'},
+            { data: 'Completed_job'},
+            { data: 'address' },
+           // { data: 'mobile' },
+            { data: 'rating'},
+            { data: 'buttons' }
+        ]
+    });
+   // ajax_table.column( 0 ).visible( false );
+});
 </script>
 @endsection

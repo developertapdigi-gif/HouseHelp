@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
-        <h2 class="desktop-content"><i class="newjob-black"></i>Update Post Job</h2>
+        <h2 class="desktop-content"><i class="jobs-black"></i>Update Post Job</h2>
 
-        <h2 class="mobile-content"><i class="newjob-black"></i>Update Post Job</h2>
+        <h2 class="mobile-content"><i class="jobs-black"></i>Update Post Job</h2>
         <div class="right-title">
             <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
 
@@ -39,7 +39,15 @@
                             </div>
                         </div>
             <div class="row">
-              <div class="col-4">
+            @php  
+                    $col = '';             
+                           if(Auth::user()->user_type == '1'){
+                              $col = 'col-4';
+                           }else{
+                              $col = 'col-6';
+                           }                           
+                        @endphp
+              <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="title" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ $model->title }}">
@@ -48,7 +56,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              <div class="{{$col}}">
                 <label class="form-label">Skill Categories<span class="text-danger">*</span></label>
                 <div class="input-group">
                     <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
@@ -63,7 +71,8 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              
+              <div class="{{$col}}">
               @hasrole('admin')
               <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -169,8 +178,9 @@
             </div>
             
             <div class="mt-5">
-                <button class="btn btn-primary" type="submit">Save</button>
+                <button class="btn btn-primary" type="submit">Update Post Job</button>
                 <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
+                <a href="" class="btn btn-primary btn-secondary">Reset</a>
             </div>
           </form>
         </div>

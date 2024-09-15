@@ -4,11 +4,20 @@
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
+<input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="newjob-black"></i>Job Detail</h2>
+                    <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
 
-                    <h2 class="mobile-content"><i class="newjob-black"></i>Job Detail</h2>
+                    <h2 class="mobile-content"><i class="jobs-black"></i>Job Detail</h2>
                     <div class="right-title me-0">
+                        @php
+                        $style= "";
+                        if(strtotime($model->end_date) >= strtotime(date('Y-m-d'))){
+                            $style= "";
+                        }else{
+                            $style= "pointer-events: none;";
+                        }
+                        @endphp
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Job</button></a>
                     </div>
                 </div>
@@ -17,7 +26,14 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                    <img src="{{($model->agency->logo)?asset($model->agency->logo): asset('images/company-name.png')}}" />
+                                @php               
+                                    if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
+                                        $thumbnail = asset($model->agency->logo);
+                                    }else{
+                                        $thumbnail = url('/').'/images/company-name.png';
+                                    }                           
+                                @endphp
+                                    <img src="{{$thumbnail}}" />
                                     <h4>{{$model->agency->agency_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
@@ -50,11 +66,11 @@
                                 <div class="row mt-3">
                                     <div class="col-md-6 col-sm-6">
                                         <b>Start Date</b>
-                                        <p>{{$model->start_date}}</p>
+                                        <p>{{date('d M Y',strtotime($model->start_date))}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <b>End Date</b>
-                                        <p>{{$model->end_date}}</p>
+                                        <p>{{date('d M Y',strtotime($model->end_date))}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
@@ -65,7 +81,7 @@
                                 </div>
                                 <div class="row mt-3 no-border">
                                     <div class="col-md-6 col-sm-6">
-                                        <b>No ofemployees</b>
+                                        <b>No of employees</b>
                                         <p>{{$model->number_of_employees}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
@@ -90,68 +106,20 @@
                                     <b> Hired Employees</b>
                                     <button class="transparent-button">View All</button>
                                 </div>
-                                <table class="table mb-0">
-                                    <thead>
-                                        <tr>
+                                <div class="table-responsive-lg">    
+                                    <table class="table skill-table-list" id="ajax_table">
+                                        <thead>
+                                            <tr>
                                             <th scope="col"></th>
                                             <th scope="col">Name</th>
                                             <th scope="col">Location</th>
-                                            <th scope="col">Requirement</th>
-                                            <th scope="col">Rating</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
-                                            <td>Steelbird</td>
-                                            <td>800 Howard Ave, New Haven,..</td>
-                                            <td>101</td>
-
-                                            <td><a href="" title="view"><i class="fa fa-eye view-entry active"></i></a></td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo2.png"></th>
-                                            <td>Brick &amp; Mortar</td>
-                                            <td>c1/210 Willoughby Rd, St Leonards...</td>
-                                            <td>20</td>
-
-                                            <td><i class="fa fa-eye view-entry"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
-                                            <td>Solid Solutions</td>
-                                            <td>Grand Commercial Tower, ...</td>
-                                            <td>50</td>
-
-                                            <td><i class="fa fa-eye view-entry"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
-                                            <td>Ironworks</td>
-                                            <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                            <td>10</td>
-
-                                            <td><i class="fa fa-eye view-entry"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo4.png"></th>
-                                            <td>Rock Solid Builders</td>
-                                            <td>03/251 Oxford St, Bondi Junction..</td>
-                                            <td>5</td>
-
-                                            <td><i class="fa fa-eye view-entry"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row"><img src="../images/icons/brand-logo3.png"></th>
-                                            <td>Larry the Bird</td>
-                                            <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                            <td>80</td>
-
-                                            <td><i class="fa fa-eye view-entry"></i></td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
+                                            <th scope="col">Payment</th>
+                                            <th scope="col">Actions</th>
+                                            </tr>
+                                        </thead>       
+                                    </table>
+                                </div>      
+                               
                                 <div class="skill-table-pagintion d-flex">
                                     <span> Showing 5 of 25 records</span>
                                     <nav aria-label="Page navigation example float-right">
@@ -225,4 +193,34 @@
                 </div>
                 
 
+@endsection
+@section('script')
+<script type="text/javascript">
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.hiredemployees')}}",
+            data: function(data){                
+                data.job_id  = $('#job_id').val();              
+            }
+          },
+          columns: [          
+            { data: 'id' },
+            { data: 'name' },
+            { data: 'location' },
+            { data: 'payment' },         
+            { data: 'buttons' }
+        ],
+        columnDefs: [          
+            { className: 'text-center', targets: [2,3] },
+        ],
+    });  
+    ajax_table.column( 0 ).visible( false );  
+   
+});
+</script>
 @endsection

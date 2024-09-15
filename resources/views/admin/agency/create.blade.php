@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="post-icon"></i>Add New Agency</h2>
+            <h2 class="desktop-content"><i class="agency-black"></i>Add New Agency</h2>
     
-            <h2 class="mobile-content"><i class="post-icon"></i>Add New Agency</h2>
+            <h2 class="mobile-content"><i class="agency-black"></i>Add New Agency</h2>
             <div class="right-title">
             <a href="{{ route('agency.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agencies</button>
@@ -111,7 +111,7 @@
             <div class="mt-5">
               <button class="btn btn-primary" type="submit">Add New Agency</button>
                 <a href="{{ route('agency.index') }}" class="btn btn-primary black-button">Cancel</a>
-                <a href="" class="btn btn-secondary">Reset</a>
+                <a href="" class="btn btn-secondary btn-primary">Reset</a>
               </div>
             </div>
             <!-- <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button> -->

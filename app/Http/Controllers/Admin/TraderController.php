@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Mail\PasswordReset;
-
+use File;
 class TraderController extends Controller
 {
     /**
@@ -26,7 +26,7 @@ class TraderController extends Controller
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['trader'];
-        $traders = User::whereRaw($condition)->orderby('id', 'desc')->paginate(1)->withQueryString();       
+        $traders = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         
         return view('admin.trader.list_n_grid',compact('traders'));
         //return view('admin.trader.index');
@@ -177,36 +177,57 @@ class TraderController extends Controller
            ->get();
         foreach ($collection as $key => $value) {
             $buttons = '';
-            if ($user->can('admin-trader-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
+            if($value->status == 1){
+                $buttons .= '<button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord('.$value->id.','.$value->status.')" data = "{{$value->status}}">
+                     <i class="skill-table-action bi bi-x-lg" id="close" ></i>
+                </button>';
+            }else{
+                $buttons .= '<button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord('.$value->id.','.$value->status.')" data = "{{$value->status}}">
+                        <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
+                    </button>';
             }
-            if ($user->can('admin-trader-update')) {
+            
+            if ($user->can('admin-trader-view')) {
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
+            }
+            /* if ($user->can('admin-trader-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
             if ($user->can('admin-trader-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
 
-            }
+            } */
             $agency = 'N/A';
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
-                if($value->agency->logo){
-                    $url .= '<img src="'.asset($value->agency->logo).'" height="30px">';
+                if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
+                    $url .= '<img src="'.asset($value->agency->logo).'" height="50px">';
                     }else{
-                        $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                        $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
                     }
             }
+            $rating = '<div id="full-stars-example" class="d-inline-block">
+	                        <div class="rating-group">
+	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+	                        </div>
+	                    </div>';
             $data_arr[] = array(
                 "logo"=> $url,
-              "id" => $value->id,
               "first_name" => $value->first_name.' '.$value->last_name,
-              "address" => ($value->agency)?$value->agency->address:'NA',
-              "email" => $value->email,
+              'skill'=>'N/A',
+              'Completed_job' => 'N/A',
+              "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
+              'rating' => $rating,
+              //"email" => $value->email,
               //"mobile"=> $value->mobile,
-              "agency_id" => $agency,
+              //"agency_id" => $agency,
               //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
-              "status" => $value->getStatus($value->status),
+              //"status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );
         }

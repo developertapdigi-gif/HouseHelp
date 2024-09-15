@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="post-icon"></i>Add New Trader</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Add New Trader</h2>
     
-            <h2 class="mobile-content"><i class="post-icon"></i>Add New Trader</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Add New Trader</h2>
             <div class="right-title">
             <a href="{{ route('trader.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Traders</button>
@@ -28,7 +28,7 @@
                                     <i class="bi bi-upload bold-upload"></i>
 
                                     
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
+                                    <input id="upload_image_background" type="file" class="@error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
 
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
                                         </label>
@@ -126,9 +126,9 @@
             </div>
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Add New Trader</button>
+              <button class="btn btn-primary" type="submit">Add</button>
                 <a href="{{ route('trader.index') }}" class="btn btn-primary black-button">Cancel</a>
-                <a href="" class="btn btn-secondary">Reset</a>
+                <a href="" class="btn btn-primary btn-secondary">Reset</a>
               </div>
             </div>
             <!-- <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button> -->

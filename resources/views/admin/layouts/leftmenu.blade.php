@@ -1,4 +1,4 @@
-<h1><a href="#" class="logo">
+<h1><a href="{{url('/')}}" class="logo">
     <img src="{{ asset('images/logo-small.png') }}" /></a>
 </h1>
 <ul class="list-unstyled components mb-5">
@@ -14,13 +14,14 @@
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
-    @endhasrole
     <li class="{{Str::endSWith(url()->current(), 'job/create') ? 'active' : '' }}">
         <a href="{{ route('job.create') }}">
             <i class="post-icon"></i>
             <span class="fa fa-jobs"></span> Post New Job
         </a>
     </li>
+    @endhasrole
+    
     <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>

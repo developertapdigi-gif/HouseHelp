@@ -19,7 +19,16 @@ class AgentController extends Controller
      */
     public function index(Request $request)
     {
-        return view('admin.agents.index');
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
+        }
+        $condition .= ' and user_type='.User::ROLE['trader'] .' and agency_id = '.Auth::user()->id;
+        $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
+        
+        return view('admin.agents.list_n_grid',compact('agents'));
+        //return view('admin.trader.index');
     }
 
     /**
@@ -41,13 +50,21 @@ class AgentController extends Controller
             'last_name' => 'required',
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
-            'user_type' => 'nullable'
-        ]);
+            'user_type' => 'nullable',
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+        ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
+        if($request->hasfile('profile_picture'))
+        {
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $input['profile_picture'] = 'uploads/profile/'.$fileName;
+        }
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -77,7 +94,8 @@ class AgentController extends Controller
         $model = User::find($id);
         return view('admin.agents.update',
             [
-            'model'=>$model
+            'model'=>$model,
+            'status' => User::STATUS
         ]);
     }
 
@@ -92,9 +110,18 @@ class AgentController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
+            'address'=>'required',
+            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
         $model->update($input);
+        if($request->hasfile('profile_picture')){
+            $fileName = time().'.'.$request->profile_picture->extension();
+            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
+            $request->request->remove('profile_picture');
+            $model->profile_picture = 'uploads/profile/'.$fileName;
+            $model->save();
+        }
         return redirect('agent')->with('success', 'Agent has been updated successfully!');
     }
 
@@ -148,11 +175,9 @@ class AgentController extends Controller
             $buttons = '';
             if ($user) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
-            }
-            if ($user) {
+           
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            }
-            if ($user) {
+           
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             }
             $agency = 'N/A';
@@ -186,5 +211,16 @@ class AgentController extends Controller
         );
         echo json_encode($response);
         exit;
+    }
+    public function changeStatus($id){
+        $model = User::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return response()->json(['data' => true,]);
     }
 }

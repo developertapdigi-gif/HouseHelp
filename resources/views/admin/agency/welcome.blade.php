@@ -60,216 +60,52 @@
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Ongoing Jobs</b>
-                <button class="transparent-button">View All</button>
+                <a href="{{ route('job.index',['status' =>4,'type' => 'ongoing']) }}"><button  class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
                    <tr>
-                      <th scope="col"></th>
-                      <th scope="col">Name</th>
-                      <th scope="col">Location</th>
-                      <th scope="col">Requirement</th>
-                      <th scope="col">Rating</th>
+                      <th scope="col">Job Name</th>
+                      <th scope="col">Start Date</th>
+                      <th scope="col">End Date</th>
+                      <th scope="col">Status</th>
                       <th scope="col">Actions</th>
                    </tr>
                 </thead>
                 <tbody>
                    <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Steelbird</td>
-                      <td>800 Howard Ave, New Haven,..</td>
-                      <td>101</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
+                      <td>Wall Painting</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                      <td>Pending</td>
                       <td><i class="fa fa-eye view-entry active"></i></td>
                    </tr>
                    <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo2.png" /></th>
-                      <td>Brick & Mortar</td>
-                      <td>c1/210 Willoughby Rd, St Leonards...</td>
-                      <td>20</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
+                      <td>Auto Mechanic</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                      <td>Inprogress</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Solid Solutions</td>
-                      <td>Grand Commercial Tower, ...</td>
-                      <td>50</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
+                      <td>Sanitation Worker</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                      <td>Inprogress</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Ironworks</td>
-                      <td>4650 Harrison Blvd, Ogden, UT...</td>
-                      <td>10</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
+                      <td>Solar Technician</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                      <td>Pending</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo4.png" /></th>
-                      <td>Rock Solid Builders</td>
-                      <td>03/251 Oxford St, Bondi Junction..</td>
-                      <td>5</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo3.png" /></th>
-                      <td>Larry the Bird</td>
-                      <td>4650 Harrison Blvd, Ogden, UT...</td>
-                      <td>80</td>
-                      <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
-                      </td>
+                      <td>Plumer</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                      <td>Completed</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                 </tbody>
@@ -285,6 +121,7 @@
                      <div class="table-title">
                         <b> Job Status</b>
                         <button class="transparent-button">View All</button>
+                        <!--span class="chart-total">$25,000</span-->
                      </div>
                      <canvas id="myChart" width="900" height="600"></canvas>
                   </div>
@@ -293,285 +130,94 @@
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Upcoming Jobs</b>
-                        <button class="transparent-button">View All</button>
+                        <a href="{{ route('job.index',['status' =>5,'type' => 'upcoming']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <table class="table">
-                        <thead>
-                           <tr>
-                              <th scope="col"></th>
-                              <th scope="col">Name</th>
-                              <th scope="col">Skill</th>
-                              <th scope="col">Rating</th>
-                           </tr>
-                        </thead>
-                        <tbody>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Steelbird</td>
-                              <td>800 Howard Ave, New Haven,..</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo2.png" /></th>
-                              <td>Brick & Mortar</td>
-                              <td>Wall Paintiong</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo2.png" /></th>
-                              <td>Brick & Mortar</td>
-                              <td>Auto Mechanic</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Solid Solutions</td>
-                              <td>Plumber</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Ironworks</td>
-                              <td>Solar Technician</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo4.png" /></th>
-                              <td>Sanitation Worker</td>
-                              <td>Electrition</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo3.png" /></th>
-                              <td>Larry the Bird</td>
-                              <td>Sanitation Worker</td>
-                              <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                        </tbody>
-                     </table>
+                     <table class="table ">
+                <thead>
+                   <tr>
+                      <th scope="col">Job Name</th>
+                      <th scope="col">Start Date</th>
+                      <th scope="col">End Date</th>
+                   </tr>
+                </thead>
+                <tbody>
+                   <tr>
+                      <td>Wall Painting</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                   </tr>
+                   <tr>
+                      <td>Auto Mechanic</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                   </tr>
+                   <tr>
+                      <td>Sanitation Worker</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                   </tr>
+                   <tr>
+                      <td>Solar Technician</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                   </tr>
+                   <tr>
+                      <td>Plumer</td>
+                      <td>06 May 2024</td>
+                      <td>28 May 2024</td>
+                   </tr>
+                </tbody>
+             </table>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="dashboard-listing">
+                  <div class="dashboard-listing job-listing">
                      <div class="listing-title">
                         <b> Recently Activity</b>
                         <button class="transparent-button">View All</button>
                      </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>23 may</small>
+                     <div class="listing-item  clearfix first-listing blue">
+                                    <img src="../images/icons/brand-logo3.png" alt="">
+                                    <div style="width:80%">
+                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
+                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    </div>
+                                    <small>23 may</small>
                      </div>
                      <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>13 may</small>
-                     </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>23 may</small>
-                     </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo4.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
+                                    <img src="../images/icons/brand-logo3.png" alt="">
+                                    <div style="width:80%">
+                                    <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
+                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    </div>
+                                    <small>13 may</small>
+                                  </div>
+
+                                  <div class="listing-item clearfix ">
+                                    <img src="../images/icons/brand-logo3.png" alt="">
+                                    <div style="width:80%">
+                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
+                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    </div>
+                                    <small>23 may</small>
+                                  </div>
+                                  <div class="listing-item clearfix">
+                                    <img src="../images/icons/brand-logo3.png" alt="">
+                                    <div style="width:80%">
+                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
+                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    </div>
+                                    <small>8 may</small>
+                                  </div>
+
+                                  <div class="listing-item last-item clearfix">
+                                    <img src="../images/icons/brand-logo3.png" alt="">
+                                    <div style="width:80%">
+                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
+                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    </div>
+                                    <small>8 may</small>
+                                  </div>
                   </div>
                </div>
             </div>

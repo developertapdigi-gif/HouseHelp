@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
     <body>
+    @include('flash-message')
         <main role="main" class="container-fluid full-height">
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
@@ -33,7 +34,7 @@
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            Reset Password
+                            Forgot Password
                             <div class="sub-heading">Enter your email address and we'll send you a link to reset your password.</div>
                            <form role="form" class="text-start skill-login-form" method="POST" action="{{ route('user.reset.email') }}">
                                @csrf

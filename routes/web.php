@@ -3,9 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController};
+use App\Http\Controllers\Admin\{UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController};
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('login', function() {
+    return redirect(route('user.login'));
+})->name('login');
 
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');
@@ -36,14 +40,18 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
         Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
         Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
+        Route::get('job/hired-employees', [JobController::class, 'hiredEmployee'])->name('fetch.hiredemployees');
         Route::get('job/grid-index',[JobController::class, 'gridIndex']);
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
+        Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
+        Route::resource('notifications',NotificationController::class);      
      
     });
     Route::group(['middleware' => ['role:admin']], function () {
         Route::get('skill-categories/fetch-categories', [SkillCategoriesController::class, 'fetchData'])->name('fetch.skill-categories');
+        Route::get('skill-categories/changestatus/{id}',[SkillCategoriesController::class, 'changeStatus'])->name('skill-categories.changestatus');
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');
@@ -55,7 +63,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('role',RoleController::class);
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
-        
+         Route::resource('plans',SubscriptionPlanController::class);
     });
 });
 

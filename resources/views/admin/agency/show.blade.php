@@ -6,11 +6,11 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="newjob-black"></i>Agency Detail</h2>
+                    <h2 class="desktop-content"><i class="agency-black"></i>Agency Detail</h2>
 
-                    <h2 class="mobile-content"><i class="newjob-black"></i>Agency Detail</h2>
+                    <h2 class="mobile-content"><i class="agency-black"></i>Agency Detail</h2>
                     <div class="right-title me-0">
-                        <a href="{{ route('trader.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agency</button></a>
+                        <a href="{{ route('agency.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="bi bi-eye btn-eye"></i>Edit Agency</button></a>
                     </div>
                 </div>
                 <div class="post-job">
@@ -18,7 +18,14 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                    <img src="{{($model->logo)?asset($model->logo): asset('images/company-name.png')}}" />
+                                @php               
+                                    if($model->logo && (File::exists(public_path($model->logo)))){
+                                        $thumbnail = asset($model->logo);
+                                    }else{
+                                        $thumbnail = url('/').'/images/company-name.png';
+                                    }                           
+                                @endphp
+                                    <img src="{{$thumbnail}}" />
                                     <h4>{{$model->first_name}} {{$model->last_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
@@ -36,7 +43,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12 col-lg-7 company-detail-1">
-                                    <h4> Trader Detail</h4>
+                                    <h4> Agency Detail</h4>
 
                                 <div class="row">
                                     <div class="col-md-6 col-sm-6">

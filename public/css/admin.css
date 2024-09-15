@@ -1914,6 +1914,14 @@ h2 {
 	background: url('../images/icons/Traders_black.svg') no-repeat;
 }
 
+.skill-black {
+
+	height: 29px;
+
+	width: 33px;
+
+	background: url('../images/icons/SkillCategory-black.svg') no-repeat;
+}
 .filter-block {
 	display: inline-block;
 	color: #202124;
@@ -1937,7 +1945,7 @@ h2 {
 	padding: 10px;
 	margin-top: 10px;
 	border: 0px;
-	right: 70px;
+	right:unset;
 	box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
@@ -1971,14 +1979,13 @@ h2 {
 }
 
 .dropdown-menu-left-arrow::before {
-	right: 20px !important;
 	content: "";
 	width: 13px;
 	height: 13px;
 	background: #fff;
 	position: absolute;
 	top: -7px;
-	left: 20px;
+	right: 20px;
 	transform: rotate(45deg);
 	border-top: 1px solid #eaedf1;
 	border-left: 1px solid #eaedf1;
@@ -2018,6 +2025,7 @@ h2 {
 	text-align: center;
 	bottom: 0;
 	width: -webkit-fill-available;
+	width: -moz-available;
 }
 
 /**************buttons*************/
@@ -2723,7 +2731,7 @@ a[data-toggle=collapse] {
 
 	font-size: 17px;
 
-	color: #131b2c;
+	color: #202124;
 
 	padding: 22px 0px;
 
@@ -2755,6 +2763,7 @@ a[data-toggle=collapse] {
 	padding: 15px 22px;
 
 	background: #fff;
+	font-weight: normal;
 
 }
 
@@ -3390,6 +3399,9 @@ ul.notification-list li div:first {
 	padding-bottom: 38px;
 
 	padding-top: 14px;
+	text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 
 }
 
@@ -3875,7 +3887,7 @@ i.bold-upload {
 	border: 5px solid #0035a3;
 	border-radius: 50%;
 	width: 150px;
-	height: auto;
+	height: 150px;
 }
 
 .company-detail p {
@@ -4323,7 +4335,7 @@ table.dataTable.no-footer{
 }
 .white-button:hover{
 	background-color: #034bad;
-    color: #fff;
+    color: #fff !important;
 }
 .login-form .submit-buttons span{
 	float: right;
@@ -4405,9 +4417,55 @@ table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_a
 select.no-border{
 	border:0px;
 	width:70px;
+	background: #fff;
 }
 select.no-border :focus,select.no-border :active{
 	border:0px !important;
+}
+.grid-pagintion .text-muted{
+	display:none;
+}
+.grid-pagintion nav{
+	margin-right: auto;
+}
+.dropdown-menu.notifications{
+	right: 0px !important;
+}
+.dropdown-menu.messages{
+	right: 0px !important;
+}
+.dropdown-menu.profile{
+	right: -10px !important;
+}
+#filtorDropdown{
+	right:unset !important;
+	margin-top: 10px;
+}
+.blue-button:hover{
+	color:#fff !important;
+}
+.position-absolute.invisible{
+	left: 0 !important;
+}
+#filtorDropdown{
+	margin: 9px 0px !important;
+}
+.bi-x-lg::before{
+	font-weight: bold !important;
+	font-size:16px;
+}
+.bi-pencil-square::before{
+	font-weight: bold !important;
+}
+.swal2-confirm.btn-danger{
+	margin-right: 10px !important;
+	border:none !important;
+}
+.btn-danger:focus{
+	box-shadow: none;
+}
+.dropdown-toggle::after{
+	display: none;
 }
 /******************5 sep end****************************/
 @media (max-width :992px) {
@@ -4420,6 +4478,9 @@ select.no-border :focus,select.no-border :active{
 		padding: 35px 14px;
 		margin-right: 0px;
 		margin-left: 0px;
+	}
+	.skill-table-heading div.d-flex{
+		display: block !important;
 	}
 }
 

@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="post-icon"></i>Update Agency</h2>
+            <h2 class="desktop-content"><i class="agency-black"></i>Update Agency</h2>
     
-            <h2 class="mobile-content"><i class="post-icon"></i>Update Agency</h2>
+            <h2 class="mobile-content"><i class="agency-black"></i>Update Agency</h2>
             <div class="right-title">
             <a href="{{ route('agency.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agencies</button>

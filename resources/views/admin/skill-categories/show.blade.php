@@ -9,10 +9,8 @@
       <div class="row">
         <div class="col">
 			<div class="card">
-				<div class="card-header bg-primary primary">
-				<div>
-					Skill Category: {{ $model->name }}
-				</div>
+				<div class="card-header bg-primary primary text-white">				
+					Skill Category: {{ $model->name }}				
 				</div>
 				<div class="card-body">
 					<div class="table-responsive detailpage">
