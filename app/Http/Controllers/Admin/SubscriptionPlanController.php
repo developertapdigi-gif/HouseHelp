@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\SubscriptionPlans as Plan;
+use Illuminate\Http\Request;
+
 class SubscriptionPlanController extends Controller
 {
     /**
@@ -12,7 +14,7 @@ class SubscriptionPlanController extends Controller
      */
     public function index()
     {
-        
+        return view('admin.subscription-plans.index');
     }
 
     /**
@@ -29,7 +31,19 @@ class SubscriptionPlanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'base_price' => 'required',
+            'special_price' => 'required',
+            'job_limit' => 'required',
+            'tradesman_limit' => 'required',
+            'description'=>'required',
+            'status'=>'required',
+        ]);     
+        $input =    $request->all(); 
+        $input['duration'] = 1;
+        Plan::create($input);
+        return redirect('plans')->with('success', 'Subscription plan has been created successfully!');
     }
 
     /**
@@ -45,7 +59,12 @@ class SubscriptionPlanController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $model = Plan::find($id);
+        return view('admin.subscription-plans.edit',
+        [
+            'model'=>$model,
+            'status' =>Plan::STATUS
+        ]);
     }
 
     /**
@@ -53,7 +72,19 @@ class SubscriptionPlanController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $model  = Plan::find($id);
+        $validator =  $request->validate([
+            'name' => 'required|unique:subscription_plans,name,'.$model->id,
+            'base_price' => 'required',
+            'special_price' => 'required',
+            'job_limit' => 'required',
+            'tradesman_limit' => 'required',
+            'description'=>'required',
+            'status'=>'required',
+        ]);
+        $input     = $request->all();
+        $model->update($input);
+        return redirect('plans')->with('success', 'Subscription plan has been updated successfully!');
     }
 
     /**
@@ -61,6 +92,66 @@ class SubscriptionPlanController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $model  = Plan::find($id);       
+        if ($model->delete()) {           
+            return response()->json(['status' => true,'User deleted successfully']);
+        } else {
+            return response()->json(['status' => false,'message'=>'Unable to delete this user, As there is quotation']);
+        }
+    }
+    public function fetchData(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value        
+        $condition = 'id>0';
+        if($searchValue){
+             $condition = " (name like '%$searchValue%')";
+        }
+        $totalRecords = Plan::select('count(*) as allcount')->count();
+
+       $totalRecordswithFilter = Plan::select('count(*) as allcount')->whereRaw($condition)->count();
+
+        $collection = Plan::orderBy($columnName,$columnSortOrder)
+            ->whereRaw($condition)
+            ->select('subscription_plans.*')
+            ->skip($start)
+            ->take($rowperpage)
+            ->get();
+
+        foreach ($collection as $key => $value) {
+            $buttons = '';          
+            if ($user->can('admin-plans-update')) {
+                $buttons .= ' <a  href="' . route("plans.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
+            }
+            if ($user->can('admin-plans-delete')) {
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i>';
+            }
+            $data_arr[] = array(
+              "id" => $value->id,
+              "name" => $value->name,
+              "base_price" => $value->base_price,
+              "status" => Plan::STATUS[$value->status],
+              "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "buttons"=>$buttons
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
     }
 }

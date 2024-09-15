@@ -147,10 +147,7 @@ class SkillCategoriesController extends Controller
             ->get();
         }
         foreach ($collection as $key => $value) {
-            $buttons = '';
-            /* if ($user->can('admin-skillCategories-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("skill-categories.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
-            } */
+            $buttons = '';            
             if ($user->can('admin-skillCategories-update')) {
                 $buttons .= ' <a  href="' . route("skill-categories.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
             }

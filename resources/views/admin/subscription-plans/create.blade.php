@@ -30,9 +30,9 @@
                     <label class="form-label">Status<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <select name="status" class="form-select form-select-lg @error('status') is-invalid @enderror">
-                            <option value="0">Select Status</option>
+                            <option value="">Select Status</option>
                             @foreach ($status as $key =>$statusname)
-                                <option value="{{ $key}}">{{ $statusname }}</option>
+                                <option value="{{ $key}}" @if($key==old('status')) selected @endif>{{ $statusname }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -84,7 +84,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label for="description" class="form-label">Description</label>
-                    <textarea class="form-control" id="description" name="description" rows="6\4"></textarea>
+                    <textarea class="form-control" id="description" name="description" rows="6\4">{{ old('description') }}</textarea>
                 </div> 
             </div>
             <div class="row">
@@ -108,9 +108,12 @@
                 required: true,
                 minlength: 3,
             },
-
+            base_price      : {required: true},            
+            special_price   : {required: true},
+            job_limit       : {required: true},
+            tradesman_limit : {required: true},
+            description     : {required: true},
         },
-
         submitHandler: function(form) {
            form.submit();
         }

@@ -46,8 +46,7 @@ class TraderController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-       // echo'<pre>';print_r($request->all());die;
+    {       
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
@@ -189,23 +188,16 @@ class TraderController extends Controller
             
             if ($user->can('admin-trader-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
-            }
-            /* if ($user->can('admin-trader-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            }
-            if ($user->can('admin-trader-delete')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
-
-            } */
+            }         
             $agency = 'N/A';
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
                 if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
                     $url .= '<img src="'.asset($value->agency->logo).'" height="50px">';
-                    }else{
-                        $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
-                    }
+                }else{
+                    $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
+                }
             }
             $rating = '<div id="full-stars-example" class="d-inline-block">
 	                        <div class="rating-group">
@@ -222,12 +214,7 @@ class TraderController extends Controller
               'skill'=>'N/A',
               'Completed_job' => 'N/A',
               "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
-              'rating' => $rating,
-              //"email" => $value->email,
-              //"mobile"=> $value->mobile,
-              //"agency_id" => $agency,
-              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
-              //"status" => $value->getStatus($value->status),
+              'rating' => $rating,           
               "buttons"=>$buttons
             );
         }

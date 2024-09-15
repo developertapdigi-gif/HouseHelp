@@ -63,7 +63,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('role',RoleController::class);
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
-         Route::resource('plans',SubscriptionPlanController::class);
+        Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');
+        Route::resource('plans',SubscriptionPlanController::class);
     });
 });
 

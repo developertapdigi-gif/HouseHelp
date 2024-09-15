@@ -17,9 +17,9 @@ return new class extends Migration
             $table->text('description')->nullable();            
             $table->decimal('base_price',8,2)->nullable(); 
             $table->decimal('special_price',8,2)->nullable(); 
-            $table->integer('job_limit'); 
-            $table->integer('tradesman_limit'); 
-            $table->integer('duration'); 
+            $table->integer('job_limit')->nullable(); 
+            $table->integer('tradesman_limit')->nullable(); 
+            $table->integer('duration')->nullable(); 
             $table->boolean('status')->default(0);
             $table->timestamps();
         });
