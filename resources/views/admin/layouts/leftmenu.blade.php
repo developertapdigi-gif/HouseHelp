@@ -60,17 +60,15 @@
             <span class="fa fa-jobs"></span> Agents
         </a>
     </li>
-    @endhasrole
-    
-    
+    @endhasrole 
    
-    <li>
-        <a href="#">
+    @hasrole('admin')
+     <li class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
+        <a href="{{ route('plans.index') }}">
             <i class="subsription-icon"></i>
             <span class="fa fa-jobs"></span> Subscription
         </a>
     </li>
-    @hasrole('admin')
     <li class="{{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
         <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
