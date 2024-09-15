@@ -15,9 +15,7 @@ class SkillCategoriesController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {
-        /* $skill_categories = SkillCategory::paginate(10);
-        return view('admin.skill-categories.index',['data'=>$skill_categories]); */
+    {  
         $condition = 'id>0';
         if(!empty($request->query('query'))){
             $query = $request->query('query');
@@ -34,8 +32,7 @@ class SkillCategoriesController extends Controller
      */
     public function create()
     {
-        $status = SkillCategory::getStatus();
-        //print_r($status);die;
+        $status = SkillCategory::getStatus(); 
         return view('admin.skill-categories.create',['status'=>$status]);
     }
 
