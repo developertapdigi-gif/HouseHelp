@@ -219,6 +219,23 @@ class JobController extends Controller
         Mail::to($agency_email)->send(new ApproveJobPost($name));
         return response()->json(['status' => true]);
     }
+
+    //Approve Hired Employee
+    public function approveEmployee(Request $request){
+        $model = JobApplication::find($request->id);
+        if($model->status == 1){
+            $model->status = 2; //Rejected
+        }else{
+            $model->status = 1; // Accepted
+        }
+        $model->save();
+        /* Send email to Trader*/
+        $name = $model->trader->first_name;
+        $trader_email = $model->trader->email;
+        Mail::to($trader_email)->send(new ApproveJobPost($name));
+        return response()->json(['status' => true]);
+    }
+
     public function fetchData(Request $request){
         $user = Auth::user();
         $data_arr = array();
@@ -332,6 +349,14 @@ class JobController extends Controller
            ->get();
             foreach ($collection as $key => $value) {
                 $buttons = '';
+                if(Auth::user()->user_type == User::ROLE['admin']){
+                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
+                }else{
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-ban"></i></button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
+                }
+                
                 $data_arr[] = array(
                     "id" =>$value->id,
                     "name" =>$value->trader->first_name,

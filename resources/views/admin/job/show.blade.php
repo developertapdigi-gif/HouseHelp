@@ -222,5 +222,50 @@ $(document).ready(function() {
     ajax_table.column( 0 ).visible( false );  
    
 });
+function approveEmployee(id,status) {
+    if (id) {
+        if(status == 1){
+            message = 'Are you sure you want to block ?';
+        }else{
+            message = 'Are you sure you want to approve ?';
+        }
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('job.approveemployee') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "Hired Employee cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error approving!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
 </script>
 @endsection
