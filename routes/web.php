@@ -34,15 +34,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::middleware([AgencyStatus::class])->group(function () {
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
-        Route::get('job/upcoming',[JobController::class,'upcoming'])->name('job.upcoming');
-        Route::get('job/fetch-upcoming-jobs', [JobController::class, 'fetchUpcomingData'])->name('fetch.upcomingjobs');
-        Route::get('job/ongoing',[JobController::class,'ongoing'])->name('job.ongoing');
-        Route::get('job/fetch-ongoing-jobs', [JobController::class, 'fetchOngoingData'])->name('fetch.ongoingjobs');
-        Route::get('job/completed',[JobController::class,'completed'])->name('job.completed');
-        Route::get('job/fetch-completed-jobs', [JobController::class, 'fetchCompletedData'])->name('fetch.completedjobs');
+        
         Route::get('job/hired-employees', [JobController::class, 'hiredEmployee'])->name('fetch.hiredemployees');
         Route::post('job/approveemployee', [JobController::class, 'approveEmployee'])->name('job.approveemployee');
-        Route::get('job/grid-index',[JobController::class, 'gridIndex']);
+        
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');

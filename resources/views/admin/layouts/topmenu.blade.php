@@ -1,3 +1,8 @@
+@php
+use App\Models\Notification;
+
+$count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
+@endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
@@ -13,41 +18,35 @@
         <li class="nav-item dropdown">
            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
            <i class="bi bi-bell bell-icon"></i>
-           <span class="badge bg-primary badge-number">4</span>
+           <span class="badge bg-primary badge-number">{{$count}}</span>
            </a><!-- End Notification Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
               <li class="dropdown-header">
-                 You have 4 new notifications
-                 <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 You have {{$count}} new notifications
+                 <a href="{{route('notifications.index')}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
+              @foreach(Notification::getNotificationsByRecieverId(Auth::user()->id) as $notify)
               <li class="notification-item">
-                 <i class="bi bi-check-circle text-success"></i>
+               
+                 <i class="{{($notify->type == 1)?'bi bi-check-circle text-success':'bi bi-info-circle text-primary'}}"></i>
                  <div>
-                    <h4>Sit rerum fuga</h4>
-                    <p>Quae dolorem earum veritatis oditseno</p>
+                    <h4>{{$notify->sender->first_name}}</h4>
+                    <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>2 hrs. ago</p>
                  </div>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
-              <li class="notification-item">
-                 <i class="bi bi-info-circle text-primary"></i>
-                 <div>
-                    <h4>Dicta reprehenderit</h4>
-                    <p>Quae dolorem earum veritatis oditseno</p>
-                    <p>4 hrs. ago</p>
-                 </div>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
+              @endforeach
+              
+             
               <li class="dropdown-footer">
-                 <a href="#">Show all notifications</a>
+                 <a href="{{route('notifications.index')}}">Show all notifications</a>
               </li>
            </ul>
            <!-- End Notification Dropdown Items -->

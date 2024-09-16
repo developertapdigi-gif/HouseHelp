@@ -7,84 +7,26 @@
 	    
 	</div>
 	<div class="current-notifications">
-	    <h3> TODAY  <a class="primary-btn blue-button ms-auto" href="{{route('notifications.index')}}"><i class="bi bi-arrow-clockwise"></i>Refresh</a></h3>
+	    <!-- <h3> TODAY  <a class="primary-btn blue-button ms-auto" href="{{route('notifications.index')}}"><i class="bi bi-arrow-clockwise"></i>Refresh</a></h3> -->
 	    <ul class="notification-list">
-	        <li>
-	            <img class="img-fluid" src="../../images/person1.png"/>
+			@foreach($notifications as $notify)
+			<li>
+	            <img class="img-fluid" src="{{($notify->sender->profile_picture)?asset($notify->sender->profile_picture):asset('images/person1.png')}}"/>
 	            <div>
-	                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-	                <p> 40 E 7th St, New York, NY 10003, USA</p>
+	                <b>{{$notify->message}}</b>
+	                <p> {{$notify->sender->address}}</p>
 	            </div> 
 	            <div class="not-time">
 	                8 min ago
 	            </div>   
 	        </li>
-	        <li>
-	            <img class="img-fluid" src="../../images/person2.png"/>
-	            <div>
-	                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-	                <p> 40 E 7th St, New York, NY 10003, USA</p>
-	            </div> 
-	            <div class="not-time">
-	                8 min ago
-	            </div>   
-	        </li>
-	        <li>
-	            <img src="../../images/person1.png"/>
-	            <div>
-	                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-	                <p> 40 E 7th St, New York, NY 10003, USA</p>
-	            </div> 
-	            <div class="not-time">
-	                8 min ago
-	            </div>   
-	        </li>
+			@endforeach
+	       
 	    </ul>  
 	</div>
-	<div class="past-notifications">
+	<!-- <div class="past-notifications">
 	    <h3> YESTERDAY</h3>
 	</div>
- 	<ul class="notification-list">
-        <li>
-            <img src="../../images/person1.png"/>
-            <div>
-                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-                <p> 40 E 7th St, New York, NY 10003, USA</p>
-            </div> 
-            <div class="not-time">
-                8 min ago
-            </div>   
-        </li>
-        <li>
-            <img src="../../images/person2.png"/>
-            <div>
-                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-                <p> 40 E 7th St, New York, NY 10003, USA</p>
-            </div> 
-            <div class="not-time">
-                8 min ago
-            </div>   
-        </li>
-        <li>
-            <img src="../../images/person3.png"/>
-            <div>
-                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-                <p> 40 E 7th St, New York, NY 10003, USA</p>
-            </div> 
-            <div class="not-time">
-                8 min ago
-            </div>   
-        </li>
-        <li>
-            <img src="../../images/person1.png"/>
-            <div>
-                <b>Wall Painting Position: Kevin King has applied at fieworks Agency. Your prompt review of his application is appreciated. Thank you for your attention.</b>
-                <p> 40 E 7th St, New York, NY 10003, USA</p>
-            </div> 
-            <div class="not-time">
-                8 min ago
-            </div>   
-        </li>            
-    </ul>  
+ 	  -->
 </div>
 @endsection

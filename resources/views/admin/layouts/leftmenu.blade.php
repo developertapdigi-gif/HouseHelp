@@ -83,6 +83,12 @@
     </li>
     @else
     @endhasrole
+    <li class="{{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
+        <a href="{{ route('setting.index') }}">
+            <i class="profile-icon"></i>
+            <span class="fa fa-jobs"></span> Setting
+        </a>
+    </li>
     <li class="{{Str::contains(url()->current(), 'profile') ? 'active' : '' }}">
         <a href="{{ route('profile') }}">
             <i class="profile-icon"></i>
