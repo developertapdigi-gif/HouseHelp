@@ -12,7 +12,7 @@ class NotificationController extends Controller
      */
     public function index()
     {
-        $notifications = Notification::orderby('id', 'desc')->paginate(10);       
+        $notifications = Notification::orderby('created_at', 'desc')->paginate(10);       
         return view('admin.notifications.index',compact('notifications'));
     }
 

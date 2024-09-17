@@ -17,7 +17,17 @@
 	                <p> {{$notify->sender->address}}</p>
 	            </div> 
 	            <div class="not-time">
-	                8 min ago
+
+				
+					@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))
+					{{round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60)}}
+					 min ago
+					@else
+						{{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} days ago
+					@endif
+			
+				
+				
 	            </div>   
 	        </li>
 			@endforeach

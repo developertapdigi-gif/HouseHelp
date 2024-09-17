@@ -4468,156 +4468,8 @@ select.no-border :focus,select.no-border :active{
 	display: none;
 }
 /******************5 sep end****************************/
-@media (max-width :992px) {
-	.job-detail-second-section .col-md-12 {
-		padding-right: 0px;
-		padding-left: 0px;
-	}
+/******************Service and skill page css start****************************/
 
-	.sub-service {
-		padding: 35px 14px;
-		margin-right: 0px;
-		margin-left: 0px;
-	}
-	.skill-table-heading div.d-flex{
-		display: block !important;
-	}
-}
-
-@media (max-width :1368px) {
-	.job-listing .listing-item::after {
-		margin-left: 0px;
-	}
-
-	.job-listing .listing-item::before {
-		margin-left: 0px;
-	}
-}
-
-@media (max-width :1200px) {
-	.package-detail {
-		height: 74%;
-	}
-}
-
-@media (max-width :1040px) {
-	.package-detail {
-		height: 81%;
-	}
-}
-
-@media (max-width :991.9px) {
-	.service-right-sec .overlap-image {
-		scale: 1 !important;
-		bottom: 80px !important;
-		margin-left: auto;
-		margin-right: auto;
-		left: unset !important;
-		width: 88%;
-	}
-}
-
-@media (max-width :767.9px) {
-	.skill-subscriptions .equal-height-row>div {
-		margin-bottom: 30px;
-
-	}
-
-	.sub-service {
-		height: auto;
-	}
-
-	.service-right-sec .overlap-image {
-		scale: 1 !important;
-		bottom: 80px !important;
-		left: -5% !important;
-		width: unset;
-
-
-	}
-}
-
-@media (max-width :436px) {
-
-	.job-listing .listing-item h4 {
-		margin-left: 0px;
-	}
-
-	.job-listing .listing-title {
-		padding-left: 0px;
-	}
-
-	.job-listing .listing-item p {
-		margin-left: 0px;
-	}
-
-	.job-listing .listing-item::before {
-		display: none;
-	}
-
-	.job-listing .listing-item::after {
-		display: none;
-	}
-}
-
-@media (max-width :800px) {
-	.slick-slide img {
-		width: 80% !important;
-		margin: 0 auto;
-	}
-}
-
-@media (max-width :700px) {
-	.slick-slide img {
-		width: 72% !important;
-		margin: 0 auto;
-	}
-}
-
-@media (max-width :585px) {
-	.slick-slide img {
-		width: 60% !important;
-		margin: 0 auto;
-	}
-}
-
-@media (max-width :500px) {
-	.slick-slide img {
-		width: 50% !important;
-		margin: 0 auto;
-	}
-}
-
-@media (max-width :400px) {
-	.slick-slide img {
-		width: 43% !important;
-		margin: 0 auto;
-	}
-}
-
-/*****************13_08 end*******************/
-@media (max-width :1130px) {
-	.social-ads {
-		scale: 0.94;
-		margin-left: -13px;
-	}
-}
-
-@media (min-width :767.9px) and (max-width:991.9px) {
-	.social-ads {
-		position: absolute;
-		scale: 0.75;
-		margin-left: -51px;
-	}
-}
-
-@media (max-width :767.9px) {
-	.social-media-banners {
-		justify-content: center;
-		margin-bottom: 10px;
-		margin-right: 0px !important;
-	}
-}
 .skill-sub-plan h2{
     margin-bottom: 26px;
 }
@@ -4854,4 +4706,157 @@ select.no-border :focus,select.no-border :active{
      .plan-header b {
         font-size: 26px;
      }
+}
+/******************Service and skill page css end****************************/
+
+
+@media (max-width :992px) {
+	.job-detail-second-section .col-md-12 {
+		padding-right: 0px;
+		padding-left: 0px;
+	}
+
+	.sub-service {
+		padding: 35px 14px;
+		margin-right: 0px;
+		margin-left: 0px;
+	}
+	.skill-table-heading div.d-flex{
+		display: block !important;
+	}
+}
+
+@media (max-width :1368px) {
+	.job-listing .listing-item::after {
+		margin-left: 0px;
+	}
+
+	.job-listing .listing-item::before {
+		margin-left: 0px;
+	}
+}
+
+@media (max-width :1200px) {
+	.package-detail {
+		height: 74%;
+	}
+}
+
+@media (max-width :1040px) {
+	.package-detail {
+		height: 81%;
+	}
+}
+
+@media (max-width :991.9px) {
+	.service-right-sec .overlap-image {
+		scale: 1 !important;
+		bottom: 80px !important;
+		margin-left: auto;
+		margin-right: auto;
+		left: unset !important;
+		width: 88%;
+	}
+}
+
+@media (max-width :767.9px) {
+	.skill-subscriptions .equal-height-row>div {
+		margin-bottom: 30px;
+
+	}
+
+	.sub-service {
+		height: auto;
+	}
+
+	.service-right-sec .overlap-image {
+		scale: 1 !important;
+		bottom: 80px !important;
+		left: -5% !important;
+		width: unset;
+
+
+	}
+}
+
+@media (max-width :436px) {
+
+	.job-listing .listing-item h4 {
+		margin-left: 0px;
+	}
+
+	.job-listing .listing-title {
+		padding-left: 0px;
+	}
+
+	.job-listing .listing-item p {
+		margin-left: 0px;
+	}
+
+	.job-listing .listing-item::before {
+		display: none;
+	}
+
+	.job-listing .listing-item::after {
+		display: none;
+	}
+}
+
+@media (max-width :800px) {
+	.slick-slide img {
+		width: 80% !important;
+		margin: 0 auto;
+	}
+}
+
+@media (max-width :700px) {
+	.slick-slide img {
+		width: 72% !important;
+		margin: 0 auto;
+	}
+}
+
+@media (max-width :585px) {
+	.slick-slide img {
+		width: 60% !important;
+		margin: 0 auto;
+	}
+}
+
+@media (max-width :500px) {
+	.slick-slide img {
+		width: 50% !important;
+		margin: 0 auto;
+	}
+}
+
+@media (max-width :400px) {
+	.slick-slide img {
+		width: 43% !important;
+		margin: 0 auto;
+	}
+}
+
+/*****************13_08 end*******************/
+@media (max-width :1130px) {
+	.social-ads {
+		scale: 0.94;
+		margin-left: -13px;
+	}
+}
+
+@media (min-width :767.9px) and (max-width:991.9px) {
+	.social-ads {
+		position: absolute;
+		scale: 0.75;
+		margin-left: -51px;
+	}
+}
+
+@media (max-width :767.9px) {
+	.social-media-banners {
+		justify-content: center;
+		margin-bottom: 10px;
+		margin-right: 0px !important;
+	}
 }
