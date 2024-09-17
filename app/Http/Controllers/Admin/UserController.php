@@ -203,6 +203,10 @@ class UserController extends Controller
         DB::table('password_reset_tokens')->where('email', $user->email)->delete();
        return redirect('user/login')->with('success', 'Password has been updated successfully!');
     }
+    public function showProfile(){
+        $model = User::findOrFail(Auth::id());
+        return view('admin.users.showprofile',['model'=>$model]);
+    }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());
         return view('admin.users.profile',['model'=>$model]);

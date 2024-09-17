@@ -26,6 +26,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
+    Route::get('showprofile', [UserController::class, 'showProfile'])->name('showprofile');
     Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
     Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
