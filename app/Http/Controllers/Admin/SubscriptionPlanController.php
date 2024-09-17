@@ -12,9 +12,16 @@ class SubscriptionPlanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.subscription-plans.index');
+        $condition = 'id>0';
+        if(!empty($request->query('query'))){
+            $query = $request->query('query');
+            $condition = " (name like '%$query%')";
+        }
+        
+        $plans = Plan::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();
+        return view('admin.subscription-plans.list_n_grid',compact('plans'));
     }
 
     /**
