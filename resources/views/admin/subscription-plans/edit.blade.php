@@ -14,7 +14,7 @@
         </div>
     </div>
     <div class="skill-reg-form">
-        <form id="createform" class="regular-form" action="{{ route('plans.update',$model->id) }}" method="POST">
+        <form id="createform" class="regular-form" action="{{ route('plans.update',$model->id) }}" method="POST"  enctype="multipart/form-data">
           @csrf
           @method('PUT')
             <div class="row">
@@ -80,6 +80,18 @@
                     @error('tradesman_limit')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                <label for="colorPicker">Choose a color:</label>
+                <input type="color" id="colorPicker" name="color" value="{{ old('color') ?? $model->color }}">
+                </div>
+                <div class="col-md-6">
+                <label for="profile_picture">Icon</label>
+                    <div class="form-group">
+                        <input type="file" class="form-control @error('icon') is-invalid @enderror" name="icon" accept="image/*">
+                    </div>
                 </div>
             </div>
             <div class="row">

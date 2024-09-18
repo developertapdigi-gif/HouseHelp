@@ -96,8 +96,19 @@ class SubscriptionPlanController extends Controller
             'tradesman_limit' => 'required',
             'description'=>'required',
             'status'=>'required',
+            'color'=>'required',
+            'icon'=>'required',
         ]);
         $input     = $request->all();
+        //echo'<pre>';print_r($request->hasfile('icon'));die;
+        if($request->hasfile('icon'))
+        {
+            $fileName = time().'.'.$request->icon->extension();
+            $request->icon->move(public_path('uploads/icons'), $fileName);
+            $input['icon'] = 'uploads/icons/'.$fileName;
+        }else{
+            $input['icon'] = $model->icon;
+        }
         $model->update($input);
         return redirect('plans')->with('success', 'Subscription plan has been updated successfully!');
     }
