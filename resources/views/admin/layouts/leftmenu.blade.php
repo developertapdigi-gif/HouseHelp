@@ -90,7 +90,7 @@
         </a>
     </li>
     <li class="{{Str::contains(url()->current(), 'profile') ? 'active' : '' }}">
-        <a href="{{ route('profile') }}">
+        <a href="{{ route('showprofile') }}">
             <i class="profile-icon"></i>
             <span class="fa fa-jobs"></span> Profile
         </a>

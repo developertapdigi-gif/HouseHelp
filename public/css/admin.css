@@ -4470,6 +4470,8 @@ select.no-border :focus,select.no-border :active{
 /******************5 sep end****************************/
 /******************Service and skill page css start****************************/
 
+
+
 .skill-sub-plan h2{
     margin-bottom: 26px;
 }
@@ -4644,6 +4646,206 @@ select.no-border :focus,select.no-border :active{
     background: url(../images/icons/Profile-black.svg) no-repeat;
     scale: 0.8;
 }
+/**********************subscription Start*******************************/
+.subscription-black {
+    height: 26px;
+    width: 24px;
+    background: url(../images/icons/Subscription-black.svg) no-repeat;
+    scale: 0.8;
+}
+.subscription-detail{
+    background: #fff;
+    border: 1px solid #dce1e7;
+    padding:20px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+.agency-sub-service{
+    border-radius: 8px;
+    margin-left: 0px;
+}
+.blue-font{
+    color: #004aad !important;
+}
+.subscription-detail p{
+    color:#636363;
+}
+.half-circle{
+    border-top: 8px solid #004aad;
+    border-right: 8px solid #004aad;
+    border-bottom: 8px solid #dce1e7;
+    border-left: 8px solid #dce1e7;
+    border-radius: 50%;
+    height: 80px;
+    min-width: 80px;
+    margin-right: 30px;
+    rotate: 45deg;
+
+}
+.complete-per{
+    position:absolute;
+    font-size: 24px;
+    font-weight: bold;
+    color: #004aad !important;
+    top:22px;
+    left: 21px;
+    font-family: proximaNovaBold;
+
+}
+.sub-top-price{
+    margin-left: 20px;
+    font-weight: bold;
+}
+.switch {
+    display: inline-block;
+    height: 28px;
+    position: relative;
+    width: 56px;
+    vertical-align: middle;
+    margin-left: 30px;
+  }
+  
+  .switch input {
+    display:none;
+  }
+  
+  .slider {
+    background-color: #dce1e7;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 21px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 21px;
+  }
+  
+  input:checked + .slider {
+    background-color: #004aad;
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(26px);
+  }
+  
+  .slider.round {
+    border-radius: 34px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+  .skill-sub-plan h2{
+    margin-bottom: 16px !important;
+  }
+  .border-sub-block{
+    border-right: 1px solid #dce1e7;
+    margin-right: 12px;
+    height: 100%;
+  }
+  .subscription-detail hr{
+    background-color: #dce1e7 !important;
+    opacity: 1;
+  }
+  .blue-border{
+    border-color: #004aad !important;
+  }
+  .skill-sub-plan{
+    margin-bottom: 40px;
+  }
+  .blue-border-btn{
+    border:1px solid #004aad !important;
+    background-color: #fff;
+    box-shadow: none;
+    color: #004aad;
+    padding: 9px 10px;
+    margin-right: 5px;
+  }
+  .grey-border-btn{
+    border:1px solid #202124 !important;
+    background-color: #fff;
+    box-shadow: none;
+    color: #202124;
+    padding: 9px 10px;
+    margin-right: 5px;
+  }
+  .not-time .primary-btn i{
+    margin-right: 2px;
+    vertical-align: top;
+    scale:1.1;
+  }
+
+  ul.notification-list li{
+    align-items: center !important;
+  }
+  .not-time {
+    color: #636364;
+    min-width: 248px;
+    text-align: right;
+}
+.sk-icon{
+    padding:0px 10px;
+    border-radius:50%;
+    margin-right: 8px;
+}
+.sk-experience{
+    background-color: #0ab49a;
+}
+.sk-junior{
+    background-color:#f6b84b;
+}
+.sk-intermediate{
+    background-color:#044aac;
+}
+.sk-expert{
+    background-color:#ef6548;
+}
+.badge-black {
+    height: 26px;
+    width: 24px;
+    background: url(../images/icons/badge-black.svg) no-repeat;
+}
+.skill-grey-warninng{
+    background-color: #ecf1fa !important;
+    padding: 6px 8px;
+    font-weight: bold;
+}
+
+/**********************subscription end*******************************/
+@media (max-width:1440px ){
+.border-sub-block{
+    margin-right: 0px;
+  }
+
+  .sub-top-price {
+    margin-left: 8px;
+    margin-right: 5px;
+}
+}
+@media (max-width:992px ){
+    .border-sub-block{
+        border-right: 0px !important;
+}
+.grey-border-btn{
+    margin-bottom: 5px;
+    margin-top: 5px;
+    min-width: 102px;
+}
+.blue-border-btn{
+    min-width: 102px;
+}
+}
 @media (max-width:1350px ){
     .profile-detail div.row {
         padding-left: 3%;
@@ -4688,6 +4890,7 @@ select.no-border :focus,select.no-border :active{
     }
 }
 @media (max-width:768px ){
+   
     .plan-orange, .plan-blue, .plan-green{
         margin-right: 0px !important;
         margin-bottom: 10px;
@@ -4706,7 +4909,19 @@ select.no-border :focus,select.no-border :active{
      .plan-header b {
         font-size: 26px;
      }
+     .sub-top-price {
+        margin-left: 9px !important;
+    }
+    .half-circle {
+        margin-right: 8px !important;
+    }
+    .subscription-detail {
+        padding: 10px;
+    }
 }
+
+
+
 /******************Service and skill page css end****************************/
 
 
