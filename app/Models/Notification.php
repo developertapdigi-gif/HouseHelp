@@ -14,11 +14,13 @@ class Notification extends Model
 
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
-        if($user->user_type == User::ROLE['agency'])
-            $data = Notification::where('reciever_id' == $userid)->paginate(4);
-        else
-            $data = Notification::orderby('id', 'desc')->paginate(4);
-        
+        $data = [];
+        if($user->user_type == User::ROLE['agency']){
+           $data = Notification::where('receiver_id',$userid)->paginate(4);
+        }
+        else{
+           $data = Notification::orderby('id', 'desc')->paginate(4);
+        }        
         return $data;
     }
 
@@ -27,6 +29,6 @@ class Notification extends Model
     }
 
     public function Receiver(){
-        return $this->belongsTo(User::class, 'reciever_id');
+        return $this->belongsTo(User::class, 'receiver_id');
     }
 }
