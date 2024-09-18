@@ -205,7 +205,10 @@ class UserController extends Controller
     }
     public function showProfile(){
         $model = User::findOrFail(Auth::id());
-        return view('admin.users.showprofile',['model'=>$model]);
+        if($model->user_type == User::ROLE['admin'])
+            return view('admin.users.showprofile',['model'=>$model]);
+        else
+        return view('admin.agency.showprofile',['model'=>$model]);
     }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());
