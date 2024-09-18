@@ -43,7 +43,10 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
-        Route::resource('notifications',NotificationController::class);      
+        Route::resource('notifications',NotificationController::class);  
+        Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');
+        Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
+        Route::resource('plans',SubscriptionPlanController::class);    
      
     });
     Route::group(['middleware' => ['role:admin']], function () {
@@ -60,9 +63,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('role',RoleController::class);
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
-        Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');
-        Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
-        Route::resource('plans',SubscriptionPlanController::class);
+        
     });
 });
 
