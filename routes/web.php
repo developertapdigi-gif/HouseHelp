@@ -61,6 +61,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
         Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');
+        Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
         Route::resource('plans',SubscriptionPlanController::class);
     });
 });

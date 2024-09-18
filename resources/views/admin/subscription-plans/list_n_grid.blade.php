@@ -53,7 +53,7 @@
                                     <h3>SteelBirds Construction</h3>
                                     <p>Lorem Ipsum has been the industry's standard dummy text ever si Lorem Ipsum has been the industry's standard dummy text ever si</p>
                                 </div>
-                                <img title="job logo" src="../images/icons/company1.png" />
+                                <img title="job logo" src="{{asset('images/icons/company1.png')}}" />
                             </div>
 
                             <button class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</button>
@@ -201,8 +201,15 @@
                     <div class="sub-plan-title">
                         <h2>Subscription Plans </h2>
                         <div class="sub-plan-btns">
-                            <button class="monthly-button me-0">Monthly</button>
-                            <button class="yearly-button">Yearly</button>
+                        @if(request()->type == 'yearly')
+                        <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button">Monthly</button></a>
+                        <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button me-0">Yearly</button></a>
+                        @else
+                        <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0">Monthly</button></a>
+                            <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button">Yearly</button></a>
+                        @endif
+                        
+                            
                         </div>
                     </div>
                     <div class="sub-plan row equal-height-row d-flex flex-wrap">
@@ -227,15 +234,20 @@
                                     
                                     <b>{{$_plan->name}}</b>
                                     <div class="price">
+                                        @if(request()->type == 'yearly')
+                                        ${{$_plan->special_price}}
+                                        <small> Per Year</small>
+                                        @else
                                         ${{$_plan->base_price}}
                                         <small> Per Month</small>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="sub-plan-bottom">
                                     @if($_plan->status == 1)
-                                    <a href="#" class="primary-btn grey-button"><i class="bi bi-x cross-icon"></i>Deactivate</a>
+                                    <a href="#" ><button class="primary-btn grey-button" onclick="activate({{$_plan->id}})"><i class="bi bi-x cross-icon"></i>Deactivate</button></a>
                                     @else
-                                    <button class="primary-btn blue-button me-2"><i class="bi bi-check"></i> Activate</button>
+                                    <button class="primary-btn blue-button me-2" onclick="activate({{$_plan->id}})"><i class="bi bi-check"></i> Activate</button>
                                     @endif
                                     <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
 
@@ -244,46 +256,7 @@
                             </div>
                         </div>
                         @endforeach
-                        <!--div class="col-md-4">
-                            <div class="plan-blue me-3">
-                                <div class="plan-header">
-                                    <i class="bi bi-rocket-takeoff-fill blue-tag"></i>
-                                    <b> Advanced</b>
-                                    <div class="price">
-                                        $3570
-                                        <small> Per Month</small>
-                                    </div>
-                                </div>
-                                <div class="sub-plan-bottom">
-                                    <button class="primary-btn blue-button me-2"><i class="bi bi-check"></i> Activate</button>
-                                    <button class="primary-btn black-button"><i class="bi bi-pencil-square"></i>Edit</button>
-
-                                    <i class="bi bi-trash float-end"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <div class="plan-green">
-                                <div class="plan-header">
-                                    <i class="bi bi-gcrown green-tag">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1em" viewBox="0 0 640 512"><path fill="currentColor" d="M528 448H112c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h416c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16m64-320c-26.5 0-48 21.5-48 48c0 7.1 1.6 13.7 4.4 19.8L476 239.2c-15.4 9.2-35.3 4-44.2-11.6L350.3 85C361 76.2 368 63 368 48c0-26.5-21.5-48-48-48s-48 21.5-48 48c0 15 7 28.2 17.7 37l-81.5 142.6c-8.9 15.6-28.9 20.8-44.2 11.6l-72.3-43.4c2.7-6 4.4-12.7 4.4-19.8c0-26.5-21.5-48-48-48S0 149.5 0 176s21.5 48 48 48c2.6 0 5.2-.4 7.7-.8L128 416h384l72.3-192.8c2.5.4 5.1.8 7.7.8c26.5 0 48-21.5 48-48s-21.5-48-48-48"></path></svg>
-                                    </i>
-                                    <b> Premium</b>
-                                    <div class="price">
-                                        $6630
-                                        <small> Per Month</small>
-                                    </div>
-                                </div>
-                                <div class="sub-plan-bottom">
-                                    <button class="primary-btn green-btn me-2"><i class="bi bi-check"></i> Activate</button>
-                                    <button class="primary-btn black-button"><i class="bi bi-pencil-square"></i>Edit</button>
-
-                                    <i class="bi bi-trash float-end"></i>
-                                </div>
-                            </div>
-                        </div-->
-
+                        
                         
                     </div>
                 </div>
@@ -351,6 +324,46 @@ function deleteRecord(id) {
                     },
                     error: function(xhr, ajaxOptions, thrownError) {
                         Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+function activate(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to change status ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('plans.activate') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Job approved Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "Job cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error approving!", "Error, Please Try Again", "error");
                     }
                 });
             }

@@ -106,6 +106,16 @@ class SubscriptionPlanController extends Controller
             return response()->json(['status' => false,'message'=>'Unable to delete this user, As there is quotation']);
         }
     }
+    public function activateSubscription(Request $request){
+        $model = Plan::find($request->id);
+        if($model->status == 0)
+            $model->status = 1;
+        else
+            $model->status = 0;
+        $model->save();
+       
+        return response()->json(['status' => true]);
+    }
     public function fetchData(Request $request){
         $user = Auth::user();
         $data_arr = array();

@@ -4581,15 +4581,11 @@ select.no-border :focus,select.no-border :active{
 .monthly-button{
     background-color: #004aad;
     color: #fff;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
 
 }
 .yearly-button{
     background-color: #fff;
     color: #004aad;
-    border-top-right-radius:5px;
-    border-bottom-right-radius: 5px;
 }
 .cross-icon{
     scale: 1.4;
@@ -4821,7 +4817,16 @@ select.no-border :focus,select.no-border :active{
     padding: 6px 8px;
     font-weight: bold;
 }
+.sub-plan-btns button:first-child{
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
 
+}
+.sub-plan-btns button:last-child{
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+
+}
 /**********************subscription end*******************************/
 @media (max-width:1440px ){
 .border-sub-block{
