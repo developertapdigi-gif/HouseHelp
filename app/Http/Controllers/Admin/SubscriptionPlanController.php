@@ -46,9 +46,17 @@ class SubscriptionPlanController extends Controller
             'tradesman_limit' => 'required',
             'description'=>'required',
             'status'=>'required',
+            'color'=>'required',
+            'icon'=>'required',
         ]);     
         $input =    $request->all(); 
         $input['duration'] = 1;
+        if($request->hasfile('icon'))
+        {
+            $fileName = time().'.'.$request->icon->extension();
+            $request->icon->move(public_path('uploads/icons'), $fileName);
+            $input['icon'] = 'uploads/icons/'.$fileName;
+        }
         Plan::create($input);
         return redirect('plans')->with('success', 'Subscription plan has been created successfully!');
     }

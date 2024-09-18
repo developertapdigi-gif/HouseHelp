@@ -82,6 +82,18 @@
                 </div>
             </div>
             <div class="row">
+                <div class="col-md-6">
+                <label for="colorPicker">Choose a color:</label>
+                <input type="color" id="colorPicker" name="color">
+                </div>
+                <div class="col-md-6">
+                <label for="profile_picture">Icon</label>
+                    <div class="form-group">
+                        <input type="file" class="form-control @error('icon') is-invalid @enderror" name="icon" accept="image/*">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
                 <div class="col-md-12">
                     <label for="description" class="form-label">Description</label>
                     <textarea class="form-control" id="description" name="description" rows="6\4">{{ old('description') }}</textarea>
