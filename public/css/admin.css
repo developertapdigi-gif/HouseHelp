@@ -4842,6 +4842,9 @@ select.no-border :focus,select.no-border :active{
     margin-left: 15%;
     padding-left: 0px !important;
 }
+.agency-sub-service{
+	display: grid !important;
+}
 /**********************subscription end*******************************/
 @media (max-width:1440px ){
 .border-sub-block{
