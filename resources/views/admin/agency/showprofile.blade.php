@@ -17,7 +17,14 @@
                     <div class="row ">
                         <div class="col-lg-3 col-md-3">
                             <div class="border-right company-detail profile-detail">
-                                <img src="../images/company-name.png" />
+                            @php               
+                                if($model->profile_picture && (File::exists(public_path($model->profile_picture)))){
+                                    $thumbnail = asset($model->profile_picture);
+                                }else{
+                                    $thumbnail = url('/').'/images/company-name.png';
+                                }                           
+                            @endphp
+                                <img src="{{ $thumbnail}}" />
                                 <h4>{{$model->first_name}}</h4>
                                 <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p>
                                 <div class="row">
@@ -174,14 +181,14 @@
                                         <a href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <div class="listing-item  clearfix">
-                                    <i class="skill-table-action fas fa-check"></i>
+                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.svg')}}" alt=""></i>
                                         <div style="width:90%">
                                             <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
                                             <p>40 E 7th St, New York, NY 10003, USA.</p>
                                         </div>
                                     </div>
                                     <div class="listing-item clearfix">
-                                    <i class="skill-table-action fas fa-check"></i>
+                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.svg')}}" alt=""></i>
                                         <div style="width:90%">
                                             <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
                                             <p>40 E 7th St, New York, NY 10003, USA.</p>
@@ -189,14 +196,14 @@
                                     </div>
 
                                     <div class="listing-item clearfix ">
-                                    <i class="skill-table-action fas fa-check"></i>
+                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.svg')}}" alt=""></i>
                                         <div style="width:90%">
                                             <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
                                             <p>40 E 7th St, New York, NY 10003, USA.</p>
                                         </div>
                                     </div>
                                     <div class="listing-item clearfix">
-                                    <i class="skill-table-action fas fa-check"></i>
+                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.svg')}}" alt=""></i>
                                         <div style="width:90%">
                                             <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
                                             <p>40 E 7th St, New York, NY 10003, USA.</p>
@@ -204,7 +211,7 @@
                                     </div>
 
                                     <div class="listing-item last-item clearfix">
-                                        <i class="skill-table-action fas fa-check"></i>
+                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.svg')}}" alt=""></i>
                                         <div style="width:90%">
                                             <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
                                             <p>40 E 7th St, New York, NY 10003, USA.</p>

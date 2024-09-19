@@ -4469,9 +4469,6 @@ select.no-border :focus,select.no-border :active{
 }
 /******************5 sep end****************************/
 /******************Service and skill page css start****************************/
-
-
-
 .skill-sub-plan h2{
     margin-bottom: 26px;
 }
@@ -4827,6 +4824,24 @@ select.no-border :focus,select.no-border :active{
     border-bottom-right-radius: 5px;
 
 }
+.tick-check{
+    height: 40px;
+    width: 40px;
+    background: #edf1fa;
+    border-radius: 50%;
+    display: inline-block;
+    float: left;
+    margin-left:15px;   
+}
+.tick-check img{
+    margin-top: 8px;
+    margin-left: 8px;
+    scale:0.65;
+}
+.content-center{
+    margin-left: 15%;
+    padding-left: 0px !important;
+}
 /**********************subscription end*******************************/
 @media (max-width:1440px ){
 .border-sub-block{
@@ -4839,6 +4854,11 @@ select.no-border :focus,select.no-border :active{
 }
 }
 @media (max-width:992px ){
+    .lg-no-padding .col-md-12{
+        padding-left:0px;
+        padding-right:0px;
+
+    }
     .border-sub-block{
         border-right: 0px !important;
 }
@@ -4924,8 +4944,6 @@ select.no-border :focus,select.no-border :active{
         padding: 10px;
     }
 }
-
-
 
 /******************Service and skill page css end****************************/
 
