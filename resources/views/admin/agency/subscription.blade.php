@@ -5,7 +5,7 @@
     <div class="page-title mobile-page-title">
         <h2 class=""><i class="subscription-black"></i>Subscription</h2>
     </div>
-@if($subscription)
+@if($activeSubscription)
     <div class="subscription-detail">
         <div class="row">
             <div class="col-xl-4 col-lg-3 col-md-12">
@@ -74,21 +74,12 @@
             <button class="yearly-button">Yearly</button>
         </div>
     </div>
-    <div class="row equal-height-row d-flex flex-wrap">
-    @foreach($plans as $_plan)
-        @php
-            $color = $_plan->color ?? '#000000';
-        @endphp
-        <style type="text/css">
-           .yellow-plan-detai2l i::before {
-                color: {{$color}};
-                background-color: {{$color}};
-            }
-        </style>
+    <div class="row equal-height-row d-flex flex-wrap">  
+    @foreach($plans as $_plan)   
         <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
                 <div class="title"><i class="bi bi-tag-fill yellow-tag"></i>
-                    <h3>{{$_plan->name}}</h3>
+                    <h3>{{$_plan->name}} {{$loop->index}}</h3>
                 </div>
                 <div class="package-detail yellow-plan-detail">
                     <div>
@@ -109,13 +100,23 @@
                     </div>
                 </div>
                 <div class="package-bottom-detail yellow-plan-desc">
-                    <b>$1940</b>
+                    <b>${{number_format($_plan->base_price,0)}}</b>
                 @php
                     $twelveMonthFees = $_plan->base_price*12;
                     $savingAmount    = (($twelveMonthFees - $_plan->special_price) / ($twelveMonthFees)) * 100;
                 @endphp
-                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
-                    <button class="btn-primary">Choose Plan</button>
+                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>                
+                @if($activeSubscription && $_plan->id==$activeSubscription->id)
+                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
+                @elseif($pendingSubscription && $_plan->id==$pendingSubscription->id && $pendingSubscription->payment_status==0)
+                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>In Review</button>
+                @elseif($pendingSubscription && $_plan->id==$pendingSubscription->id && $pendingSubscription->payment_status==2)
+                     <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
+                @endif
+                
+                @if(!$activeSubscription && !$pendingSubscription)
+                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
+                @endif
                 </div>
             </div>
         </div> 
@@ -125,6 +126,45 @@
 @endsection
 @section('script')
 <script type="text/javascript">
-   
+var token = "{{ csrf_token() }}";
+function SubscribeNow(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to subscribe this plan?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Submit",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) { 
+                $('.loader').show();               
+                $.ajax({
+                    method: "POST",
+                    url: "{{route('subscription.store')}}",
+                    data: {id: id, _token: token,type:1},
+                    success: function(response) {
+                        $('.loader').hide();
+                        if (response.status==200) {
+                            $('.btn-subscription').attr("disabled",true);
+                            $('#btn_subscription_'+id).text("In Review");
+                           Swal.fire("Done!",response.message, "success");
+                        } else {
+                            Swal.fire("Error!", "Please try later");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                         $('.loader').hide();
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}   
 </script>
 @endsection

@@ -16,12 +16,19 @@ class AgencySubscriptionController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $subscription = AgencySubscription::where('agency_id',$user->id)
+        $activeSubscription = AgencySubscription::where('agency_id',$user->id)
             ->where('payment_status',1)
             ->whereDate('end_date','>=',Carbon::today()) 
             ->first();
+        $expiredSubscription = AgencySubscription::where('agency_id',$user->id)
+            ->where('payment_status',1)
+            ->whereDate('end_date','<',Carbon::today()) 
+            ->first();
+        $pendingSubscription = AgencySubscription::where('agency_id',$user->id)
+            ->whereNull('start_date')           
+            ->first();    
         $plans = Plan::where('status',1)->orderby('id', 'desc')->paginate(10);
-        return view('admin.agency.subscription',compact('plans','subscription'));
+        return view('admin.agency.subscription',compact('plans','activeSubscription','expiredSubscription','pendingSubscription'));
     }
 
     /**
@@ -37,7 +44,20 @@ class AgencySubscriptionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $user    = Auth::user();  
+        $plan    = Plan::find($request->id);
+        $model   = AgencySubscription::create([            
+            'agency_id'=>$user->id,
+            'plan_id'=>$request->id,
+            'payment_status'=>0,          
+            'tradesman_limit'=>0,
+            'job_limit'=>0,
+            'subscription_type'=>$request->type,
+        ]);
+        return response()->json([
+            'status'=>200,
+            'message'=>__('Your subscription has been submitted')
+        ]); 
     }
 
     /**
