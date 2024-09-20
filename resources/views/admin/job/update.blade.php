@@ -122,6 +122,19 @@
             </div>
             <div class="row">
                 <div>
+                    <label class="form-label">Company Address<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="company_address" name="company_address" class="form-control @error('company_address') is-invalid @enderror" type="text" value="{{ $model->company_address }}">
+                      <input type="hidden" id="company_latitude" name="company_latitude" value="{{ $model->company_latitude }}">
+                      <input type="hidden" id="company_longitude" name="company_longitude" value="{{ $model->company_longitude }}">
+                    </div>
+                    @error('company_address')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                  </div>
+            </div>
+            <div class="row">
+                <div>
                     <label class="form-label">Location<span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input id="location" name="location" class="form-control @error('location') is-invalid @enderror" type="text" value="{{ $model->location }}">
@@ -221,6 +234,9 @@ $(function() {
             },
             agency_id:{
                 required: true
+            },
+            company_address{
+                required:true
             },
             latitude:{
                 required: false

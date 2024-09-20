@@ -76,6 +76,7 @@
                         <label class="form-label">Agency<span class="text-danger">*</span></label>
                             <div class="input-group">
                             <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                            <option value="">Select Agency</option>
                             @foreach ($agencies as $agency)
                                 <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
                             @endforeach
@@ -119,6 +120,19 @@
                 @enderror
               </div>
 
+            </div>
+            <div class="row">
+                <div>
+                    <label class="form-label">Company Address<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="company_address" name="company_address" class="form-control @error('company_address') is-invalid @enderror" type="text" value="{{ old('company_address') }}">
+                      <input type="hidden" id="company_latitude" name="company_latitude" value="{{ old('company_latitude') }}">
+                      <input type="hidden" id="company_longitude" name="company_longitude" value="{{ old('company_longitude') }}">
+                    </div>
+                    @error('company_address')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                  </div>
             </div>
             <div class="row">
                 <div>
@@ -227,6 +241,9 @@ $(function() {
             },
             longitude:{
                 required: false
+            },
+            company_address:{
+                required:true
             },
             location:{
                 required: true
