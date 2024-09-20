@@ -37,7 +37,7 @@
                                     <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> +(1) {{$model->mobile}}</div>
                                     <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
-                                <div><button class="primary-btn blue-button mt-5"><i class="bi bi-box-arrow-left"></i>Logout</button> </div>
+                                
                             </div>
 
 
