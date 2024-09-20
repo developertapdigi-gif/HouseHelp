@@ -12,8 +12,8 @@
                 <div class="border-sub-block">
                     <b>Current Plan</b>
                     <p class="mt-2">Basic Plan</p>
-                    <p>Pending Subscription Limits - <b>20</b></p>
-                    <p class="blue-font"><b>Pending Subscription Limits - $1940</b></p>
+                    <p>Pending Subscription Limits - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
+                    <p class="blue-font"><b>Used Subscription Limits - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
                 </div>
             </div>
             <div class="col-xl-4 col-lg-5 col-md-12">
@@ -39,7 +39,7 @@
             <div class="col-lg-4 col-md-12">         
                 <b>Need More Workers?</b>
                 <p class="mt-2">Upgrade your plan to suit your projects</p>
-                <p>Tradesmen Access: View profiles and portfolios of up to 150 tradesmen </p>
+                <p>Tradesmen Access: View profiles and portfolios of up to {{$activeSubscription->tradesman_limit ?? 0}} tradesmen </p>
                 <p><b class="blue-font mt-2">Upgrade Subscription</b></p>                
             </div>
         </div>
@@ -47,7 +47,7 @@
         <div class="row">
             <div class="col-12">
                 <b>Enable Auto Renew</b> <br />
-                <p class="d-inline-block mt-2">Tradesmen Access: View profiles and portfolios of up to 150
+                <p class="d-inline-block mt-2">Tradesmen Access: View profiles and portfolios of up to {{$activeSubscription->tradesman_limit ?? 0}}
                     tradesmen</p>
                 <label class="switch" for="checkbox">
                     <input type="checkbox" id="checkbox" />
@@ -66,12 +66,31 @@
     </div>
 </div>
 @endif
-    <div class="skill-sub-plan">
+<div class="skill-sub-plan">
+@php
+    $agencySubModel = new \App\Models\AgencySubscription;
+    $upgradeAble    = $agencySubModel->isUpgradeAvailable();
+@endphp
     <div class="sub-plan-title">
-        <h2>Renew Subscription Plans </h2>
+        <h2>
+            @if($upgradeAble)
+                Upgrade your subscription plan    
+            @elseif($activeSubscription && !$upgradeAble)
+                You are already on a heigher plan
+            @elseif(!$activeSubscription && $expiredSubscription)        
+                Renew your subscription plan   
+            @else  
+                Subscribe a plan 
+            @endif           
+        </h2>        
         <div class="sub-plan-btns">
-            <button class="monthly-button me-0">Monthly</button>
-            <button class="yearly-button">Yearly</button>
+            @if(request()->type == 'yearly')
+                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button">Monthly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button me-0">Yearly</button></a>
+            @else
+                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0">Monthly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button">Yearly</button></a>
+            @endif
         </div>
     </div>
     <div class="row equal-height-row d-flex flex-wrap">  
@@ -100,23 +119,36 @@
                     </div>
                 </div>
                 <div class="package-bottom-detail yellow-plan-desc">
-                    <b>${{number_format($_plan->base_price,0)}}</b>
-                @php
-                    $twelveMonthFees = $_plan->base_price*12;
-                    $savingAmount    = (($twelveMonthFees - $_plan->special_price) / ($twelveMonthFees)) * 100;
-                @endphp
-                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>                
-                @if($activeSubscription && $_plan->id==$activeSubscription->id)
-                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
-                @elseif($pendingSubscription && $_plan->id==$pendingSubscription->id && $pendingSubscription->payment_status==0)
-                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>In Review</button>
-                @elseif($pendingSubscription && $_plan->id==$pendingSubscription->id && $pendingSubscription->payment_status==2)
-                     <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
-                @endif
-                
-                @if(!$activeSubscription && !$pendingSubscription)
-                    <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
-                @endif
+                    @php
+                        $twelveMonthFees = $_plan->base_price*12;
+                        $savingAmount    = (($twelveMonthFees - $_plan->special_price) / ($twelveMonthFees)) * 100;
+                        
+                        if(request()->type == 'yearly'){
+                            $subscriptionType = 2;
+                            $price = number_format($_plan->special_price,0);
+                        }else{
+                            $subscriptionType = 1;
+                            $price = number_format($_plan->base_price,0);
+                        }
+                    @endphp
+
+                    <b>${{$price}}</b>
+
+                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
+
+                    @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
+                        <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
+                    @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==0)
+                        <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>In Review</button>
+                    @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==2)
+                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
+                    @endif
+                    
+                    @if(!$activeSubscription && !$pendingSubscription)
+                        <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
+                    @elseif(in_array($_plan->id,$upgradeAble))
+                        <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Upgrade Plan</button>
+                    @endif
                 </div>
             </div>
         </div> 
@@ -142,17 +174,29 @@ function SubscribeNow(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) { 
-                $('.loader').show();               
+                $('.loader').show();    
+                let subtype = "{{request()->type}}";    
+                var type = 1;
+                if(subtype=='yearly'){
+                    type = 2;
+                }       
                 $.ajax({
                     method: "POST",
                     url: "{{route('subscription.store')}}",
-                    data: {id: id, _token: token,type:1},
+                    data: {id: id, _token: token,type:type},
                     success: function(response) {
                         $('.loader').hide();
                         if (response.status==200) {
-                            $('.btn-subscription').attr("disabled",true);
-                            $('#btn_subscription_'+id).text("In Review");
-                           Swal.fire("Done!",response.message, "success");
+                           Swal.fire({
+                              title: 'Done!',
+                              text:response.message,
+                              icon: 'success',
+                              confirmButtonText: 'ok',
+                              showCloseButton: true,
+                                willClose: () => {
+                                location.reload();
+                              }
+                            });
                         } else {
                             Swal.fire("Error!", "Please try later");
                         }

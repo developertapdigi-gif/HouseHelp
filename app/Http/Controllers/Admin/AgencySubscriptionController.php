@@ -27,7 +27,7 @@ class AgencySubscriptionController extends Controller
         $pendingSubscription = AgencySubscription::where('agency_id',$user->id)
             ->whereNull('start_date')           
             ->first();    
-        $plans = Plan::where('status',1)->orderby('id', 'desc')->paginate(10);
+        $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
         return view('admin.agency.subscription',compact('plans','activeSubscription','expiredSubscription','pendingSubscription'));
     }
 
@@ -46,13 +46,30 @@ class AgencySubscriptionController extends Controller
     {
         $user    = Auth::user();  
         $plan    = Plan::find($request->id);
+        $start_date = date('Y-m-d H:i:s');
+
+        if($request->type==1){           
+            $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
+        }else{
+            $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
+        }
+        $job_limit = $plan->job_limit;
+        $activeSubscription = AgencySubscription::where('agency_id',$user->id)
+            ->where('payment_status',1)
+            ->whereDate('end_date','>=',Carbon::today()) 
+            ->first();
+
         $model   = AgencySubscription::create([            
             'agency_id'=>$user->id,
             'plan_id'=>$request->id,
-            'payment_status'=>0,          
-            'tradesman_limit'=>0,
-            'job_limit'=>0,
+            'payment_status'=>1,          
+            'tradesman_limit'=>$plan->tradesman_limit,
+            'job_limit'=>$plan->job_limit,
             'subscription_type'=>$request->type,
+            'used_job_qty'=>0,
+            'used_tradesman_qty'=>0,
+            'start_date'=>$start_date,
+            'end_date'=>$end_date,
         ]);
         return response()->json([
             'status'=>200,
