@@ -89,8 +89,8 @@
     </li>
     <li class="{{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
         <a href="{{ route('setting.index') }}">
-            <i class="profile-icon"></i>
-            <span class="fa fa-jobs"></span> Setting
+            <i class="setting-icon"></i>
+             Setting
         </a>
     </li>
     @else
