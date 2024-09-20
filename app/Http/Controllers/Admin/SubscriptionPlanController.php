@@ -22,11 +22,7 @@ class SubscriptionPlanController extends Controller
         }
         
         $plans = Plan::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();
-        if(Auth::user()->user_type == 1)
         return view('admin.subscription-plans.list_n_grid',compact('plans'));
-        else
-        return view('admin.subscription-plans.list_n_grid_agency',compact('plans'));
-       
     }
 
     /**
