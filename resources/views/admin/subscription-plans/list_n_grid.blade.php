@@ -181,9 +181,7 @@
                             </div>
 
                             <button class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</button>
-                            <button class="primary-btn black-button"><i class="bi bi-trash"></i>Delete</button>
-                            
-                           
+                            <button class="primary-btn black-button"><i class="bi bi-trash"></i>Delete</button> 
                         </div>
                     </div>
                     <nav aria-label="Page navigation example">
@@ -208,14 +206,12 @@
                         <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0">Monthly</button></a>
                             <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button">Yearly</button></a>
                         @endif
-                        
-                            
                         </div>
                     </div>
                     <div class="sub-plan row equal-height-row d-flex flex-wrap">
                         @foreach($plans as $_plan)
-                        <div class="col-md-4">
-                            <div class="plan-blue me-3">
+                        <div class="col-md-4 my-2">
+                            <div class="plan-blue">
                                 <div class="plan-header">
                                     <i class="bi bi-rocket-takeoff-fill blue-tag"></i>
                                     <b> {{$_plan->name}}</b>

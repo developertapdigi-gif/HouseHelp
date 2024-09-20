@@ -5,6 +5,7 @@
     <div class="page-title mobile-page-title">
         <h2 class=""><i class="subscription-black"></i>Subscription</h2>
     </div>
+@if($subscription)
     <div class="subscription-detail">
         <div class="row">
             <div class="col-xl-4 col-lg-3 col-md-12">
@@ -35,14 +36,11 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-12">
-         
-                    <b>Need More Workers?</b>
-                    <p class="mt-2">
-                        Upgrade your plan to suit your projects</br>
-                        Tradesmen Access: View profiles and portfolios of up to 150 tradesmen </br>
-                        <b class="blue-font mt-2">Upgrade Subscription</b>
-                    </p>                
+            <div class="col-lg-4 col-md-12">         
+                <b>Need More Workers?</b>
+                <p class="mt-2">Upgrade your plan to suit your projects</p>
+                <p>Tradesmen Access: View profiles and portfolios of up to 150 tradesmen </p>
+                <p><b class="blue-font mt-2">Upgrade Subscription</b></p>                
             </div>
         </div>
         <hr />
@@ -58,6 +56,16 @@
             </div>
         </div>
     </div>
+@else
+<div class="subscription-detail">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-danger">Your Agency don't have a active subscription</h2>
+            <p class="d-inline-block mt-2 fw-bold">Please subscribe one of below plan as per your need and get your exclusive benefits today.</p>
+        </div>
+    </div>
+</div>
+@endif
     <div class="skill-sub-plan">
     <div class="sub-plan-title">
         <h2>Renew Subscription Plans </h2>
@@ -67,24 +75,33 @@
         </div>
     </div>
     <div class="row equal-height-row d-flex flex-wrap">
-        <div class="col-md-4">
+    @foreach($plans as $_plan)
+        @php
+            $color = $_plan->color ?? '#000000';
+        @endphp
+        <style type="text/css">
+           .yellow-plan-detai2l i::before {
+                color: {{$color}};
+                background-color: {{$color}};
+            }
+        </style>
+        <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
                 <div class="title"><i class="bi bi-tag-fill yellow-tag"></i>
-                    <h3>Basic</h3>
+                    <h3>{{$_plan->name}}</h3>
                 </div>
                 <div class="package-detail yellow-plan-detail">
                     <div>
                         <i class="bi bi-check"></i>
-                        <p> Monthly Job Postings: Post up to 5 jobs per month</p>
+                        <p> Monthly Job Postings: Post up to {{$_plan->job_limit}} jobs per month</p>
                     </div>
                     <div>
                         <i class="bi bi-check"></i>
-                        <p> Tradesmen Access: View profiles andportfolios of up to 20 tradesmen</p>
+                        <p> Tradesmen Access: View profiles and portfolios of up to {{$_plan->tradesman_limit}} tradesmen</p>
                     </div>
                     <div>
                         <i class="bi bi-check"></i>
-                        <p> Communication: In-app messaging
-                            with tradesmen</p>
+                        <p> Communication: In-app messaging with tradesmen</p>
                     </div>
                     <div>
                         <i class="bi bi-check"></i>
@@ -93,99 +110,18 @@
                 </div>
                 <div class="package-bottom-detail yellow-plan-desc">
                     <b>$1940</b>
-                    <p>Annually Save 15%</p>
+                @php
+                    $twelveMonthFees = $_plan->base_price*12;
+                    $savingAmount    = (($twelveMonthFees - $_plan->special_price) / ($twelveMonthFees)) * 100;
+                @endphp
+                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
                     <button class="btn-primary">Choose Plan</button>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="sub-service agency-sub-service blue-border">
-                <div class="title"><i class="bi bi-rocket-takeoff-fill blue-tag"></i>
-                    <h3>Advanced</h3>
-                </div>
-                <div class="package-detail blue-plan-detail">
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Monthly Job Postings: Post up to 15 jobs per month</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Tradesmen Access: View profiles and
-                            portfolios of up to 150 tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Enhanced Visibility: Featured job listings
-                            for higher visibility</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Communication: In-app messaging</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Support: Priority customer support</p>
-                    </div>
-                </div>
-                <div class="package-bottom-detail blue-plan-desc">
-                    <b>$1940</b>
-                    <p>Annually Save 15%</p>
-                    <button class="btn-primary">Choose Plan</button>
-
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="sub-service agency-sub-service me-0">
-                <div class="title">
-                    <i class="bi-crown green-tag">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            width="1.25em" height="1em" viewBox="0 0 640 512">
-                            <path fill="currentColor"
-                                d="M528 448H112c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h416c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16m64-320c-26.5 0-48 21.5-48 48c0 7.1 1.6 13.7 4.4 19.8L476 239.2c-15.4 9.2-35.3 4-44.2-11.6L350.3 85C361 76.2 368 63 368 48c0-26.5-21.5-48-48-48s-48 21.5-48 48c0 15 7 28.2 17.7 37l-81.5 142.6c-8.9 15.6-28.9 20.8-44.2 11.6l-72.3-43.4c2.7-6 4.4-12.7 4.4-19.8c0-26.5-21.5-48-48-48S0 149.5 0 176s21.5 48 48 48c2.6 0 5.2-.4 7.7-.8L128 416h384l72.3-192.8c2.5.4 5.1.8 7.7.8c26.5 0 48-21.5 48-48s-21.5-48-48-48" />
-                        </svg>
-                    </i>
-                    <h3>Premium</h3>
-                </div>
-                <div class="package-detail green-plan-detail">
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Monthly Job Postings: Post up to 15 jobs per month</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Tradesmen Access: View profiles and
-                            portfolios of up to 150 tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Enhanced Visibility: Featured job listings
-                            for higher visibility</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Communication: In-app messaging,
-                            video call scheduling, and direct contact details</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Custom Solutions: Tailored solutions for large-scale hiring needs</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Support: Dedicated account manager and 24/7 support</p>
-                    </div>
-                </div>
-                <div class="package-bottom-detail green-plan-desc">
-                    <b>$1940</b>
-                    <p>Annually Save 15%</p>
-                    <button class="btn-primary">Choose Plan</button>
-                </div>
-            </div>
-        </div>
+        </div> 
+    @endforeach
     </div>
-</div>
-                
+</div>                
 @endsection
 @section('script')
 <script type="text/javascript">
