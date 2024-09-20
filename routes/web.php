@@ -62,6 +62,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('setting',SettingController::class);
         Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');
         Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
+        Route::get('subscribers', [SubscriptionPlanController::class, 'getSubscribers'])->name('subscriber.view');
+        Route::get('subscriber/list', [SubscriptionPlanController::class, 'fetchSubscriber'])->name('subscriber.list');
         Route::resource('plans',SubscriptionPlanController::class); 
     });
 });

@@ -120,15 +120,15 @@
                 </div>
                 <div class="package-bottom-detail yellow-plan-desc">
                     @php
-                        $twelveMonthFees = $_plan->base_price*12;
-                        $savingAmount    = (($twelveMonthFees - $_plan->special_price) / ($twelveMonthFees)) * 100;
+                        $twelveMonthFees = $_plan->monthly_price*12;
+                        $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
                         
                         if(request()->type == 'yearly'){
                             $subscriptionType = 2;
-                            $price = number_format($_plan->special_price,0);
+                            $price = number_format($_plan->yearly_price,0);
                         }else{
                             $subscriptionType = 1;
-                            $price = number_format($_plan->base_price,0);
+                            $price = number_format($_plan->monthly_price,0);
                         }
                     @endphp
 

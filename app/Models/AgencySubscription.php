@@ -15,6 +15,9 @@ class AgencySubscription extends Model
     public function plan(){
         return $this->hasOne(SubscriptionPlans::class,'id','plan_id');
     }
+    public function agency(){
+        return $this->hasOne(User::class,'id','agency_id');
+    }
     public function getById($id)
     {
         return self::where('plan_id',$id)->where('agency_id',Auth::user()->id)->first();
@@ -31,7 +34,7 @@ class AgencySubscription extends Model
             ->first();
         $status = false;
         if($activePlan){
-            $getHeigherPlans = Plan::where('base_price','>',$activePlan->plan->base_price)
+            $getHeigherPlans = Plan::where('monthly_price','>',$activePlan->plan->monthly_price)
                 ->where('job_limit','>',$activePlan->plan->job_limit)
                 ->pluck('id')
                 ->toArray();

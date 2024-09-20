@@ -45,7 +45,7 @@ $(document).ready(function() {
           columns: [
             { data: 'id' },
             { data: 'name' },
-            { data: 'base_price' },
+            { data: 'monthly_price' },
             { data: 'status' },
             { data: 'created_at' },
             { data: 'buttons' }

@@ -44,14 +44,16 @@ class AgencySubscriptionController extends Controller
      */
     public function store(Request $request)
     {
-        $user    = Auth::user();  
-        $plan    = Plan::find($request->id);
-        $start_date = date('Y-m-d H:i:s');
+        $user       = Auth::user();  
+        $plan       = Plan::find($request->id);
+        $start_date = date('Y-m-d H:i:s');        
 
         if($request->type==1){           
             $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
+            $amount     = $plan->monthly_price;
         }else{
             $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
+            $amount     = $plan->yearly_price;
         }                         
         $activeSub = AgencySubscription::where('agency_id',$user->id)
             ->where('payment_status',1)
@@ -68,18 +70,20 @@ class AgencySubscriptionController extends Controller
             }else{
                $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
             }
-            $activeSub->end_date  = $end_date;
-            $activeSub->plan_id  = $plan->id;
+            $activeSub->end_date    = $end_date;
+            $activeSub->plan_id     = $plan->id;
+            $activeSub->amount      = $amount+$activeSub->amount;
             $activeSub->save();
         
         }else {    
-            $model   = AgencySubscription::create([            
+            AgencySubscription::create([            
                 'agency_id'=>$user->id,
                 'plan_id'=>$request->id,
                 'payment_status'=>1,          
                 'tradesman_limit'=>$plan->tradesman_limit,
                 'job_limit'=>$plan->job_limit,
                 'subscription_type'=>$request->type,
+                'amount'=>$amount,
                 'used_job_qty'=>0,
                 'used_tradesman_qty'=>0,
                 'start_date'=>$start_date,

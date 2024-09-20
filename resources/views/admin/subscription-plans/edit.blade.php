@@ -46,18 +46,18 @@
                 <div class="col-md-6">
                     <label class="form-label">Monthly Price<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="base_price" name="base_price" class="form-control @error('base_price') is-invalid @enderror" type="number" value="{{ old('base_price') ?? $model->base_price }}">
+                      <input id="monthly_price" name="monthly_price" class="form-control @error('monthly_price') is-invalid @enderror" type="number" value="{{ old('monthly_price') ?? $model->monthly_price }}">
                     </div>
-                    @error('base_price')
+                    @error('monthly_price')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Yearly Price<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="special_price" name="special_price" class="form-control @error('special_price') is-invalid @enderror" type="number" value="{{ old('special_price') ?? $model->special_price }}">
+                      <input id="yearly_price" name="yearly_price" class="form-control @error('yearly_price') is-invalid @enderror" type="number" value="{{ old('yearly_price') ?? $model->yearly_price }}">
                     </div>
-                    @error('special_price')
+                    @error('yearly_price')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                 </div>
@@ -81,19 +81,7 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                <label for="colorPicker">Choose a color:</label>
-                <input type="color" id="colorPicker" name="color" value="{{ old('color') ?? $model->color }}">
-                </div>
-                <div class="col-md-6">
-                <label for="profile_picture">Icon</label>
-                    <div class="form-group">
-                        <input type="file" class="form-control @error('icon') is-invalid @enderror" name="icon" accept="image/*">
-                    </div>
-                </div>
-            </div>
+            </div>     
             <div class="row">
                 <div class="col-md-12">
                     <label for="description" class="form-label">Description</label>
@@ -121,8 +109,8 @@
                 required: true,
                 minlength: 3,
             },
-            base_price      : {required: true},            
-            special_price   : {required: true},
+            monthly_price      : {required: true},            
+            yearly_price   : {required: true},
             job_limit       : {required: true},
             tradesman_limit : {required: true},
             description     : {required: true},

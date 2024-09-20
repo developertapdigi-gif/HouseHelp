@@ -217,10 +217,10 @@
                                     <b> {{$_plan->name}}</b>
                                     <div class="price">
                                     @if(request()->type == 'yearly')
-                                        ${{$_plan->special_price}}
+                                        ${{$_plan->yearly_price}}
                                         <small> Per Year</small>
                                         @else
-                                        ${{$_plan->base_price}}
+                                        ${{$_plan->monthly_price}}
                                         <small> Per Month</small>
                                         @endif
                                     </div>

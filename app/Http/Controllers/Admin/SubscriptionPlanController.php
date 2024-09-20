@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\SubscriptionPlans as Plan;
-use App\Models\User;
+use App\Models\{User,AgencySubscription};
 use Illuminate\Http\Request;
 
 class SubscriptionPlanController extends Controller
@@ -41,8 +41,8 @@ class SubscriptionPlanController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'base_price' => 'required',
-            'special_price' => 'required',
+            'monthly_price' => 'required',
+            'yearly_price' => 'required',
             'job_limit' => 'required',
             'tradesman_limit' => 'required',
             'description'=>'required',
@@ -83,8 +83,8 @@ class SubscriptionPlanController extends Controller
         $model  = Plan::find($id);
         $validator =  $request->validate([
             'name' => 'required|unique:subscription_plans,name,'.$model->id,
-            'base_price' => 'required',
-            'special_price' => 'required',
+            'monthly_price' => 'required',
+            'yearly_price' => 'required',
             'job_limit' => 'required',
             'tradesman_limit' => 'required',
             'description'=>'required',
@@ -157,10 +157,58 @@ class SubscriptionPlanController extends Controller
             $data_arr[] = array(
               "id" => $value->id,
               "name" => $value->name,
-              "base_price" => $value->base_price,
+              "monthly_price" => $value->monthly_price,
               "status" => Plan::STATUS[$value->status],
               "created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
               "buttons"=>$buttons
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
+    }
+    public function getSubscribers(){
+        return view('admin.subscription-plans.subscribers');
+    }
+    public function fetchSubscriber(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); 
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; 
+        $columnName = $columnName_arr[$columnIndex]['data']; 
+        $columnSortOrder = $order_arr[0]['dir']; 
+        $searchValue = $search_arr['value'];        
+       
+        $condition = 'id>0';        
+        $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
+        $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
+
+        $collection = AgencySubscription::orderBy($columnName,$columnSortOrder)
+            ->whereRaw($condition)
+            ->select('agency_subscriptions.*')
+            ->skip($start)
+            ->take($rowperpage)
+            ->get();
+        foreach ($collection as $key => $value) {           
+            $data_arr[] = array(
+              "id" => $value->id,
+              "plan_id" => $value->plan->name,
+              "agency_id" =>ucfirst($value->agency->agency_name),
+              "tradesman_limit" => $value->tradesman_limit,            
+              "job_limit" => $value->job_limit,            
+              "start_date" =>Date(config('app.date_format'),strtotime($value->start_date)),
+              "end_date" =>Date(config('app.date_format'),strtotime($value->end_date))
             );
         }
         $response = array(

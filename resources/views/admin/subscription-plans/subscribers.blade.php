@@ -1,0 +1,57 @@
+@extends('admin.layouts.master')
+@section('title','Subscribers')
+@section('content')
+<div class="container-fluid middle-content dashboard-content">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title">
+                <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
+                <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
+                <div class="right-title  me-0">
+                    
+                </div>
+            </div>
+            <div class="table-responsive-lg">
+                <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Plan</th>
+                            <th>Agency</th>
+                            <th>Job Limit</th>
+                            <th>Tradesman Limit</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>                           
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+@section('script')
+<script type="text/javascript">
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+          processing: true,
+          serverSide: true,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('subscriber.list')}}",
+          },
+          columns: [
+            { data: 'id' },
+            { data: 'plan_id' },
+            { data: 'agency_id' },
+            { data: 'job_limit' },
+            { data: 'tradesman_limit' },
+            { data: 'start_date' },
+            { data: 'end_date' }
+        ]
+    });  
+});
+
+</script>
+@endsection
