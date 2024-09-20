@@ -17,11 +17,6 @@ body {
 a {
 	text-decoration: none;
 }
-.setting-icon {
-    height: 39px;
-    width: 29px;
-    background: url('../images/icons/gravity-ui--gear.svg') no-repeat;	
-}
 .left-login-section {
 	padding: 80px;
 	text-align: center;
