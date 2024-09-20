@@ -53,7 +53,7 @@ class AgencySubscriptionController extends Controller
         }else{
             $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
         }
-        $job_limit = $plan->job_limit;
+        $job_limit = $plan->job_limit;                    
         $activeSubscription = AgencySubscription::where('agency_id',$user->id)
             ->where('payment_status',1)
             ->whereDate('end_date','>=',Carbon::today()) 
