@@ -98,7 +98,7 @@
         <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
                 <div class="title"><i class="bi bi-tag-fill yellow-tag"></i>
-                    <h3>{{$_plan->name}} {{$loop->index}}</h3>
+                    <h3>{{$_plan->name}}</h3>
                 </div>
                 <div class="package-detail yellow-plan-detail">
                     <div>
@@ -146,7 +146,7 @@
                     
                     @if(!$activeSubscription && !$pendingSubscription)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
-                    @elseif(in_array($_plan->id,$upgradeAble))
+                    @elseif($upgradeAble && in_array($_plan->id,$upgradeAble))
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Upgrade Plan</button>
                     @endif
                 </div>
