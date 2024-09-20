@@ -81,20 +81,7 @@
                     @enderror
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label for="colorPicker">Choose a color:</label>
-                    <div class="input-group">
-                        <input type="color" id="colorPicker" name="color">
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <label for="profile_picture">Icon</label>
-                    <div class="input-group">
-                        <input type="file" class="form-control @error('icon') is-invalid @enderror" name="icon" accept="image/*">
-                    </div>
-                </div>
-            </div>
+
             <div class="row">
                 <div class="col-md-12">
                     <label for="description" class="form-label">Description</label>
