@@ -21,6 +21,7 @@
                         <tr>
                             <th>ID</th>
                             <th>Plan</th>
+                            <th>Type</th>
                             <th>Agency</th>
                             <th>Job Limit</th>
                             <th>Tradesman Limit</th>
@@ -52,6 +53,7 @@ $(document).ready(function() {
           columns: [
             { data: 'id' },
             { data: 'plan_id' },
+            { data: 'subscription_type' },
             { data: 'agency_id' },
             { data: 'job_limit' },
             { data: 'tradesman_limit' },

@@ -220,6 +220,7 @@ class SubscriptionPlanController extends Controller
             $data_arr[] = array(
               "id" => $value->id,
               "plan_id" => $value->plan->name,
+              "subscription_type" =>AgencySubscription::TYPE[$value->subscription_type],
               "agency_id" =>ucfirst($value->agency->agency_name),
               "tradesman_limit" => $value->tradesman_limit,            
               "job_limit" => $value->job_limit,            

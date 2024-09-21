@@ -9,8 +9,9 @@ use App\Models\SubscriptionPlans as Plan;
 use Carbon\Carbon;
 class AgencySubscription extends Model
 {
-    use HasFactory;
-    protected $guarded = [];    
+    use HasFactory;    
+    protected $guarded = [];
+    CONST TYPE = [1=>'Monthly',2=>'Yearly'];    
 
     public function plan(){
         return $this->hasOne(SubscriptionPlans::class,'id','plan_id');
