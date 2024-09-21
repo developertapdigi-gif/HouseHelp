@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\{User,AgencySubscription};
 use Illuminate\Http\Request;
-
+use Carbon\Carbon;
 class SubscriptionPlanController extends Controller
 {
     /**
@@ -189,8 +189,24 @@ class SubscriptionPlanController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; 
         $columnSortOrder = $order_arr[0]['dir']; 
         $searchValue = $search_arr['value'];        
-       
-        $condition = 'id>0';        
+        
+        $now        = Carbon::now();   
+        $dateNow    = $now->format('Y-m-d 00:00:00');
+        $condition  = 'id>0';     
+        
+        if($request->expiring==1){ // All
+            $condition .= " and plan_id >0";          
+        }else if($request->expiring==2){ // Expiring this week
+            $startOfWeek   = $now->startOfWeek()->format('Y-m-d 00:00:00');
+            $endOfWeek     = $now->endOfWeek()->format('Y-m-d 23:59:59');
+            $condition .= " and (end_date >='$startOfWeek' and end_date <= '$endOfWeek')";          
+        }else if($request->expiring==3){ //Expiring this Month
+            $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
+            $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
+            $condition .= " and end_date BETWEEN '$startOfMonth' and '$endOfMonth'";  
+        }else if($request->expiring==4){ // Expired
+            $condition .= " and end_date<'$dateNow'";       
+        }           
         $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
         $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
 

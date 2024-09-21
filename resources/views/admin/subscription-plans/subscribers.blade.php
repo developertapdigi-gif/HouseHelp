@@ -7,8 +7,12 @@
             <div class="page-title">
                 <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
-                <div class="right-title  me-0">
-                    
+                <div class="right-title me-0">
+                    <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
+                    <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
+                    <button class="subtab primary-btn white-button" data-status="3">Expiring this Month</button>
+                    <button class="subtab primary-btn white-button" data-status="4">Expired Subscription</button>  
+                    <input type="hidden" name="expiring" id="expiring" value="1">  
                 </div>
             </div>
             <div class="table-responsive-lg">
@@ -40,6 +44,9 @@ $(document).ready(function() {
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('subscriber.list')}}",
+            data: function(data){                
+                data.expiring  = $('#expiring').val();              
+            }
           },
           columns: [
             { data: 'id' },
@@ -52,6 +59,11 @@ $(document).ready(function() {
         ]
     });  
 });
-
+$('.subtab').click(function(){       
+    $('#expiring').val($(this).attr('data-status'));
+    $('.subtab').addClass('white-button');
+    $(this).removeClass('white-button').addClass('blue-button');
+    ajax_table.draw(); 
+});
 </script>
 @endsection
