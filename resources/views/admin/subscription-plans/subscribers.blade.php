@@ -7,7 +7,7 @@
             <div class="page-title">
                 <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
-                <div class="right-title me-0">
+                <div class="right-title me-0">       
                     <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
                     <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
                     <button class="subtab primary-btn white-button" data-status="3">Expiring this Month</button>
@@ -39,6 +39,7 @@
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+          searching: false,
           processing: true,
           serverSide: true,
           order: [[0, 'desc']],
