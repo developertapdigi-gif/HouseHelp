@@ -53,13 +53,7 @@
 </div>
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">
-    <div class="d-flex">
-        <div class="search-bar-table">
-                        <form class="top-search-form d-flex align-items-center" method="" action="#">
-                            <input type="text" name="query" placeholder="Search" title="Enter search keyword">
-                            <button type="submit" title="Search"><i class="bi bi-search"></i></button>
-                        </form>
-        </div>
+    <div class="d-flex">     
         <div class="sort-btns ms-auto">
         <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i> 
         <select class="no-border">

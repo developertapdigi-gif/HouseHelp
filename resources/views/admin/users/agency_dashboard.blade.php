@@ -36,21 +36,21 @@
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
                    <i class="skill-tile"></i>
-                   <div class="stat-card-text">New Jobs</div>
+                   <div class="stat-card-text">Assigned Jobs</div>
                    <div class="stat-card-number">15</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card grey-card">
                    <i class="badge-tile"></i>
-                   <div class="stat-card-text">Endrosement posts</div>
+                   <div class="stat-card-text">Completed Jobs</div>
                    <div class="stat-card-number">03</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
                    <i class="subscription-tile"></i>
-                   <div class="stat-card-text">Subscription Limits</div>
+                   <div class="stat-card-text">Skillers</div>
                    <div class="stat-card-number">15</div>
                 </div>
              </div>

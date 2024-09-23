@@ -16,7 +16,7 @@ class DashboardController extends Controller
         if(Auth::user()->hasRole('admin')){        
             return view('admin.users.dashboard');
         }else{
-        return view('admin.agency.welcome');
+        return view('admin.users.agency_dashboard');
         }
     }    
     

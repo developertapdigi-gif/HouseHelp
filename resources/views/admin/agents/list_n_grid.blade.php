@@ -14,7 +14,7 @@
             </a>
             
         </div>
-</div>
+    </div>
         <div class="d-flex justify-content-end pb-2">
         <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
@@ -70,9 +70,6 @@
             
         </table>
     </div>
-    <!-- <div class="skill-table-pagintion d-flex">       
-        {{ $agents->links() }}        
-    </div>  -->  
 @else
 	<div class="row">
 	    @foreach($agents as $_agent)

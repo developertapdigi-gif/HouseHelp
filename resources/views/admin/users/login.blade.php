@@ -18,10 +18,8 @@
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
-                            <h1>
-                                Explore the Platform To Connect With Skilled Tradesmen
-                            </h1>
-                            <p>Discover a Hub to Connect with Right Fit Tradesmen for Your Projects</p>
+                            <h1>Find the right professionals for your jobs.</h1>
+                            <p>From anywhere to everywhere</p>
                         </div>
                         <div class="left-login-banner">
                             <img src="{{ asset('images/psd-images/macbook.png') }}" class="img-fluid"/>
