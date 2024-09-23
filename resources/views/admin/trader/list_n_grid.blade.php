@@ -95,8 +95,9 @@
                           <th>Skill</th>
                           <th>Job Completed</th>
                           <th>Location</th>
+                          <th>Badge</th> 
                           <th>Rating</th>
-                          <!-- <th>Status</th> -->
+                          
                           <th>Action</th>
                       </tr>
                   </thead>
@@ -236,7 +237,7 @@ $(document).ready(function() {
             { data: 'skill'},
             { data: 'Completed_job'},
             { data: 'address' },
-           // { data: 'mobile' },
+            { data: 'badge' },
             { data: 'rating'},
             { data: 'buttons' }
         ]

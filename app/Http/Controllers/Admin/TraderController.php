@@ -214,6 +214,7 @@ class TraderController extends Controller
               'skill'=>'N/A',
               'Completed_job' => 'N/A',
               "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
+              'badge'=> ($value->badge)?$value->badge:'<a class="skill-activate">Experience</a>',
               'rating' => $rating,           
               "buttons"=>$buttons
             );
