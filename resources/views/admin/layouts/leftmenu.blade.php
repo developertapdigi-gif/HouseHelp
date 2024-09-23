@@ -99,8 +99,8 @@
             <span class="fa fa-jobs"></span> Skill Categories
         </a>
     </li>
-    <li>
-        <a href="#">
+    <li class="{{Str::contains(url()->current(), 'badges') ? 'active' : '' }}">
+        <a href="{{ route('badges.index') }}">
             <i class="badges-icon"></i>
             <span class="fa fa-jobs"></span> Badges
         </a>
