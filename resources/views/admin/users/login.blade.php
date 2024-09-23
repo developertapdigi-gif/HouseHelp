@@ -6,6 +6,7 @@
     <link href="{{ asset('images/favicon.png') }}" rel="icon" type="image/x-icon">
     <title>{{config('app.name')}} - Login</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
     <body>
@@ -28,17 +29,17 @@
                     </div>
 
                 </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
+                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
                         <a href="/user/login">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
-                            Log into your account
+                            Login to your account
                             <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}" id='createform'>
                                @csrf
                                 <div class="form-group form-login-group mb-4">
-                                  <label for="email">Email Address</label>
+                                  <label for="email">Email</label>
                                   <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -46,11 +47,13 @@
                                 </div>
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
-                                  <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
-                                  <span class="input-group-addon" id="show_hide_password">
-                                  <i class="bi bi-eye-slash-fill" id="togglePassword" 
-                                  style="cursor: pointer"></i>
-                                   </span>
+                                  <div class="input-group">
+                                    <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
+                                    <span class="input-group-addon" id="show_hide_password">
+                                    <i class="bi bi-eye-slash-fill" id="togglePassword" 
+                                    style="cursor: pointer"></i>
+                                    </span>
+                                  </div>
                                 @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
@@ -83,6 +86,8 @@
               </div>
         </main>
         <script src="{{ asset('js/jquery.js') }}"></script>
+        <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+        <script src="{{ asset('js/jquery-3.7.1.slim.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{asset('js/jquery.validate.min.js')}}"></script>
     <style type="text/css">
@@ -96,11 +101,9 @@
     </style>
     <script type="text/javascript">
         /* auto close flash message*/
-        $(document).ready(function(){
-          setTimeout(function() { $(".alert").alert('close'); }, 3000);
-
-          $("#show_hide_password").on('click', function(event) {
-
+        $(document).ready(function() {
+        $("#show_hide_password").on('click', function(event) {
+        
         event.preventDefault();
         if($('#password').attr("type") == "text"){
             $('#password').attr('type', 'password');
@@ -112,7 +115,7 @@
             $('#show_hide_password i').addClass( "bi-eye-fill" );
         }
     });
-        });
+});
         var createform = $('#createform');
     createform.validate({
         ignore: [],
