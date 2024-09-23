@@ -177,10 +177,10 @@ class AgencyController extends Controller
             if ($user->can('admin-agency-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';            
             }
-            /* if ($user->can('admin-agency-update')) {
+             if ($user->can('admin-agency-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }
-            if ($user->can('admin-agency-delete')) {
+            /*if ($user->can('admin-agency-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             } */
             $url = '';
