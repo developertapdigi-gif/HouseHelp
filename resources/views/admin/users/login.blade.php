@@ -35,7 +35,7 @@
                         </a>
                         <div class="login-user-details">
                             Log into your account
-                            <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}">
+                            <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}" id='createform'>
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email Address</label>
@@ -84,6 +84,7 @@
         </main>
         <script src="{{ asset('js/jquery.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{asset('js/jquery.validate.min.js')}}"></script>
     <style type="text/css">
         .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
         @keyframes slideflash { 100% { top: 30px; }     }
@@ -112,7 +113,23 @@
         }
     });
         });
+        var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            email: {
+                required: true,
+            },
+            password:{
+                required: true
+            },
+            
+        },
 
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
     </script>
     </body>
 </html>

@@ -36,7 +36,7 @@
                         </a>
                         <div class="login-user-details">
                             Register
-                            <form role="form" action="{{ route('user.registerpost') }}" method="POST" class="login-form">
+                            <form role="form" action="{{ route('user.registerpost') }}" method="POST" class="login-form" id="createform">
                                 @csrf
                                 <div class="row">
                                      <div class="col-lg-6 col-sm-12">
@@ -118,6 +118,7 @@
         </main>
         <script src="{{ asset('js/jquery.js') }}"></script>
         <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{asset('js/jquery.validate.min.js')}}"></script>
         <style type="text/css">
             .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
             @keyframes slideflash { 100% { top: 30px; }     }
@@ -147,6 +148,34 @@
             $('#longitude').val(place.geometry.location.lng());
         });
     }
+    var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            first_name: {
+                required: true,
+            },
+            last_name:{
+                required: true
+            },
+            email:{
+                required: true
+            },
+            mobile:{
+                required: true
+            },
+            address:{
+                required: true
+            },
+            abn_acn:{
+                required: true
+            },
+        },
+
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
 </script>
     </body>
 </html>
