@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Mail\PasswordReset;
+use File;
 class AgentController extends Controller
 {
     /**
@@ -193,11 +194,12 @@ class AgentController extends Controller
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
-                if($value->agency->logo){
+                if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
                     $url .= '<img src="'.asset($value->agency->logo).'" height="30px">';
-                    }else{
-                        $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
-                    }
+                }else{
+                    $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                } 
+                
             }
             $data_arr[] = array(
                 "logo"=> $url,

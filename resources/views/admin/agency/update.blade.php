@@ -111,7 +111,7 @@
               <div class="mt-5">
               <button class="btn btn-primary" type="submit">Update Agency</button>
                 <a href="{{ route('agency.index') }}" class="btn btn-primary black-button">Cancel</a>
-                <a href="" class="btn btn-secondary">Reset</a>
+                <a href="" class="btn btn-secondary btn-primary">Reset</a>
               </div>
             </div>
             <!-- <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button> -->

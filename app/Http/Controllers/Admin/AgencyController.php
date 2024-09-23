@@ -12,6 +12,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Mail\PasswordReset;
+use File;
 
 class AgencyController extends Controller
 {
@@ -183,7 +184,7 @@ class AgencyController extends Controller
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             } */
             $url = '';
-            if($value->logo){
+            if($value->logo && (File::exists(public_path($value->logo)))){
             $url .= '<img src="'.asset($value->logo).'" height="30px">';
             }else{
                 $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
