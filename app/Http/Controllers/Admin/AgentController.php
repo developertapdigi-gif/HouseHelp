@@ -174,6 +174,15 @@ class AgentController extends Controller
         foreach ($collection as $key => $value) {
             $buttons = '';
             if ($user) {
+                if($value->status == 1){
+                    $buttons .= '<button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord('.$value->id.','.$value->status.')" data = "{{$value->status}}">
+                         <i class="skill-table-action bi bi-x-lg" id="close" ></i>
+                    </button>';
+                }else{
+                    $buttons .= '<button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord('.$value->id.','.$value->status.')" data = "{{$value->status}}">
+                            <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
+                        </button>';
+                }
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>';
            
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';

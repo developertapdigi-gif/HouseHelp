@@ -202,7 +202,7 @@ function activateRecord(id,status){
                             $("#close").addClass("d-none");
                             $("#button-attribute").attr("data", status);
                         }
-                        //ajax_table.ajax.reload();
+                        ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
