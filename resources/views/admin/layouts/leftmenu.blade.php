@@ -1,3 +1,12 @@
+@php 
+use App\Models\Setting;
+$condition = 'id>0';
+$setting = Setting::whereRaw($condition)->orderby('id', 'desc')->paginate(1); 
+if(count($setting))
+$setting_link = route("setting.edit", $setting[0]->id);
+else
+$setting_link = route('setting.create');
+@endphp
 <h1><a href="{{url('/')}}" class="logo">
     <img src="{{ asset('images/logo-small.png') }}" /></a>
 </h1>
@@ -106,7 +115,7 @@
         </a>
     </li>
     <li class="{{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
-        <a href="{{ route('setting.index') }}">
+        <a href="{{ $setting_link }}">
             <i class="setting-icon"></i>
              Setting
         </a>
