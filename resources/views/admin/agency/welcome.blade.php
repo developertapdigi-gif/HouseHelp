@@ -60,7 +60,7 @@
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Ongoing Jobs</b>
-                <a href="{{ route('job.index',['status' =>4,'type' => 'ongoing']) }}"><button  class="transparent-button">View All</button></a>
+                <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'ongoing']) }}"><button  class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
@@ -120,7 +120,7 @@
                   <div class="bar-chart">
                      <div class="table-title">
                         <b> Job Status</b>
-                        <button class="transparent-button">View All</button>
+                        <a class="ms-auto" ><button class="transparent-button">View All</button></a>
                         <!--span class="chart-total">$25,000</span-->
                      </div>
                      <canvas id="myChart" width="900" height="600"></canvas>
@@ -130,7 +130,7 @@
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Upcoming Jobs</b>
-                        <a href="{{ route('job.index',['status' =>5,'type' => 'upcoming']) }}"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'upcoming']) }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table ">
                 <thead>
@@ -174,7 +174,7 @@
                   <div class="dashboard-listing job-listing">
                      <div class="listing-title">
                         <b> Recently Activity</b>
-                        <button class="transparent-button">View All</button>
+                        <a class="ms-auto" ><button class="transparent-button">View All</button></a>
                      </div>
                      <div class="listing-item  clearfix first-listing blue">
                                     <img src="../images/icons/brand-logo3.png" alt="">

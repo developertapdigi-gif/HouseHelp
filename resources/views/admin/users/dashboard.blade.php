@@ -60,7 +60,7 @@
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Registered Agencies</b>
-                <a href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
+                <a class="ms-auto" href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
@@ -293,7 +293,7 @@
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Registered Tradesmen</b>
-                        <a href="{{ route('trader.index') }}"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('trader.index') }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table">
                         <thead>
@@ -500,7 +500,7 @@
                   <div class="dashboard-listing">
                      <div class="listing-title">
                         <b> Subscription Expired This Month</b>
-                        <button class="transparent-button">View All</button>
+                        <a class="ms-auto"><button class="transparent-button">View All</button></a>
                      </div>
                      <div class="listing-item clearfix">
                         <img src="../../images/icons/brand-logo3.png" alt="">
