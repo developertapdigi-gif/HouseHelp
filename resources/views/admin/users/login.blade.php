@@ -48,8 +48,8 @@
                                   <label for="password">Password</label>
                                   <input type="password" name="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
                                   <span class="input-group-addon" id="show_hide_password">
-                                    <i class="bi bi-eye-slash-fill" id="togglePassword"
-                                   style="cursor: pointer"></i>
+                                  <i class="bi bi-eye-slash-fill" id="togglePassword" 
+                                  style="cursor: pointer"></i>
                                    </span>
                                 @error('password')
                                     <div class="alert alert-danger">{{ $message }}</div>
