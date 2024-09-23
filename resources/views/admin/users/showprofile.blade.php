@@ -36,7 +36,14 @@
                                     <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->mobile}}</div>
                                     <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
-                                <div><button class="primary-btn blue-button mt-5"><i class="bi bi-box-arrow-left"></i>Logout</button> </div>
+                                <div>
+                                 <a class="primary-btn blue-button mt-5 text-white" href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            
+                                    <i class="bi bi-box-arrow-left"></i>Logout</a>
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                        @csrf
+                                    </form>
+                                </div>
                             </div>
 
 

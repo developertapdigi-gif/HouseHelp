@@ -120,18 +120,7 @@
                                     </table>
                                 </div>      
                                
-                                <div class="skill-table-pagintion d-flex">
-                                    <span> Showing 5 of 25 records</span>
-                                    <nav aria-label="Page navigation example float-right">
-                                        <ul class="pagination">
-                                        <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-left"></i></a></li>
-                                        <li class="page-item"><a class="page-link active" href="#">1</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                        <li class="page-item"><a class="page-link" href="#"><i class="bi bi-arrow-right"></i></a></li>
-                                        </ul>
-                                    </nav>
-                                </div>
+                                
 
 
                             </div>
