@@ -105,9 +105,9 @@
                             </thead>
                         </table>
                     </div>
-    <div class="skill-table-pagintion d-flex">       
+    <!-- <div class="skill-table-pagintion d-flex">       
         {{ $agencies->links() }}        
-    </div>   
+    </div>  -->  
 @else
     <div class="row">
         @foreach($agencies as $_agency)

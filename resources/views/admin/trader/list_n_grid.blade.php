@@ -103,9 +103,7 @@
                   </thead>
               </table>
           </div>
-    <div class="skill-table-pagintion d-flex">       
-        {{ $traders->links() }}        
-    </div>   
+     
 @else
 	<div class="row">
 	    @foreach($traders as $_trader)

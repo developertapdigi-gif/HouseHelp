@@ -60,8 +60,17 @@
             <span class="fa fa-jobs"></span> Agents
         </a>
     </li>
+    <li class="dropdown" class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
+                    <a href="#">
+                        <i class="subsription-icon"></i>
+                        <span class="fa fa-jobs"></span> Subscription</a>
+                        <ul cllass="dropdown-menu leftnav-deepmenu">
+                            <li><a href="{{ route('subscription.index') }}">Plans</a></li>
+                            <li><a href="#">Subscribers</a></li>
+                          </ul>
+                </li>
     <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
-        <a href="{{ route('subscription.index') }}">
+        <a href="">
             <i class="subsription-icon"></i>
             <span class="fa fa-jobs"></span> Subscription
         </a>
@@ -69,12 +78,21 @@
     @endhasrole 
     
     @hasrole('admin')     
-    <li class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
+    <!-- <li class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
         <a href="{{ route('plans.index') }}">
             <i class="subsription-icon"></i>
             <span class="fa fa-jobs"></span> Subscription
         </a>
-    </li>
+    </li> -->
+    <li class="dropdown" class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
+                    <a href="#">
+                        <i class="subsription-icon"></i>
+                        <span class="fa fa-jobs"></span> Subscription</a>
+                        <ul cllass="dropdown-menu leftnav-deepmenu">
+                            <li><a href="{{ route('plans.index') }}">Plans</a></li>
+                            <li><a href="#">Subscribers</a></li>
+                          </ul>
+                </li>
     <li class="{{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
         <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
