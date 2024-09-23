@@ -32,10 +32,10 @@
 
         <nav id="navmenu" class="navmenu">
           <ul>
-            <li><a href="" class="active">Home</a></li>
-            <li><a href="#">About Us</a></li>
-            <li class="dropdown"><a href="#"><span>Services</span></a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="{{ url('/') }}" class="{{Str::contains(url()->current(), '') ? 'active' : '' }}">Home</a></li>
+            <li><a href="{{  route('about') }}" class="{{Str::contains(url()->current(), 'about') ? 'active' : '' }}">About Us</a></li>
+            <li class="{{Str::contains(url()->current(), 'services') ? 'active' : '' }}"><a href="{{  route('services') }}"><span>Services</span></a></li>
+            <li><a href="{{  route('contact') }}" class="{{Str::contains(url()->current(), 'contact') ? 'active' : '' }}">Contact</a></li>
             @auth
              <li class="mobile-content"><a href="{{  route('dashboard') }}">Dashboard</a></li>
              @endauth
@@ -62,22 +62,7 @@
   @yield('content')
 
 
-  <section class="blue-footer">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 ">
-          <h3>Hire with confidence and track your jobs</h3>
-          <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
-        </div>
-        <div class="col-xl-3 col-md-4">
-         <a href="#"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
-                src="{{ asset('images/icons/start-now.png') }}" /></p></button></a>
-
-        </div>
-      </div>
-    </div>
-
-  </section>
+  
   <section class="skill-sub-footer ">
     <div class="container">
       <div class="row align-items-center">

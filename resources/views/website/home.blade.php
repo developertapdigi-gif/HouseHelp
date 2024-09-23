@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-
+@section('content')
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">
       <div class="col-md-6 col-sm-12">
@@ -128,3 +128,20 @@
     </div>
 
   </section>
+  <section class="blue-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-xl-9 col-md-8 ">
+          <h3>Hire with confidence and track your jobs</h3>
+          <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
+        </div>
+        <div class="col-xl-3 col-md-4">
+         <a href="#"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
+                src="{{ asset('images/icons/start-now.png') }}" /></p></button></a>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+  @endsection

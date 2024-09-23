@@ -10,5 +10,17 @@ class HomeController  extends Controller
     {
        return view('website.home');
     }
+
+    public function about(){
+        return view('website.about');
+    }
+
+    public function contact(){
+        return view('website.contact');
+    }
+
+    public function services(){
+        return view('website.services');
+    }
 }
 ?>
