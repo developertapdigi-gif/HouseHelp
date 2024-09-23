@@ -52,7 +52,40 @@
             </ul>
 </div>
 @if(!request()->mode || request()->mode=='list')
-    <div class="skill-table-heading ps-4">Traders</div>
+    <div class="skill-table-heading ps-4">
+    <div class="d-flex">
+        <div class="search-bar-table">
+                        <form class="top-search-form d-flex align-items-center" method="" action="#">
+                            <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+                            <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+                        </form>
+        </div>
+        <div class="sort-btns ms-auto">
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i> 
+        <select class="no-border">
+            <option> Rating</option>
+            <option> 1 star</option>
+            <option> 2 star</option>
+            <option> 3 star</option>
+        </select> </button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i> 
+        <select class="no-border">
+            <option> Reports</option>
+            <option>Low to High</option>
+            <option> High to Low</option>
+        </select>
+    </button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>Jobs <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i> 
+        <select class="no-border">
+        <option> Badge</option>
+            <option>Junior</option>
+            <option> Intermediate</option>
+            <option> Expierenced</option>
+            </select>
+        </button>
+        </div>
+    </div>
     <div class="table-responsive-lg">
               <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
                   <thead>
