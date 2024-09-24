@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\SkillCategory;
+use App\Models\Badge;
 use App\Mail\PasswordReset;
 use File;
 class TraderController extends Controller
@@ -62,6 +64,8 @@ class TraderController extends Controller
             'user_type' => 'nullable',
             'agency_id'=>'required',
             'address'=>'required',
+            'badge_id'=>'required',
+            'skill_category_id'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
@@ -92,7 +96,10 @@ class TraderController extends Controller
     public function show(string $id)
     {
         $model = User::where('id',$id)->with(['agency'])->get();
+        if($model[0]->agency)
         $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
+        else
+        $agencyName = 'NA';
         return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName]);
     }
 
@@ -127,6 +134,8 @@ class TraderController extends Controller
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'agency_id'=>'required',
             'address'=>'required',
+            'badge_id'=>'required',
+            'skill_category_id'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
@@ -244,7 +253,7 @@ class TraderController extends Controller
               "first_name" => $value->first_name.' '.$value->last_name,
               'skill'=>($value->skill_category_id)?$value->skillCategory->name:'0',
               'Completed_job' => ($value->JobApplication)? count($value->JobApplication):'0',
-              "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
+              "address" => ($value->address)?mb_strimwidth(ucfirst($value->address),0,30,'...'):'NA',
               'badge'=> $badge,
               'rating' => $rating,           
               "buttons"=>$buttons

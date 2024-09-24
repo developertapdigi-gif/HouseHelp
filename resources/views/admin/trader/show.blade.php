@@ -4,7 +4,9 @@
     {{ $model->first_name }} {{ $model->last_name }}
 @endsection
 @section('content')
-@php               
+@php   
+$thumbnail = url('/').'/images/company-name.png';
+if($model->agency)            
     if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
         $thumbnail = asset($model->agency->logo);
     }else{
@@ -27,16 +29,16 @@
                             <div class="border-right company-detail profile-detail">
                            
                                 <img src="{{ $thumbnail}}" />
-                                <h4>{{$model->agency->first_name}}</h4>
+                                <h4>{{$model->first_name.' '.$model->last_name}}</h4>
                                <!--  <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p> -->
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4">
-                                        <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{$model->agency->address}}
+                                        <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{($model->address)?$model->address:'NA'}}
                                     </div>
                                 </div>
                                 <div class="row mt-3">
-                                    <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->agency->mobile}}</div>
-                                    <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->agency->email }}</div>
+                                    <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{($model->mobile)?$model->mobile:'NA'}}</div>
+                                    <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ ($model->email)?$model->email:'NA' }}</div>
                                 </div>
                                 
                             </div>
@@ -54,41 +56,17 @@
 
                                     <div class="row">
                                         <div class="col-md-4 col-sm-4">
-                                            <b>First Name</b>
-                                            <p>{{$model->first_name}}</p>
+                                            <b>Skill Category</b>
+                                            <p>{{$model->skillCategory->name}}</p>
                                         </div>
                                         <div class="col-md-4 col-sm-4">
-                                            <b>Last Name</b>
-                                            <p>{{$model->last_name}}</p>
+                                            <b>Badge</b>
+                                            <p>{{$model->badge->name}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Address</b>
-                                            <p>{{$model->address}}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-3">
                                         
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Earning</b>
-                                            <p>$40000</p>
-                                        </div>
-                             
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Agencies</b>
-                                            <p>300</p>
-                                        </div>
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Tradesmen</b>
-                                            <p>100</p>
-                                        </div>
                                     </div>
-                                    <div class="row mt-3 no-border">
-                                        
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Subscriptions </b>
-                                            <p>50</p>
-                                        </div>
-                                    </div>
+                                    
+                                    
                                 </div>
                             </div>
                         </div>

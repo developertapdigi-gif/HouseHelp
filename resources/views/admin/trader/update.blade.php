@@ -91,6 +91,8 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+            </div>
+            <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Agency<span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -119,16 +121,50 @@
 
                       </select>
                 </div>
-                @error('company_id')
+                @error('status')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-6">
+                <label class="form-label">Skill Category<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                    <select name="skill_category_id" class="form-control form-select" aria-label="Default select example">
+                        <option value="">Select Skill Category</option>
+                        @foreach ($skill_categories as $skillcategory)
+                            <option value="{{ $skillcategory->id}}" {{ ($skillcategory->id == $model->skill_category_id)?'selected':''}}>{{ $skillcategory->name }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('skill_category_id')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="col-6">
+                <label class="form-label">Badge<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                  <select name="badge_id" class="form-control form-select" aria-label="Default select example">
+                      <option value="">Select Badge</option>
+                      @foreach ($badges as $badge)
+                          <option value="{{ $badge->id}}" {{ ($badge->id == $model->badge_id)?'selected':''}}>{{ $badge->name }}</option>
+                      @endforeach
+
+                    </select>
+                  </div>
+                  @error('badge_id')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
               </div>
             </div>
             <div class="row">
               <div class="mt-5">
               <button class="btn btn-primary" type="submit">Update Trader</button>
                 <a href="{{ route('trader.index') }}" class="btn btn-primary black-button">Cancel</a>
-                <a href="" class="btn btn-secondary">Reset</a>
+                <a href="" class="btn btn-secondary btn btn-primary">Reset</a>
               </div>
             </div>
             <!-- <button class="btn bg-gradient-dark btn-sm float-end mt-6 mb-0" type="submit">Save</button> -->
@@ -157,6 +193,12 @@
                 required: true
             },
             agency_id:{
+                required:true,
+            },
+            skill_category_id:{
+                required:true,
+            },
+            badge_id:{
                 required:true,
             }
         },
