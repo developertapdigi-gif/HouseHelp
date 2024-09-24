@@ -191,14 +191,17 @@ class TraderController extends Controller
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
             }         
             $agency = 'N/A';
+            $url = '';
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
-                $url = '';
+                
                 if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
                     $url .= '<img src="'.asset($value->agency->logo).'" height="50px">';
                 }else{
                     $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
                 }
+            }else{
+                $url = '<img src="'.url('/').'/images/company-name.png" height="50px">';
             }
             $rating = '<div id="full-stars-example" class="d-inline-block">
 	                        <div class="rating-group">

@@ -104,7 +104,7 @@
 
                                     <div class="table-title">
                                         <b> Recent Subscription</b>
-                                        <a href="{{route('plans.index') }}" ><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('plans.index') }}" ><button class="transparent-button">View All</button></a>
                                     </div>
                                     <table class="table mb-0">
                                         <thead>
@@ -186,7 +186,7 @@
                                 <div class="dashboard-listing">
                                     <div class="listing-title">
                                     <b>New Registered Agencies</b>
-                                    <a href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
+                                    <a class = "ms-auto" href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <div class="listing-item  clearfix">
                                         <img src="../images/icons/brand-logo3.png" alt="">

@@ -98,7 +98,7 @@
 
                                     <div class="table-title">
                                         <b> Recent Job Posts</b>
-                                        <a href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <table class="table mb-0">
                                         <thead>
@@ -179,7 +179,7 @@
                                 <div class="dashboard-listing">
                                     <div class="listing-title">
                                         <b>Completed Jobs</b>
-                                        <a href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <div class="listing-item  clearfix">
                                     <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
