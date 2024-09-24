@@ -90,7 +90,42 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              
+            </div>
+            <div class="row mt-3">
+              <div class="col-6">
+                <label class="form-label">Skill Category<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                    <select name="skill_category_id" class="form-control form-select" aria-label="Default select example">
+                        <option value="">Select Skill Category</option>
+                        @foreach ($skill_categories as $skillcategory)
+                            <option value="{{ $skillcategory->id}}" {{ ($skillcategory->id == $model->skill_category_id)?'selected':''}}>{{ $skillcategory->name }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('skill_category_id')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="col-6">
+                <label class="form-label">Badge<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                  <select name="badge_id" class="form-control form-select" aria-label="Default select example">
+                      <option value="">Select Badge</option>
+                      @foreach ($badges as $badge)
+                          <option value="{{ $badge->id}}" {{ ($badge->id == $model->badge_id)?'selected':''}}>{{ $badge->name }}</option>
+                      @endforeach
+
+                    </select>
+                  </div>
+                  @error('badge_id')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
+              </div>
+            </div>
+            <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Status<span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -139,6 +174,12 @@
             },
             mobile:{
                 required: true
+            },
+            skill_category_id:{
+                required:true,
+            },
+            badge_id:{
+                required:true,
             }
         },
 

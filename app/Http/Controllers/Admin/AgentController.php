@@ -11,6 +11,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\SkillCategory;
+use App\Models\Badge;
 use App\Mail\PasswordReset;
 use File;
 class AgentController extends Controller
@@ -38,7 +40,13 @@ class AgentController extends Controller
     public function create()
     {
         $status = User::STATUS;;
-        return view('admin.agents.create',['status'=>$status]);
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        $badges =Badge::getAllBadges();
+        return view('admin.agents.create',[
+            'status'=>$status,
+            'skill_categories'=>$skill_categories,
+            'badges'=>$badges
+        ]);
     }
 
     /**
@@ -53,6 +61,8 @@ class AgentController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'address'=>'required',
+            'badge_id'=>'required',
+            'skill_category_id'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
@@ -93,10 +103,14 @@ class AgentController extends Controller
     public function edit(string $id)
     {
         $model = User::find($id);
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        $badges =Badge::getAllBadges();
         return view('admin.agents.update',
             [
             'model'=>$model,
-            'status' => User::STATUS
+            'status' => User::STATUS,
+            'skill_categories'=>$skill_categories,
+            'badges'=>$badges
         ]);
     }
 
@@ -112,6 +126,8 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
+            'badge_id'=>'required',
+            'skill_category_id'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
