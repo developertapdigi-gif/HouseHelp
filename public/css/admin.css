@@ -2251,7 +2251,11 @@ h2 {
 	width: 30px;
 	background: url('../images/icons/Subscription.svg') no-repeat;
 }
-
+.setting-icon{
+	height: 30px;
+	width: 30px;
+	background: url('../images/icons/settings.svg') no-repeat;
+  }
 .skill-icon {
 	height: 35px;
 	width: 34px;
@@ -2506,7 +2510,7 @@ a[data-toggle=collapse] {
 }
 
 .header-nav .nav-profile img {
-	height: 36px;
+	height: 21px;
 	width: 36px;
 }
 
@@ -2664,7 +2668,7 @@ a[data-toggle=collapse] {
 	align-items: center;
 }
 
-.dashboard-table .table-title button {
+.dashboard-table .table-title button,.dashboard-table .table-title a  {
 	margin-left: auto;
 }
 
@@ -3003,7 +3007,10 @@ a[data-toggle=collapse] {
 	align-items: center;
 }
 
-.listing-title button {
+.listing-title a {
+	margin-left: auto;
+}
+	.listing-title button {
 	padding: 8px 12px;
 	color: #a6a6ae;
 	font-size: 10px;
@@ -3636,7 +3643,7 @@ ul.notification-list li div:first {
 
 	background: #dbf4f1;
 
-	padding: 5px 15px;
+	padding: 5px 8px;
 
 	font-weight: bold;
 
@@ -4048,7 +4055,7 @@ a[title]:hover::after {
 	margin-left: 10px;
 	border-radius: 25px;
 	height: 100%;
-	display: ruby-text;
+	display: grid;
 }
 
 .sub-service .title {
@@ -4372,6 +4379,9 @@ table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_a
 	width: 285px;
     border-radius: 4px;
 }
+.dataTables_info,.paginate_button {
+	font-weight: normal !important;
+}
 .search-bar-table{
 	width: fit-content;
 }
@@ -4382,7 +4392,7 @@ table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_a
 .white-grey-btn{
 	border: 1px solid #dee2e6 !important;
 	background: #fff;
-	padding: 8px 10px !important;
+	padding: 0px !important;
 }
 .white-grey-btn i.bi-star{
 	vertical-align: text-bottom;
@@ -4465,6 +4475,20 @@ select.no-border :focus,select.no-border :active{
 }
 .dropdown-toggle::after{
 	display: none;
+}
+.sort-btns button i{
+	position: absolute;
+    margin-top: 8px;
+    margin-left: 5px;
+	color: #7f8183 !important;
+}
+select.no-border{
+	width: 110px !important;
+    padding: 8px 11px 8px 25px !important;
+	color: #7f8183 !important;
+}
+.sort-btns .white-grey-btn{
+	 border: 2px solid #dee2e6 !important;
 }
 /******************5 sep end****************************/
 /******************Service and skill page css start****************************/

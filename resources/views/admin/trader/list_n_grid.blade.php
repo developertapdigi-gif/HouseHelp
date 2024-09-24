@@ -109,17 +109,32 @@
 	                        <p>Job Completed - <b>{{ ($_trader->no_of_jobs)?$_trader->no_of_jobs:'10'}}</b></p>
 	                    </div>
                             @php               
-                                if($_trader->agency->logo && (File::exists(public_path($_trader->agency->logo)))){
-                                    $thumbnail = asset($_trader->agency->logo);
+                                if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
+                                    $thumbnail = asset($_trader->profile_picture);
                                 }else{
                                     $thumbnail = url('/').'/images/company-name.png';
-                                }                           
+                                }  
+                                if($_trader->badge){
+                                    $class = 'skill-yellow-warning';
+                                        if($_trader->badge->name == 'Experience' || $_trader->badge->name == 'experience'){
+                                            $class = 'skill-activate';
+                                        }elseif($_trader->badge->name == 'Intermediate' || $_trader->badge->name == 'intermediate'){
+                                            $class = 'skill-deactivate skill-grey-warninng';
+                                        }elseif($_trader->badge->name == 'Expert' || $_trader->badge->name == 'expert'){
+                                            $class = 'skill-red-warning';
+                                        }else{
+                                            $class = 'skill-yellow-warning';
+                                        }
+                                        $badge = '<a class="'.$class.'">'.$_trader->badge->name.'</a>';
+                                }else{
+                                    $badge = '<a class="skill-activate">Experience</a>';
+                                }                         
                             @endphp
 	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
 	                </div>
 	                <div class="amount"></div>
-	                <p>Skill - <b>{{ ($_trader->hired_employees)?$_trader->hired_employees:'Painter'}}</b></p>
-                    <p>Badge - <b>{{ ($_trader->hired_employees)?$_trader->hired_employees:'Experience'}}</b></p>
+	                <p>Skill - <b>{{ ($_trader->skill_category_id)?$_trader->skillCategory->name:'Painter'}}</b></p>
+                    <p>Badge - <b>{{ ($_trader->badge)?$_trader->badge->name:'Experience'}}</b></p>
 	                <div class="address">
 	                    <img src="../images/icons/address.png" />{{ ucfirst($_trader->address) }}
 	                </div>

@@ -57,11 +57,11 @@ if($model->profile_picture)
                                     <div class="row">
                                         <div class="col-md-4 col-sm-4">
                                             <b>Skill Category</b>
-                                            <p>{{$model->skillCategory->name}}</p>
+                                            <p>{{($model->skillCategory)?$model->skillCategory->name:'NA'}}</p>
                                         </div>
                                         <div class="col-md-4 col-sm-4">
                                             <b>Badge</b>
-                                            <p>{{$model->badge->name}}</p>
+                                            <p>{{($model->badge)?$model->badge->name:'NA'}}</p>
                                         </div>
                                         <div class="col-md-4 col-sm-4">
                                             <b>Rating</b>
