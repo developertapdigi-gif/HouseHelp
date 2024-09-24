@@ -125,7 +125,7 @@
                 <div>
                     <label class="form-label">Company Address<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="company_address" name="company_address" class="form-control @error('company_address') is-invalid @enderror" type="text" value="{{ old('company_address') }}">
+                      <input id="company_address" name="company_address" class="form-control @error('company_address') is-invalid @enderror" type="text" value="{{ $company_address }}">
                       <input type="hidden" id="company_latitude" name="company_latitude" value="{{ old('company_latitude') }}">
                       <input type="hidden" id="company_longitude" name="company_longitude" value="{{ old('company_longitude') }}">
                     </div>

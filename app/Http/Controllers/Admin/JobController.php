@@ -95,8 +95,12 @@ class JobController extends Controller
         $status = Job::STATUS;
         $categories =SkillCategory::getAllSkillCategory();
         $agencies = User::getAgencyList();
+        $company_address = '';
+        if(Auth::user()->user_type == User::ROLE['agency']){
+            $company_address = Auth::user()->address;
+        }
         $experience_range = Job::EXPERIENCE_RANGE;
-        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies]);
+        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address]);
     }
 
     /**
