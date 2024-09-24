@@ -314,7 +314,7 @@ class JobController extends Controller
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'NA',          
+              'payment'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
               "buttons"=>$buttons
             );
         }

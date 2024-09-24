@@ -86,7 +86,7 @@
                       <tr>
                         <th></th>
                           <th>Name</th>
-                          <th>Skill</th>
+                          <th>Skill Category</th>
                           <th>Job Completed</th>
                           <th>Location</th>
                           <th>Badge</th> 

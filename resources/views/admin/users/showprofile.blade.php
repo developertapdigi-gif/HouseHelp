@@ -27,11 +27,13 @@
                                 <img src="{{ $thumbnail}}" />
                                 <h4>{{$model->first_name}}</h4>
                                 <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Agency' }}</a></p>
+                                @if($model->address)
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4">
                                         <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{$model->address}}
                                     </div>
                                 </div>
+                                @endif
                                 <div class="row mt-3">
                                     <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->mobile}}</div>
                                     <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
@@ -66,34 +68,15 @@
                                             <b>Last Name</b>
                                             <p>{{$model->last_name}}</p>
                                         </div>
+                                        @if($model->address)
                                         <div class="col-md-4 col-sm-4">
                                             <b>Address</b>
                                             <p>{{$model->address}}</p>
                                         </div>
+                                        @endif
                                     </div>
-                                    <div class="row mt-3">
-                                        
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Earning</b>
-                                            <p>$40000</p>
-                                        </div>
-                             
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Agencies</b>
-                                            <p>300</p>
-                                        </div>
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Tradesmen</b>
-                                            <p>100</p>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-3 no-border">
-                                        
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Subscriptions </b>
-                                            <p>50</p>
-                                        </div>
-                                    </div>
+                                    
+                                    
                                 </div>
                             </div>
                         </div>

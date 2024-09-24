@@ -188,7 +188,8 @@ class TraderController extends Controller
             
             if ($user->can('admin-trader-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
             }         
             $agency = 'N/A';
             $url = '';
@@ -215,8 +216,8 @@ class TraderController extends Controller
             $data_arr[] = array(
                 "logo"=> $url,
               "first_name" => $value->first_name.' '.$value->last_name,
-              'skill'=>'N/A',
-              'Completed_job' => 'N/A',
+              'skill'=>'0',
+              'Completed_job' => '0',
               "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
               'badge'=> ($value->badge)?$value->badge:'<a class="skill-activate">Experience</a>',
               'rating' => $rating,           
