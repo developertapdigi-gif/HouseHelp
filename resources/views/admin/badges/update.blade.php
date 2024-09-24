@@ -6,9 +6,9 @@
 
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="skill-black"></i>Update Badge</h2>
+            <h2 class="desktop-content"><i class="badge-black"></i>Update Badge</h2>
     
-            <h2 class="mobile-content"><i class="skill-black"></i>Add Badge</h2>
+            <h2 class="mobile-content"><i class="badge-black"></i>Add Badge</h2>
             <div class="right-title">
             <a href="{{ route('badges.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Badges</button>
