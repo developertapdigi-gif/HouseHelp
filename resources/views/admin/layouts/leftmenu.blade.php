@@ -76,7 +76,7 @@ $setting_link = route('setting.create');
                         <span class="fa fa-jobs"></span> Subscription</a>
                         <ul cllass="dropdown-menu leftnav-deepmenu">
                             <li><a href="{{ route('subscription.index') }}">Plans</a></li>
-                            <li><a href="#">Subscribers</a></li>
+                            <li><a href="{{route('subscriber.view')}}">Subscribers</a></li>
                           </ul>
                 </li>
 </div>
