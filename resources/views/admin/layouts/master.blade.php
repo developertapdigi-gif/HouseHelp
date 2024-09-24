@@ -8,6 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <META NAME="robots" CONTENT="noindex,nofollow">
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-rating.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css') }}">
     <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
@@ -31,6 +32,8 @@
 <script src="{{ asset('js/jquery.js') }}"></script>
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/sweetalert.min.js') }}"></script>
+<script src="{{ asset('js/bootstrap-rating.js') }}"></script>
+<script src="{{ asset('js/bootstrap-rating.min.js') }}"></script>
 <script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('js/custom.js') }}"></script>
 <script src="{{asset('js/jquery.validate.min.js')}}"></script>
@@ -43,6 +46,12 @@
     {
         .alert{ left: 10px;right: 10px; }
     }
+    .symbol-empty {
+   background-color: #ccc;
+ }
+.rating_dynamic .fa-star:before {
+    color: #ffa500;
+}
 </style>
 <script type="text/javascript">
     /* auto close flash message*/
