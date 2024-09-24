@@ -1,14 +1,14 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    {{ $model->first_name }} {{ $model->last_name }}
+    {{ ucfirst($model->first_name) }} {{ ucfirst($model->last_name) }}
 @endsection
 @section('content')
 @php   
 $thumbnail = url('/').'/images/company-name.png';
-if($model->agency)            
-    if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
-        $thumbnail = asset($model->agency->logo);
+if($model->profile_picture)            
+    if($model->profile_picture && (File::exists(public_path($model->profile_picture)))){
+        $thumbnail = asset($model->profile_picture);
     }else{
         $thumbnail = url('/').'/images/company-name.png';
     }                           
@@ -29,7 +29,7 @@ if($model->agency)
                             <div class="border-right company-detail profile-detail">
                            
                                 <img src="{{ $thumbnail}}" />
-                                <h4>{{$model->first_name.' '.$model->last_name}}</h4>
+                                <h4>{{ucfirst($model->first_name).' '.ucfirst($model->last_name)}}</h4>
                                <!--  <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p> -->
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4">
@@ -63,7 +63,19 @@ if($model->agency)
                                             <b>Badge</b>
                                             <p>{{$model->badge->name}}</p>
                                         </div>
-                                        
+                                        <div class="col-md-4 col-sm-4">
+                                            <b>Rating</b>
+                                            <p><div id="full-stars-example" class="d-inline-block">
+                                                    <div class="rating-group">
+                                                        <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+                                                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+                                                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+                                                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+                                                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                                    </div>
+                                                </div>
+                                            </p>
+                                        </div>
                                     </div>
                                     
                                     

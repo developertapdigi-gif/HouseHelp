@@ -216,8 +216,8 @@ class TraderController extends Controller
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 
-                if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
-                    $url .= '<img src="'.asset($value->agency->logo).'" height="50px">';
+                if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
+                    $url .= '<img src="'.asset($value->profile_picture).'" height="50px">';
                 }else{
                     $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
                 }
@@ -250,7 +250,7 @@ class TraderController extends Controller
             }
             $data_arr[] = array(
                 "logo"=> $url,
-              "first_name" => $value->first_name.' '.$value->last_name,
+              "first_name" => ucfirst($value->first_name).' '.ucfirst($value->last_name),
               'skill'=>($value->skill_category_id)?$value->skillCategory->name:'0',
               'Completed_job' => ($value->JobApplication)? count($value->JobApplication):'0',
               "address" => ($value->address)?mb_strimwidth(ucfirst($value->address),0,30,'...'):'NA',
