@@ -173,7 +173,9 @@ class SubscriptionPlanController extends Controller
         exit;
     }
     public function getSubscribers(){
-        return view('admin.subscription-plans.subscribers');
+        $agencies = User::getAgencyList();
+        $plans    = Plan::where('status',1)->get();
+        return view('admin.subscription-plans.subscribers',compact('agencies','plans'));
     }
     public function fetchSubscriber(Request $request){
         $user = Auth::user();

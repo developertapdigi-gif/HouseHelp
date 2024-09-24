@@ -7,6 +7,20 @@
             <div class="page-title">
                 <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
+                <div class="middle-title job-middle-title d-flex">
+                    <select id="agency_id" class="form-control form-select me-2">
+                        <option value="-1">--Select Agency--</option>
+                      @foreach ($agencies as $_agency)
+                            <option value="{{ $_agency->id}}">{{ ucfirst($_agency->agency_name) }}</option>
+                      @endforeach
+                    </select>
+                    <select id="plan_id" class="form-control form-select">
+                        <option value="-1">--Select Plan--</option>
+                      @foreach ($plans as $_plans)
+                            <option value="{{ $_plans->id}}">{{ ucfirst($_plans->name) }}</option>
+                      @endforeach
+                    </select>
+                </div>
                 <div class="right-title me-0">       
                     <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
                     <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
@@ -40,6 +54,12 @@
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+            language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
           searching: false,
           processing: true,
           serverSide: true,

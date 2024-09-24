@@ -25,7 +25,7 @@ class JobSeeder extends Seeder
                 'last_name' => $traderFaker->lastName,
                 'email' => $traderFaker->unique()->safeEmail,
                 'mobile' => $traderFaker->unique()->phoneNumber,  
-                'address'=>$faker->address,          
+                'address'=>$traderFaker->address,          
                 'email_verified_at' => now(),
                 'user_type' =>3,
                 'status' =>1,

@@ -138,16 +138,22 @@
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
-          processing: true,
-          serverSide: true,
-          order: [[0, 'desc']],
-          ajax: {
+        language: {
+            'paginate': {
+                'previous': '<i class="bi bi-arrow-left"></i>',
+                'next': '<i class="bi bi-arrow-right"></i>'
+            }
+        },
+        processing: true,
+        serverSide: true,
+        order: [[0, 'desc']],
+        ajax: {
             url:"{{route('fetch.jobs')}}",
             data: function(data){                
                 data.job_status  = $('#job_status').val();              
             }
-          },
-          columns: [          
+        },
+        columns: [          
             { data: 'id' },
             { data: 'title' },
             { data: 'start_date' },
@@ -158,7 +164,7 @@ $(document).ready(function() {
             { data: 'buttons' }
         ],
         columnDefs: [          
-            { className: 'text-center', targets: [5,6,7] },
+        { className: 'text-center', targets: [5,6,7] },
         ],
     });  
     ajax_table.column( 0 ).visible( false );  
