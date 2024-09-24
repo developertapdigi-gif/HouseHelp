@@ -157,7 +157,7 @@
                       </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="date" class="col-form-label">End Date</label>
+                         <label for="date" class="col-form-label">End Date</label>
                       <div class="input-group date" id="end_date_div">
                         <input type="date" class="form-control" id="end_date" name="end_date" />
 

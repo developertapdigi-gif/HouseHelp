@@ -208,7 +208,14 @@ class SubscriptionPlanController extends Controller
             $condition .= " and end_date BETWEEN '$startOfMonth' and '$endOfMonth'";  
         }else if($request->expiring==4){ // Expired
             $condition .= " and end_date<'$dateNow'";       
-        }           
+        } 
+        if($request->plan_id!='-1' && $request->plan_id!=''){
+            $condition .= " and plan_id=".$request->plan_id; 
+        }  
+        if($request->agency_id!='-1' && $request->agency_id!=''){
+            $condition .= " and agency_id=".$request->agency_id; 
+        }        
+
         $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
         $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
 

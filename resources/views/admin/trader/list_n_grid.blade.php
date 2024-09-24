@@ -238,6 +238,12 @@ function activateRecord(id,status){
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+         language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
           processing: true,
           serverSide: true,
           order: [[0, 'desc']],

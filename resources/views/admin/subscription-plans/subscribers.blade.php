@@ -67,7 +67,9 @@ $(document).ready(function() {
           ajax: {
             url:"{{route('subscriber.list')}}",
             data: function(data){                
-                data.expiring  = $('#expiring').val();              
+                data.expiring   = $('#expiring').val();    
+                data.agency_id  = $('#agency_id').val();   
+                data.plan_id    = $('#plan_id').val();          
             }
           },
           columns: [
@@ -82,11 +84,18 @@ $(document).ready(function() {
         ]
     });  
 });
-$('.subtab').click(function(){       
-    $('#expiring').val($(this).attr('data-status'));
+$('.subtab').click(function(){    
+    var status = $(this).attr('data-status');    
+    $('#expiring').val(status);
     $('.subtab').addClass('white-button');
     $(this).removeClass('white-button').addClass('blue-button');
+    if(status==1){
+        $('#agency_id,#plan_id').val('');
+    }
     ajax_table.draw(); 
+});
+$('#agency_id,#plan_id').change(function(){
+   ajax_table.draw();     
 });
 </script>
 @endsection
