@@ -99,9 +99,9 @@
                             </thead>
                         </table>
                     </div>
-    <!-- <div class="skill-table-pagintion d-flex">       
+    <!--  <div class="skill-table-pagintion d-flex">       
         {{ $agencies->links() }}        
-    </div>  -->  
+    </div> -->    
 @else
     <div class="row">
         @foreach($agencies as $_agency)
@@ -161,6 +161,7 @@
         ajax_table = $('#ajax_table').DataTable({
               processing: true,
               serverSide: true,
+              //paging: false,
               order: [[0, 'desc']],
               ajax: {
                 url:"{{route('fetch.agencies')}}",
