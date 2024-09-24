@@ -176,10 +176,11 @@ class AgencyController extends Controller
             }
             if ($user->can('admin-agency-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';            
+                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
             }
-             if ($user->can('admin-agency-update')) {
+             /* if ($user->can('admin-agency-update')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            }
+            } */
             /*if ($user->can('admin-agency-delete')) {
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
             } */
@@ -203,8 +204,8 @@ class AgencyController extends Controller
               //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
               "address" => $value->address,
-              "hired_employee" => 'NA',
-              "no_of_jobs" => 'NA',
+              "hired_employee" => '0',
+              "no_of_jobs" => '0',
               'rating' => $rating,
               //"email" => $value->email,
               //"mobile"=> ($value->address)?$value->address:"NA",

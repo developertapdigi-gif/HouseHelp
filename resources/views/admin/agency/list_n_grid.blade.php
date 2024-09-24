@@ -10,7 +10,7 @@
         <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>
         
         <div class="right-filter job-right-filter">
-        <a href="{{ route('agency.create') }}" class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/>
+        <!-- <a href="{{ route('agency.create') }}" class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/> -->
          
         </div>
      

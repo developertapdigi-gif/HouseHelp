@@ -68,7 +68,7 @@
                       <th scope="col"></th>
                       <th scope="col">Name</th>
                       <th scope="col">Location</th>
-                      <th scope="col">Requirement</th>
+                      <th scope="col">Jobs</th>
                       <th scope="col" class="text-center">Rating</th>
                       <th scope="col">Actions</th>
                    </tr>

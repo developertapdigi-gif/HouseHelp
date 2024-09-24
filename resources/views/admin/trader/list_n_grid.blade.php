@@ -3,15 +3,15 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="traders-black"></i>Traders</h2>
+        <h2 class="desktop-content"><i class="traders-black"></i>Traders/Employees</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="traders-black"></i>Traders</h2>
+        <h2 class="mobile-content"><i class="traders-black"></i>Traders/Employees</h2>
         <div class="right-title  me-0">
-            <a href="{{ route('trader.create') }}" class="btn-primary">
+            <!-- <a href="{{ route('trader.create') }}" class="btn-primary">
                 <i class="bi bi-plus-lg"></i>New Trader
-            </a>
+            </a> -->
         </div>
         
     </div>

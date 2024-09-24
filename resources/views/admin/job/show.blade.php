@@ -190,6 +190,8 @@ $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
           processing: true,
           serverSide: true,
+          searching: false,
+          bLengthChange: false,
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('fetch.hiredemployees')}}",
