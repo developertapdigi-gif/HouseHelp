@@ -69,6 +69,7 @@ $setting_link = route('setting.create');
             <span class="fa fa-jobs"></span> Agents
         </a>
     </li>
+    <div class="leftnav navmenu">
     <li class="dropdown" class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
                     <a href="#">
                         <i class="subsription-icon"></i>
@@ -78,6 +79,7 @@ $setting_link = route('setting.create');
                             <li><a href="#">Subscribers</a></li>
                           </ul>
                 </li>
+</div>
     <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
         <a href="">
             <i class="subsription-icon"></i>
