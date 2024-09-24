@@ -69,17 +69,7 @@ $setting_link = route('setting.create');
             <span class="fa fa-jobs"></span> Agents
         </a>
     </li>
-    <div class="leftnav navmenu">
-    <li class="dropdown" class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
-                    <a href="#">
-                        <i class="subsription-icon"></i>
-                        <span class="fa fa-jobs"></span> Subscription</a>
-                        <ul cllass="dropdown-menu leftnav-deepmenu">
-                            <li><a href="{{ route('subscription.index') }}">Plans</a></li>
-                            <li><a href="{{route('subscriber.view')}}">Subscribers</a></li>
-                          </ul>
-                </li>
-</div>
+    
     <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
         <a href="">
             <i class="subsription-icon"></i>
@@ -95,6 +85,7 @@ $setting_link = route('setting.create');
             <span class="fa fa-jobs"></span> Subscription
         </a>
     </li> -->
+    <div class="leftnav navmenu">
     <li class="dropdown" class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
                     <a href="#">
                         <i class="subsription-icon"></i>
@@ -104,6 +95,7 @@ $setting_link = route('setting.create');
                             <li><a href="{{ route('subscriber.view') }}">Subscribers</a></li>
                           </ul>
                 </li>
+</div>
     <li class="{{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
         <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
