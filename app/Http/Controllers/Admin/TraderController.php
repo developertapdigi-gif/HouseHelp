@@ -216,8 +216,8 @@ class TraderController extends Controller
             $data_arr[] = array(
                 "logo"=> $url,
               "first_name" => $value->first_name.' '.$value->last_name,
-              'skill'=>'N/A',
-              'Completed_job' => 'N/A',
+              'skill'=>'0',
+              'Completed_job' => '0',
               "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
               'badge'=> ($value->badge)?$value->badge:'<a class="skill-activate">Experience</a>',
               'rating' => $rating,           
