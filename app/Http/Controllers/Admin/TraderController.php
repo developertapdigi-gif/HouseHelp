@@ -39,7 +39,14 @@ class TraderController extends Controller
     {
         $status = User::STATUS;;
         $agency = User::getAgencyList();
-        return view('admin.trader.create',['status'=>$status,'agency'=>$agency]);
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        $badges =Badge::getAllBadges();
+        return view('admin.trader.create',[
+            'status'=>$status,
+            'agency'=>$agency,
+            'skill_categories'=>$skill_categories,
+            'badges'=>$badges
+        ]);
     }
 
     /**
@@ -95,11 +102,15 @@ class TraderController extends Controller
     public function edit(string $id)
     {
         $model = User::find($id);
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        $badges =Badge::getAllBadges();
         return view('admin.trader.update',
             [
             'model'=>$model,
             'agency' => $model->getAgencyList(),
-            'status' => User::STATUS
+            'status' => User::STATUS,
+            'skill_categories'=>$skill_categories,
+            'badges'=>$badges
         ]);
     }
 
@@ -213,13 +224,28 @@ class TraderController extends Controller
 	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
 	                        </div>
 	                    </div>';
+            if($value->badge){
+                $class = 'skill-yellow-warning';
+                    if($value->badge->name == 'Experience' || $value->badge->name == 'experience'){
+                        $class = 'skill-activate';
+                    }elseif($value->badge->name == 'Intermediate' || $value->badge->name == 'intermediate'){
+                        $class = 'skill-deactivate skill-grey-warninng';
+                    }elseif($value->badge->name == 'Expert' || $value->badge->name == 'expert'){
+                        $class = 'skill-red-warning';
+                    }else{
+                        $class = 'skill-yellow-warning';
+                    }
+                    $badge = '<a class="'.$class.'">'.$value->badge->name.'</a>';
+            }else{
+                $badge = '<a class="skill-activate">Experience</a>';
+            }
             $data_arr[] = array(
                 "logo"=> $url,
               "first_name" => $value->first_name.' '.$value->last_name,
-              'skill'=>'0',
-              'Completed_job' => '0',
+              'skill'=>($value->skill_category_id)?$value->skillCategory->name:'0',
+              'Completed_job' => ($value->JobApplication)? count($value->JobApplication):'0',
               "address" => ($value->agency)?mb_strimwidth(ucfirst($value->agency->address),0,30,'...'):'NA',
-              'badge'=> ($value->badge)?$value->badge:'<a class="skill-activate">Experience</a>',
+              'badge'=> $badge,
               'rating' => $rating,           
               "buttons"=>$buttons
             );

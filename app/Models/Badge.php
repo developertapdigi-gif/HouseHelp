@@ -14,4 +14,9 @@ class Badge extends Model
         'name',
         'status',
     ];
+
+    public static function getAllBadges(){
+        $badges = Badge::where('status','1')->get();
+        return $badges;
+    }
 }

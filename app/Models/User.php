@@ -58,4 +58,13 @@ class User extends Authenticatable
             return "Pending";
         }
     }
+    public function skillCategory(){
+        return $this->hasOne(SkillCategory::class,'id','skill_category_id');
+    }
+    public function badge(){
+        return $this->hasOne(Badge::class,'id','badge_id');
+    }
+    public function JobApplication(){
+        return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
+    }
 }
