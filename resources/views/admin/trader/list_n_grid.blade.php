@@ -19,65 +19,73 @@
     <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
             	<i class="bi bi-sliders"></i>
             	<b>Filter</b>
-        	</a> &nbsp;  | &nbsp; Showing {{$traders->total()}} Traders Results
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-4 dropdown-menu-left-arrow notifications">
-                <li class="dropdown-header">
-                	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                		<input type="hidden" name="page" value="{{request()->page}}">
-	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
-	                        <label class="form-check-label" for="flexCheckDefault">
-	                            List View
-	                        </label>
-	                    </div>
-	                    <div class="form-check filter-block">
-	                        <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
-	                        <label class="form-check-label" for="flexCheckDefault">
-	                            Grid View
-	                        </label>
-	                    </div>
-                    </form>
-                </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>Painter</option>
-                        </select>
-                    </div>
-                </li>
-            </ul>
+	</a> &nbsp;  | &nbsp; Showing 0 Traders Results
+    <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-4 dropdown-menu-left-arrow notifications">
+        <li class="dropdown-header">
+        	<form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
+        		<input type="hidden" name="page" value="{{request()->page}}">
+                <div class="form-check filter-block">
+                    <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
+                    <label class="form-check-label" for="flexCheckDefault">
+                        List View
+                    </label>
+                </div>
+                <div class="form-check filter-block">
+                    <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
+                    <label class="form-check-label" for="flexCheckDefault">
+                        Grid View
+                    </label>
+                </div>
+            </form>
+        </li>
+        <li>
+            <hr class="dropdown-divider">
+        </li>
+        <li class="notification-item">
+            <div>
+                <b>Skill Category</b>
+                <select class="form-select mt-1" id="category_filter">
+                    <option>-- Please select -- </option>
+                    @foreach($skill_categories as $_cat)
+                        <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </li>
+    </ul>
 </div>
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">
     <div class="d-flex">     
         <div class="sort-btns ms-auto">
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i> 
-        <select class="no-border">
-            <option> Rating</option>
-            <option> 1 star</option>
-            <option> 2 star</option>
-            <option> 3 star</option>
-        </select> </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i> 
-        <select class="no-border">
-            <option> Reports</option>
-            <option>Low to High</option>
-            <option> High to Low</option>
-        </select>
-    </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>Jobs <i class="bi bi-chevron-down"></i></button>
-        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i> 
-        <select class="no-border">
-        <option> Badge</option>
-            <option>Junior</option>
-            <option> Intermediate</option>
-            <option> Expierenced</option>
-            </select>
-        </button>
+            <button class="primary-btn white-grey-btn"> 
+                <i class="bi bi-star"></i> 
+                <select class="no-border" id="select_rating">
+                    <option value="-1">Rating</option>
+                    <option value="1">1 star</option>
+                    <option value="2">2 star</option>
+                    <option value="3">3 star</option>
+                    <option value="4">4 star</option>
+                    <option value="5">5 star</option>
+                </select> 
+            </button>
+            <button class="primary-btn white-grey-btn"> 
+                <i class="bi bi-flag-fill"></i> 
+                <select class="no-border" id="select_reports">
+                    <option>Reports</option>
+                    <option>Low to High</option>
+                    <option>High to Low</option>
+                </select>
+            </button>
+            <button class="primary-btn white-grey-btn"> 
+                <i  class="bi bi-award"></i> 
+                <select class="no-border" id="select_badge">
+                    <option>Badge</option>
+                    @foreach ($badges as $badge)
+                        <option value="{{ $badge->id}}">{{ $badge->name }}</option>
+                    @endforeach
+                </select>
+            </button>
         </div>
     </div>
     <div class="table-responsive-lg">
@@ -90,8 +98,7 @@
                           <th>Job Completed</th>
                           <th>Location</th>
                           <th>Badge</th> 
-                          <th>Rating</th>
-                          
+                          <th>Rating</th>                          
                           <th>Action</th>
                       </tr>
                   </thead>

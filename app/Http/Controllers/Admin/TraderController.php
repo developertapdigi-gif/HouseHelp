@@ -10,9 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\User;
-use App\Models\SkillCategory;
-use App\Models\Badge;
+use App\Models\{Badge,SkillCategory,User};
 use App\Mail\PasswordReset;
 use File;
 class TraderController extends Controller
@@ -21,17 +19,17 @@ class TraderController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {
+    {        
         $condition = 'id>0';
         if(!empty($request->query('query'))){
             $query = $request->query('query');
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['trader'];
-        $traders = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
-        
-        return view('admin.trader.list_n_grid',compact('traders'));
-        //return view('admin.trader.index');
+        $traders = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();  
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        $badges =Badge::getAllBadges();
+        return view('admin.trader.list_n_grid',compact('skill_categories','badges','traders'));      
     }
 
     /**
