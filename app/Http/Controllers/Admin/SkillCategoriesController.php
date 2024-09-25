@@ -23,8 +23,8 @@ class SkillCategoriesController extends Controller
         }
        
         $skill_categories = SkillCategory::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
-        
-        return view('admin.skill-categories.list_n_grid',compact('skill_categories'));
+        $skillcategories =SkillCategory::getAllSkillCategory();
+        return view('admin.skill-categories.list_n_grid',compact('skill_categories','skillcategories'));
     }
 
     /**

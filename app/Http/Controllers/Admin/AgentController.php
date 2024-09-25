@@ -29,8 +29,8 @@ class AgentController extends Controller
         }
         $condition .= ' and user_type='.User::ROLE['trader'] .' and agency_id = '.Auth::user()->id;
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
-        
-        return view('admin.agents.list_n_grid',compact('agents'));
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        return view('admin.agents.list_n_grid',compact('agents','skill_categories'));
         //return view('admin.trader.index');
     }
 

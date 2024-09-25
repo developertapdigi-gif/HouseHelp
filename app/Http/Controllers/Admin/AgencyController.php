@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\SkillCategory;
 use App\Mail\PasswordReset;
 use File;
 
@@ -29,8 +30,8 @@ class AgencyController extends Controller
         }
         
         $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
-        
-        return view('admin.agency.list_n_grid',compact('agencies'));
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        return view('admin.agency.list_n_grid',compact('agencies','skill_categories'));
     }
 
     /**

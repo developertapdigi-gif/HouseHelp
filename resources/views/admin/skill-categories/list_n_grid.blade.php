@@ -16,7 +16,7 @@
      
     </div>
     <div class="d-flex justify-content-end pb-2">
-         <a data-bs-toggle="collapse" href="#filtorDropdown" class="filter-text">
+        <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
                 <i class="bi bi-sliders"></i>
                 <b>Filter</b>
         </a> | &nbsp; Showing {{$skill_categories->total()}} Skill Categories Results
@@ -45,8 +45,11 @@
                 <li class="notification-item">
                     <div>
                         <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>Painter</option>
+                        <select class="form-select mt-1" id="category_filter">
+                            <option>-- Please select -- </option>
+                            @foreach($skillcategories as $_cat)
+                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </li>
