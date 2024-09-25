@@ -103,7 +103,7 @@
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> Hired Employees</b>
+                                    <b> Hired Employees/Applicant Tradesman</b>
                                     <button class="transparent-button">View All</button>
                                 </div>
                                 <div class="table-responsive-lg">    
@@ -188,6 +188,12 @@
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+        language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
           processing: true,
           serverSide: true,
           searching: false,
