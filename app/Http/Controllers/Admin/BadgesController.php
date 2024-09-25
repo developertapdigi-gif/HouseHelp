@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Badge;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class BadgesController extends Controller
 {
@@ -84,6 +86,7 @@ class BadgesController extends Controller
     {
         if(Auth::user()->user_type == User::ROLE['admin'])
         $model = Badge::find($id)->delete();
+    
         return response()->json(['data' => true]);
     }
     public function changeStatus($id){
