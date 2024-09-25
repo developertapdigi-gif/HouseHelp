@@ -173,7 +173,7 @@ class SubscriptionPlanController extends Controller
         exit;
     }
     public function getSubscribers(){
-        $agencies = User::getAgencyList();
+        $agencies = User::where('user_type',User::ROLE['agency'])->where('status',1)->get();
         $plans    = Plan::where('status',1)->get();
         return view('admin.subscription-plans.subscribers',compact('agencies','plans'));
     }
@@ -214,7 +214,14 @@ class SubscriptionPlanController extends Controller
         }  
         if($request->agency_id!='-1' && $request->agency_id!=''){
             $condition .= " and agency_id=".$request->agency_id; 
-        }        
+        }
+        if($request->to && $request->from){          
+            $condition .= " and DATE(start_date)>='{$request->from}' and DATE(end_date) <= '{$request->to}'";
+        }else if( $request->from && empty($request->to) ){            
+            $condition .= " and DATE(start_date) >= '{$request->from}'";
+        }else if($request->to && empty($request->from)){            
+            $condition .= " and DATE(end_date) <= '{$request->to}'";  
+        }         
 
         $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
         $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();

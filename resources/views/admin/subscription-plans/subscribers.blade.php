@@ -8,25 +8,17 @@
                 <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <div class="middle-title job-middle-title d-flex">
-                    <select id="agency_id" class="form-control form-select me-2">
-                        <option value="-1">--Select Agency--</option>
-                      @foreach ($agencies as $_agency)
-                            <option value="{{ $_agency->id}}">{{ ucfirst($_agency->agency_name) }}</option>
-                      @endforeach
-                    </select>
-                    <select id="plan_id" class="form-control form-select">
-                        <option value="-1">--Select Plan--</option>
-                      @foreach ($plans as $_plans)
-                            <option value="{{ $_plans->id}}">{{ ucfirst($_plans->name) }}</option>
-                      @endforeach
-                    </select>
+                    
                 </div>
                 <div class="right-title me-0">       
                     <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
                     <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
                     <button class="subtab primary-btn white-button" data-status="3">Expiring this Month</button>
                     <button class="subtab primary-btn white-button" data-status="4">Expired Subscription</button>  
-                    <input type="hidden" name="expiring" id="expiring" value="1">  
+                    <input type="hidden" name="expiring" id="expiring" value="1">                     
+                    <button class="primary-btn blue-button bg-warning" data-bs-toggle="modal" data-bs-target="#filterModal">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
                 </div>
             </div>
             <div class="table-responsive-lg">
@@ -50,6 +42,69 @@
 </div>
 @endsection
 @section('script')
+<link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
+<script src="{{asset('js/flatpickr.js')}}"></script>
+<!-- Modals -->
+<div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Filter</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form method="GET" action="" id="filter_form">          
+            <div class="row">                   
+                <div class="col-md-6 mb-3">                       
+                    <div class="input-group">
+                        <select class="form-select" name="agency_id" id="agency_id">
+                            <option value="-1" selected>--Select Agency--</option> 
+                            @foreach ($agencies as $_agency)
+                                <option value="{{ $_agency->id}}">{{ ucfirst($_agency->agency_name) }}</option>
+                            @endforeach                   
+                        </select>
+                    </div>                    
+                </div> 
+                 <div class="col-md-6 mb-3">                       
+                    <div class="input-group">
+                        <select class="form-select" name="plan_id" id="plan_id">
+                            <option value="-1" selected>--Select Plan--</option> 
+                            @foreach ($plans as $_plans)
+                                <option value="{{ $_plans->id}}">{{ ucfirst($_plans->name) }}</option>
+                            @endforeach                   
+                        </select>
+                    </div>                    
+                </div>        
+                <div class="col-md-12 mb-3">
+                    <label for="payment" class="form-label">Date Range</label>
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="from" id="from"  onfocus="focused(this)" onfocusout="defocused(this)">
+                            </div>
+                        </div>
+                        <div class="col-md-1">To</div>
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="to" id="to"  onfocus="focused(this)" onfocusout="defocused(this)">
+                            </div>
+                        </div>
+                    </div>
+                </div>          
+            </div>
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
 <script type="text/javascript">
 var ajax_table;
 $(document).ready(function() {
@@ -69,7 +124,9 @@ $(document).ready(function() {
             data: function(data){                
                 data.expiring   = $('#expiring').val();    
                 data.agency_id  = $('#agency_id').val();   
-                data.plan_id    = $('#plan_id').val();          
+                data.plan_id    = $('#plan_id').val();     
+                data.from           = $('#from').val();               
+                data.to             = $('#to').val();          
             }
           },
           columns: [
@@ -83,6 +140,21 @@ $(document).ready(function() {
             { data: 'end_date' }
         ]
     });  
+    $('#filter_form').submit(function(e){
+        e.preventDefault();
+        ajax_table.draw(); 
+        $('#filterCloseBtn').click();
+    }); 
+});
+$('#from').flatpickr({
+    maxDate: "today",
+    enableTime: false,
+    dateFormat: "Y-m-d",
+});
+$('#to').flatpickr({
+    maxDate: "today",
+    enableTime: false,
+    dateFormat: "Y-m-d",
 });
 $('.subtab').click(function(){    
     var status = $(this).attr('data-status');    
@@ -90,7 +162,7 @@ $('.subtab').click(function(){
     $('.subtab').addClass('white-button');
     $(this).removeClass('white-button').addClass('blue-button');
     if(status==1){
-        $('#agency_id,#plan_id').val('');
+        $('#agency_id,#plan_id,#to,#from').val('');
     }
     ajax_table.draw(); 
 });
