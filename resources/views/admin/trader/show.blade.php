@@ -65,8 +65,19 @@ if($model->profile_picture)
                                         </div>
                                         <div class="col-md-4 col-sm-4">
                                             <b>Rating</b>
-                                            <p class="rating_dynamic">
+                                            <!-- <p class="rating_dynamic">
                                                  <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="{{$model->over_all_rating}}" readonly />
+                                            </p> -->
+                                            <p>
+                                                <div id="full-stars-example" class="d-inline-block">
+                                                    <div class="rating-group">
+                                                        <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
+                                                        <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
+                                                        <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
+                                                        <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
+                                                        <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
+                                                    </div>
+                                                </div>
                                             </p>
                                         </div>
                                             <div>

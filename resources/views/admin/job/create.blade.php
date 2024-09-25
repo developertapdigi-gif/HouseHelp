@@ -101,7 +101,7 @@
                     <div class="input-group">
                         <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
                             @foreach ($experience_range as $key=>$experiance)
-                                <option value="{{ $key }}" @if($key == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance }}</option>
+                                <option value="{{ $key }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
                             @endforeach
 
                           </select>
