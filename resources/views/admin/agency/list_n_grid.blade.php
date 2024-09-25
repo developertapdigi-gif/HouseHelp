@@ -46,7 +46,10 @@
                     <div>
                         <b>Skill Category</b>
                         <select class="form-select mt-1">
-                            <option>Painter</option>
+                            <option>-- Please select -- </option>
+                            @foreach($skill_categories as $_cat)
+                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </li>

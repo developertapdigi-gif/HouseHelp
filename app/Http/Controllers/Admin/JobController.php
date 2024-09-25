@@ -49,8 +49,8 @@ class JobController extends Controller
             
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
-        
-        return view('admin.job.list_n_grid',compact('jobs'));
+        $skill_categories =SkillCategory::getAllSkillCategory();
+        return view('admin.job.list_n_grid',compact('jobs','skill_categories'));
         
     }
     public function gridIndex(){

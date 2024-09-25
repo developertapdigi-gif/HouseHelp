@@ -47,7 +47,7 @@
                 <label class="form-label">Status<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select name="status" class="form-select" aria-label="Default select example">
+                    <select name="status" class="form-control form-select" aria-label="Default select example">
                         <option value="0">Select Status</option>
                         @foreach ($status as $key=>$statusvalue)
                             <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
