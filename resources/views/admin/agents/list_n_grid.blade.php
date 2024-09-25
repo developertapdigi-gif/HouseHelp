@@ -245,7 +245,7 @@ function deleteRecord(id) {
                     url: url,
                     type: "DELETE",
                     success: function(response) {
-                        window.reload();
+                        ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Deleted Successfully.", "success");
                         } else {

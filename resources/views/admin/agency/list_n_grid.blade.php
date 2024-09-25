@@ -70,13 +70,18 @@
             <option> High to Low</option>
         </select>
     </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>Jobs <i class="bi bi-chevron-down"></i></button>
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>
+        <select class="no-border">
+            <option> Jobs</option>
+            <option>Low to High</option>
+            <option> High to Low</option>
+        </select>
+    </button>
         <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i> 
         <select class="no-border">
-        <option> Badge</option>
-            <option>Junior</option>
-            <option> Intermediate</option>
-            <option> Expierenced</option>
+        <option> Subscribe</option>
+            <option>Yes</option>
+            <option> No</option>
             </select>
         </button>
         </div>
