@@ -24,7 +24,7 @@
                                     <!-- <th>Id</th> -->
                                     <th>Name</th>
                                     <th>Location</th>
-                                    <th>Hired Employee</th>
+                                    <th>Hired Employees</th>
                                     <th>No of Jobs</th>
                                     <th>Rating</th>
                                     <th>Status</th>

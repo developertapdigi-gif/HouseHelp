@@ -203,7 +203,7 @@ class AgencyController extends Controller
               "logo"=>$url,
               //"id" => $value->id,
               "first_name" => ($value->agency_name)?$value->agency_name:'NA',
-              "address" => $value->address,
+              "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
               "hired_employee" => '0',
               "no_of_jobs" => '0',
               'rating' => $rating,

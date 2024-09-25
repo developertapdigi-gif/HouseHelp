@@ -9,7 +9,7 @@
                     </div>
                     <h2 class="mobile-content"><i class="badge-black"></i>Badges</h2>
                     <div class="right-filter job-right-filter">
-                    <a href="{{route('badges.create')}}"> <button class="primary-btn blue-button"><i class="icon-plus"></i>Badge</button></a>
+                    <a href="{{route('badges.create')}}"> <button class="primary-btn blue-button"><i class="icon-plus"></i>New Badge</button></a>
                         <ul id="collapseExample" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                             <li class="dropdown-header">
                                 <div class="form-check filter-block">
