@@ -9,7 +9,7 @@
                     </div>
                     <h2 class="mobile-content"><i class="badge-black"></i>Badges</h2>
                     <div class="right-filter job-right-filter">
-                    <a href="{{route('badges.create')}}"> <button class="primary-btn blue-button"><i class="icon-plus"></i>Badge</button></a>
+                    <a href="{{route('badges.create')}}"> <button class="primary-btn blue-button"><i class="icon-plus"></i>New Badge</button></a>
                         <ul id="collapseExample" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                             <li class="dropdown-header">
                                 <div class="form-check filter-block">
@@ -47,19 +47,14 @@
                     @foreach($badges as $_badge)
                     @php
                     $class = 'sk-junior';
-                    $experience_range = '1 to 2 Years';
                     if($_badge->name == 'Experience' || $_badge->name == 'experience'){
                         $class = 'sk-experience';
-                        $experience_range = '8 to 10 Years';
                     }elseif($_badge->name == 'Intermediate' || $_badge->name == 'intermediate'){
                         $class = 'sk-intermediate';
-                        $experience_range = '5 to 6 Years';
                     }elseif($_badge->name == 'Expert' || $_badge->name == 'expert'){
                         $class = 'sk-expert';
-                        $experience_range = '10 to 15 Years';
                     }else{
                         $class = 'sk-junior';
-                        $experience_range = '1 to 2 Years';
                     }
                     @endphp
                     <div class="col-md-6 col-lg-4 col-xl-3" id="delete-{{$_badge->id}}">
@@ -68,7 +63,7 @@
 
                                 <div class="sub-list">
                                     <h3><i class="sk-icon {{$class}}"></i>{{ucfirst($_badge->name)}}</h3>
-                                    <p>Experience Range - <b>{{$experience_range}}</b></p>
+                                    <p>Experience Range - <b>{{$_badge->minimum_range}} to {{$_badge->maximum_range}} Years</b></p>
                                 </div>
                                 <a  href="{{route('badges.edit',$_badge->id)}}"><i class="bi bi-pencil-square bi-bold"></i></a>
                             </div>

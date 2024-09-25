@@ -35,7 +35,9 @@ class BadgesController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'status' => 'nullable',
+            'status' => 'required',
+            'minimum_range'=>'required',
+            'maximum_range'=>'required|gt:minimum_range'
         ]);
         $request->except(['_token', '_method']);
         $input = $request->all();
@@ -73,6 +75,9 @@ class BadgesController extends Controller
         $model  = Badge::find($id);
         $validator =  $request->validate([
             'name' => 'required|unique:badges,name,'.$model->id,
+            'status' => 'required',
+            'minimum_range'=>'required',
+            'maximum_range'=>'required|gt:minimum_range'
         ]);
         $input       = $request->all();
         $model->update($input);

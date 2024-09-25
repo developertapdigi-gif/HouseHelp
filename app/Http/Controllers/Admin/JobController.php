@@ -12,6 +12,7 @@ use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
 use App\Models\User;
+use App\Models\Badge;
 use Carbon\Carbon;
 
 class JobController extends Controller
@@ -99,7 +100,7 @@ class JobController extends Controller
         if(Auth::user()->user_type == User::ROLE['agency']){
             $company_address = Auth::user()->address;
         }
-        $experience_range = Job::EXPERIENCE_RANGE;
+        $experience_range = Badge::getAllBadges();
         return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address]);
     }
 
@@ -157,7 +158,7 @@ class JobController extends Controller
     {
         $model = Job::find($id);
         $status = Job::STATUS;
-        $experience_range = Job::EXPERIENCE_RANGE;
+        $experience_range = Badge::getAllBadges();
         $categories =SkillCategory::getAllSkillCategory();
         $agencies = User::getAgencyList();
         return view('admin.job.update',

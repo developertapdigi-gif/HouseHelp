@@ -13,6 +13,8 @@ class Badge extends Model
     protected $fillable = [
         'name',
         'status',
+        'minimum_range',
+        'maximum_range'
     ];
 
     public static function getAllBadges(){
