@@ -73,8 +73,9 @@
                 <i class="bi bi-flag-fill"></i> 
                 <select class="no-border" id="select_reports">
                     <option>Reports</option>
-                    <option>Low to High</option>
-                    <option>High to Low</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>All</option>
                 </select>
             </button>
             <button class="primary-btn white-grey-btn"> 

@@ -4379,6 +4379,16 @@ table.dataTable thead>tr>th.sorting:after, table.dataTable thead>tr>th.sorting_a
 	width: 285px;
     border-radius: 4px;
 }
+#show_hide_password{
+	z-index: 9999;
+}
+.right-text{
+	float: right;
+    margin-top: 20px;
+}
+.right-text:focus, .right-text:hover {
+    color: #202124 !important;
+}
 .dataTables_info,.paginate_button {
 	font-weight: normal !important;
 }

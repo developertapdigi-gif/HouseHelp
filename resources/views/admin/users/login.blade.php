@@ -74,7 +74,7 @@
                                 </div>
                                  <div class="submit-buttons">
                                     <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
-                                    Don't have an Acount? <a href="register">Register</a>
+                                    <span class="right-text link-secondary">  Don't have an Acount? <a href="register">Register</a></span>
                                  </div>
                               </form>
                         </div>

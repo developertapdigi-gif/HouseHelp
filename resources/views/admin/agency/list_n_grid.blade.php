@@ -63,11 +63,12 @@
             <option> 2 star</option>
             <option> 3 star</option>
         </select> </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-graph-up-arrow"></i> 
+        <button class="primary-btn white-grey-btn"> <i class="bi bi-flag-fill"></i> 
         <select class="no-border">
             <option> Reports</option>
-            <option>Low to High</option>
-            <option> High to Low</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>All</option>
         </select>
     </button>
         <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>
@@ -77,12 +78,13 @@
             <option> High to Low</option>
         </select>
     </button>
-        <button class="primary-btn white-grey-btn"> <i  class="bi bi-award"></i> 
+        <button class="primary-btn white-grey-btn"> <i  class="bi bi-currency-dollar"></i> 
         <select class="no-border">
-        <option> Subscribe</option>
+            <option> Subscribe</option>
             <option>Yes</option>
-            <option> No</option>
-            </select>
+            <option>No</option>
+            <option>All</option>
+        </select>
         </button>
         </div>
     </div>
