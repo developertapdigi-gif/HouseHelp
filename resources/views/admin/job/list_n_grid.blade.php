@@ -71,7 +71,7 @@
         @elseif(request()->type=='ongoing')
             Ongoing Jobs
         @else
-            New Jobs
+            Jobs
         @endif
     </div>
     <div class="table-responsive-lg">    
