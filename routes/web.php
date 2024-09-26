@@ -70,6 +70,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('plans',SubscriptionPlanController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');
         Route::resource('badges',BadgesController::class);
+        Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');
         Route::resource('post-over-wall',PostOverWallController::class);
     });
 });

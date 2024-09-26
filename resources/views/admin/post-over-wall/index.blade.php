@@ -18,7 +18,7 @@
                             </div> 
                             <div class="not-time">
 							    <button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button>
-                                <button class="grey-border-btn primary-btn"><i class="bi bi-ban bi-bold"></i>Block</button>
+                                <a href="{{route('post-over-wall.changestatus',$_postwall->id)}}"><button class="grey-border-btn primary-btn"><i class="bi bi-ban bi-bold"></i>Block</button></a>
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>   
                         </li>
@@ -76,5 +76,6 @@ function deleteRecord(id) {
         });
     }
 }
+
 </script>
 @endsection

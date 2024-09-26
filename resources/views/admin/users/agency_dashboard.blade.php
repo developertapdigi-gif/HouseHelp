@@ -14,35 +14,35 @@
           <div class="row">
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card blue-card">
-                   <i class="jobs-black"></i>
+                   <i class="jobs-grey"></i>
                    <div class="stat-card-text">Total Jobs</div>
                    <div class="stat-card-number">1305</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
-                   <i class="jobs-black"></i>
+                   <i class="jobs-grey"></i>
                    <div class="stat-card-text">Ongoing Jobs</div>
                    <div class="stat-card-number">50</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card green-card">
-                   <i class="jobs-black"></i>
+                   <i class="jobs-grey"></i>
                    <div class="stat-card-text">Upcoming Jobs</div>
                    <div class="stat-card-number">43</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
-                   <i class="jobs-black"></i>
+                   <i class="jobs-grey"></i>
                    <div class="stat-card-text">Assigned Jobs</div>
                    <div class="stat-card-number">15</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card grey-card">
-                   <i class="jobs-black"></i>
+                   <i class="jobs-grey"></i>
                    <div class="stat-card-text">Completed Jobs</div>
                    <div class="stat-card-number">03</div>
                 </div>

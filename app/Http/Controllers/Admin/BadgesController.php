@@ -103,6 +103,6 @@ class BadgesController extends Controller
             $model->status = 1;
         $model->save();
         }
-        return redirect('badges');
+        return response()->json(['data' => true]);
     }
 }

@@ -65,8 +65,19 @@ class PostOverWallController extends Controller
     public function destroy(string $id)
     {
         if(Auth::user()->user_type == User::ROLE['admin'])
-        //$model = Post::find($id)->delete();
+        $model = Post::find($id)->delete();
     
         return response()->json(['data' => true]);
+    }
+    public function changeStatus($id){
+        $model = Post::find($id);
+        if($model){
+            if($model->status == 1)
+                $model->status = 0;
+            else
+            $model->status = 1;
+        $model->save();
+        }
+        return redirect('post-over-wall');
     }
 }
