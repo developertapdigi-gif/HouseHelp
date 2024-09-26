@@ -4,8 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\{SkillCategory,LikeEndorsement as Like};
 
 class PostEndorsement extends Model
 {
     use HasFactory;
+
+    public function SkillCategory(){
+        return $this->hasOne(SkillCategory::class, 'id', 'skill_id');
+    }
+    Public function Post(){
+        return $this->hasOne(Post::class,'id','post_id');
+    }
+    Public function Like(){
+        return $this->hasOne(Like::class,'endorsement_id','id');
+    }
 }

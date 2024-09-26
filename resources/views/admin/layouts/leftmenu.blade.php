@@ -58,7 +58,7 @@ $setting_link = route('setting.create');
     </li>
     @else
     <li>
-        <a href="#">
+        <a href="{{route('endrosement-post.index')}}">
             <i class="agencies-icon"></i>
              Endrosement Posts
         </a>

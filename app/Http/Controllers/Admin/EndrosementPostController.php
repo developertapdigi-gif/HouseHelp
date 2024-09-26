@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\PostEndorsement;
+use App\Models\LikeEndorsement;
+use Illuminate\Support\Facades\Auth;
+
+class EndrosementPostController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $condition = 'user_id='.Auth::user()->id;
+        $endrosementposts = PostEndorsement::whereRaw($condition)->orderby('created_at', 'desc')->paginate(10);       
+        return view('admin.endrosement-post.index',compact('endrosementposts'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $endorse = PostEndorsement::find($id);
+        $model = LikeEndorsement::where(['user_id'=>Auth::user()->id,'endorsement_id'=>$id])->delete();
+        return redirect('endrosement-post')->with('success', 'Endrosement Post has been Dislike successfully!');
+    }
+
+    public function likeEndorse(string $id){
+        $endorse = PostEndorsement::find($id);
+        $model = LikeEndorsement::create(['user_id'=>Auth::user()->id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
+        return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
+    }
+}
