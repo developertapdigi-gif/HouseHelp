@@ -50,8 +50,8 @@ $setting_link = route('setting.create');
              Agencies
         </a>
     </li>
-    <li>
-        <a href="#">
+    <li class="{{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
+        <a href="{{ route('post-over-wall.index') }}">
             <i class="post-icon"></i>
              Post Over Wall
         </a>
