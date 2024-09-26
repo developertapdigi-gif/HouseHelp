@@ -63,16 +63,8 @@
         </div>
     </div>
 @if(!request()->mode || request()->mode=='list')
-    <div class="skill-table-heading ps-3">              
-        @if(request()->type=='upcoming')
-            Upcoming Jobs
-        @elseif(request()->type=='completed')
-            Completed Jobs
-        @elseif(request()->type=='ongoing')
-            Ongoing Jobs
-        @else
-            Jobs
-        @endif
+    <div class="skill-table-heading ps-3" id="acc_button">              
+        {{$text}}
     </div>
     <div class="table-responsive-lg">    
         <table class="table skill-table-list" id="ajax_table">
@@ -173,6 +165,8 @@ $(document).ready(function() {
     ajax_table.column( 0 ).visible( false );  
     $('.jobtab').click(function(){       
         $('#job_status').val($(this).attr('data-status'));
+        $('#acc_button').empty();
+        $('#acc_button').append($('#job_status').val());
         $('.jobtab').addClass('white-button');
         $(this).removeClass('white-button').addClass('blue-button');
         ajax_table.draw(); 

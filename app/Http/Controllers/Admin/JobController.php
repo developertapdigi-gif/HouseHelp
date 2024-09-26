@@ -23,6 +23,7 @@ class JobController extends Controller
     public function index(Request $request)
     {
         $currentDate = date('Y-m-d'); 
+        
         if($request->type)
         $condition = 'id>0';
         else
@@ -32,6 +33,7 @@ class JobController extends Controller
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
+        $text = 'Assigned';
         if($request->status){
             if($request->type == "new"){
                 $condition .= " and is_hired!=1 and end_date > '$currentDate'";
@@ -39,10 +41,13 @@ class JobController extends Controller
                 //$condition .= " and status = {$request->status}";
                 if($request->type == "ongoing"){                     
                     $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'  and is_hired=1";
+                    $text = 'Ongoing';
                 }elseif($request->type == "upcoming"){                     
                     $condition = " start_date > '$currentDate'  and is_hired=1";
+                    $text = 'Upcoming';
                 }elseif($request->type == "completed"){                     
                     $condition = " status = 6";
+                    $text = 'Completed';
                 }
                 
             }
@@ -50,7 +55,7 @@ class JobController extends Controller
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
-        return view('admin.job.list_n_grid',compact('jobs','skill_categories'));
+        return view('admin.job.list_n_grid',compact('jobs','skill_categories','text'));
         
     }
     public function gridIndex(){
