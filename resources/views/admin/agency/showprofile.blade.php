@@ -43,18 +43,16 @@
                                         @csrf
                                     </form>
                                 </div> -->
-                                <div class="col-md-8 skill-sub-footer-icons mt-5">
-                                    <p class="blue-circle facebook-icn">
-                                    <a href="#"><i class="bi bi-only-facebook"></i></a>
+                                <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                    <p class="blue-circle facebook-icn me-2">
+                                        <a href="#"><i class="bi bi-only-facebook"></i></a>
                                     </p>
-                                    <p class="twitter-icn">
+                                    <p class="twitter-icn me-2">
                                         <a href="#"><i class="bi bi-only-twitter"></i></a>
                                     </p>
                                     <p class="linkdin-icn">
                                         <a href="#"><i class="bi bi-only-linkdin"></i></a>
                                     </p>
-
-
                                 </div>
                             </div>
 

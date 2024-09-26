@@ -14,7 +14,7 @@
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/user/login">
+                        <a href="/">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
-                        <a href="/user/login">
+                        <a href="/">
                             <img src="{{ asset('images/psd-images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">

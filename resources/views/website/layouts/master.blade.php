@@ -24,7 +24,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid">
       <div class="top-content  position-relative d-flex align-items-center justify-content-between">
-        <a href="" class="logo d-flex align-items-center me-auto me-xl-0">
+        <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
           <!-- Uncomment the line below if you also wish to use an image logo -->
           <img src="{{ asset('images/logo.png') }}" alt="">
 
