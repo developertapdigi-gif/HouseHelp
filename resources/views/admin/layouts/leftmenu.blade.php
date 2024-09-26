@@ -85,7 +85,7 @@ $setting_link = route('setting.create');
             <i class="subsription-icon"></i>
              Subscription
         </a>
-        <ul cllass="dropdown-menu leftnav-deepmenu">
+        <ul class="dropdown-menu leftnav-deepmenu">
             <li><a href="{{ route('plans.index') }}">Plans</a></li>
             <li><a href="{{ route('subscriber.view') }}">Subscribers</a></li>
           </ul>

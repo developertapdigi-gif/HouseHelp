@@ -32,13 +32,13 @@ if($model->profile_picture)
                                 <h4>{{ucfirst($model->first_name).' '.ucfirst($model->last_name)}}</h4>
                                <!--  <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p> -->
                                 <div class="row">
-                                    <div class="col-md-12 mt-5  mb-4">
+                                    <div class="col-md-12 mt-5  mb-4 d-flex center-align">
                                         <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{($model->address)?$model->address:'NA'}}
                                     </div>
                                 </div>
                                 <div class="row mt-3">
-                                    <div class="col-md-12  mt-4  mb-3"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{($model->mobile)?$model->mobile:'NA'}}</div>
-                                    <div class="col-md-12  mt-4  mb-4"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ ($model->email)?$model->email:'NA' }}</div>
+                                    <div class="col-md-12  mt-4  mb-3 d-flex center-align"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{($model->mobile)?$model->mobile:'NA'}}</div>
+                                    <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ ($model->email)?$model->email:'NA' }}</div>
                                 </div>
                                 
                             </div>
@@ -68,8 +68,8 @@ if($model->profile_picture)
                                             <!-- <p class="rating_dynamic">
                                                  <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="{{$model->over_all_rating}}" readonly />
                                             </p> -->
-                                            <p>
-                                                <div id="full-stars-example" class="d-inline-block">
+                                            
+                                                <div id="full-stars-example">
                                                     <div class="rating-group">
                                                         <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
                                                         <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
@@ -78,7 +78,7 @@ if($model->profile_picture)
                                                         <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
                                                     </div>
                                                 </div>
-                                            </p>
+                                            
                                         </div>
                                             <div>
                                                
