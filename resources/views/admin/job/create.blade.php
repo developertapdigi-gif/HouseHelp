@@ -10,7 +10,7 @@
 
             <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
-                <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
+                <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Job</button>
 
             </div>
         </div>
@@ -26,7 +26,6 @@
 
                                     <i class="bi bi-upload bold-upload"></i>
 
-                                    
                                     <input id="upload_image_background" type="file" class="@error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
 
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
@@ -50,7 +49,7 @@
               <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="title" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}">
+                  <input id="title" name="title" class="form-control form-select @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}">
                 </div>
                 @error('title')
                     <div class="alert alert-danger">{{ $message }}</div>
