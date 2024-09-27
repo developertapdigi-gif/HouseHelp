@@ -103,6 +103,6 @@ class BadgesController extends Controller
             $model->status = 1;
         $model->save();
         }
-        return response()->json(['data' => true]);
+        return redirect('badges')->with('success', 'Status has been updated successfully!');
     }
 }

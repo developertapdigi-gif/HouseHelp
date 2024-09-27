@@ -115,7 +115,7 @@ class SubscriptionPlanController extends Controller
             $model->status = 0;
         $model->save();
        
-        return response()->json(['status' => true]);
+        return redirect('plans')->with('success', 'Status has been updated successfully!');
     }
     public function fetchData(Request $request){
         $user = Auth::user();
