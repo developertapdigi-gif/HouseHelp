@@ -4,8 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\PostEndorsement;
-use App\Models\LikeEndorsement;
+use App\Models\{PostEndorsement,LikeEndorsement,PostComment};
 use Illuminate\Support\Facades\Auth;
 
 class EndrosementPostController extends Controller
@@ -63,16 +62,19 @@ class EndrosementPostController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
+    public function destroy($id){
         $endorse = PostEndorsement::find($id);
         $model = LikeEndorsement::where(['user_id'=>Auth::user()->id,'endorsement_id'=>$id])->delete();
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Dislike successfully!');
     }
 
-    public function likeEndorse(string $id){
+    public function likeEndorse($id){
         $endorse = PostEndorsement::find($id);
         $model = LikeEndorsement::create(['user_id'=>Auth::user()->id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
+    }
+
+    public function comment($post_id){
+        //$model = PostComment::where();
     }
 }
