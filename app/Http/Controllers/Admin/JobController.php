@@ -358,8 +358,10 @@ class JobController extends Controller
                 if(Auth::user()->user_type == User::ROLE['admin']){
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
                 }else{
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-ban"></i></button>';
+                    if($value->status != 2)
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                 }
                 
