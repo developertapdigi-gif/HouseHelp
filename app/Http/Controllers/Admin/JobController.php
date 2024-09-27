@@ -33,25 +33,20 @@ class JobController extends Controller
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
-        $text = 'Assigned';
-        if($request->status){
-            if($request->type == "new"){
-                $condition .= " and is_hired!=1 and end_date > '$currentDate'";
-            }else{
-                //$condition .= " and status = {$request->status}";
-                if($request->type == "ongoing"){                     
-                    $condition .= " and start_date <= '$currentDate' and end_date >= '$currentDate'  and is_hired=1";
-                    $text = 'Ongoing';
-                }elseif($request->type == "upcoming"){                     
-                    $condition = " start_date > '$currentDate'  and is_hired=1";
-                    $text = 'Upcoming';
-                }elseif($request->type == "completed"){                     
-                    $condition = " status = 6";
-                    $text = 'Completed';
-                }
-                
-            }
-            
+        $text   = 'Assigned';
+        $today  = date('Y-m-d 00:00:00');
+        if($request->type=='Ongoing'){
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
+        }else if($request->job_status=='Upcoming'){
+            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
+        
+        }else if($request->job_status=='Completed'){
+            $condition .= " and status = 6";
+        }else{
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+        }    
+        if($request->skill && $request->skill!='-1'){
+            $condition .= " and skill_category={$request->skill}";
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
@@ -277,7 +272,7 @@ class JobController extends Controller
         }
        
         # Job Tab filter starts from here        
-       if($request->job_status=='Ongoing'){
+        if($request->job_status=='Ongoing'){
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
         }else if($request->job_status=='Upcoming'){
             $condition .= " and DATE(start_date) < '$today' and is_hired=1";
@@ -287,7 +282,7 @@ class JobController extends Controller
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
         }
-        if($request->filter_skill!='-1'){
+        if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category={$request->filter_skill}";
         }
         $totalRecords = Job::select('count(*) as allcount')  

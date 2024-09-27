@@ -6,10 +6,10 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='new' || !request()->type) blue-button @else white-button @endif">Assigned</a>
-                <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'Upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a> 
-                <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'Ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
-                <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'Completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='Assigned' || !request()->type) blue-button @else white-button @endif">Assigned</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'Upcoming'])}}" class="primary-btn @if(request()->type=='Upcoming') blue-button @else white-button @endif ">Upcoming</a> 
+                <a href="{{request()->fullUrlWithQuery(['type' => 'Ongoing'])}}" class="primary-btn @if(request()->type=='Ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
+                <a href="{{request()->fullUrlWithQuery(['type' => 'Completed'])}}" class="primary-btn @if(request()->type=='Completed') blue-button @else white-button @endif">Completed</a>
             @else
                 <a href="#" class="jobtab primary-btn blue-button" data-status="Assigned">Assigned</a>
                 <a href="#" class="jobtab primary-btn white-button" data-status="Upcoming">Upcoming</a>
@@ -28,9 +28,10 @@
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                     <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                        <input type="hidden" name="page" value="{{request()->page}}">
-                        <input type="hidden" name="status" value="{{request()->status}}">
+                        <input type="hidden" name="mode" value="{{request()->mode}}">
+                        <input type="hidden" name="page" value="{{request()->page}}">                    
                         <input type="hidden" name="type" value="{{request()->type}}">
+                        <input type="hidden" name="skill" value="{{request()->skill}}" id="skill_id">
                         <div class="form-check filter-block">
                             <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
                             <label class="form-check-label" for="flexCheckDefault">
@@ -174,10 +175,21 @@ $(document).ready(function() {
     });
     $(".mode_radio").change(function(){
         $('#form_check').submit();
-    });
-    $('#filter_skill').change(function(){
-       ajax_table.draw();     
-    });
+    });  
 });
 </script>
+@if(request()->mode=='grid')
+<script type="text/javascript">
+    $('#filter_skill').change(function(){
+        $('#skill_id').val($(this).val());
+        $('#form_check').submit();
+    });
+</script>
+@else
+<script type="text/javascript">
+    $('#filter_skill').change(function(){
+      ajax_table.draw();
+    });
+</script>
+@endif
 @endsection
