@@ -112,7 +112,8 @@
                                             <tr>
                                             <th scope="col"></th>
                                             <th scope="col">Name</th>
-                                            <th scope="col">Location</th>
+                                            <th scope="col">Start Date</th>
+                                            <th scope="col">End Date</th>
                                             <th scope="col">Payment</th>
                                             <th scope="col">Actions</th>
                                             </tr>
@@ -208,7 +209,8 @@ $(document).ready(function() {
           columns: [          
             { data: 'id' },
             { data: 'name' },
-            { data: 'location' },
+            { data: 'start_date' },
+            { data: 'end_date' },
             { data: 'payment' },         
             { data: 'buttons' }
         ],

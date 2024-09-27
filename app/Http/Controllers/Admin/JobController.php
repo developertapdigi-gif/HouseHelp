@@ -364,11 +364,14 @@ class JobController extends Controller
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                 }
-                
+                $job = Job::find($request->job_id);
+                //echo'<pre>';print_r($job);die;
                 $data_arr[] = array(
                     "id" =>$value->id,
                     "name" =>$value->trader->first_name,
-                    "location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
+                    "start_date" => date('d M Y',strtotime($job->start_date)),
+                    "end_date" => date('d M Y',strtotime($job->end_date)),
+                    //"location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
                     "payment" => '$12',
                              
                     "buttons"=>$buttons
