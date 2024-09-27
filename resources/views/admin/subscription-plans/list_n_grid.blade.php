@@ -6,7 +6,10 @@
                     <h2 class="desktop-content"><i class="subsription-icon"></i>Subscription Plans</h2>
                     <h2 class="mobile-content"><i class="subsription-icon"></i>Subscription Plans</h2>
                     <div class="middle-title job-middle-title">
-                        
+                   
+                        <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}" class="primary-btn @if(request()->type=='monthly' || !request()->type) blue-button @else white-button @endif">Monthly</a>
+                        <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}" class="primary-btn @if(request()->type=='yearly') blue-button @else white-button @endif">Yearly</a>
+                   
                     </div>                    
                     <div class="right-filter job-right-filter">
                         <a href="{{ route('plans.create') }}" class="text-white"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button></a>                        
@@ -31,7 +34,11 @@
                                     </div>
                                 </div>
                                 <div class="sub-plan-bottom">
-                                    <button class="primary-btn blue-button me-2"><i class="bi bi-check"></i> Activate</button>
+                                @if($_plan->status == 1)
+                                <a href="#" ><button class="primary-btn grey-button" onclick="activate({{$_plan->id}})"><i class="bi bi-x cross-icon"></i>Deactivate</button></a>
+                                    @else
+                                    <button class="primary-btn blue-button me-2" onclick="activate({{$_plan->id}})"><i class="bi bi-check"></i> Activate</button>
+                                    @endif
                                     <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
 
                                     <i class="bi bi-trash float-end"></i>
@@ -146,9 +153,9 @@ function activate(id) {
                     success: function(response) {
                         ajax_table.ajax.reload();
                         if (response.status==true) {
-                            Swal.fire("Done!", "Job approved Successfully.", "success");
+                            Swal.fire("Done!", "Plan approved Successfully.", "success");
                         } else {
-                            Swal.fire("Error Deleting!", "Job cannot be deleted",
+                            Swal.fire("Error Deleting!", "Plan cannot be Changes",
                                 "error");
                         }
                     },

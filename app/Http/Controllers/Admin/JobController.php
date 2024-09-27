@@ -341,6 +341,13 @@ class JobController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $condition = "task_id  = '$request->job_id'";
+
+        #hiredstatus 
+        if($request->employee_status=='Hired'){
+            $condition .= " and status=1";
+        }else if($request->employee_status=='Applicant'){
+            $condition .= " and status=2";
+        }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();
@@ -358,15 +365,20 @@ class JobController extends Controller
                 if(Auth::user()->user_type == User::ROLE['admin']){
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
                 }else{
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-ban"></i></button>';
+                    if($value->status != 2)
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                 }
-                
+                $job = Job::find($request->job_id);
+                //echo'<pre>';print_r($job);die;
                 $data_arr[] = array(
                     "id" =>$value->id,
                     "name" =>$value->trader->first_name,
-                    "location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
+                    "start_date" => date('d M Y',strtotime($job->start_date)),
+                    "end_date" => date('d M Y',strtotime($job->end_date)),
+                    //"location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
                     "payment" => '$12',
                              
                     "buttons"=>$buttons

@@ -103,7 +103,8 @@
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> Hired Employees/Applicant Tradesman</b>
+                                    <b> <a class="employeetab" data-status="Hired">Hired Employees</a>/ <a class="employeetab" data-status="Applicant">Applicant Tradesman</a></b>
+                                    <input type="hidden" name="employee_status" id="employee_status" value="all"> 
                                     <button class="transparent-button">View All</button>
                                 </div>
                                 <div class="table-responsive-lg">    
@@ -112,7 +113,8 @@
                                             <tr>
                                             <th scope="col"></th>
                                             <th scope="col">Name</th>
-                                            <th scope="col">Location</th>
+                                            <th scope="col">Start Date</th>
+                                            <th scope="col">End Date</th>
                                             <th scope="col">Payment</th>
                                             <th scope="col">Actions</th>
                                             </tr>
@@ -208,7 +210,8 @@ $(document).ready(function() {
           columns: [          
             { data: 'id' },
             { data: 'name' },
-            { data: 'location' },
+            { data: 'start_date' },
+            { data: 'end_date' },
             { data: 'payment' },         
             { data: 'buttons' }
         ],
@@ -217,7 +220,13 @@ $(document).ready(function() {
         ],
     });  
     ajax_table.column( 0 ).visible( false );  
-   
+    $('.employeetab').click(function(){       
+        $('#employee_status').val($(this).attr('data-status'));
+        
+        $('.employeetab').addClass('white-button');
+        $(this).removeClass('white-button').addClass('blue-button');
+        ajax_table.draw(); 
+    });
 });
 function approveEmployee(id,status) {
     if (id) {
