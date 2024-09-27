@@ -268,8 +268,7 @@ class JobController extends Controller
 
         if($user->user_type == User::ROLE['agency']){
             $condition = "agency_id = '$user->id'";
-        }elseif($user->user_type == User::ROLE['admin']){
-            //$condition = "status != 0";
+        }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
         }
 
@@ -278,17 +277,19 @@ class JobController extends Controller
         }
        
         # Job Tab filter starts from here        
-       if($request->job_status=='ongoing'){
+       if($request->job_status=='Ongoing'){
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->job_status=='upcoming'){
+        }else if($request->job_status=='Upcoming'){
             $condition .= " and DATE(start_date) < '$today' and is_hired=1";
         
-        }else if($request->job_status=='completed'){
+        }else if($request->job_status=='Completed'){
             $condition .= " and status = 6";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
         }
-
+        if($request->filter_skill!='-1'){
+            $condition .= " and skill_category={$request->filter_skill}";
+        }
         $totalRecords = Job::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();
@@ -309,10 +310,7 @@ class JobController extends Controller
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
-            /* $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-            $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>'; */
-            
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
             $data_arr[] = array(
               "id" =>$value->id,
               "title" =>ucfirst($value->title),

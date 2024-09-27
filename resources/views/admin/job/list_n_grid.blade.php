@@ -6,20 +6,20 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'new'])}}" class="primary-btn @if(request()->type=='new' || !request()->type) blue-button @else white-button @endif">Assigned</a>
-                <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a> 
-                <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
-                <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
+                <a href="{{request()->fullUrlWithQuery(['status' =>1,'type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='new' || !request()->type) blue-button @else white-button @endif">Assigned</a>
+                <a href="{{request()->fullUrlWithQuery(['status' =>5,'type' => 'Upcoming'])}}" class="primary-btn @if(request()->type=='upcoming') blue-button @else white-button @endif ">Upcoming</a> 
+                <a href="{{request()->fullUrlWithQuery(['status' =>4,'type' => 'Ongoing'])}}" class="primary-btn @if(request()->type=='ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
+                <a href="{{request()->fullUrlWithQuery(['status' => 7,'type' => 'Completed'])}}" class="primary-btn @if(request()->type=='completed') blue-button @else white-button @endif">Completed</a>
             @else
-                <a href="#" class="jobtab primary-btn blue-button" data-status="new">Assigned</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="upcoming">Upcoming</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="ongoing">Ongoing</a>                            
-                <a href="#" class="jobtab primary-btn white-button" data-status="completed">Completed</a>
-            <input type="hidden" name="job_status" id="job_status" value="new">  
+                <a href="#" class="jobtab primary-btn blue-button" data-status="Assigned">Assigned</a>
+                <a href="#" class="jobtab primary-btn white-button" data-status="Upcoming">Upcoming</a>
+                <a href="#" class="jobtab primary-btn white-button" data-status="Ongoing">Ongoing</a>                            
+                <a href="#" class="jobtab primary-btn white-button" data-status="Completed">Completed</a>
+            <input type="hidden" name="job_status" id="job_status" value="Assigned">  
             @endif          
         </div>
         <h2 class="mobile-content">
-            <i class="jobs-black"></i>Jobs</h2>
+        <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
             <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
                 <i class="bi bi-sliders"></i>
@@ -51,8 +51,8 @@
                 <li class="notification-item">
                     <div>
                         <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>-- Please select -- </option>
+                        <select class="form-select mt-1" id="filter_skill">
+                            <option value="-1">-- Please select -- </option>
                             @foreach($skill_categories as $_cat)
                                 <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
                             @endforeach
@@ -146,6 +146,7 @@ $(document).ready(function() {
             url:"{{route('fetch.jobs')}}",
             data: function(data){                
                 data.job_status  = $('#job_status').val();              
+                data.filter_skill  = $('#filter_skill').val();              
             }
         },
         columns: [          
@@ -173,6 +174,9 @@ $(document).ready(function() {
     });
     $(".mode_radio").change(function(){
         $('#form_check').submit();
+    });
+    $('#filter_skill').change(function(){
+       ajax_table.draw();     
     });
 });
 </script>

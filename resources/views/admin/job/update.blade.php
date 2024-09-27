@@ -39,14 +39,14 @@
                             </div>
                         </div>
             <div class="row">
-            @php  
+                @php  
                     $col = '';             
-                           if(Auth::user()->user_type == '1'){
-                              $col = 'col-4';
-                           }else{
-                              $col = 'col-6';
-                           }                           
-                        @endphp
+                    if(Auth::user()->user_type == '1'){
+                        $col = 'col-4';
+                    }else{
+                        $col = 'col-6';
+                    }                           
+                @endphp
               <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
@@ -62,7 +62,7 @@
                     <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
                         <option value="">Select Skill Category</option>
                         @foreach ($categories as $_cat)
-                            <option value="{{ $_cat->id}}" @if($_cat->id == $model->skill_category) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
+                            <option value="{{ $_cat->id}}" @if($_cat->id == $model->skill_category || $_cat->id==old('skill_category')) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
                         @endforeach
 
                       </select>

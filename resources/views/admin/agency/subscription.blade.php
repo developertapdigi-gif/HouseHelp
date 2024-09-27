@@ -42,19 +42,7 @@
                 <p>Tradesmen Access: View profiles and portfolios of up to {{$activeSubscription->tradesman_limit ?? 0}} tradesmen </p>
                 <p><b class="blue-font mt-2">Upgrade Subscription</b></p>                
             </div>
-        </div>
-        <hr />
-        <div class="row">
-            <div class="col-12">
-                <b>Enable Auto Renew</b> <br />
-                <p class="d-inline-block mt-2">Tradesmen Access: View profiles and portfolios of up to {{$activeSubscription->tradesman_limit ?? 0}}
-                    tradesmen</p>
-                <label class="switch" for="checkbox">
-                    <input type="checkbox" id="checkbox" />
-                    <div class="slider round"></div>
-                </label>
-            </div>
-        </div>
+        </div>   
     </div>
 @else
 <div class="subscription-detail">

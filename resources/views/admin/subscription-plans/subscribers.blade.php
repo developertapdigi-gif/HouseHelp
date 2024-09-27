@@ -4,13 +4,10 @@
 <div class="container-fluid middle-content dashboard-content">
     <div class="row">
         <div class="col-12">
-            <div class="page-title">
+            <div class="page-title mobile-page-title">
                 <h2 class="desktop-content"><i class="subsription-icon"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subsription-icon"></i>Subscribers</h2>
-                <div class="middle-title job-middle-title d-flex">
-                    
-                </div>
-                <div class="right-title me-0">       
+                <div class="middle-title job-middle-title">
                     <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
                     <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
                     <button class="subtab primary-btn white-button" data-status="3">Expiring this Month</button>
@@ -19,7 +16,7 @@
                     <button class="primary-btn blue-button bg-warning" data-bs-toggle="modal" data-bs-target="#filterModal">
                         <i class="fas fa-sliders-h"></i>
                     </button>
-                </div>
+                </div>            
             </div>
             <div class="table-responsive-lg">
                 <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
