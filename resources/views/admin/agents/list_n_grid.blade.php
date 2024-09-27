@@ -44,8 +44,8 @@
                 <li class="notification-item">
                     <div>
                         <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>-- Please select -- </option>
+                        <select class="form-select mt-1" id="filter_skill">
+                            <option value="-1">-- Please select -- </option>
                                 @foreach($skill_categories as $_cat)
                                     <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
                                 @endforeach
@@ -155,19 +155,23 @@ $(document).ready(function() {
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('fetch.agents')}}",
+            data: function(data){   
+                data.filter_skill  = $('#filter_skill').val();              
+            }
           },
           columns: [
             { data: "logo" },
             { data: 'id' },
             { data: 'first_name' },
             { data: 'address' },
-            { data: 'email' },
-           // { data: 'mobile' },
+            { data: 'email' },     
             { data: 'status' },
             { data: 'buttons' }
         ]
     });
-   // ajax_table.column( 0 ).visible( false );
+    $('#filter_skill').change(function(){
+      ajax_table.draw();
+    });
 });
 $(function(){
     $(".mode_radio").change(function(){

@@ -175,6 +175,9 @@ class AgentController extends Controller
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
+        if($request->filter_skill && $request->filter_skill!='-1'){
+            $condition .= " and skill_category_id={$request->filter_skill}";
+        }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
             ->count();
@@ -199,9 +202,7 @@ class AgentController extends Controller
                     $buttons .= '<button type="button" id="button-attribute" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord('.$value->id.','.$value->status.')" data = "{{$value->status}}">
                             <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
                         </button>';
-                }
-                /* $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.show", $value->id) . '"><i class="fas fa-eye"></i></a>'; */
-           
+                }  
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
            
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
