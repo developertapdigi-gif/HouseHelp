@@ -341,6 +341,13 @@ class JobController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $condition = "task_id  = '$request->job_id'";
+
+        #hiredstatus 
+        if($request->employee_status=='Hired'){
+            $condition .= " and status=1";
+        }else if($request->employee_status=='Applicant'){
+            $condition .= " and status=2";
+        }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
             ->count();

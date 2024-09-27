@@ -103,7 +103,8 @@
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> Hired Employees/Applicant Tradesman</b>
+                                    <b> <a class="employeetab" data-status="Hired">Hired Employees</a>/ <a class="employeetab" data-status="Applicant">Applicant Tradesman</a></b>
+                                    <input type="hidden" name="employee_status" id="employee_status" value="all"> 
                                     <button class="transparent-button">View All</button>
                                 </div>
                                 <div class="table-responsive-lg">    
@@ -219,7 +220,13 @@ $(document).ready(function() {
         ],
     });  
     ajax_table.column( 0 ).visible( false );  
-   
+    $('.employeetab').click(function(){       
+        $('#employee_status').val($(this).attr('data-status'));
+        
+        $('.employeetab').addClass('white-button');
+        $(this).removeClass('white-button').addClass('blue-button');
+        ajax_table.draw(); 
+    });
 });
 function approveEmployee(id,status) {
     if (id) {
