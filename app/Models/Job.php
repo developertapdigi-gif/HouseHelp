@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Observers\JobObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+#[ObservedBy([\App\Observers\JobObserver::class])]
 class Job extends Model
 {
     use HasFactory;

@@ -132,6 +132,7 @@
 @section('script')
 <script type="text/javascript">
 var ajax_table;
+var token = "{{ csrf_token() }}";
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         language: {
@@ -177,6 +178,41 @@ $(document).ready(function() {
         $('#form_check').submit();
     });  
 });
+function approveJob(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to approve this job?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Approve!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) { 
+                $.ajax({
+                    url: "{{route('job.approve')}}",
+                    type: "POST",
+                    data: { id: id, _token: token},
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.status=200) {
+                            Swal.fire("Done!",response.message, "success");
+                        } else {
+                            Swal.fire("Error Deleting!",response.message,"error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
 </script>
 @if(request()->mode=='grid')
 <script type="text/javascript">

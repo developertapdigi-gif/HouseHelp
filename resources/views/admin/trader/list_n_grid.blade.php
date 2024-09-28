@@ -8,12 +8,7 @@
         
         </div>
         <h2 class="mobile-content"><i class="traders-black"></i>Traders/Employees</h2>
-        <div class="right-title  me-0">
-            <!-- <a href="{{ route('trader.create') }}" class="btn-primary">
-                <i class="bi bi-plus-lg"></i>New Trader
-            </a> -->
-        </div>
-        
+        <div class="right-title  me-0"> </div>        
     </div>
     <div class="d-flex justify-content-end pb-2">
     <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">

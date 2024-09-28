@@ -60,8 +60,7 @@ class JobController extends Controller
         }elseif($user->user_type == User::ROLE['admin']){
             $condition = "(status != 0)";
         }
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
-       // print_r(count($model));die;
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);      
         return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
     }
 
@@ -74,8 +73,7 @@ class JobController extends Controller
         }
         $currentDate = date('Y-m-d');  
         $condition .= "(start_date <= '$currentDate' and end_date >= '$currentDate')";
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);
-       // print_r(count($model));die;
+        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);     
         return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
     }
 
@@ -126,8 +124,7 @@ class JobController extends Controller
         [
             'start_date.after' => 'Please select current date or greater than current date',
             'end_date.after' => 'Please select greater than Start Date',
-        ]);
-        //echo'<pre>';print_r($request->all());die;
+        ]);       
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
@@ -188,9 +185,7 @@ class JobController extends Controller
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
-        ],
-        );
-        //echo'<pre>';print_r($request->all());die;
+        ]);      
 
         $input       = $request->all();
         if($request->hasfile('image'))
@@ -218,14 +213,15 @@ class JobController extends Controller
         return response()->json(['data' => true]);
     }
     public function approveJob(Request $request){
-        $model = Job::find($request->id);
-        $model->status = 2;
-        $model->save();
+        $model = Job::find($request->id);      
+        $model->update([
+            'status'=>2
+        ]);
         /* Send email to Agency*/
         $name = $model->agency->agency_name;
         $agency_email = $model->agency->email;
         Mail::to($agency_email)->send(new ApproveJobPost($name));
-        return response()->json(['status' => true]);
+        return response()->json(['status' => 200,'message'=>'Job approved']);
     }
 
     //Approve Hired Employee
@@ -305,7 +301,9 @@ class JobController extends Controller
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
             }
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
+            
             $data_arr[] = array(
               "id" =>$value->id,
               "title" =>ucfirst($value->title),
@@ -371,16 +369,13 @@ class JobController extends Controller
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                 }
-                $job = Job::find($request->job_id);
-                //echo'<pre>';print_r($job);die;
+                $job = Job::find($request->job_id);           
                 $data_arr[] = array(
                     "id" =>$value->id,
                     "name" =>$value->trader->first_name,
                     "start_date" => date('d M Y',strtotime($job->start_date)),
-                    "end_date" => date('d M Y',strtotime($job->end_date)),
-                    //"location" => $value->trader->address?$value->trader->address:'Chandigarh University, Highway, Chandigarh State, Punjab, India',
-                    "payment" => '$12',
-                             
+                    "end_date" => date('d M Y',strtotime($job->end_date)),          
+                    "payment" => '$12',                             
                     "buttons"=>$buttons
                   );
             }

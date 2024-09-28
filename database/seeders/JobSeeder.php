@@ -61,6 +61,7 @@ class JobSeeder extends Seeder
                 JobApplication::create([
                     'task_id' => $job->id,
                     'bidder_id'=>$_user,
+                    'agency_id'=>15,
                     'status'=>rand(0,2),
                     'created_at'=>now(),
                     'updated_at'=>now()

@@ -136,8 +136,7 @@ class TraderController extends Controller
             'skill_category_id'=>'required',
             'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
-        $input       = $request->all();
-      # echo'<pre>';print_r($input);die;
+        $input       = $request->all();     
         $model->update($input);
         if($request->hasfile('profile_picture')){
             $fileName = time().'.'.$request->profile_picture->extension();
