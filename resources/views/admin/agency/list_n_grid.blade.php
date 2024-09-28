@@ -7,13 +7,9 @@
         <div class="middle-title job-middle-title">
             
         </div>
-        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>
-        
-        <div class="right-filter job-right-filter">
-        <!-- <a href="{{ route('agency.create') }}" class="btn-primary"> <i class="bi bi-plus-lg"></i> New Agency</a><br/> -->
-         
-        </div>
-     
+        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>        
+        <div class="right-filter job-right-filter">           
+        </div>     
     </div>
     <div class="d-flex justify-content-end pb-2">
         <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
@@ -38,80 +34,65 @@
                             </label>
                         </div>
                     </form>
-                </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1">
-                            <option>-- Please select -- </option>
-                            @foreach($skill_categories as $_cat)
-                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </li>
+                </li>   
             </ul>
     </div>        
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading">
-    <div class="d-flex"> 
-        <div class="sort-btns ms-auto">
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-star"></i> 
-        <select class="no-border">
-            <option> Rating</option>
-            <option> 1 star</option>
-            <option> 2 star</option>
-            <option> 3 star</option>
-        </select> </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-flag-fill"></i> 
-        <select class="no-border">
-            <option> Reports</option>
-            <option>Yes</option>
-            <option>No</option>
-            <option>All</option>
-        </select>
-    </button>
-        <button class="primary-btn white-grey-btn"> <i class="bi bi-tools"></i>
-        <select class="no-border">
-            <option> Jobs</option>
-            <option>Low to High</option>
-            <option> High to Low</option>
-        </select>
-    </button>
-        <button class="primary-btn white-grey-btn"> <i  class="bi bi-currency-dollar"></i> 
-        <select class="no-border">
-            <option> Subscribe</option>
-            <option>Yes</option>
-            <option>No</option>
-            <option>All</option>
-        </select>
-        </button>
+        <div class="d-flex"> 
+            <div class="sort-btns ms-auto">
+            <button class="primary-btn white-grey-btn"> 
+                <i class="bi bi-star"></i> 
+                <select class="no-border" id="select_rating">
+                    <option value="-1">Rating</option>
+                    <option value="1">1 star</option>
+                    <option value="2">2 star</option>
+                    <option value="3">3 star</option>
+                    <option value="4">4 star</option>
+                    <option value="5">5 star</option>
+                </select>
+            </button>
+            <button class="primary-btn white-grey-btn"> 
+                <i class="bi bi-flag-fill"></i> 
+                <select class="no-border" id="select_reports">
+                    <option value="-1">Reports</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </button>
+            <button class="primary-btn white-grey-btn"> 
+                <i class="bi bi-tools"></i>
+                <select class="no-border" id="select_jobs">
+                    <option value="-1">Jobs</option>
+                    <option value="low">Low to High</option>
+                    <option value="high">High to Low</option>
+                </select>
+            </button>
+            <button class="primary-btn white-grey-btn">
+                <i  class="bi bi-currency-dollar"></i> 
+                <select class="no-border" id="select_subscriber">
+                    <option value="-1">Subscribe</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </button>
         </div>
     </div>
-
     <div class="table-responsive-lg">
-                        <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
-                            <thead>
-                                <tr>
-                                    <th>Logo</th>
-                                    <!-- <th>Id</th> -->
-                                    <th>Name</th>
-                                    <th>Location</th>
-                                    <th>Hired Employees</th>
-                                    <th>No of Jobs</th>
-                                    <th>Rating</th>
-                                    <!-- <th>Status</th> -->
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-    <!--  <div class="skill-table-pagintion d-flex">       
-        {{ $agencies->links() }}        
-    </div> -->    
+        <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+            <thead>
+                <tr>
+                    <th>Logo</th>                                
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Hired Employees</th>
+                    <th>No of Jobs</th>
+                    <th>Rating</th>                              
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
 @else
     <div class="row">
         @foreach($agencies as $_agency)
@@ -176,32 +157,40 @@
                 }
             },
               processing: true,
-              serverSide: true,
-              //paging: false,
+              serverSide: true,            
               order: [[0, 'desc']],
               ajax: {
                 url:"{{route('fetch.agencies')}}",
+                data: function(data){   
+                    data.subscriber  = $('#select_subscriber').val();              
+                    data.over_all_rating  = $('#select_rating').val();              
+                    data.has_complain  = $('#select_reports').val();            
+                }
               },
               columns: [
-                { data: 'logo' },
-                
+                { data: 'logo' },                
                 { data: 'first_name' },
                 { data: 'address' },
-                { data: 'hired_employee' },
-                { data: 'no_of_jobs' },
-                { data: 'rating'},
-                //{ data: 'email' },
-                //{ data: 'mobile' },
-               // { data: 'created_at' },
+                { data: 'hiring_count' },
+                { data: 'completed_jobs' },
+                { data: 'rating'},        
                 { data: 'buttons' }
             ]
-        });
-       // ajax_table.column( 0 ).visible( false );
+    }); 
+    $('#select_rating,#select_reports,#select_subscriber').change(function(){
+      ajax_table.draw();
+    }); 
+    $('#select_jobs').change(function(){
+        let jobOrder = $(this).val();
+        if(jobOrder=='low'){
+            ajax_table.order([4, 'asc']).draw();
+        }else if(jobOrder=='high'){
+            ajax_table.order([4, 'desc']).draw();
+        }        
     });
-$(function(){
     $(".mode_radio").change(function(){
         $('#form_check').submit();
-    });
+    });   
 });
 function activateRecord(id,status){
     if(id){

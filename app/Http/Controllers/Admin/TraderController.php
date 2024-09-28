@@ -180,6 +180,18 @@ class TraderController extends Controller
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
         }
+        if($request->filter_skill && $request->filter_skill!='-1'){
+            $condition .= " and skill_category_id={$request->filter_skill}";
+        }
+        if($request->badge_id && $request->badge_id!='-1'){
+            $condition .= " and badge_id={$request->badge_id}";
+        }
+        if($request->over_all_rating && $request->over_all_rating!='-1'){
+            $condition .= " and over_all_rating={$request->over_all_rating}";
+        }
+        if($request->has_complain && $request->has_complain!='-1'){
+            $condition .= " and has_complain=1";
+        }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
             ->count();
@@ -206,9 +218,10 @@ class TraderController extends Controller
             
             if ($user->can('admin-trader-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
-                /* $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>'; */
+            } 
+            if ($value->has_complain==1) {
                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
-            }         
+            }        
             $agency = 'N/A';
             $url = '';
             if($value->agency){

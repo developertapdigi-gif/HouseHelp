@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->decimal('over_all_rating',10,2)->after('logo')->nullable();
-            $table->integer('skill_category_id')->after('logo')->nullable();
-            $table->integer('badge_id')->after('logo')->comment('experiance level')->nullable();
-            $table->integer('completed_jobs')->after('logo')->nullable();
+            $table->decimal('over_all_rating',10,2)->after('logo')->nullable()->default(0);
+            $table->integer('skill_category_id')->after('logo')->nullable()->default(0);
+            $table->integer('badge_id')->after('logo')->comment('experiance level')->nullable()->default(0);
+            $table->integer('completed_jobs')->after('logo')->nullable()->default(0);
         });
     }
 

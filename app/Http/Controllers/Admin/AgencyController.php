@@ -27,8 +27,7 @@ class AgencyController extends Controller
         if(!empty($request->query('query'))){
             $query = $request->query('query');
             $condition .= " and (agency_name like '%$query%' or first_name like '%$query%') ";
-        }
-        
+        }        
         $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
         return view('admin.agency.list_n_grid',compact('agencies','skill_categories'));
@@ -138,20 +137,27 @@ class AgencyController extends Controller
         $data_arr = array();
         $draw = $request->get('draw');
         $start = $request->get("start");
-        $rowperpage = $request->get("length"); // Rows display per page
+        $rowperpage = $request->get("length"); 
         $columnIndex_arr = $request->get('order');
         $columnName_arr = $request->get('columns');
         $order_arr = $request->get('order');
         $search_arr = $request->get('search');
-        $columnIndex = $columnIndex_arr[0]['column']; // Column index
-        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
-        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
-        $searchValue = $search_arr['value']; // Search value
+        $columnIndex = $columnIndex_arr[0]['column']; 
+        $columnName = $columnName_arr[$columnIndex]['data']; 
+        $columnSortOrder = $order_arr[0]['dir']; 
+        $searchValue = $search_arr['value']; 
         $userType = User::ROLE['agency'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%')";
+            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";
+        } 
+        if($request->over_all_rating && $request->over_all_rating!='-1'){
+            $condition .= " and over_all_rating={$request->over_all_rating}";
         }
+        if($request->has_complain && $request->has_complain!='-1'){
+            $condition .= " and has_complain=1";
+        }
+     
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
             ->count();
@@ -176,42 +182,25 @@ class AgencyController extends Controller
                 }
             }
             if ($user->can('admin-agency-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';            
-                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';  
+            }          
+            if ($value->has_complain==1) {
+                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
             }
-             /* if ($user->can('admin-agency-update')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
-            } */
-            /*if ($user->can('admin-agency-delete')) {
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
-            } */
             $url = '';
             if($value->logo && (File::exists(public_path($value->logo)))){
-            $url .= '<img src="'.asset($value->logo).'" height="30px">';
+                $url .= '<img src="'.asset($value->logo).'" height="30px">';
             }else{
                 $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
             }
-            $rating = '<div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>';
+            $rating = '<div id="full-stars-example" class="d-inline-block"><div class="rating-group"><label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label<label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label><label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label><label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label><label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label></div></div>';
             $data_arr[] = array(
-              "logo"=>$url,
-              //"id" => $value->id,
-              "first_name" => ($value->agency_name)?$value->agency_name:'NA',
+              "logo"=>$url,            
+              "first_name" => $value->agency_name ?? 'NA',
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
-              "hired_employee" => '0',
-              "no_of_jobs" => '0',
-              'rating' => $rating,
-              //"email" => $value->email,
-              //"mobile"=> ($value->address)?$value->address:"NA",
-              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
-              //"status" => $value->getStatus($value->status),
+              "hiring_count" => $value->hiring_count,
+              "completed_jobs" => $value->completed_jobs ?? 0,
+              'rating' => $rating,        
               "buttons"=>$buttons
             );
         }

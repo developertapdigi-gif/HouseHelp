@@ -44,8 +44,8 @@
         <li class="notification-item">
             <div>
                 <b>Skill Category</b>
-                <select class="form-select mt-1" id="category_filter">
-                    <option>-- Please select -- </option>
+                <select class="form-select mt-1" id="filter_skill">
+                    <option value="-1">-- Please select -- </option>
                     @foreach($skill_categories as $_cat)
                         <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
                     @endforeach
@@ -72,16 +72,15 @@
             <button class="primary-btn white-grey-btn"> 
                 <i class="bi bi-flag-fill"></i> 
                 <select class="no-border" id="select_reports">
-                    <option>Reports</option>
-                    <option>Yes</option>
-                    <option>No</option>
-                    <option>All</option>
+                    <option value="-1">Reports</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
                 </select>
             </button>
             <button class="primary-btn white-grey-btn"> 
                 <i  class="bi bi-award"></i> 
                 <select class="no-border" id="select_badge">
-                    <option>Badge</option>
+                    <option value="-1">Badge</option>
                     @foreach ($badges as $badge)
                         <option value="{{ $badge->id}}">{{ $badge->name }}</option>
                     @endforeach
@@ -250,10 +249,15 @@ $(document).ready(function() {
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('fetch.traders')}}",
+            data: function(data){   
+                data.filter_skill  = $('#filter_skill').val();              
+                data.over_all_rating  = $('#select_rating').val();              
+                data.has_complain  = $('#select_reports').val();              
+                data.badge_id  = $('#select_badge').val();              
+            }
           },
           columns: [
-            { data: "logo" },
-           // { data: 'id' },
+            { data: "logo" },        
             { data: 'first_name' },
             { data: 'skill'},
             { data: 'Completed_job'},
@@ -263,7 +267,9 @@ $(document).ready(function() {
             { data: 'buttons' }
         ]
     });
-   // ajax_table.column( 0 ).visible( false );
+    $('#filter_skill,#select_rating,#select_reports,#select_badge').change(function(){
+      ajax_table.draw();
+    });
 });
 </script>
 @endsection
