@@ -193,11 +193,13 @@ function approveJob(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) { 
+                $('.loader').show();
                 $.ajax({
                     url: "{{route('job.approve')}}",
                     type: "POST",
                     data: { id: id, _token: token},
                     success: function(response) {
+                        $('.loader').hide();
                         ajax_table.ajax.reload();
                         if (response.status=200) {
                             Swal.fire("Done!",response.message, "success");

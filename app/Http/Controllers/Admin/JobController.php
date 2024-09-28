@@ -214,9 +214,7 @@ class JobController extends Controller
     }
     public function approveJob(Request $request){
         $model = Job::find($request->id);      
-        $model->update([
-            'status'=>2
-        ]);
+        $model->update(['status'=>2]);
         /* Send email to Agency*/
         $name = $model->agency->agency_name;
         $agency_email = $model->agency->email;

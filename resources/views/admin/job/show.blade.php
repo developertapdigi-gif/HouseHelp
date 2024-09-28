@@ -250,6 +250,7 @@ function approveEmployee(id,status) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('job.approveemployee') }}";               
                 $.ajax({
                     headers: {
@@ -259,6 +260,7 @@ function approveEmployee(id,status) {
                     type: "POST",
                     data: {id:id},
                     success: function(response) {
+                        $('.loader').hide();
                         ajax_table.ajax.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
