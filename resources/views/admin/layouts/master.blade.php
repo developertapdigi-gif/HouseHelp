@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @yield('css')
 </head>
-<body>
+<body class="index-page">
 <div class="wrapper d-flex align-items-stretch">
     <nav id="sidebar">
         @include('admin.layouts.leftmenu')
