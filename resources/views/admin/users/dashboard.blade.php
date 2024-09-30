@@ -286,7 +286,7 @@
                         <b> Total Earnings</b>
                         <span class="chart-total">$25,000</span>
                      </div>
-                     <canvas id="myChart" width="900" height="600"></canvas>
+                     <div id="myChart" width="900" height="600"></div> 
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
@@ -541,48 +541,70 @@
 </div>
 @endsection
 @section('script')
-<script src="{{ asset('js/charts.js') }}"></script>  
-<script>   
-    var ctx = document.getElementById("myChart"); 
-    var myChart = new Chart(ctx, { 
-    type: 'bar', 
-    data: { 
-        labels: ["Jan", "Feb" , "March" , "April", "March", "April","May", "June" , "July" , "Aug", "Sep", "Oct","Nov", "Dec"], 
-        datasets: [ 
-            { 
-                label: '# of students', 
-                data: [105,124,78,91,62,56,105,124,78,91,62,56,62,56], 
-                backgroundColor :['rgba(255, 99, 132, 0.2)', 
-                'rgba(54, 162, 235, 0.2)', 
-                'rgba(255, 206, 86, 0.2)', 
-                'rgba(75, 192, 192, 0.2)', 
-                'rgba(153, 102, 255, 0.2)', 
-                'rgba(255, 159, 64, 0.2)' 
-                ], 
+<script src="{{ asset('js/apexcharts.min.js') }}"></script>  
+<script>
+var options = {
+          series: [{
+          name: 'Month',
+          data: [44, 55, 41, 67, 22, 43, 21, 49, 22, 43, 21, 49]
+        }, {
+          name: 'Earnings',
+          data: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+        }],
+          chart: {
+          type: 'bar',
+          height: 350,
+          stacked: true,
+          stackType: '100%'
+        },
+        plotOptions: {
+          bar: {
+            columnWidth: '30%',
+          }
+        },
+        stroke: {
+    show: true,
+    curve: 'straight',
+    lineCap: 'butt',
+    colors: '#000' ,
+    width: 1,
+    dashArray: 0, 
+},
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            legend: {
+              position: 'bottom',
+              offsetX: -10,
+              offsetY: 0
+            }
+          }
+        }],
+        xaxis: {
+          categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+            'Jul', 'Aug', 'Sep', 'Oct', 'Nov','Dec'
+          ],
+        },
+        fill: {
+          opacity: 1
+        },
+        dataLabels: {
+          enabled: false
+        },
+        colors: ['#004aad','#e2e5ec'],
+        legend: {
+          position: 'bottom',
+          offsetX: -10,
+          offsetY: 0
+        },
+        };
 
-                borderColor: [ 
-                'rgba(255,99,132,1)', 
-                'rgba(54, 162, 235, 1)', 
-                'rgba(255, 206, 86, 1)', 
-                'rgba(75, 192, 192, 1)', 
-                'rgba(153, 102, 255, 1)', 
-                'rgba(255, 159, 64, 1)' 
-                ], 
-                borderWidth : 1 
-            } 
-        ] 
-    }, 
-    options: { 
-        scales: { 
-            yAxes: [
-                { 
-                    ticks: { 
-                        beginAtZero:true 
-                    } 
-                }
-            ] 
-        } 
-    } 
-});  
+        var chart = new ApexCharts(document.querySelector("#myChart"), options);
+        chart.render();
+      
+      
+
+  
+ 
 </script>
 @endsection

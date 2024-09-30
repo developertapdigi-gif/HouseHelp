@@ -3,7 +3,7 @@
    My Profile
 @endsection
 @section('content')
-<div class="container pb-5">
+<div class="container skill-reg-form pb-5">
   <div class="page-title">
      <h2 class="mobile-hide"><i class="home-black"></i>Profile</h2>
   </div>
@@ -22,7 +22,7 @@
       </div>
   </div>
   @endif
-  <div class="row bg-light py-5">
+  <div class="row  py-1">
     <div class="col-12 col-lg-10 m-auto">
       <form id="createform" class="regular-form" action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -81,9 +81,10 @@
         </form>
     </div>
   </div>
+  <hr/>
   @hasrole('admin')
   @else
-  <div class="row bg-light py-5 mt-3">
+  <div class="row py-1 mt-3">
     <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -130,9 +131,9 @@
       </form>
     </div>
   </div>
-
+</hr>
   @endhasrole
-  <div class="row bg-light py-5 mt-3">
+  <div class="row  py-1 mt-3">
     <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('changepassword') }}" method="POST">
         @csrf

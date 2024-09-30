@@ -889,7 +889,7 @@ header {
 
 .strt-now p img {
 
-	margin-top: -0px;
+	margin-top: -13px;
 
 	margin-left: -2px;
 
@@ -2086,6 +2086,7 @@ h2 {
 	background-color: #202124;
     color: #fff;
     border: #202124;
+	padding-top: 12px;
 }
 
 .right-title {
@@ -3189,7 +3190,7 @@ a[data-toggle=collapse] {
 	align-items: flex-end;
 }
 
-.current-notifications button {
+.current-notifications button,.current-notifications a  {
 	margin-left: auto;
 	font-family: proximaNova;
 }
@@ -3805,9 +3806,9 @@ ul.notification-list li div:first {
 
 .skill-reg-form {
 	background: #fff;
-	padding: 0px 22px 22px 22px;
+    padding: 0px 22px 22px 22px;
+    border-radius: 6px;
 }
-
 .regular-form label {
 	font-size: 17px;
 	margin-bottom: 10px;
@@ -4464,7 +4465,7 @@ a.primary-btn{
 	position: absolute;
     left: 0px;
 }
-.btn-secondary {
+.btn-secondary{
     color: #fff;
     background-color: #6c757d !important;
 }
@@ -4925,6 +4926,13 @@ select.no-border{
 }
 .agency-sub-service{
 	display: grid !important;
+}
+.btn-secondary:hover{
+    background-color: #0a58ca !important;
+    border-color: #0a53be !important;
+}
+td.sorting_1 img{
+	border-radius: 50%;
 }
 /**********************subscription end*******************************/
 @media (max-width:1440px ){
