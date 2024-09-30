@@ -116,7 +116,7 @@
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}"> View Map</a></div>
                     @if($_job->status <= 1)
-                        <button type="button" id="button-attribute" class="btn btn-icon btn-lg btn-color-dark" onclick="approveJob({{$_job->id}},{{Auth::user()->user_type}})" data="{{$_job->status}}">
+                        <button type="button" id="aprrove-{{$_job->id}}" class="btn btn-icon btn-lg btn-color-dark" onclick="approveJob({{$_job->id}},{{Auth::user()->user_type}})" data="{{$_job->id}}">
                         <i class="bi bi-check-circle-fill"></i>
                     </button>
                     @endif
@@ -210,6 +210,7 @@ function approveJob(id, user_type) {
                     success: function(response) {
                         $('.loader').hide();
                         ajax_table.ajax.reload();
+                        $("#aprrove-"+id).addClass('d-none');
                         if (response.status=200) {
                             Swal.fire("Done!",response.message, "success");
                         } else {

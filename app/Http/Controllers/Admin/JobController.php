@@ -216,11 +216,11 @@ class JobController extends Controller
         $model = Job::find($request->id);  
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model->update(['status'=>2]);
-            $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
+            /* $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
             if(!empty($subscription)){
                 $subscription->used_job_qty += 1;
                 $subscription->update($subscription->used_job_qty);
-            }
+            } */
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
