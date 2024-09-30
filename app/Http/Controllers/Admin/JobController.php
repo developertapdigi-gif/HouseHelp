@@ -213,12 +213,17 @@ class JobController extends Controller
         return response()->json(['data' => true]);
     }
     public function approveJob(Request $request){
-        $model = Job::find($request->id);      
-        $model->update(['status'=>2]);
-        /* Send email to Agency*/
-        $name = $model->agency->agency_name;
-        $agency_email = $model->agency->email;
-        Mail::to($agency_email)->send(new ApproveJobPost($name));
+        $model = Job::find($request->id);  
+        if(Auth->user()->user_type == User::ROLE['admin']){
+            $model->update(['status'=>2]);
+             /* Send email to Agency*/
+            $name = $model->agency->agency_name;
+            $agency_email = $model->agency->email;
+            Mail::to($agency_email)->send(new ApproveJobPost($name));
+        }else{
+            $model->update(['status'=>1]);
+        }
+       
         return response()->json(['status' => 200,'message'=>'Job approved']);
     }
 

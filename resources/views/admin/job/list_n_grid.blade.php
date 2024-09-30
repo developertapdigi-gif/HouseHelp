@@ -115,6 +115,10 @@
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}"> View Map</a></div>
+                    <button type="button" id="button-attribute" class="btn btn-icon btn-lg btn-color-dark" onclick="approveJob({{$_job->id}},{{Auth::user()->user_type}})" data="{{$_job->status}}">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                    
                     <a href="{{ route('job.show',$_job->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
                     </div>
                 </div>
@@ -178,10 +182,13 @@ $(document).ready(function() {
         $('#form_check').submit();
     });  
 });
-function approveJob(id) {
+function approveJob(id, user_type) {
     if (id) {
+            var message = "Are you sure you want submit for approval this job?";
+        if(user_type == 1)
+            var message = "Are you sure you want approve this job?";
         Swal.fire({
-            text: "{{ __('Are you sure you want to approve this job?') }}",
+            text: message,
             icon: "warning",
             showCancelButton: !0,
             buttonsStyling: !1,
@@ -204,11 +211,11 @@ function approveJob(id) {
                         if (response.status=200) {
                             Swal.fire("Done!",response.message, "success");
                         } else {
-                            Swal.fire("Error Deleting!",response.message,"error");
+                            Swal.fire("Error!",response.message,"error");
                         }
                     },
                     error: function(xhr, ajaxOptions, thrownError) {
-                        Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
                     }
                 });
             }

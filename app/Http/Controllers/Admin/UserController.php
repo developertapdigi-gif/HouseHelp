@@ -233,7 +233,7 @@ class UserController extends Controller
         $model->save();
     }
     return redirect()
-          ->route('profile')
+          ->route('showprofile')
           ->with('success','Profile has been updated successfully!');
     }
 }
