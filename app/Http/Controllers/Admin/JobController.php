@@ -215,7 +215,7 @@ class JobController extends Controller
     public function approveJob(Request $request){
         $model = Job::find($request->id);  
         if(Auth::user()->user_type == User::ROLE['admin']){
-            //$model->update(['status'=>2]);
+            $model->update(['status'=>2]);
             $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
             if($subscription){
                 $subscription->used_job_qty += 1;
