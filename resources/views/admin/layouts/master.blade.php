@@ -51,13 +51,25 @@
     opacity: 0.8;
 }
 .error {width: 100%;color: red;margin-top: 5px;    }
-.alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
+.controller_msg{
+    z-index: 99; 
+    top: 60px;right:18px; 
+    min-width:30%; 
+    position: fixed;
+    padding: 10px 15px;
+    color:#fff;
+    border-radius: 10px;
+    animation: slideflash 0.5s forwards;     
+}
 @keyframes slideflash { 
     100% { top: 30px; }    
 }
 @media screen and (max-width: 668px)
 {
-        .alert{ left: 10px;right: 10px; }
+ .controller_msg{ 
+        left: 10px;
+        right: 10px; 
+    }
 }
 .symbol-empty {background-color: #ccc;}
 .rating_dynamic .fa-star:before {color: #ffa500;}
