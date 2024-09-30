@@ -58,6 +58,22 @@
                   </div>
             </div>
             <div class="row">
+              <div class="col-6">
+                <label class="form-label">Weekly Reminder</label>
+                <div class="input-group">
+                  <input id="weekly_reminder" name="weekly_reminder" min="0" class="form-control @error('weekly_reminder') is-invalid @enderror" type="number" value="{{ $model->weekly_reminder }}">
+                </div>
+              
+              </div>
+              <div class="col-6">
+                <label class="form-label">Monthly Reminder</label>
+                <div class="input-group">
+                  <input id="monthly_reminder" name="monthly_reminder" min="0" class="form-control @error('monthly_reminder') is-invalid @enderror" type="number" value="{{ $model->monthly_reminder }}">
+                </div>
+              
+              </div>
+            </div>
+            <div class="row">
               <div class="col-4">
                 <label class="form-label">Facebook Link<span class="text-danger">*</span></label>
                 <div class="input-group">
