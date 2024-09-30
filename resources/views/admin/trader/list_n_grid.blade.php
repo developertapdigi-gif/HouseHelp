@@ -37,15 +37,7 @@
             <hr class="dropdown-divider">
         </li>
         <li class="notification-item">
-            <div>
-                <b>Skill Category</b>
-                <select class="form-select mt-1" id="filter_skill">
-                    <option value="-1">-- Please select -- </option>
-                    @foreach($skill_categories as $_cat)
-                        <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                    @endforeach
-                </select>
-            </div>
+           
         </li>
     </ul>
 </div>
@@ -53,6 +45,14 @@
     <div class="skill-table-heading ps-4">
     <div class="d-flex">     
         <div class="sort-btns ms-auto">
+            <button class="primary-btn white-grey-btn"> 
+                <select class="no-border" id="filter_skill">
+                    <option value="-1">Skill Category</option>
+                    @foreach($skill_categories as $_cat)
+                        <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                    @endforeach
+                </select>
+            </button>
             <button class="primary-btn white-grey-btn"> 
                 <i class="bi bi-star"></i> 
                 <select class="no-border" id="select_rating">
