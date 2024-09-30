@@ -23,6 +23,8 @@ class SettingController extends Controller
             'address' => 'required',
             'latitude' => 'nullable',
             'longitude' => 'nullable',
+            'weekly_reminder'=>'nullable',
+            'monthly_reminder'=>'nullable',
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
             'instagram_link'=>'nullable'
