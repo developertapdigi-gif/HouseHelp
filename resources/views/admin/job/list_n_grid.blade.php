@@ -24,7 +24,7 @@
             <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
                 <i class="bi bi-sliders"></i>
                 <b>Filter</b>
-            </a> | <span id="job_count">&nbsp; Showing 0 Jobs Results</span>
+            </a> | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                     <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
