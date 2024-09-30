@@ -28,11 +28,17 @@ class Job extends Model
     }
     public function getStatusValue($value){
         if($value == 1)
-        return 'Pending approval';
+        return 'Submit for approval';
         elseif($value== 2)
         return 'Approved';
-        elseif($value== 2)
+        elseif($value== 3)
         return 'Rejected';
+        elseif($value== 4)
+        return 'Ongoing';
+        elseif($value== 5)
+        return 'Upcoming';
+        elseif($value== 6)
+        return 'Completed';
         else
         return 'Draft';
 

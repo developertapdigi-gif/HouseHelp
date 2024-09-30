@@ -217,7 +217,7 @@ class JobController extends Controller
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model->update(['status'=>2]);
             $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
-            if($subscription){
+            if(!empty($subscription)){
                 $subscription->used_job_qty += 1;
                 $subscription->update($subscription->used_job_qty);
             }
