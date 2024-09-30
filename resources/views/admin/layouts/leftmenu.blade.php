@@ -17,68 +17,31 @@ $setting_link = route('setting.create');
         <i class="dashboard-icon"></i>
         <span> Dashboard</span></a>
     </li>
-    @else
-    <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
-        <a href="{{ route('dashboard') }}">
-        <i class="dashboard-icon"></i>
-        <span> Dashboard</span></a>
-    </li>
-    <li class="{{Str::endSWith(url()->current(), 'job/create') ? 'active' : '' }}">
-        <a href="{{ route('job.create') }}">
-            <i class="post-icon"></i>
-             Post New Job
-        </a>
-    </li>
-    @endhasrole
-    
     <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
              jobs
         </a>
     </li>
-    @hasrole('admin')
-        <li class="{{Str::contains(url()->current(), 'trader') ? 'active' : '' }}">
-            <a href="{{ route('trader.index') }}">
-                <i class="employees-icon"></i>
-                 Traders Employees
-            </a>
-        </li>
-        <li class="{{Str::contains(url()->current(), 'agency') ? 'active' : '' }}">
+    <li class="{{Str::contains(url()->current(), 'agency') ? 'active' : '' }}">
         <a href="{{ route('agency.index') }}">
             <i class="agencies-icon"></i>
              Agencies
         </a>
     </li>
+    <li class="{{Str::contains(url()->current(), 'trader') ? 'active' : '' }}">
+            <a href="{{ route('trader.index') }}">
+                <i class="employees-icon"></i>
+                 Traders Employees
+            </a>
+        </li>
+        
     <li class="{{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
         <a href="{{ route('post-over-wall.index') }}">
             <i class="post-icon"></i>
              Post Over Wall
         </a>
     </li>
-    @else
-    <li>
-        <a href="{{route('endrosement-post.index')}}">
-            <i class="agencies-icon"></i>
-             Endrosement Posts
-        </a>
-    </li>
-    <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
-        <a href="{{route('agent.index')}}">
-            <i class="employees-icon"></i>
-             Agents
-        </a>
-    </li>
-    
-    <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
-        <a href="{{ route('subscription.index') }}">
-            <i class="subsription-icon"></i>
-            subscription 
-        </a>
-    </li>
-    @endhasrole 
-    
-    @hasrole('admin')     
     <div class="leftnav navmenu">
         <li class="dropdown" class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
         <a href="#">
@@ -108,8 +71,46 @@ $setting_link = route('setting.create');
             <i class="setting-icon"></i>
              Setting
         </a>
-    </li>   
-    @endhasrole    
+    </li>
+    @else
+    <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
+        <a href="{{ route('dashboard') }}">
+        <i class="dashboard-icon"></i>
+        <span> Dashboard</span></a>
+    </li>
+    <li class="{{Str::endSWith(url()->current(), 'job/create') ? 'active' : '' }}">
+        <a href="{{ route('job.create') }}">
+            <i class="post-icon"></i>
+             Post New Job
+        </a>
+    </li>
+    <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
+        <a href="{{ route('job.index') }}">
+            <i class="jobs-icon"></i>
+             jobs
+        </a>
+    </li>
+    <li>
+        <a href="{{route('endrosement-post.index')}}">
+            <i class="agencies-icon"></i>
+             Endrosement Posts
+        </a>
+    </li>
+    <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
+        <a href="{{route('agent.index')}}">
+            <i class="employees-icon"></i>
+             Agents
+        </a>
+    </li>
+    
+    <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
+        <a href="{{ route('subscription.index') }}">
+            <i class="subsription-icon"></i>
+            subscription 
+        </a>
+    </li>
+    @endhasrole
+    
     <li class="{{Str::contains(url()->current(), 'profile') ? 'active' : '' }}">
         <a href="{{ route('showprofile') }}">
             <i class="profile-icon"></i>
