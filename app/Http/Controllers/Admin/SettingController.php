@@ -37,7 +37,7 @@ class SettingController extends Controller
             $input['site_logo'] = 'uploads/logo/'.$fileName;
         }
         $model = Setting::create($input);
-        return redirect('setting/edit',['id'=>$model->id])->with('success', 'Setting has been updated successfully!');
+        return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');
     }
 
     public function edit($id){
@@ -76,7 +76,7 @@ class SettingController extends Controller
             $input['site_logo'] = $model->site_logo;
         }
         $model->update($input);
-        return redirect('setting')->with('success', 'Settings has been updated successfully!');
+        return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');
     }
 
     public function fetchData(Request $request){
