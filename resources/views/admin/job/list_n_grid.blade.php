@@ -115,7 +115,7 @@
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}"> View Map</a></div>
-                    @if($_job->status <= 1)
+                    @if($_job->status < 2)
                         <button type="button" id="aprrove-{{$_job->id}}" class="btn btn-icon btn-lg btn-color-dark" onclick="approveJob({{$_job->id}},{{Auth::user()->user_type}})" data="{{$_job->id}}">
                         <i class="bi bi-check-circle-fill"></i>
                     </button>
