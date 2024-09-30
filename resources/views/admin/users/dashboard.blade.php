@@ -310,29 +310,18 @@
                               <td>Steelbird</td>
                               <td>Auto Mechanic</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                              <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
@@ -342,29 +331,18 @@
                               <td>Brick & Mortar</td>
                               <td>Auto Mechanic</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                              <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="2.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
@@ -373,29 +351,19 @@
                               <td>Solid Solutions</td>
                               <td>Plumber</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                                 <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                               
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
@@ -404,29 +372,18 @@
                               <td>Ironworks</td>
                               <td>Solar Technician</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                              <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
@@ -435,29 +392,18 @@
                               <td>Sanitation Worker</td>
                               <td>Electrition</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                              <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
@@ -466,29 +412,18 @@
                               <td>Larry the Bird</td>
                               <td>Sanitation Worker</td>
                               <td>
-                                 <div id="full-stars-example">
-                                    <div class="rating-group">
-                                       <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-1" value="1"
-                                          type="radio">
-                                       <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-2" value="2"
-                                          type="radio">
-                                       <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-3" value="3"
-                                          type="radio" checked>
-                                       <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-4" value="4"
-                                          type="radio">
-                                       <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                          class="rating__icon rating__icon--star fa fa-star"></i></label>
-                                       <input class="rating__input" name="rating" id="rating-5" value="5"
-                                          type="radio">
-                                    </div>
+                              <div class="full-stars-example">
+                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
+                                                   
+                                                   <span class="cont m-1">
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star"></i> 
+                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   <i class="far fa-fw fa-star"></i> 
+                                                   </span>
+                                                   
+                                                </div>
                                  </div>
                               </td>
                            </tr>
