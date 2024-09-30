@@ -39,20 +39,7 @@
                         </div>
                     </form>
                 </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1" id="category_filter">
-                            <option>-- Please select -- </option>
-                            @foreach($skillcategories as $_cat)
-                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </li>
+                
             </ul>
     </div>        
     @if(!request()->mode || request()->mode=='list')
