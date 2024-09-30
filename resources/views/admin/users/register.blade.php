@@ -44,7 +44,7 @@
                                              <label for="fname">First Name</label>
                                              <input type="text" name="first_name" id="fname" class="form-control" placeholder="" >
                                              @error('first_name')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -53,7 +53,7 @@
                                              <label for="lname">Last Name</label>
                                              <input type="text" name="last_name" id="lname" class="form-control" placeholder="">
                                              @error('last_name')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -64,7 +64,7 @@
                                              <label for="email">Email</label>
                                              <input type="email" name="email" id="email" class="form-control" placeholder="" placeholder="email@example.com">
                                             @error('email')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -73,7 +73,7 @@
                                              <label for="Phone">Phone</label>
                                              <input type="text" name="mobile" id="phone" class="form-control" placeholder="">
                                              @error('mobile')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -86,7 +86,7 @@
                                              <input type="hidden" id="latitude" name="latitude" value="">
                                             <input type="hidden" id="longitude" name="longitude" value="">
                                              @error('address')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -95,7 +95,7 @@
                                              <label for="abnacn">ABN or ACN</label>
                                              <input type="text" name="abn_acn" id="abnacn" class="form-control" placeholder="">
                                              @error('abn_acn')
-                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
                                          </div>
                                      </div>
@@ -122,7 +122,7 @@
         <style type="text/css">
             .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
             @keyframes slideflash { 100% { top: 30px; }     }
-            .error {width: 100%;color: red;margin-top: 5px;    }
+            .error {width: 100%;color: red !important;margin-top: 5px;    }
             @media screen and (max-width: 668px)
             {
                 .alert{ left: 10px;right: 10px; }
