@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
-use App\Models\User;
+use App\Models\{User,AgencySubscription};
 use App\Models\Badge;
 use Carbon\Carbon;
 
@@ -214,8 +214,13 @@ class JobController extends Controller
     }
     public function approveJob(Request $request){
         $model = Job::find($request->id);  
-        if(Auth->user()->user_type == User::ROLE['admin']){
-            $model->update(['status'=>2]);
+        if(Auth::user()->user_type == User::ROLE['admin']){
+            //$model->update(['status'=>2]);
+            $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
+            if($subscription){
+                $subscription->used_job_qty += 1;
+                $subscription->update($subscription->used_job_qty);
+            }
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
