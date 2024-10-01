@@ -126,11 +126,12 @@ class AgencyController extends Controller
     public function destroy(string $id)
     {
         if(Auth::user()->user_type == User::ROLE['admin']){
-            $model = User::find($id)->delete();
+            $model = User::find($id);
             DB::table('password_reset_tokens')->where('email',$model->email)->delete();
             DB::table('tasks')->where('agency_id',$model->id)->delete();
             DB::table('task_applications')->where('agency_id',$model->id)->delete();
             DB::table('agency_subscriptions')->where('agency_id',$model->id)->delete();
+            $model->delete();
         }
         return response()->json(['data' => true]);
     }
@@ -185,6 +186,7 @@ class AgencyController extends Controller
             }
             if ($user->can('admin-agency-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';  
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             }          
             if ($value->has_complain==1) {
                  $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';

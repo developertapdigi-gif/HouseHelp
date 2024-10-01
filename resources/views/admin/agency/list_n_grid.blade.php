@@ -131,7 +131,12 @@
                     </p>
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
+                    @if($_agency->status == 1)
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
+                    @else
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    @endif
+                    
                     <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
                     </div>
                 </div>
@@ -228,6 +233,46 @@ function activateRecord(id,status){
                     },
                     error: function(xhr, ajaxOptions, thrownError) {
                         Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+function deleteRecord(id) {
+    if (id) {
+        Swal.fire({
+            text: "{{ __('Are you sure you want to delete ?') }}",
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Delete!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('agency.destroy', ':id') }}";
+                url = url.replace(':id', id);
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "DELETE",
+                    success: function(response) {
+                        ajax_table.ajax.reload();
+                        if (response.data) {
+                            Swal.fire("Done!", "Deleted Successfully.", "success");
+                        } else {
+                            Swal.fire("Error Deleting!", "This row cannot be deleted",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error Deleting!", "Error, Please Try Again", "error");
                     }
                 });
             }
