@@ -126,9 +126,11 @@ class AgencyController extends Controller
     public function destroy(string $id)
     {
         if(Auth::user()->user_type == User::ROLE['admin']){
-            $model = User::find($id);
+            $model = User::find($id)->delete();
             DB::table('password_reset_tokens')->where('email',$model->email)->delete();
-            $model->delete();
+            DB::table('tasks')->where('agency_id',$model->id)->delete();
+            DB::table('task_applications')->where('agency_id',$model->id)->delete();
+            DB::table('agency_subscriptions')->where('agency_id',$model->id)->delete();
         }
         return response()->json(['data' => true]);
     }
