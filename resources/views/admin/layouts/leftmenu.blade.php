@@ -20,7 +20,7 @@ $setting_link = route('setting.create');
     <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
-             jobs
+             Jobs
         </a>
     </li>
     <li class="{{Str::contains(url()->current(), 'agency') ? 'active' : '' }}">
@@ -106,7 +106,7 @@ $setting_link = route('setting.create');
     <li class="{{Str::contains(url()->current(), 'subscription') ? 'active' : '' }}">
         <a href="{{ route('subscription.index') }}">
             <i class="subsription-icon"></i>
-            subscription 
+            Subscription 
         </a>
     </li>
     @endhasrole

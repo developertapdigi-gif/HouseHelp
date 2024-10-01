@@ -32,7 +32,7 @@
 
         <nav id="navmenu" class="navmenu">
           <ul>
-            <li ><a class="{{Str::contains(url()->current(), '/') ? 'active' : '' }}" href="{{ url('/') }}">Home</a></li>
+            <li ><a class="{{(request()->is('/')) ? 'active' : '' }}" href="{{ url('/') }}">Home</a></li>
             <li ><a href="{{  route('about') }}" class="{{Str::contains(url()->current(), 'about') ? 'active' : '' }}">About Us</a></li>
             <li ><a href="{{  route('services') }}" class="{{Str::contains(url()->current(), 'services') ? 'active' : '' }}"><span>Services</span></a></li>
             <li ><a href="{{  route('contact') }}" class="{{Str::contains(url()->current(), 'contact') ? 'active' : '' }}">Contact</a></li>
