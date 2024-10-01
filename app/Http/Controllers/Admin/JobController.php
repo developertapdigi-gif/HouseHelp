@@ -23,11 +23,12 @@ class JobController extends Controller
     public function index(Request $request)
     {
         $currentDate = date('Y-m-d'); 
-        
-        if($request->type)
-        $condition = 'id>0';
-        else
-        $condition = "id>0 and is_hired!=1 and end_date > '$currentDate'";
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $condition = "agency_id = '$user->id'";
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $condition = 'id>0';
+        }
        
         if(!empty($request->query('query'))){
             $query = $request->query('query');
@@ -37,10 +38,10 @@ class JobController extends Controller
         $today  = date('Y-m-d 00:00:00');
         if($request->type=='Ongoing'){
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->job_status=='Upcoming'){
+        }else if($request->type=='Upcoming'){
             $condition .= " and DATE(start_date) < '$today' and is_hired=1";
         
-        }else if($request->job_status=='Completed'){
+        }else if($request->type=='Completed'){
             $condition .= " and status = 6";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
@@ -50,7 +51,8 @@ class JobController extends Controller
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
-        return view('admin.job.list_n_grid',compact('jobs','skill_categories','text'));
+        $notfound = "No Result found";
+        return view('admin.job.list_n_grid',compact('jobs','skill_categories','text','notfound'));
         
     }
     public function gridIndex(){

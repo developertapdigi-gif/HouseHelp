@@ -75,6 +75,6 @@ class EndrosementPostController extends Controller
     }
 
     public function comment($post_id){
-        //$model = PostComment::where();
+        $model = PostComment::where(['post_id'=> $post_id]);
     }
 }
