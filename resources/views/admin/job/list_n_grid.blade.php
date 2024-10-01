@@ -85,6 +85,7 @@
     </div>      
 @else
     <div class="row">
+        @if(count($jobs) > 0)
         @foreach($jobs as $_job)
             <div class="col-md-6 col-lg-4 col-xl-3">
                 <div class="job-listing">
@@ -126,6 +127,9 @@
                 </div>
             </div>
         @endforeach
+        @else
+        <div class="">{{ $notfound }}</div>
+        @endif
     </div>       
     <div class="row">
         <div class="skill-table-pagintion grid-pagintion  d-flex">
