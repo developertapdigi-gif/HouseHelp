@@ -1658,11 +1658,8 @@ header {
 
 .about-blue-footer {
 
-	background: url(../images/blue-backgroud-mobile.png) no-repeat;
-	background-size: contain;
 	color: #fff;
 	background-color: #004aad;
-	background-position: bottom;
 
 }
 
@@ -4987,8 +4984,65 @@ td.sorting_1 img{
       width: 96px;
       display: inline-block;
     }
-
+a.grey-button:hover{
+	color:#fff;
+}
+.job-listing .bi-pencil-square{
+	color:#202124;
+}
 /**********************subscription end*******************************/
+/**********************about Start*******************************/
+
+
+.abt-img-box{
+    height: 403px;
+    overflow: hidden;
+    padding-bottom: 0px;
+    position: absolute;
+    margin-top: -37px;
+
+}
+.abt-arrow-img{
+    margin-top: -100px;
+}
+.abt-blue-desc{
+    padding-left: 6%;
+}
+@media (max-width :1399.9px) {
+.about-blue-footer-right{
+    padding:90px 4px;
+}
+
+.abt-img-box {
+    height: 403px;
+    overflow: hidden;
+    padding-bottom: 0px;
+    position: absolute;
+    margin-top: -37px;
+}
+
+}
+@media (max-width :1199.9px) {
+.abt-blue-desc {
+    padding-left: 20%;
+}
+
+.abt-img-box img{
+    scale:0.9;
+    margin-left: -12px;
+}
+}
+@media (max-width :991.9px) {
+.abt-img-box{
+    display: none;
+    height: auto;
+}
+.abt-blue-desc{
+    padding-left: unset;
+}
+}
+
+/**********************about end*******************************/
 @media (max-width:1440px ){
 .border-sub-block{
     margin-right: 0px;

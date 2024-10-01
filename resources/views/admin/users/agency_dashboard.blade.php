@@ -123,7 +123,7 @@
                         <a class="ms-auto" ><button class="transparent-button">View All</button></a>
                         <!--span class="chart-total">$25,000</span-->
                      </div>
-                     <canvas id="myChart" width="900" height="600"></canvas>
+                     <div id="myChart" width="900" height="600"></div>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
@@ -224,48 +224,38 @@
 </div>
 @endsection
 @section('script')
-<script src="{{ asset('js/charts.js') }}"></script>
+<script src="{{ asset('js/apexcharts.min.js') }}"></script> 
 <script>
-    var ctx = document.getElementById("myChart");
-    var myChart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: ["Jan", "Feb" , "March" , "April", "March", "April","May", "June" , "July" , "Aug", "Sep", "Oct","Nov", "Dec"],
-        datasets: [
-            {
-                label: '# of students',
-                data: [105,124,78,91,62,56,105,124,78,91,62,56,62,56],
-                backgroundColor :['rgba(255, 99, 132, 0.2)',
-                'rgba(54, 162, 235, 0.2)',
-                'rgba(255, 206, 86, 0.2)',
-                'rgba(75, 192, 192, 0.2)',
-                'rgba(153, 102, 255, 0.2)',
-                'rgba(255, 159, 64, 0.2)'
-                ],
-
-                borderColor: [
-                'rgba(255,99,132,1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)'
-                ],
-                borderWidth : 1
+  var options = {
+          series: [44, 55, 17, 41],
+          chart: {
+          type: 'donut',
+        },
+        labels: ['Ongoing', 'Upcoming', 'Completed', 'New'],
+        dataLabels: {
+          enabled: false
+        },
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            chart: {
+              width: 200
+            },
+            colors: ['#004aad','#e2e5ec'],
+            legend: {
+              position: 'bottom'
             }
-        ]
-    },
-    options: {
-        scales: {
-            yAxes: [
-                {
-                    ticks: {
-                        beginAtZero:true
-                    }
-                }
-            ]
-        }
-    }
-});
+          }
+        }],
+        legend: {
+          position: 'bottom',
+          offsetY: 0,
+          height: 100,
+        },
+        colors: ['#034bad', '#0ab39c', '#f6b84b', '#f06548'],
+        };
+
+        var chart = new ApexCharts(document.querySelector("#myChart"), options);
+        chart.render();
 </script>
 @endsection

@@ -1,6 +1,7 @@
 @extends('website.layouts.master')
 @section('content')
 
+
 <div class="top-content banner-outer">
         <div class="row skill-title text-center">
             <h1>
@@ -57,21 +58,21 @@
                         Trusted by 100+ clients around the world. Lorem ipsum dolor sit Trusted by 100+ clients around the world. Lorem ipsum dolor sit
                     </div>  
                 </div>
-                <div class="client-logo-section">
+                <div class="client-logo-section mb-5">
                 <div class="row">
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(3).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(4).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(5).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(6).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(7).png" class="img-fluid"/></div></div>
                 
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo"><img src="../images/client-logo1.png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(8).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(9).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(10).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(11).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(12).png" class="img-fluid"/></div></div>
+                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
                
                 </div>
             </div>
@@ -81,21 +82,46 @@
    
 
   
-    <section class="about-blue-footer">
+    <section class="about-blue-footer mt-3">
         <div class="container">
-            <div class="row about-blue-footer-right">
-                <div class="col-xl-5 col-lg-4  col-md-8">
+        <div class="row about-blue-footer-right">
+                <div class="col-xl-5 col-lg-4  col-md-0">
+                  <div class="abt-img-box">
+                  <img class="abt-mob-img" src="../images/psd-images/mobile1.png"/>
+                  <img class="abt-arrow-img" src="../images/psd-images/roll-arrow.png"/>
+                </div>
                     </div>
-                    <div class="col-xl-7 col-lg-8 col-md-4">
+                    <div class="col-xl-7 col-lg-8 col-md-12 abt-blue-desc">
                     <h3>Connecting Skilled trades of Australia to their Community</h3>
                     <p>Share your skills and get paid </p>
                 
-                    <div class="d-md-flex mt-5">
-                        <a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/applestore-btn-white.svg"></a>
-                        <a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>
-              
-                      </div>
-
+                   
+                        <div class="d-md-flex mt-5">
+                            <a href="#">
+                              <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
+                                <i class="bi bi-apple blue-icn"></i>
+                                <div>
+                                  <p>Download on the</p>
+                                  <b>Apple Store</b>
+                                </div>
+                              </div>
+                  
+                            </a>
+                  
+                            <a href="#">
+                              <div class="googlestore social-media-banners d-flex">
+                                <i class="bi bi-google-play white-icn"></i>
+                                <div>
+                                  <p>Get it on</p>
+                                  <b>Google Play</b>
+                                </div>
+                              </div>
+                  
+                            </a>
+                           
+                            <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>-->
+                  
+                          </div>
                 </div>
             </div>
         </div>
