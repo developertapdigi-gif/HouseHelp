@@ -45,10 +45,7 @@ class AuthController extends BaseController
                 $token->save();
                 #send Email OTP to user  
                 if($user->status==0){    
-                    $otp = mt_rand(10000, 99999);     
-                    EmailOtp::where('email',$user->email)->delete();
-                    EmailOtp::create(['email' => $request->email,'otp' => $otp]);
-                    Mail::to($user->email)->send(new Otp($user->first_name,$otp)); 
+                   $this->sendOtp($user);
                 }
                 $params = [
                     'first_name' => $user->first_name,
@@ -99,10 +96,7 @@ class AuthController extends BaseController
             $user = User::create($input);           
             $user->assignRole('trader');
             /*Send OTP Email*/       
-            $otp = mt_rand(10000, 99999);     
-            EmailOtp::where('email',$user->email)->delete();
-            EmailOtp::create(['email' => $request->email,'otp' => $otp]);
-            Mail::to($user->email)->send(new Otp($user->first_name,$otp));
+            $this->sendOtp($user);
             
             $tokenResult = $user->createToken('authToken');
             $token = $tokenResult->token;
@@ -122,7 +116,8 @@ class AuthController extends BaseController
             return $this->responseApi($params, true, 'Account Registered Successfully, Please verify your email Id', 200);
         }
     }   
-    public function verifyOtpVerification(Request $request)
+  
+    public function emailOtpVerification(Request $request)
     {
         $user = $request->user(); 
         $validator = Validator::make($request->all(), [          
@@ -137,6 +132,7 @@ class AuthController extends BaseController
             if ($otpModel->otp == $request->otp) 
             {
                 $user->status = 1;
+                $user->email_verified_at = Carbon::now();
                 $user->save();
                 EmailOtp::where('email',$user->email)->delete();
                 $params = [                
@@ -228,11 +224,28 @@ class AuthController extends BaseController
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
     }
+    /*
+        Update users current password
+    */
+    public function passwordUpdate(Request $request){       
+        $validator = Validator::make($request->all(), [
+            'current_password' => ['required', new MatchOldPassword],
+            'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
+            'confirm_password' => ['same:password'],
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+        }else{
+            $user = $request->user();
+            $user->update(['password'=> Hash::make($request->password)]);
+            return $this->responseApi([], true, 'Password updated Successfully', 200);
+        }
+    } 
     /**
-     * Send email to reset password
+     * Send OTP to reset password
      *       
     */
-    public function forgotPass(Request $request){       
+    public function requestForgotOtp(Request $request){       
         $validator = Validator::make($request->all(), [
            'email' => 'required|email|exists:users,email,user_type,3',
         ],[
@@ -243,19 +256,80 @@ class AuthController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
         }
-        $user = User::where('email',$request->email)->first();
-        $token =Str::random(40);
-        DB::table('password_reset_tokens')->where('email',$request->email)->delete();
-        DB::table('password_reset_tokens')->insert([
-            'email' => $request->email,
-            'token' => $token,
-            'created_at' => Carbon::now()
-        ]);
-        #send email
-        $name = $user->first_name.' '.$user->last_name;
-        Mail::to($user->email)->send(new PasswordReset($name,$token));
-        return $this->responseApi([], true, 'Password reset successfully on your email', 200);
+        $user = User::where('email',$request->email)->first();           
+        $this->sendOtp($user);
+        return $this->responseApi([], true, 'OTP sent successfully on your email', 200);
     }
+    /*
+        Verify sent OTP of reset password
+    */
+    public function forgotOtpVerification(Request $request){       
+        $validator = Validator::make($request->all(), [          
+            'otp' => 'required|exists:email_otps',
+            'email' => 'required|exists:users',
+        ],[
+            'otp.exists'=>'Please enter valid OTP',
+            'email.exists'=>'Please enter valid email Id'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+        } else {            
+            $otpModel = EmailOtp::where('email',$request->email)->where('otp',$request->otp)->first();
+            $user     = User::where('email',$request->email)->where('user_type',User::ROLE['trader'])->first();
+            if ($otpModel->otp == $request->otp && $user) 
+            {                
+                $user->status = 1;
+                $user->email_verified_at = Carbon::now();
+                $user->save();
+                EmailOtp::where('email',$user->email)->delete();
+                $token =Str::random(40);
+                DB::table('password_reset_tokens')->where(['email'=>$request->email])->delete();
+                DB::table('password_reset_tokens')->insert([
+                    'email' => $request->email,
+                    'token' => $token,
+                    'created_at' => Carbon::now()
+                ]);       
+                $params = [                
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                    'email' => $user->email,
+                    "mobile" => $user->mobile,
+                    "address" => $user->address,
+                    "abn_acn" => $user->abn_acn,
+                    'skill_category_id' => $user->skill_category_id,
+                    'badge_id' => $user->badge_id,
+                    'profile_picture' => url($user->profile_picture),     
+                    'trader_licence' => url($user->trader_licence),  
+                    'token' => $token,   
+                ];
+                return $this->responseApi($params, true, 'OTP verified Successfully.', 200);
+            }else{
+                return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
+            }
+        }
+    }
+    /*
+        Update new password of user
+    */
+    public function setForgotPassword(Request $request){
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email|exists:users,email,user_type,3',
+            'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
+            'token'=>'required|exists:password_reset_tokens',
+            'confirm_password' => ['same:password'],
+        ],[
+            'token.exists'=>'Please re-verify your email'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+        }else{
+            $user = User::where('email',$request->email)->where('user_type',User::ROLE['trader'])->first();
+            $user->update(['password'=> Hash::make($request->password)]);
+            DB::table('password_reset_tokens')->where(['email'=>$request->email])->delete();
+            return $this->responseApi([], true, 'Password updated Successfully, Please login', 200);
+        }
+    }
+
     public function getProfile(Request $request){
         $user = $request->user();        
         if($user){
@@ -276,22 +350,6 @@ class AuthController extends BaseController
             return $this->responseApi([], false, __('Sorry, User does not exist'), 401);
         }
     }
-
-    public function passwordUpdate(Request $request){       
-        $validator = Validator::make($request->all(), [
-            'current_password' => ['required', new MatchOldPassword],
-            'password' => ['required'],
-            'confirm_password' => ['same:password'],
-        ]);
-        if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
-        }else{
-            $user = $request->user();
-            $user->update(['password'=> Hash::make($request->password)]);
-            return $this->responseApi([], true, 'Password updated Successfully', 200);
-        }
-    }
-
     public function updateProfileImage(Request $request)
     {
         $validator = Validator::make(
@@ -329,9 +387,15 @@ class AuthController extends BaseController
         $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
         $badges = Badge::where('status',1)->select(['id','name'])->get();
         $settings = [
-            'badges' => [],
+            'badges' => $badges,
             'skills' => $skills,
         ];
         return $this->responseApi($settings, true, 'Settings Fetched', 200);
+    }
+    private function sendOtp($user){
+        $otp = mt_rand(10000, 99999);     
+        EmailOtp::where('email',$user->email)->delete();
+        EmailOtp::create(['email' => $user->email,'otp' => $otp]);
+        Mail::to($user->email)->send(new Otp($user->first_name,$otp)); 
     }
 }

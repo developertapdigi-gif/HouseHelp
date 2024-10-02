@@ -6,9 +6,10 @@ use App\Http\Controllers\Api\{AuthController,JobController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
-    Route::post('user/login', [AuthController::class, 'login']);   
-    Route::post('password/forgot', [AuthController::class, 'forgotPass']);   
-    
+    Route::post('user/login', [AuthController::class, 'login']);
+    Route::post('user/request/forgot-otp', [AuthController::class, 'requestForgotOtp']);   
+    Route::post('user/verify/forgot-otp', [AuthController::class, 'forgotOtpVerification']); 
+    Route::post('user/set-new-password', [AuthController::class, 'setForgotPassword']); 
     Route::get('settings', [AuthController::class, 'fetchSettings']);
 
     Route::group(['middleware' => 'auth:api'], function () { 
@@ -17,7 +18,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('profile/update', [AuthController::class, 'profileUpdate']);
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
-        Route::post('email/otp-verify', [AuthController::class, 'verifyOtpVerification']); 
+        Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
         # Job APIS
         Route::get('trader/jobs', [JobController::class, 'homeListing']);
     });
