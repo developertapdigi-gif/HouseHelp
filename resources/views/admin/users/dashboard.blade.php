@@ -80,28 +80,9 @@
                       <td>800 Howard Ave, New Haven,..</td>
                       <td class="text-center">101</td>
                       <td>
+                        
                          <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
+                                                    <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
                             </div>
                          </div>
                       </td>
@@ -113,30 +94,9 @@
                       <td>c1/210 Willoughby Rd, St Leonards...</td>
                       <td class="text-center">20</td>
                       <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
+                      <div id="full-stars-example">
+                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
                             </div>
-                         </div>
                       </td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
@@ -146,30 +106,9 @@
                       <td>Grand Commercial Tower, ...</td>
                       <td class="text-center">50</td>
                       <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
+                      <div id="full-stars-example">
+                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:4.50" type="range" value="4.50">
                             </div>
-                         </div>
                       </td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
@@ -179,30 +118,9 @@
                       <td>4650 Harrison Blvd, Ogden, UT...</td>
                       <td class="text-center">10</td>
                       <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
+                      <div id="full-stars-example">
+                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
                             </div>
-                         </div>
                       </td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
@@ -212,30 +130,9 @@
                       <td>03/251 Oxford St, Bondi Junction..</td>
                       <td class="text-center">5</td>
                       <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
+                      <div id="full-stars-example">
+                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
                             </div>
-                         </div>
                       </td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
@@ -245,30 +142,17 @@
                       <td>4650 Harrison Blvd, Ogden, UT...</td>
                       <td class="text-center">80</td>
                       <td>
-                         <div id="full-stars-example">
-                            <div class="rating-group">
-                               <label aria-label="1 star" class="rating__label" for="rating-1"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-1" value="1"
-                                  type="radio">
-                               <label aria-label="2 stars" class="rating__label" for="rating-2"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-2" value="2"
-                                  type="radio">
-                               <label aria-label="3 stars" class="rating__label" for="rating-3"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-3" value="3"
-                                  type="radio" checked>
-                               <label aria-label="4 stars" class="rating__label" for="rating-4"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-4" value="4"
-                                  type="radio">
-                               <label aria-label="5 stars" class="rating__label" for="rating-5"><i
-                                  class="rating__icon rating__icon--star fa fa-star"></i></label>
-                               <input class="rating__input" name="rating" id="rating-5" value="5"
-                                  type="radio">
-                            </div>
-                         </div>
+                      <div id="full-stars-example">
+                     
+  <input
+    class="rating"
+    max="5"
+    oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
+    step="0.5"
+    style="--value:2.5"
+    type="range"
+    value="2.5">
+
                       </td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>

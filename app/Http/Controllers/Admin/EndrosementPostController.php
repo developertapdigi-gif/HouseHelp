@@ -75,6 +75,11 @@ class EndrosementPostController extends Controller
     }
 
     public function comment($post_id){
-        $model = PostComment::where(['post_id'=> $post_id]);
+        $condition = 'post_id='.$post_id;
+        $model = PostComment::whereRaw($condition)->orderby('created_at', 'desc')->paginate(5);
+        return view('admin.endrosement-post.comments',
+            [
+            'comments'=>$model,
+        ]);
     }
 }

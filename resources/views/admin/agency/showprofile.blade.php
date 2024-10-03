@@ -44,15 +44,22 @@
                                     </form>
                                 </div> -->
                                 <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                    @if($model->facebook_url)
                                     <p class="blue-circle facebook-icn me-2">
-                                        <a href="#"><i class="bi bi-only-facebook"></i></a>
+                                        <a href="{{$model->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
                                     </p>
+                                    @endif
+                                    @if($model->twitter_url)
                                     <p class="twitter-icn me-2">
-                                        <a href="#"><i class="bi bi-only-twitter"></i></a>
+                                        <a href="{{$model->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
                                     </p>
+                                    @endif
+                                    @if($model->linkedin_url)
                                     <p class="linkdin-icn">
-                                        <a href="#"><i class="bi bi-only-linkdin"></i></a>
+                                       <a href="{{$model->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+                                        
                                     </p>
+                                    @endif
                                 </div>
                             </div>
 

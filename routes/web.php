@@ -36,6 +36,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('profile/updateagency', [UserController::class, 'updateAgency'])->name('updateagency');
 
     Route::middleware([AgencyStatus::class])->group(function () {
+        Route::post('job/media', [JobController::class, 'storeMedia'])->name('job.storeMedia');
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
         
@@ -49,6 +50,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('notifications',NotificationController::class);  
         Route::resource('subscription',AgencySubscriptionController::class); 
         Route::get('like-endorse/{id}',[EndrosementPostController::class,'likeEndorse'])->name('like-endorse');
+        Route::get('comment/{id}',[EndrosementPostController::class,'comment'])->name('comment');
         Route::resource('endrosement-post',EndrosementPostController::class);    
     });
     Route::group(['middleware' => ['role:admin']], function () {

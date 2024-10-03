@@ -113,6 +113,20 @@
               </div>
         </div>
         <div class="row">
+          <div class="col-md-4">
+            <label for="facebook_url">Facebook Url</label>
+            <input type="url" name="facebook_url" id="facebook_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->facebook_url }}"/>
+          </div>
+          <div class="col-md-4">
+            <label for="linkedin_url">Linkedin Url</label>
+            <input type="url" name="linkedin_url" id="linkedin_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->linkedin_url }}"/>
+          </div>
+          <div class="col-md-4">
+            <label for="twitter_url">Twitter Url</label>
+            <input type="url" name="twitter_url" id="twitter_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->twitter_url }}"/>
+          </div>
+        </div>
+        <div class="row">
             <div class="col-8">
                 <label for="logo">Agency Logo</label>
                  <div class="form-group">

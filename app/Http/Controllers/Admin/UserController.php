@@ -96,13 +96,14 @@ class UserController extends Controller
     }
 
     public function updateAgency(Request $request){
-        $model = User::findOrFail(Auth::id());        
+        $model = User::findOrFail(Auth::id());       
         $request->validate([
         'agency_name' => 'required',
         'address'=>'required',
-        'latitude'=>'required',
-        'longitude'=>'required',
-        'logo' => ['nullable']
+        'logo' => ['nullable'],
+        'facebook_url'=>'nullable',
+        'linkedin_url'=>'nullable',
+        'twitter_url'=>'nullable',
     ]);
     $model->update($request->all());
     if($request->hasfile('logo')){

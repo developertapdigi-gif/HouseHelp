@@ -234,20 +234,7 @@ class TraderController extends Controller
             }else{
                 $url = '<img src="'.url('/').'/images/company-name.png" height="50px">';
             }
-            $rating = $value->over_all_rating;
-            $rating = '<div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>';
-            
-                   $ratingicon ='<p class="rating_dynamic">
-                        <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="'.$value->over_all_rating.'" readonly />
-                        </p>';
+            $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$value->over_all_rating.'" type="range" value="'.$value->over_all_rating.'">';
             if($value->badge){
                 $class = 'skill-yellow-warning';
                     if($value->badge->name == 'Experience' || $value->badge->name == 'experience'){
