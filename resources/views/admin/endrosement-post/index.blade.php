@@ -30,7 +30,7 @@
                                     <a href="{{route('like-endorse',$_postendrose->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi bi-hand-thumbs-up-fill"></i>Like</button></a>
                                 @endif
                                 
-                                <button class="grey-border-btn primary-btn"><i class="bi  bi-chat-fill"></i>Comment </button>
+                                <a href="{{Route('comment',$_postendrose->post_id)}}"><button class="grey-border-btn primary-btn"><i class="bi  bi-chat-fill"></i>Comment </button></a>
                                 <button class="blue-border-btn primary-btn"><i class="bi bi-person-check-fill"></i>Endorse</button>
                             </div>   
                         </li>

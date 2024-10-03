@@ -49,6 +49,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('notifications',NotificationController::class);  
         Route::resource('subscription',AgencySubscriptionController::class); 
         Route::get('like-endorse/{id}',[EndrosementPostController::class,'likeEndorse'])->name('like-endorse');
+        Route::get('comment/{id}',[EndrosementPostController::class,'comment'])->name('comment');
         Route::resource('endrosement-post',EndrosementPostController::class);    
     });
     Route::group(['middleware' => ['role:admin']], function () {
