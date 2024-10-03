@@ -52,7 +52,8 @@ class AuthController extends BaseController
                     'last_name' => $user->last_name,
                     'email' => $user->email,
                     "mobile" => $user->mobile,
-                    'profile_picture' => url($user->profile_picture),  
+                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
                     'token' => $tokenResult->accessToken,
                     'token_type' => 'Bearer',
                     'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
@@ -80,14 +81,14 @@ class AuthController extends BaseController
         $validator = Validator::make($request->all(), [
             'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
             'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
-            'email' => 'required|max:50|min:5|email|regex:/^[A-z0-9_.]+[@][A-z0-9_\-]+([.][A-z0-9_\-]+)+[A-z.]{1,4}$/|unique:users,email',
+            'email' => 'required|email|unique:users,email',
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
             'abn_acn'=>'required|unique:users,abn_acn',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {
             $input = $request->all();           
             $input['password']  = Hash::make($input['password']);                 
@@ -108,7 +109,8 @@ class AuthController extends BaseController
                 "mobile" => $user->mobile,
                 "abn_acn" => $user->abn_acn,
                 "address" => $user->address,
-                'profile_picture' => url($user->profile_picture),  
+                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
                 'token' => $tokenResult->accessToken,
                 'token_type' => 'Bearer',
                 'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
@@ -126,7 +128,7 @@ class AuthController extends BaseController
             'otp.exists'=>'Please enter valid OTP'
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {
             $otpModel = EmailOtp::where('email',$user->email)->where('otp',$request->otp)->first();
             if ($otpModel->otp == $request->otp) 
@@ -144,8 +146,8 @@ class AuthController extends BaseController
                     "abn_acn" => $user->abn_acn,
                     'skill_category_id' => $user->skill_category_id,
                     'badge_id' => $user->badge_id,
-                    'profile_picture' => url($user->profile_picture),     
-                    'trader_licence' => url($user->trader_licence),     
+                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',    
                 ];
                 return $this->responseApi($params, true, 'Email verified Successfully.', 200);
             }else{
@@ -171,7 +173,7 @@ class AuthController extends BaseController
         $validator = Validator::make($request->all(), [
             'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
             'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
-            'email' => 'required|max:50|min:5|email|regex:/^[A-z0-9_.]+[@][A-z0-9_\-]+([.][A-z0-9_\-]+)+[A-z.]{1,4}$/|unique:users,email,'. $user->id,
+            'email' => 'required|email|unique:users,email,'. $user->id,
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
             'address'=>'required',
             'skill_category_id'=>'required',
@@ -184,7 +186,7 @@ class AuthController extends BaseController
             'trader_licence.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {
             $licence      = $request->file('trader_licence');
             $input        = $request->all();    
@@ -210,8 +212,8 @@ class AuthController extends BaseController
                 "abn_acn" => $user->abn_acn,
                 'skill_category_id' => $user->skill_category_id,
                 'badge_id' => $user->badge_id,
-                'profile_picture' => url($user->profile_picture),     
-                'trader_licence' => url($user->trader_licence),     
+                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',      
             ];
             return $this->responseApi($params, true, 'Account Updated Successfully.', 200);
         }
@@ -234,7 +236,7 @@ class AuthController extends BaseController
             'confirm_password' => ['same:password'],
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
             $user = $request->user();
             $user->update(['password'=> Hash::make($request->password)]);
@@ -254,7 +256,7 @@ class AuthController extends BaseController
             'email.exists' => __("Email doesn't exists in our system"),
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }
         $user = User::where('email',$request->email)->first();           
         $this->sendOtp($user);
@@ -272,7 +274,7 @@ class AuthController extends BaseController
             'email.exists'=>'Please enter valid email Id'
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {            
             $otpModel = EmailOtp::where('email',$request->email)->where('otp',$request->otp)->first();
             $user     = User::where('email',$request->email)->where('user_type',User::ROLE['trader'])->first();
@@ -298,8 +300,8 @@ class AuthController extends BaseController
                     "abn_acn" => $user->abn_acn,
                     'skill_category_id' => $user->skill_category_id,
                     'badge_id' => $user->badge_id,
-                    'profile_picture' => url($user->profile_picture),     
-                    'trader_licence' => url($user->trader_licence),  
+                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',    
                     'token' => $token,   
                 ];
                 return $this->responseApi($params, true, 'OTP verified Successfully.', 200);
@@ -321,7 +323,7 @@ class AuthController extends BaseController
             'token.exists'=>'Please re-verify your email'
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
             $user = User::where('email',$request->email)->where('user_type',User::ROLE['trader'])->first();
             $user->update(['password'=> Hash::make($request->password)]);
@@ -342,8 +344,8 @@ class AuthController extends BaseController
                 "abn_acn" => $user->abn_acn,    
                 "skill_category_id" => $user->skill_category_id,    
                 "badge_id" => $user->badge_id,    
-                'profile_picture' => url($user->profile_picture),      
-                'trader_licence' => url($user->trader_licence),      
+                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',      
             ];
             return $this->responseApi($params, true, 'Profile data fetched Successfully', 200);
         } else {
@@ -363,7 +365,7 @@ class AuthController extends BaseController
             ]
         );
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 417);
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {
             $user       = $request->user();
             $image      = $request->file('image');
