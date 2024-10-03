@@ -32,7 +32,6 @@
 <script src="{{ asset('js/jquery.js') }}"></script>
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/sweetalert.min.js') }}"></script>
-<script src="{{ asset('js/bootstrap-rating.js') }}"></script>
 <script src="{{ asset('js/bootstrap-rating.min.js') }}"></script>
 <script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('js/custom.js') }}"></script>

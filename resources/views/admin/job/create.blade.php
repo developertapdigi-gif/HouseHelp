@@ -17,24 +17,11 @@
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-          <div class="row">
-                            <div class="col-md-12">
-                                <label for="image" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    <input id="upload_image_background" type="file" class="@error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
+          <div class="form-group col-md-12">
+                            <h4>Upload Picture</h4>
+                            <div id="imgzone"  class="dropzone"></div>
+                            <div class="fallback">
+                                <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                             </div>
                         </div>
             <div class="row">
@@ -201,10 +188,26 @@
 
 @endsection
 @section('script')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
+{{-- ...Some more scripts... --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script src="{{asset('js/additional-methods.min.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">
+Dropzone.autoDiscover = false;  
+var dropzone = new Dropzone('div#imgzone', {
+    url: "{{ route('job.storeMedia') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames').val(response.name);            
+    },        
+});  
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
@@ -264,5 +267,6 @@ $(function() {
            form.submit();
         }
     });
+    
 </script>
 @endsection

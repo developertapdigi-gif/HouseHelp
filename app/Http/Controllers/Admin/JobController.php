@@ -104,13 +104,34 @@ class JobController extends Controller
         return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address]);
     }
 
+    public function storeMedia(Request $request)
+    {
+        $path = public_path('uploads/jobs');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/jobs/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
+
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
+        //echo'<pre>';print_r($request->all());die;   
         $request->validate([
-            'image'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            //'image'=> 'nullable',
             'title'=>'required',
             'skill_category'=> 'required',
             'agency_id'=> 'required',
@@ -126,17 +147,17 @@ class JobController extends Controller
         [
             'start_date.after' => 'Please select current date or greater than current date',
             'end_date.after' => 'Please select greater than Start Date',
-        ]);       
+        ]);    
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
         $input['agency_id'] =Auth::user()->id;
-        if($request->hasfile('image'))
+       /*  if($request->hasfile('image'))
         {
             $fileName = time().'.'.$request->image->extension();
             $request->image->move(public_path('uploads/jobs'), $fileName);
             $input['image'] = 'uploads/jobs/'.$fileName;
-        }
+        } */
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
