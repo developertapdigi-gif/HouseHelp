@@ -47,18 +47,11 @@ class AuthController extends BaseController
                 if($user->status==0){    
                    $this->sendOtp($user);
                 }
-                $params = [
-                    'first_name' => $user->first_name,
-                    'last_name' => $user->last_name,
-                    'email' => $user->email,
-                    "mobile" => $user->mobile,
-                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
-                    'token' => $tokenResult->accessToken,
-                    'token_type' => 'Bearer',
-                    'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
-                ];
-                return $this->responseApi($params, true, 'User Login Successfully', 200);
+                $userData = $user->getApiData($user);                                
+                $userData['token_type'] = 'Bearer';                
+                $userData['expires_at'] = Carbon::parse($tokenResult->token->expires_at)->toDateTimeString();
+                $userData['token'] = $tokenResult->accessToken;
+                return $this->responseApi($userData, true, 'User Login Successfully', 200);
             } else {
                 return $this->responseApi([], false, __('Sorry, This User does not exist'), 401);
             }
@@ -102,20 +95,11 @@ class AuthController extends BaseController
             $tokenResult = $user->createToken('authToken');
             $token = $tokenResult->token;
             $token->save();
-            $params = [
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'email' => $user->email,
-                "mobile" => $user->mobile,
-                "abn_acn" => $user->abn_acn,
-                "address" => $user->address,
-                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
-                'token' => $tokenResult->accessToken,
-                'token_type' => 'Bearer',
-                'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
-            ];
-            return $this->responseApi($params, true, 'Account Registered Successfully, Please verify your email Id', 200);
+            $userData = $user->getApiData($user);                      
+            $userData['token_type'] = 'Bearer';                
+            $userData['expires_at'] = Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(); 
+            $userData['token'] = $tokenResult->accessToken;      
+            return $this->responseApi($userData, true, 'Account Registered Successfully, Please verify your email Id', 200);
         }
     }   
   
@@ -137,19 +121,8 @@ class AuthController extends BaseController
                 $user->email_verified_at = Carbon::now();
                 $user->save();
                 EmailOtp::where('email',$user->email)->delete();
-                $params = [                
-                    'first_name' => $user->first_name,
-                    'last_name' => $user->last_name,
-                    'email' => $user->email,
-                    "mobile" => $user->mobile,
-                    "address" => $user->address,
-                    "abn_acn" => $user->abn_acn,
-                    'skill_category_id' => $user->skill_category_id,
-                    'badge_id' => $user->badge_id,
-                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',    
-                ];
-                return $this->responseApi($params, true, 'Email verified Successfully.', 200);
+                $userData = $user->getApiData($user);
+                return $this->responseApi($userData, true, 'Email verified Successfully.', 200);
             }else{
                 return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
             }
@@ -203,19 +176,8 @@ class AuthController extends BaseController
                 $user->trader_licence = $image_url;
                 $user->save();
             }
-            $params = [                
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'email' => $user->email,
-                "mobile" => $user->mobile,
-                "address" => $user->address,
-                "abn_acn" => $user->abn_acn,
-                'skill_category_id' => $user->skill_category_id,
-                'badge_id' => $user->badge_id,
-                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',      
-            ];
-            return $this->responseApi($params, true, 'Account Updated Successfully.', 200);
+            $userData = $user->getApiData($user);
+            return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
         }
     } 
     /**
@@ -290,21 +252,10 @@ class AuthController extends BaseController
                     'email' => $request->email,
                     'token' => $token,
                     'created_at' => Carbon::now()
-                ]);       
-                $params = [                
-                    'first_name' => $user->first_name,
-                    'last_name' => $user->last_name,
-                    'email' => $user->email,
-                    "mobile" => $user->mobile,
-                    "address" => $user->address,
-                    "abn_acn" => $user->abn_acn,
-                    'skill_category_id' => $user->skill_category_id,
-                    'badge_id' => $user->badge_id,
-                    'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                    'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',    
-                    'token' => $token,   
-                ];
-                return $this->responseApi($params, true, 'OTP verified Successfully.', 200);
+                ]);                      
+                $userData = $user->getApiData($user);                                
+                $userData['token'] = $token;
+                return $this->responseApi($userData, true, 'OTP verified Successfully.', 200);
             }else{
                 return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
             }
@@ -335,19 +286,8 @@ class AuthController extends BaseController
     public function getProfile(Request $request){
         $user = $request->user();        
         if($user){
-            $params = [
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'email' => $user->email,
-                "mobile" => $user->mobile,          
-                "address" => $user->address,          
-                "abn_acn" => $user->abn_acn,    
-                "skill_category_id" => $user->skill_category_id,    
-                "badge_id" => $user->badge_id,    
-                'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
-                'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',      
-            ];
-            return $this->responseApi($params, true, 'Profile data fetched Successfully', 200);
+            $userData = $user->getApiData($user);
+            return $this->responseApi($userData, true, 'Profile data fetched Successfully', 200);
         } else {
             return $this->responseApi([], false, __('Sorry, User does not exist'), 401);
         }

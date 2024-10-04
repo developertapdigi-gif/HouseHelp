@@ -67,4 +67,21 @@ class User extends Authenticatable
     public function JobApplication(){
         return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
     }
+
+    public function getApiData($user){
+        return [            
+            'id' => $user->id,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
+            'email' => $user->email,
+            "mobile" => $user->mobile,
+            "abn_acn" => $user->abn_acn,
+            "address" => $user->address,
+            'skill_category_id' => (int) $user->skill_category_id,
+            'badge_id' => (int) $user->badge_id,
+            'status' => $user->status,
+            'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
+            'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
+        ];
+    }
 }
