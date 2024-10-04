@@ -93,7 +93,7 @@
                         </div>
 
                         <div class="skill-tiles d-flex">
-                            <i class="fa fa-gears"></i>
+                            <i class="bi bi-gear"></i>
                             <div>
                                 <b class="black-tile-txt">Executing & monitoring the project</b>
                                 <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
