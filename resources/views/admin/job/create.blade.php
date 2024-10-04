@@ -85,9 +85,9 @@
                 <div class="col-6">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                     <div class="input-group">
-                        <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="agency_id" id="agency_id">
+                        <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="experiance_range" id="experiance_range">
                             @foreach ($experience_range as $key=>$experiance)
-                                <option value="{{ $key }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
+                                <option value="{{ $experiance->id }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
                             @endforeach
 
                           </select>
