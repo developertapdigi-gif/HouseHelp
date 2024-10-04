@@ -45,7 +45,7 @@
                             <i class="bi bi-geo-alt-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Address</b>
-                                <p>21 Rose Street. POWELLTOWN, Victoria(VIC), Bayview Road. PIMBAACLA, Australia(SA)
+                                <p>21 Rose Street. POWELLTOWN, Victoria(VIC), Bayview Road. PIMBAACLA, Australia(SA)
                                 </p>
 
                             </div>

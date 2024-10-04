@@ -36,12 +36,12 @@
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
                          professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>
 
-
+                        <br>
                          <h5>Our Mission</h5>
                         <p>Our mission is simple yet profound: to create a seamless, reliable, and efficient platform where tradesmen can find meaningful work and companies can hire the best talent for their projects. 
                             We aim to bridge the gap between demand and supply in the trades industry, fostering a community of trust, excellence, and mutual benefit.</p>
 
-
+                            <br>
                          <h5>Our Story</h5>
                         <p>Skill House was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
                              saw a need for a centralised platform that could not only help tradesmen showcase their skills but also streamline the job-finding process. </p>

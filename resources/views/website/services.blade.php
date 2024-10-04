@@ -5,7 +5,7 @@
             <h1>
                 Connected Skilled Teades of
             </h1>
-            <h3> Australia to their Communitys</h3>
+            <h3> Australia to their Community</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
                 <li>Home <i class="bi bi-arrow-right"></i></li>
@@ -93,7 +93,7 @@
                         </div>
 
                         <div class="skill-tiles d-flex">
-                            <i class="fa fa-gears"></i>
+                            <i class="bi bi-gear"></i>
                             <div>
                                 <b class="black-tile-txt">Executing & monitoring the project</b>
                                 <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
