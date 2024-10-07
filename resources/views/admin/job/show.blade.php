@@ -248,7 +248,8 @@ $(document).ready(function() {
           ajax: {
             url:"{{route('fetch.hiredemployees')}}",
             data: function(data){                
-                data.job_id  = $('#job_id').val();              
+                data.job_id  = $('#job_id').val();  
+                data.employee_status  = $('#employee_status').val();                    
             }
           },
           columns: [          
