@@ -113,7 +113,7 @@
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> <a class="employeetab" data-status="Hired">Hired Employees</a>/ <a class="employeetab" data-status="Applicant">Applicant Tradesman</a></b>
+                                    <b> <a class="employeetab primary-btn blue-button" data-status="All">All</a><a class="employeetab primary-btn white-button" data-status="Hired">Hired Employees</a> <a class="employeetab primary-btn white-button" data-status="Applicant">Applicant Tradesman</a></b>
                                     <input type="hidden" name="employee_status" id="employee_status" value="all"> 
                                     <button class="transparent-button">View All</button>
                                 </div>
