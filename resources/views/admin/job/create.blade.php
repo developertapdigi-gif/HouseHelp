@@ -36,7 +36,7 @@
               <div class="{{$col}}">
                 <label class="form-label">Title<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="title" name="title" class="form-control form-select @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}">
+                  <input id="title" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}">
                 </div>
                 @error('title')
                     <div class="alert alert-danger">{{ $message }}</div>

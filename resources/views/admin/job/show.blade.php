@@ -95,7 +95,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-lg-5 job-desc">
-                            <h4> Job Detail</h4>
+                            <h4> Job Description</h4>
                             <p>{{$model->note}}</p>
                             <div><i class="bi bi-map-fill"></i><a href="http://maps.google.com/maps?q={{urlencode($model->location)}}" target="_blank"> View Map</a></div>
                         </div>
@@ -188,7 +188,49 @@
 
 @endsection
 @section('script')
+<!-- Modals -->
+<div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Add Rating</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="filter_form">   
+            @csrf
+            <div class="row">                   
+                <div class="col-md-6 mb-3">                       
+                    <div class="input-group">
+                    <input
+                    class="rating"
+                    max="5"
+                    oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
+                    step="0.5"
+                    style="--value:0"
+                    type="range"
+                    name="over_all_rating"
+                   
+                    > 
+                    </div>                    
+                </div> 
+                <input type="hidden" id="userId" />       
+            </div>
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
 <script type="text/javascript">
+
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
@@ -228,6 +270,31 @@ $(document).ready(function() {
         $('.employeetab').addClass('white-button');
         $(this).removeClass('white-button').addClass('blue-button');
         ajax_table.draw(); 
+    });
+    $(document).on('click', '#for_rating', function () {
+        var id = $(this).data('userid');
+        $('#userId').val(id);
+    })
+    $('#filter_form').submit(function(e){
+        e.preventDefault();
+        var name = $('.rating').prop('value');
+        $.ajax({
+            type: "POST",
+            url: "{{route('job.rating')}}",
+            data:{
+                "_token": "{{ csrf_token() }}",
+                "rating": name,
+                "user_id": $('#userId').val()
+            }
+        }).done(function( response ) {
+            ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Rating added Successfully.", "success");
+                        } else {
+                            Swal.fire("Error!", "Rating cannot be added",
+                                "error");
+                        }
+        });
     });
 });
 function approveEmployee(id,status) {

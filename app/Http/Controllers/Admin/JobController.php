@@ -370,7 +370,7 @@ class JobController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $condition = "task_id  = '$request->job_id'";
-
+        
         #hiredstatus 
         if($request->employee_status=='Hired'){
             $condition .= " and status=1";
@@ -399,6 +399,9 @@ class JobController extends Controller
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
+                    $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->bidder_id.'">
+                        <i class="fa fa-star unchecked"></i>
+                    </button>';
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
@@ -418,5 +421,12 @@ class JobController extends Controller
             );
         echo json_encode($response);
         exit;
+    }
+
+    public function ratingEmployee(Request $request){
+        $model = User::findOrFail($request->user_id);
+        $model->over_all_rating = $request->rating;
+        $model->save();
+        return response()->json(['data' => true]);
     }
 }
