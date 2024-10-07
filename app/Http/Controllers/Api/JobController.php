@@ -26,6 +26,7 @@ class JobController extends BaseController
         $pageSize  = $request->page_size ?? 20;        
         $jobs      = Job::query()
                 #->whereIn('id',$jobs)
+                ->orderBy('id','desc')
                 ->paginate($pageSize);
         return JobResource::collection($jobs);
     }

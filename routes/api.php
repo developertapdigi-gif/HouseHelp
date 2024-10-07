@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -20,6 +20,9 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
         # Job APIS
+        Route::post('post/update/{id}', [PostController::class, 'updatePost']);
+        Route::post('post/add', [PostController::class,'savePost']);
+        Route::get('post/listing', [PostController::class,'getListing']);        
         Route::get('trader/jobs', [JobController::class, 'homeListing']);
     });
 });

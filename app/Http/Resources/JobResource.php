@@ -24,8 +24,8 @@ class JobResource extends JsonResource
             'maximum_price'=>$this->maximum_price,
             'start_date'=>$this->start_date,
             'end_date'=>$this->end_date,
-            'note'=>$this->note,
-            'image'=>url($this->image),
+            'note'=>$this->note,      
+            'image'=>$this->image ? url($this->image): '',
             'skill_category'=>$this->skill->name ?? '',
             'agency'=>new UserResource($this->agency)
         ];

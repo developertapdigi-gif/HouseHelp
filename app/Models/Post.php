@@ -10,6 +10,17 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 class Post extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'author_id',
+        'title',
+        'location',
+        'short_description',
+        'content',
+        'thumb_url',
+        'skill_id',
+        'post_type',
+        'status',
+    ];
 
     public function SkillCategory()
     {
@@ -19,5 +30,8 @@ class Post extends Model
     public function author()
     {
         return $this->hasOne(User::class, 'id', 'author_id');
+    }
+    public function gallery(){
+        return $this->hasMany(PostGallery::class,'post_id','id');
     }
 }

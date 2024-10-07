@@ -10,17 +10,12 @@ class PostObserver
      * Handle the Post "created" event.
      */
     public function created(Post $post): void
-    {
-        $author     = $post->author;
-        $agency_id  = $post->author_id;
-        if($author->user_type==3){
-            $agency_id  = $author->agency_id;
-        }
+    {            
         if($post->status==1){
             HomeFeed::create([
                 'post_id'=>$post->id,
                 'type'=>2,
-                'agency_id'=>$agency_id,
+                'user_id'=>$post->author_id,
             ]);
         }
     }
@@ -30,7 +25,23 @@ class PostObserver
      */
     public function updated(Post $post): void
     {
-        //
+        if($post->status==1){
+            HomeFeed::updateOrCreate(
+                [
+                    'post_id'=>$post->id
+                ],
+                [
+                    'post_id'=>$post->id,
+                    'type'=>2,
+                    'user_id'=>$post->author_id,
+                ]
+            ); 
+        }else{
+            $feed = HomeFeed::where('post_id',$post->id)->first();
+            if($feed){
+                $feed->delete();
+            }
+        }
     }
 
     /**
@@ -38,22 +49,9 @@ class PostObserver
      */
     public function deleted(Post $post): void
     {
-        //
-    }
-
-    /**
-     * Handle the Post "restored" event.
-     */
-    public function restored(Post $post): void
-    {
-        //
-    }
-
-    /**
-     * Handle the Post "force deleted" event.
-     */
-    public function forceDeleted(Post $post): void
-    {
-        //
-    }
+        $feed = HomeFeed::where('post_id',$post->id)->first();
+        if($feed){
+            $feed->delete();
+        }
+    }   
 }

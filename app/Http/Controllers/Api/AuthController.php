@@ -29,7 +29,7 @@ class AuthController extends BaseController
             'password' => 'required',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
         } else {
             $credentials = $request->only(["email", "password"]);
             $user = User::where('email', $credentials['email'])->first();          

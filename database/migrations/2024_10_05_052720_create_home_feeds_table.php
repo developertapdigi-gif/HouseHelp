@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('home_feeds', function (Blueprint $table) {
             $table->id();            
-            $table->unsignedBigInteger('job_id');
-            $table->unsignedBigInteger('post_id');
-            $table->unsignedBigInteger('agency_id');
+            $table->unsignedBigInteger('job_id')->nullable();
+            $table->unsignedBigInteger('post_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->tinyInteger('type')->comment('1 Job,2 Post');
             $table->foreign('post_id')->references('id')->on('posts')->onDelete('cascade');   
             $table->foreign('job_id')->references('id')->on('tasks')->onDelete('cascade');   
-            $table->foreign('agency_id')->references('id')->on('users')->onDelete('cascade');   
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');   
             $table->timestamps();
         });
     }

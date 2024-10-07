@@ -11,7 +11,6 @@ class Notification extends Model
     use HasFactory;
     protected $guarded = [];
 
-
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
         $data = [];
