@@ -6,12 +6,12 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='Assigned' || !request()->type) blue-button @else white-button @endif">Assigned</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='Assigned' || !request()->type) blue-button @else white-button @endif">Open</a>
                 <a href="{{request()->fullUrlWithQuery(['type' => 'Upcoming'])}}" class="primary-btn @if(request()->type=='Upcoming') blue-button @else white-button @endif ">Upcoming</a> 
                 <a href="{{request()->fullUrlWithQuery(['type' => 'Ongoing'])}}" class="primary-btn @if(request()->type=='Ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
                 <a href="{{request()->fullUrlWithQuery(['type' => 'Completed'])}}" class="primary-btn @if(request()->type=='Completed') blue-button @else white-button @endif">Completed</a>
             @else
-                <a href="#" class="jobtab primary-btn blue-button" data-status="Assigned">Assigned</a>
+                <a href="#" class="jobtab primary-btn blue-button" data-status="Assigned">Open</a>
                 <a href="#" class="jobtab primary-btn white-button" data-status="Upcoming">Upcoming</a>
                 <a href="#" class="jobtab primary-btn white-button" data-status="Ongoing">Ongoing</a>                            
                 <a href="#" class="jobtab primary-btn white-button" data-status="Completed">Completed</a>

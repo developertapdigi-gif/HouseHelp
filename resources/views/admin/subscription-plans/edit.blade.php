@@ -46,7 +46,7 @@
                 <div class="col-md-6">
                     <label class="form-label">Monthly Price<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="monthly_price" name="monthly_price" class="form-control @error('monthly_price') is-invalid @enderror" type="number" value="{{ old('monthly_price') ?? $model->monthly_price }}">
+                      <input id="monthly_price" name="monthly_price" min="0" class="form-control @error('monthly_price') is-invalid @enderror" type="number" value="{{ old('monthly_price') ?? $model->monthly_price }}">
                     </div>
                     @error('monthly_price')
                         <div class="alert alert-danger">{{ $message }}</div>
@@ -55,7 +55,7 @@
                 <div class="col-md-6">
                     <label class="form-label">Yearly Price<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="yearly_price" name="yearly_price" class="form-control @error('yearly_price') is-invalid @enderror" type="number" value="{{ old('yearly_price') ?? $model->yearly_price }}">
+                      <input id="yearly_price" name="yearly_price" min="0" class="form-control @error('yearly_price') is-invalid @enderror" type="number" value="{{ old('yearly_price') ?? $model->yearly_price }}">
                     </div>
                     @error('yearly_price')
                         <div class="alert alert-danger">{{ $message }}</div>
@@ -66,7 +66,7 @@
                 <div class="col-md-6">
                     <label class="form-label">Job Limit<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="job_limit" name="job_limit" class="form-control @error('job_limit') is-invalid @enderror" type="number" value="{{ old('job_limit') ?? $model->job_limit }}">
+                      <input id="job_limit" name="job_limit" min="0" class="form-control @error('job_limit') is-invalid @enderror" type="number" value="{{ old('job_limit') ?? $model->job_limit }}">
                     </div>
                     @error('job_limit')
                         <div class="alert alert-danger">{{ $message }}</div>
@@ -75,7 +75,7 @@
                 <div class="col-md-6">
                     <label class="form-label">Tradesman account limit<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="tradesman_limit" name="tradesman_limit" class="form-control @error('tradesman_limit') is-invalid @enderror" type="number" value="{{ old('tradesman_limit') ?? $model->tradesman_limit }}">
+                      <input id="tradesman_limit" name="tradesman_limit" min="0" class="form-control @error('tradesman_limit') is-invalid @enderror" type="number" value="{{ old('tradesman_limit') ?? $model->tradesman_limit }}">
                     </div>
                     @error('tradesman_limit')
                         <div class="alert alert-danger">{{ $message }}</div>
