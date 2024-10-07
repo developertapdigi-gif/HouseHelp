@@ -21,7 +21,7 @@ class JobController extends BaseController
         $jobs = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
         )        
         ->having("distance",'<',101) 
-        ->get();
+        ->paginate(10);
         $jobList = [];
         foreach ($jobs as  $row) {
             $job = Job::find($row->id);
@@ -37,7 +37,7 @@ class JobController extends BaseController
                 'end_date'=>$job->end_date,
                 'note'=>$job->note,
                 'image'=>url($job->image),
-                'skill_category'=>$job->skill->name,
+                'skill_category'=>$job->skill->name ?? '',
                 'agency'=>$job->agency
             ];
         }
