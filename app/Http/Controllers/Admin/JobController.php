@@ -34,7 +34,7 @@ class JobController extends Controller
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
-        $text   = 'Assigned';
+        $text   = 'Open';
         $today  = date('Y-m-d 00:00:00');
         if($request->type=='Ongoing'){
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
