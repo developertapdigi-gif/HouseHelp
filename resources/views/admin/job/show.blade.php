@@ -40,17 +40,25 @@
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                     <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                                             class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
-                                    <div class="skill-sub-footer-icons company-social-icons">
-                                        <p class="blue-circle facebook-icn">
-                                            <a href="#"><i class="bi bi-only-facebook"></i></a>
-                                        </p>
-                                        <p class="twitter-icn">
-                                            <a href="#"><i class="bi bi-only-twitter"></i></a>
-                                        </p>
-                                        <p class="linkdin-icn">
-                                            <a href="#"><i class="bi bi-only-linkdin"></i></a>
-                                        </p>
-                                    </div>
+                                    
+                                    <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                    @if($model->agency->facebook_url)
+                                    <p class="blue-circle facebook-icn me-2">
+                                        <a href="{{$model->agencyfacebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+                                    </p>
+                                    @endif
+                                    @if($model->agency->twitter_url)
+                                    <p class="twitter-icn">
+                                        <a href="{{$model->agency->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
+                                    </p>
+                                    @endif
+                                    @if($model->agency->linkedin_url)
+                                    <p class="linkdin-icn">
+                                       <a href="{{$model->agency->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+                                        
+                                    </p>
+                                    @endif
+                                </div>
                                 </div>
                                 <div class="col-md-12 col-lg-7 company-detail-1">
                                     <h4> Job Detail</h4>
