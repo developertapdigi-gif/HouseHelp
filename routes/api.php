@@ -15,6 +15,7 @@ Route::group(['prefix' => 'v1'], function () {
     Route::group(['middleware' => 'auth:api'], function () { 
         Route::get('user/logout', [AuthController::class, 'logout']);    
         Route::get('user/profile', [AuthController::class, 'getProfile']);
+        Route::get('user/search', [AuthController::class, 'searchUsers']);
         Route::post('profile/update', [AuthController::class, 'profileUpdate']);
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);

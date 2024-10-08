@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
 use App\Models\{User,SkillCategory,Badge,EmailOtp};
+use App\Http\Resources\UserResource;
 use App\Mail\Otp;
 class AuthController extends BaseController
 {    
@@ -339,5 +340,19 @@ class AuthController extends BaseController
         EmailOtp::where('email',$user->email)->delete();
         EmailOtp::create(['email' => $user->email,'otp' => $otp]);
         Mail::to($user->email)->send(new Otp($user->first_name,$otp)); 
+    }
+
+    public function searchUsers(Request $request){
+        $pageSize  = $request->page_size ?? 20;  
+        $condition = 'user_type in(2,3)';  
+        if($request->term){
+            $query = $request->term;
+            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
+        }    
+        $posts   = User::query()
+                    ->whereRaw($condition)
+                    ->orderBy('id','desc')
+                    ->paginate($pageSize);
+        return UserResource::collection($posts);
     }
 }

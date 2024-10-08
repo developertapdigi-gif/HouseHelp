@@ -206,8 +206,15 @@ var dropzone = new Dropzone('div#imgzone', {
     acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
     success: function(file, response) {
         $('#filenames').val(response.name);            
-    },        
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+      });
+    }     
 });  
+
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
