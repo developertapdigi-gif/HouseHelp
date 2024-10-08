@@ -136,27 +136,36 @@
             <div class="row">
 
                 <div class="col-md-4">
-                    <label for="date" class="col-form-label">Start Date</label>
+                    <label for="date" class="col-form-label">Start Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="start_date_div">
-                        <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''/>
+                        <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''value="{{ old('start_date') }}" />
 
                       </div>
+                      @error('start_date')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                       @enderror
                     </div>
                     <div class="col-md-4">
-                         <label for="date" class="col-form-label">End Date</label>
+                         <label for="date" class="col-form-label">End Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="end_date_div">
-                        <input type="date" class="form-control" id="end_date" name="end_date" />
+                        <input type="date" class="form-control" id="end_date" name="end_date" value="{{ old('end_date') }}" />
 
                       </div>
+                      @error('end_date')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                       @enderror
                     </div>
                     <div class="col-md-4">
-                        <label for="payment" class="col-form-label">Payment Range</label>
+                        <label for="payment" class="col-form-label">Payment Range<span class="text-danger">*</span></label>
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="input-group">
                                     <input id="minimum_price" name="minimum_price" min="0" class="form-control @error('minimum_price') is-invalid @enderror" type="number" value="{{ old('minimum_price') }}">
                                     <span class="input-group-text">$</span>
                                 </div>
+                                @error('minimum_price')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="col-md-1 from-border">-</div>
                             <div class="col-md-6">
@@ -164,6 +173,9 @@
                                     <input id="maximum_price" name="maximum_price" min="0" class="form-control @error('maximum_price') is-invalid @enderror" type="number" value="{{ old('maximum_price') }}">
                                     <span class="input-group-text">$</span>
                                 </div>
+                                @error('maximum_price')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
 
                         </div>
@@ -173,7 +185,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label for="exampleFormControlTextarea1" class="form-label">Additional Note</label>
-                    <textarea class="form-control" id="note" name="note" rows="6\4"></textarea>
+                    <textarea class="form-control" id="note" name="note" rows="6\4">{{ old('note') }}</textarea>
                 </div>
             </div>
          
@@ -208,14 +220,12 @@ var dropzone = new Dropzone('div#imgzone', {
         $('#filenames').val(response.name);            
     },     
     init: function() {
-      this.on('addedfile', function(file) {
-        if (this.files.length > 1) {
-          this.removeFile(this.files[0]);
-        }
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
       });
     }     
 });  
-
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
@@ -269,6 +279,12 @@ $(function() {
             },
             number_of_employees:{
                 required: true
+            },
+            minimum_price:{
+                required:true
+            },
+            maximum_price:{
+                required:true
             }
         },
         submitHandler: function(form) {

@@ -99,9 +99,11 @@ class JobController extends Controller
         $company_address = '';
         if(Auth::user()->user_type == User::ROLE['agency']){
             $company_address = Auth::user()->address;
+            $company_latitude = Auth::user()->latitude;
+            $company_longitude = Auth::user()->longitude;
         }
         $experience_range = Badge::getAllBadges();
-        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address]);
+        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
     }
 
     public function storeMedia(Request $request)
@@ -209,9 +211,9 @@ class JobController extends Controller
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
         ]);      
-
+        //echo'<pre>';print_r($request->all());die;
         $input       = $request->all();
-        if($request->hasfile('image'))
+        /* if($request->hasfile('image'))
         {
 
             $fileName = time().'.'.$request->image->extension();
@@ -219,7 +221,7 @@ class JobController extends Controller
             $input['image'] = 'uploads/jobs/'.$fileName;
         }else{
             $input['image'] = $model->image;
-        }
+        } */
         $model->update($input);
         return redirect('job')->with('success', 'Job has been updated successfully!');
     }

@@ -17,25 +17,11 @@
         <form id="createform" class="regular-form" action="{{ route('job.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input type="file" class="form-control @error('image') is-invalid @enderror position-absolute invisible " name="image" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
+          <div class="form-group col-md-12">
+                            <h4>Upload Picture</h4>
+                            <div id="imgzone"  class="dropzone"></div>
+                            <div class="fallback">
+                                <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                             </div>
                         </div>
             <div class="row">
@@ -200,11 +186,34 @@
     </div>
 @endsection
 @section('script')
-<script src="{{asset('js/jquery.validate.min.js')}}"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
+{{-- ...Some more scripts... --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script src="{{asset('js/additional-methods.min.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">
+Dropzone.autoDiscover = false;  
+var dropzone = new Dropzone('div#imgzone', {
+    url: "{{ route('job.storeMedia') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames').val(response.name);            
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+      });
+    }     
+});
+let mockFile = { name: "{{$model->image}}",size:100};
+    dropzone.displayExistingFile(mockFile,"{{asset($model->image)}}");  
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
@@ -235,7 +244,7 @@ $(function() {
             agency_id:{
                 required: true
             },
-            company_address{
+            company_address:{
                 required:true
             },
             latitude:{
@@ -258,6 +267,12 @@ $(function() {
             },
             number_of_employees:{
                 required: true
+            },
+            minimum_price:{
+                required:true
+            },
+            maximum_price:{
+                required:true
             }
         },
         submitHandler: function(form) {
