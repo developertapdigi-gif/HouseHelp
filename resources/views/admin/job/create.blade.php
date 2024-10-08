@@ -208,9 +208,10 @@ var dropzone = new Dropzone('div#imgzone', {
         $('#filenames').val(response.name);            
     },     
     init: function() {
-      this.on("maxfilesexceeded", function(file) {
-            this.removeAllFiles();
-            this.addFile(file);
+      this.on('addedfile', function(file) {
+        if (this.files.length > 1) {
+          this.removeFile(this.files[0]);
+        }
       });
     }     
 });  
