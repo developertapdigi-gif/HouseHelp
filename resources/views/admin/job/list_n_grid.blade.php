@@ -6,16 +6,16 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['type' => 'Assigned'])}}" class="primary-btn @if(request()->type=='Assigned' || !request()->type) blue-button @else white-button @endif">Open</a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'Upcoming'])}}" class="primary-btn @if(request()->type=='Upcoming') blue-button @else white-button @endif ">Upcoming</a> 
-                <a href="{{request()->fullUrlWithQuery(['type' => 'Ongoing'])}}" class="primary-btn @if(request()->type=='Ongoing') blue-button  @else white-button @endif">Ongoing</a>                           
-                <a href="{{request()->fullUrlWithQuery(['type' => 'Completed'])}}" class="primary-btn @if(request()->type=='Completed') blue-button @else white-button @endif">Completed</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[1]])}}" class="primary-btn @if(request()->type==$text[1] || !request()->type) blue-button @else white-button @endif">{{$text[1]}}</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[2]])}}" class="primary-btn @if(request()->type==$text[2]) blue-button @else white-button @endif ">{{$text[2]}}</a> 
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[3]])}}" class="primary-btn @if(request()->type==$text[3]) blue-button  @else white-button @endif">{{$text[3]}}</a>                           
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
             @else
-                <a href="#" class="jobtab primary-btn blue-button" data-status="Assigned">Open</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="Upcoming">Upcoming</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="Ongoing">Ongoing</a>                            
-                <a href="#" class="jobtab primary-btn white-button" data-status="Completed">Completed</a>
-            <input type="hidden" name="job_status" id="job_status" value="Assigned">  
+                <a href="#" class="jobtab primary-btn blue-button" data-status="{{$text[1]}}">{{$text[1]}}</a>
+                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[2]}}">{{$text[2]}}</a>
+                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[3]}}">{{$text[3]}}</a>                            
+                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[4]}}">{{$text[4]}}</a>
+            <input type="hidden" name="job_status" id="job_status" value="$text[1]d">  
             @endif          
         </div>
         <h2 class="mobile-content">
@@ -65,7 +65,7 @@
     </div>
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-3" id="acc_button">              
-        {{$text}}
+        {{$text[1]}}
     </div>
     <div class="table-responsive-lg">    
         <table class="table skill-table-list" id="ajax_table">
