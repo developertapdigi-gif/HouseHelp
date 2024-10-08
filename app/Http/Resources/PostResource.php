@@ -24,7 +24,9 @@ class PostResource extends JsonResource
             'post_type'=>$this->post_type,
             'status'=>$this->status,
             'created_at'=>$this->created_at,
-            'updated_at'=>$this->updated_at,         
+            'updated_at'=>$this->updated_at,                     
+            'likes'=>0,
+            'comments'=>0,
             'author'=>new UserResource($this->author),
             'galleries'=>GalleryResource::collection($this->gallery),
         ];
