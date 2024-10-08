@@ -277,7 +277,7 @@
             <p>trust Skill House for their hiring needs.</p>
         </div>
         <div class="col-xl-3 col-md-4">
-         <a href="#"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
                 src="../images/icons/start-now.png" /></p></button></a>
 
         </div>

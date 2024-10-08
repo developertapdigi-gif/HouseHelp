@@ -34,14 +34,14 @@ class JobController extends Controller
             $query = $request->query('query');
             $condition .= " and (name title '%$query%' or location like '%$query%') ";
         }
-        $text   = 'Open';
+        $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
-        if($request->type=='Ongoing'){
+        if($request->type==$text[3]){ // ongoing
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->type=='Upcoming'){
+        }else if($request->type==$text[2]){ //upcoming
             $condition .= " and DATE(start_date) < '$today' and is_hired=1";
         
-        }else if($request->type=='Completed'){
+        }else if($request->type==$text[4]){ // complete
             $condition .= " and status = 6";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
@@ -287,7 +287,7 @@ class JobController extends Controller
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['admin'];
         $today  = date('Y-m-d 00:00:00');
-
+        $text   = Job::JOBLABEL;
         if($user->user_type == User::ROLE['agency']){
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
@@ -299,12 +299,12 @@ class JobController extends Controller
         }
        
         # Job Tab filter starts from here        
-        if($request->job_status=='Ongoing'){
+        if($request->job_status==$text[3]){ //ongoing
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->job_status=='Upcoming'){
+        }else if($request->job_status==$text[2]){ //upcoming
             $condition .= " and DATE(start_date) < '$today' and is_hired=1";
         
-        }else if($request->job_status=='Completed'){
+        }else if($request->job_status==$text[4]){ //completed
             $condition .= " and status = 6";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";

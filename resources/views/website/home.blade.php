@@ -136,7 +136,7 @@
           <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
         </div>
         <div class="col-xl-3 col-md-4">
-         <a href="#"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
                 src="{{ asset('images/icons/start-now.png') }}" /></p></button></a>
 
         </div>

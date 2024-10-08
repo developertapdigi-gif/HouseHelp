@@ -55,7 +55,8 @@
                 <div class="col-lg-6 col-sm-12">
                     <h4>You Have Problem? Feal Free Contact Us</h4>
 
-                    <form action="/action_page.php" class="no-label-form">
+                    <form action="{{ route('submitform')}}" class="no-label-form">
+                        @csrf
                         <div class="row">
 
                             <div class="mb-2 mt-2 col-md-6">
@@ -98,8 +99,8 @@
                     <p>Explore platform to connect with expert tradesman</p>
                 </div>
                 <div class="col-md-4">
-                    <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
-                                src="../images/icons/start-now.png" /></p></button>
+                <a href="{{ route('user.register') }}"><button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
+                                src="../images/icons/start-now.png" /></p></button></a>
 
                 </div>
             </div>
