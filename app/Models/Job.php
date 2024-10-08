@@ -21,6 +21,12 @@ class Job extends Model
         5=>'Upcoming',
         6=>'Completed',
     ];
+    CONST JOBLABEL=[
+        1=> 'Open',
+        2=> 'Upcoming',
+        3=> 'Ongoing',
+        4=> 'Completed'
+    ];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 
     public function skill(){
