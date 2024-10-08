@@ -44,7 +44,7 @@ class PostController extends BaseController
             'video.*.max' => 'Video should be 10 MB max.',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
         } else {
         	$user 		= $request->user();  
         	$inputs 	= $request->all();
@@ -71,14 +71,17 @@ class PostController extends BaseController
     		  		'post_id'=>$post->id,
     		  	]);  
         	}
-        	return $this->responseApi([], true, 'Post added Successfully', 200);
+        	return $this->responseApi(PostResource::make($post), true, 'Post added Successfully', 200);
         }
     }
 
     public function updatePost(Request $request,$id)
     {
     	$user = $request->user();
-    	$post = Post::where('id',$id)->where('author_id',$user->id)->firstOrFail();
+    	$post = Post::where('id',$id)->where('author_id',$user->id)->first();
+        if(!$post){           
+            return $this->responseApi([], false,"Invalid Post", 417);
+        }
     	$validator = Validator::make($request->all(), [
             'title' => 'required',
             'content' => 'required',
@@ -97,7 +100,7 @@ class PostController extends BaseController
             'video.*.max' => 'Video should be 10 MB max.',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
+            return $this->responseApi([], false,$validator->messages()->first(), 417);            
         } else {
         	$inputs = $request->all();
         	$post->update($inputs);	
@@ -122,7 +125,7 @@ class PostController extends BaseController
     		  		'post_id'=>$post->id,
     		  	]);  
         	}
-        	return $this->responseApi([], true, 'Post updated Successfully', 200);
+        	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
         }
     }
 }

@@ -18,8 +18,8 @@ class HomeFeed extends Model
     {
         return $this->hasOne(Post::class, 'id', 'post_id');
     }
-    public function agency()
+    public function addedBy()
     {
-        return $this->hasOne(User::class, 'id', 'agency_id');
+        return $this->hasOne(User::class, 'id', 'user_id');
     }
 }

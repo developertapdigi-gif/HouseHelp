@@ -16,6 +16,9 @@ class HomeFeedResource extends JsonResource
     {
         return [
             'id'=>$this->id,
+            'type'=>$this->type,
+            'job'=>$this->when($this->type==1,new JobResource($this->job)),
+            'post'=>$this->when($this->type==2,new PostResource($this->post))           
         ];
     }
 }

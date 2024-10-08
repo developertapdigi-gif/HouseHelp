@@ -4,10 +4,24 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\Job;
-use App\Http\Resources\JobResource;
+use App\Models\{Job,HomeFeed};
+use App\Http\Resources\{JobResource,HomeFeedResource};
 class JobController extends BaseController
 {
+    public function homeFeeds(Request $request){
+        $validator = Validator::make($request->all(), [
+            'latitude' => 'required',
+            'logitude' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }
+        $pageSize  = $request->page_size ?? 20;  
+        $posts   = HomeFeed::query()
+                    ->orderBy('created_at','desc')
+                    ->paginate($pageSize);
+        return HomeFeedResource::collection($posts);
+    }
     public function homeListing(Request $request)
     { 
         $validator = Validator::make($request->all(), [
@@ -15,7 +29,7 @@ class JobController extends BaseController
             'logitude' => 'required',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi($validator->messages()->all(), false, __('Validation Errors'), 400);
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
         }
         $lat    = $request->latitude;
         $long   = $request->logitude;
