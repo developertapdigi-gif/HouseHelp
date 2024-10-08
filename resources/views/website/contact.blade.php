@@ -55,7 +55,7 @@
                 <div class="col-lg-6 col-sm-12">
                     <h4>You Have Problem? Feal Free Contact Us</h4>
 
-                    <form action="{{ route('submitform')}}" class="no-label-form">
+                    <form action="{{ route('submitform')}}" class="no-label-form" id="createform">
                         @csrf
                         <div class="row">
 
@@ -107,5 +107,30 @@
         </div>
 
     </section>
+
+@endsection
+@section('script')
+<script src="{{asset('js/jquery.validate.min.js')}}"></script>
+<script type="text/javascript">
+/********* Validation start from here ***********/
+ var createform = $('#createform');
+    createform.validate({
+        ignore: [],
+        rules: {
+            fname: {
+                required: true,
+                minlength: 3
+            },
+            lname:{
+                required: true
+            },
+            
+        },
+        submitHandler: function(form) {
+           form.submit();
+        }
+    });
+    
+</script>
 
 @endsection

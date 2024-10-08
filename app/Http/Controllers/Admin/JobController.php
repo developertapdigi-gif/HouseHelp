@@ -149,6 +149,7 @@ class JobController extends Controller
         [
             'start_date.after' => 'Please select current date or greater than current date',
             'end_date.after' => 'Please select greater than Start Date',
+            'maximum_price'=> 'Please add greater than Minimum price'
         ]);    
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
@@ -210,6 +211,11 @@ class JobController extends Controller
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
+        ],
+        [
+            //'start_date.after' => 'Please select current date or greater than current date',
+            'end_date.after' => 'Please select greater than Start Date',
+            'maximum_price'=> 'Please add greater than Minimum price'
         ]);      
         //echo'<pre>';print_r($request->all());die;
         $input       = $request->all();

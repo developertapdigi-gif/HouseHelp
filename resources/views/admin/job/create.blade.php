@@ -122,9 +122,9 @@
             </div>
             <div class="row">
                 <div>
-                    <label class="form-label">Location<span class="text-danger">*</span></label>
+                    <label class="form-label">Job Location<span class="text-danger">*</span></label>
                     <div class="input-group">
-                      <input id="location" name="location" class="form-control @error('location') is-invalid @enderror" type="text" value="{{ old('location') }}">
+                      <input id="location" name="location" class="form-control @error('location') is-invalid @enderror" type="text" value="{{ old('location') }}" placeholder="">
                       <input type="hidden" id="latitude" name="latitude" value="{{ old('latitude') }}">
                       <input type="hidden" id="longitude" name="longitude" value="{{ old('longitude') }}">
                     </div>
