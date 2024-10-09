@@ -210,6 +210,9 @@ function activateRecord(id,status){
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+        "columnDefs": [
+                {"className": "text-center", "targets": [3,5,6,7]}
+            ],
          language: {
                 'paginate': {
                     'previous': '<i class="bi bi-arrow-left"></i>',

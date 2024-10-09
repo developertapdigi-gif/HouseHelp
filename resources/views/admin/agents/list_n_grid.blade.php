@@ -113,6 +113,9 @@
     var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
+        "columnDefs": [
+                {"className": "text-center", "targets": [6]}
+            ],
          language: {
                 'paginate': {
                     'previous': '<i class="bi bi-arrow-left"></i>',
