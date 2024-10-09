@@ -188,6 +188,7 @@ class UserController extends Controller
        
        $checktoken = DB::table('password_reset_tokens')
                 ->where('token','=',$token)
+                ->where('created_at','>',Carbon::now()->subHours(2))
                  ->first();
         if($checktoken)
             return view('admin.users.newpass');
