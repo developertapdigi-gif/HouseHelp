@@ -21,9 +21,13 @@
         <h2 class="mobile-content">
         <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
-        
-            <a href="{{request()->fullUrlWithQuery(['model' => 'list'])}}"><i class="fa fa-list"></i></a>
-            <a href="{{request()->fullUrlWithQuery(['model' => 'grid'])}}"><i class="fa fa-th-large view-active"></i></a> | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
+        <div class="page-view">
+          
+            <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
+            <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
+        </div>
+            | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
+
             <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
                 <li class="dropdown-header">
                     <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
