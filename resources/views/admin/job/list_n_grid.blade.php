@@ -28,42 +28,6 @@
         </div>
             | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
 
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
-                <li class="dropdown-header">
-                    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                        <input type="hidden" name="mode" value="{{request()->mode}}">
-                        <input type="hidden" name="page" value="{{request()->page}}">                    
-                        <input type="hidden" name="type" value="{{request()->type}}">
-                        <input type="hidden" name="skill" value="{{request()->skill}}" id="skill_id">
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                List View
-                            </label>
-                        </div>
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                Grid View
-                            </label>
-                        </div>
-                    </form>
-                </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1" id="filter_skill">
-                            <option value="-1">-- Please select -- </option>
-                            @foreach($skill_categories as $_cat)
-                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </li>
-            </ul>
             
         </div>
     </div>

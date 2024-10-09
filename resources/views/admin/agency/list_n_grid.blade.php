@@ -12,30 +12,13 @@
         </div>     
     </div>
     <div class="d-flex justify-content-end pb-2">
-        <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
-                <i class="bi bi-sliders"></i>
-                <b>Filter</b>
-        </a> &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Agencies Results
+    <div class="page-view">
+          
+          <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
+          <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
+      </div>  &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Agencies Results
             
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end mt-5 dropdown-menu-left-arrow notifications">
-                <li class="dropdown-header">
-                    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                        <input type="hidden" name="page" value="{{request()->page}}">
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                List View
-                            </label>
-                        </div>
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                Grid View
-                            </label>
-                        </div>
-                    </form>
-                </li>   
-            </ul>
+           
     </div>        
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading">
