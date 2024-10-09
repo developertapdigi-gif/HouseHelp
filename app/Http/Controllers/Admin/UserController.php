@@ -177,8 +177,16 @@ class UserController extends Controller
         return redirect('user/password/reset')
               ->with('success',__("Please check your email for password reset link."));
     }
-    public function showNewPassForm(){
-        return view('admin.users.newpass');
+    public function showNewPassForm(Request $request, $token){
+       
+       $checktoken = DB::table('password_reset_tokens')
+                ->where('token','=',$token)
+                 ->first();
+        if($checktoken)
+            return view('admin.users.newpass');
+        else
+            return redirect('user/password/reset')
+            ->with('error',"Your session has been expired. Please again add your register email for set a new passowrd.");
     }
 
     public function setNewPass(Request $request){
