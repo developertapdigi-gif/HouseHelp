@@ -39,7 +39,7 @@
                                     @else
                                     <button class="primary-btn blue-button me-2" onclick="activate({{$_plan->id}})"><i class="bi bi-check"></i> Activate</button>
                                     @endif
-                                    <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
+                                    <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button badge-black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
 
                                     <i class="bi bi-trash float-end"></i>
                                 </div>

@@ -73,7 +73,7 @@
                             <a href="{{route('badges.changestatus',$_badge->id)}}" class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</a>
                             @endif
                             <!-- <button class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</button> -->
-                            <button class="primary-btn black-button" onclick="deleteRecord({{$_badge->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            <button class="primary-btn black-button badge-black-button" onclick="deleteRecord({{$_badge->id}})" ><i class="bi bi-trash"></i>Delete</button>
                             
                            
                         </div>
