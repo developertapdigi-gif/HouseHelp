@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Cookie;
 use App\Mail\Confirmation;
 use App\Notifications\EmailVerification;
 use Illuminate\Support\Facades\Hash;
@@ -89,11 +90,11 @@ class UserController extends Controller
         }        
         if (Auth::attempt($data, $remember)) {
             if($remember){
-                setcookie('login_email',$request->email, 3600);
-                setcookie('login_password',$request->password, 3600); 
+                Cookie::queue('login_email',$request->email, 3600);
+                Cookie::queue('login_password',$request->password, 3600); 
             }else{
-                setcookie('login_email','');
-                setcookie('login_password','');
+                Cookie::forget('login_email');
+                Cookie::forget('login_password');
             }            
             return redirect()->route('dashboard')->with('success','Login successfully');
         }   

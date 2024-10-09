@@ -38,7 +38,7 @@
                                @csrf
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email</label>
-                                  <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email">
+                                  <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email" @if(Cookie::get('login_email')) value="{{ Cookie::get('login_email') }}" @endif>
                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -46,7 +46,7 @@
                                 <div class="form-group form-login-group mb-4">
                                   <label for="password">Password</label>
                                   <div class="input-group">
-                                    <input type="password" name="password" id="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password">
+                                    <input type="password" name="password" id="password" class="form-control @error('email') is-invalid @enderror" placeholder="" aria-label="Password" @if(Cookie::get('login_password')) value="{{Cookie::get('login_password')}}" @endif>
                                     <span class="input-group-addon" id="show_hide_password">
                                     <i class="bi bi-eye-slash-fill" id="togglePassword" 
                                     style="cursor: pointer"></i>
@@ -59,7 +59,7 @@
                                 <div class="row">
                                    <div class="col-6">
                                         <div class="form-check form-group form-login-group">
-                                            <input class="form-check-input" name="rememberme" type="checkbox" id="rememberMe" >
+                                            <input class="form-check-input" name="rememberme" type="checkbox" id="rememberMe"  @if(Cookie::get('login_email')) checked @endif>
                                             <label class="form-check-label text-secondary" for="remember_me">
                                             Remember me
                                             </label>
