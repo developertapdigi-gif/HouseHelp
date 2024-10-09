@@ -102,7 +102,7 @@
 
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <!-- Main JS File -->
-<script src="{{ asset('js/main.js') }}"></script>
+<!-- <script src="{{ asset('js/main.js') }}"></script> -->
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
 <script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
 

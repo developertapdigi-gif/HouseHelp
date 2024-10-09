@@ -61,6 +61,9 @@
                     </div>
                 </li>
             </ul>
+            <div class="page-view">
+                        <i class="fa fa-list"></i>
+                        <i class="fa fa-th-large view-active"></i></div>
         </div>
     </div>
 @if(!request()->mode || request()->mode=='list')
