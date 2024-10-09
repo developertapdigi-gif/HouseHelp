@@ -24,20 +24,27 @@ class HomeController  extends Controller
     public function services(){
         return view('website.services');
     }
-    public function submitForm(Request $request){
-        //echo'<pre>';print_r($request->all());die;
-        $fname= $request['fname'];
-        $lname= $request['lname'];
-        $email = $request['email'];
-        $phone = $request['phone'];
-        $subject = $request['subject'];
-        $message = $request['message'];
+    public function submitForm(Request $request){     
+       $request->validate([
+              'first_name' => 'required',
+              'last_name' => 'required',
+              'email' => 'required|email:rfc,dns',        
+              'phone' => ['required','min:10'],           
+              'subject' => 'required',        
+              'message' => 'required',        
+          ],[
+            'first_name.required'=>'Please enter first name',
+            'last_name.required'=>'Please enter last name',
+            'email.required'=>'Please enter email',
+            'subject.required'=>'Please enter subject',
+            'message.required'=>'Please enter message',
+        ]);      
         $model = Setting::orderBy('id', 'DESC')->get();
         $email_array = preg_split ("/\,/", $model[0]->emails);
         foreach($email_array as $email){
-            Mail::to($email)->send(new ContactForm($fname,$lname,$email,$phone,$subject,$message));
-        }
-        return redirect()->route('contact')->with('success','Email has been sent successfully.');
+            Mail::to("dev.aprai@gmail.com")->send(new ContactForm($request));
+       }
+        return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']);       
     }
 }
 ?>

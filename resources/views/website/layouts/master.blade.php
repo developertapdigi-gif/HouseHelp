@@ -95,32 +95,26 @@
       <p class="footer-text-right">Community Guidelines</p>
     </div>
   </footer>
-
-
-
-
-
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <!-- Main JS File -->
-<script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
 <script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
-
+@yield('script')
+<div class="loader" style="display: none;"></div>
 <script>
 $(document).on('ready', function() {
-   $(".center_slider").slick({
-        dots: true,
-        infinite: true,
-        centerMode: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        autoplay: true,
-        autoplaySpeed: 5000,
-        variableWidth: true
-      });
+ $(".center_slider").slick({
+      dots: true,
+      infinite: true,
+      centerMode: true,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 5000,
+      variableWidth: true
     });
-
-
+});
+setTimeout(function() { $(".alert").alert('close'); },5000);
 </script>
 </body>
 </html>

@@ -8,7 +8,7 @@ use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,Dash
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
-Route::get('submitForm',[HomeController::class, 'submitForm'])->name('submitform');
+Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitform');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 
 Route::get('login', function() {

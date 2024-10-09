@@ -12,24 +12,14 @@ use Illuminate\Queue\SerializesModels;
 class ContactForm extends Mailable
 {
     use Queueable, SerializesModels;
-    public $fname;
-    public $lname;
-    public $email;
-    public $phone;
-    public $subject;
-    public $message;
+    public $data;
     
     /**
      * Create a new message instance.
      */
-    public function __construct($fname,$lname,$email,$phone,$subject,$message)
+    public function __construct($data)
     {
-        $this->fname = $fname;
-        $this->lname = $lname;
-        $this->email = $email;
-        $this->phone = $phone;
-        $this->subject = $subject;
-        $this->message = $message;
+        $this->data=$data;
     }
 
     /**
@@ -38,7 +28,7 @@ class ContactForm extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: $this->subject,
+            subject: "New Contact Us Query",
         );
     }
 

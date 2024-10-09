@@ -54,43 +54,40 @@
                 </div>
                 <div class="col-lg-6 col-sm-12">
                     <h4>You Have Problem? Feal Free Contact Us</h4>
-
-                    <form action="{{ route('submitform')}}" class="no-label-form" id="createform" enctype="multipart/form-data">
+                    <form action="{{ route('submitform')}}" class="no-label-form" id="createform"  method="POST">
                         @csrf
                         <div class="row">
-
                             <div class="mb-2 mt-2 col-md-6">
-                                <input type="text" class="form-control" id="fname" placeholder="First Name"
-                                    name="fname">
+                                <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="first_nameInput" placeholder="First Name" name="first_name">
+                                <div class="invalid-feedback" id="first_nameError"></div>
                             </div>
                             <div class="mb-2 mt-2 col-md-6">
-                                <input type="text" class="form-control" id="lname" placeholder="Last Name" name="lname">
+                                <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="last_nameInput" placeholder="Last Name" name="last_name">
+                                <div class="invalid-feedback" id="last_nameError"></div>
                             </div>
-
                         </div>
                         <div class="mb-3 mt-2 col-md-12">
-                            <input type="email" class="form-control" id="email" placeholder="Email" name="email">
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="emailInput" placeholder="Email" name="email">
+                            <div class="invalid-feedback" id="emailError"></div>
                         </div>
                         <div class="mb-3 mt-2 col-md-12">
-                            <input type="phone" class="form-control" id="phone" placeholder="Phone" name="phone">
+                            <input type="phone" class="form-control @error('phone') is-invalid @enderror" id="phoneInput" placeholder="Phone" name="phone">
+                            <div class="invalid-feedback" id="phoneError"></div>
                         </div>
                         <div class="mb-3 mt-3 col-md-12">
-                            <input type="text" class="form-control" id="subject" placeholder="Subject" name="subject">
+                            <input type="text" class="form-control @error('subject') is-invalid @enderror" id="subjectInput" placeholder="Subject" name="subject">
+                            <div class="invalid-feedback" id="subjectError"></div>
                         </div>
                         <div class="mb-3 mt-3 col-md-12">
-                            <textarea type="text" class="form-control" id="message" placeholder="Message" col="5" name="message"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary mt-4 w-100">Send Message</button>
+                            <textarea type="text" class="form-control @error('message') is-invalid @enderror" id="messageInput" placeholder="Message" col="5" name="message"></textarea>
+                            <div class="invalid-feedback" id="messageError"></div>
+                        </div>                        
+                        <button type="submit" class="btn btn-primary mt-4 w-100" id="statussubmit">Send Message</button>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
-   
-
-   
-  
+    </div> 
     <section class="blue-footer">
         <div class="container">
             <div class="row">
@@ -105,33 +102,53 @@
                 </div>
             </div>
         </div>
-
     </section>
-
 @endsection
 @section('script')
-<script src="{{ asset('js/custom.js') }}"></script>
-<script src="{{asset('js/jquery.validate.min.js')}}"></script>
+<script src="{{asset('js/sweetalert.min.js')}}"></script>
 <script type="text/javascript">
-/********* Validation start from here ***********/
- var createform = $('#createform');
-    createform.validate({
-        ignore: [],
-        rules: {
-            fname: {
-                required: true,
-                minlength: 3
+$('#createform').submit(function (e) {
+        e.preventDefault();
+        $('#statussubmit').attr("disabled", true).text("Please wait..!");      
+        var form = $("#createform");
+        var formData = new FormData(form[0]);
+        $(".invalid-feedback").text("");
+        $("#createform input").removeClass("is-invalid");
+        $('.loader').show();
+        $.ajax({
+            method: "POST",
+            processData: false,
+            contentType: false,
+            url:form.attr('action'),
+            data: formData,
+            success: (response) =>{
+             $('.loader').hide();
+              if(response.status==200){
+                $('form#createform').trigger("reset");
+                $('#statussubmit').attr("disabled", false).text("Submit");                            
+                  Swal.fire({                       
+                   icon: "success",
+                   title: "Success!",
+                   text: "Request has been submitted",
+                   timer:3000
+                 });     
+                ajax_table.ajax.reload();
+              }
             },
-            lname:{
-                required: true
-            },
-            
-        },
-        submitHandler: function(form) {
-           form.submit();
-        }
-    });
-    
+            error: (response) => {
+                 $('.loader').hide();
+                $('#statussubmit').attr("disabled", false).text("Submit");
+                if(response.status === 422) {
+                    var errors = $.parseJSON(response.responseText).errors;
+                    Object.keys(errors).forEach(function (key) {                
+                        $("#" + key + "Input").addClass("is-invalid");
+                        $("#" + key + "Error").text(errors[key][0]);
+                    });
+                } else {
+                   window.location.reload();
+                }
+            }
+        })
+});
 </script>
-
 @endsection
