@@ -4472,7 +4472,7 @@ select.no-border :focus,select.no-border :active{
 	color: #7f8183 !important;
 }
 select.no-border{
-	width: 116px !important;
+	width: auto !important;
     padding: 8px 11px 8px 25px !important;
 	color: #7f8183 !important;
 }
@@ -4887,7 +4887,89 @@ a.grey-button:hover{
 .job-listing .bi-pencil-square{
 	color:#202124;
 }
+
+.page-view{
+	display: inline-block;
+
+  }
+  .page-view a i{
+	color:#636364;
+	vertical-align:text-bottom;
+    padding-right: 5px;
+  }
+  .page-view a i.view-active{
+	color: #034bad !important;
+  
+  }
+  .badge-black-button{
+	 padding-top: 10px !important;
+  }
+  .job-listing img{
+	border-radius:50%;
+  }
 /**********************subscription end*******************************/
+/***********************subscribe colour***********************/
+
+.plan-header .red-tag{
+	padding:11px 10px 0px 13px;
+	border-radius: 50%;
+	height: 50px;
+  }
+  .red-tag {
+	color: #f80c0c;
+	border: 4px solid #f80c0c;
+  }
+  .red-plan-detail i::before {
+	color: #f80c0c;
+	background-color: #f8e3e3;
+  }
+  .red-plan-desc b {
+	color: #f80c0c;
+  }
+  .red-plan-desc button {
+	color: #f80c0c;
+	background-color: #f8e3e3;
+  }
+  
+  .plan-header .red-tag{
+	padding:11px 10px 0px 13px;
+	border-radius: 50%;
+	height: 50px;
+  }
+  .purple-tag {
+	color: purple;
+	border: 4px solid purple;
+  }
+  .purple-plan-detail i::before {
+	color: purple;
+	background-color: rgb(241, 209, 241);
+  }
+  .purple-plan-desc b {
+	color: purple;
+  }
+  .purple-plan-desc button {
+	color: purple;
+	background-color: rgb(241, 209, 241);
+  }
+  
+  .brown-tag {
+	color: brown;
+	border: 4px solid brown;
+  }
+  .brown-plan-detail i::before {
+	color: brown;
+	background-color:rgb(235, 209, 209);
+  }
+  .brown-plan-desc b {
+	color: brown;
+  }
+  .brown-plan-desc button {
+	color: brown;
+	background-color: rgb(235, 209, 209);
+  }
+  /**************************subscribe colour*********************************/
+  /***********************************************************/
+  
 /**********************about Start*******************************/
 
 

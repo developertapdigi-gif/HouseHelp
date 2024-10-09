@@ -21,46 +21,14 @@
         <h2 class="mobile-content">
         <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
-            <a data-bs-toggle="dropdown" href="#filtorDropdown" class="filter-text dropdown-toggle" id="filter" aria-expanded="false">
-                <i class="bi bi-sliders"></i>
-                <b>Filter</b>
-            </a> | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
-            <ul id="filtorDropdown" class="collapse dropdown-menu dropdown-menu-end  dropdown-menu-left-arrow notifications">
-                <li class="dropdown-header">
-                    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
-                        <input type="hidden" name="mode" value="{{request()->mode}}">
-                        <input type="hidden" name="page" value="{{request()->page}}">                    
-                        <input type="hidden" name="type" value="{{request()->type}}">
-                        <input type="hidden" name="skill" value="{{request()->skill}}" id="skill_id">
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="list" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                List View
-                            </label>
-                        </div>
-                        <div class="form-check filter-block">
-                            <input class="form-check-input mode_radio" type="checkbox" name="mode" value="grid" id="flexCheckDefault">
-                            <label class="form-check-label" for="flexCheckDefault">
-                                Grid View
-                            </label>
-                        </div>
-                    </form>
-                </li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li class="notification-item">
-                    <div>
-                        <b>Skill Category</b>
-                        <select class="form-select mt-1" id="filter_skill">
-                            <option value="-1">-- Please select -- </option>
-                            @foreach($skill_categories as $_cat)
-                                <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </li>
-            </ul>
+        <div class="page-view">
+          
+            <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
+            <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
+        </div>
+            | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
+
+            
         </div>
     </div>
 @if(!request()->mode || request()->mode=='list')
