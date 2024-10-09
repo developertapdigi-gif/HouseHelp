@@ -55,7 +55,7 @@
                 <div class="col-lg-6 col-sm-12">
                     <h4>You Have Problem? Feal Free Contact Us</h4>
 
-                    <form action="{{ route('submitform')}}" class="no-label-form" id="createform">
+                    <form action="{{ route('submitform')}}" class="no-label-form" id="createform" enctype="multipart/form-data">
                         @csrf
                         <div class="row">
 
@@ -110,6 +110,7 @@
 
 @endsection
 @section('script')
+<script src="{{ asset('js/custom.js') }}"></script>
 <script src="{{asset('js/jquery.validate.min.js')}}"></script>
 <script type="text/javascript">
 /********* Validation start from here ***********/
