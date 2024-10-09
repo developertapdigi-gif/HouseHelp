@@ -88,6 +88,13 @@ class UserController extends Controller
             $remember = true;
         }        
         if (Auth::attempt($data, $remember)) {
+            if($remember){
+                setcookie('login_email',$request->email, 3600);
+                setcookie('login_password',$request->password, 3600); 
+            }else{
+                setcookie('login_email','');
+                setcookie('login_password','');
+            }            
             return redirect()->route('dashboard')->with('success','Login successfully');
         }   
         return redirect()->back()

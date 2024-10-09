@@ -46,23 +46,7 @@ class JobApplicationObserver
         $agency = User::find($jobApplication->agency_id);
         $agency->hiring_count = $this->getHireCount('agency_id',$agency->id);
         $agency->save();
-    }
-
-    /**
-     * Handle the JobApplication "restored" event.
-     */
-    public function restored(JobApplication $jobApplication): void
-    {
-        //
-    }
-
-    /**
-     * Handle the JobApplication "force deleted" event.
-     */
-    public function forceDeleted(JobApplication $jobApplication): void
-    {
-        //
-    }
+    }   
 
     private function getHireCount($filed,$value){
         return JobApplication::where($filed,$value)->where('status',1)->count();

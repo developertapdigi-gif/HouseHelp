@@ -65,4 +65,7 @@ class JobObserver
             $feed->delete();
         }
     }
+    private function getJobCount($agency_id){
+        return Job::where('agency_id',$agency_id)->whereIn('status',[1,2,4,5,6])->count();
+    }
 }
