@@ -34,6 +34,18 @@
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-3" id="acc_button">              
         {{$text[1]}}
+        <div class="d-flex">
+            <div class="sort-btns ms-auto">
+                <button class="primary-btn white-grey-btn"> 
+                    <select class="no-border" id="filter_skill">
+                        <option value="-1">Skill Category</option>
+                        @foreach($skill_categories as $_cat)
+                            <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                        @endforeach
+                    </select>
+                </button>
+            </div>
+        </div>
     </div>
     <div class="table-responsive-lg">    
         <table class="table skill-table-list" id="ajax_table">
