@@ -129,7 +129,7 @@ $('#createform').submit(function (e) {
                   Swal.fire({                       
                    icon: "success",
                    title: "Success!",
-                   text: "Request has been submitted",
+                   text: response.message,
                    timer:3000
                  });     
                 ajax_table.ajax.reload();
