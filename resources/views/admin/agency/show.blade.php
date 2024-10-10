@@ -38,7 +38,24 @@
                                     <div class="col-md-12  mt-4  mb-3 d-flex center-align"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->mobile}}</div>
                                     <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
-                                
+                                <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                    @if($model->facebook_url)
+                                    <p class="blue-circle facebook-icn me-2">
+                                        <a href="{{$model->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+                                    </p>
+                                    @endif
+                                    @if($model->twitter_url)
+                                    <p class="twitter-icn me-2">
+                                        <a href="{{$model->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
+                                    </p>
+                                    @endif
+                                    @if($model->linkedin_url)
+                                    <p class="linkdin-icn">
+                                       <a href="{{$model->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+                                        
+                                    </p>
+                                    @endif
+                                </div>
                             </div>
 
 
