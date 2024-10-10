@@ -10,7 +10,15 @@ class Notification extends Model
 {
     use HasFactory;
     protected $guarded = [];
-
+    CONST TYPE = [
+        1=>'New job published',
+        2=>'New application received',
+        3=>'Application accepted',
+        4=>'Application rejected',
+        5=>'Review received',
+        6=>'Comment received',
+        6=>'Endorsement received',
+    ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
         $data = [];

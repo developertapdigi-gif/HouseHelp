@@ -417,7 +417,7 @@ class JobController extends Controller
                     "name" =>$value->trader->first_name,
                     "start_date" => date('d M Y',strtotime($job->start_date)),
                     "end_date" => date('d M Y',strtotime($job->end_date)),          
-                    "payment" => '$12',                             
+                    "payment" =>$value->bid_amount ?? 0,                             
                     "buttons"=>$buttons
                   );
             }

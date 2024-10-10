@@ -12,10 +12,15 @@ class JobApplication extends Model
 {
     use HasFactory;
     protected $table = 'task_applications';
+    protected $guarded = [];
 
-    public function Trader()
+    public function trader()
     {
         return $this->belongsTo(User::class, 'bidder_id');
+    }
+    public function agency()
+    {
+        return $this->belongsTo(User::class, 'agency_id');
     }
     public function job()
     {
