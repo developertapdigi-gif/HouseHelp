@@ -85,10 +85,10 @@
     @foreach($plans as $_plan)   
         <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
-                <div class="title"><i class="bi bi-tag-fill yellow-tag"></i>
+                <div class="title"><i class="bi bi-tag-fill {{$_plan->class_name}}-tag"></i>
                     <h3>{{$_plan->name}}</h3>
                 </div>
-                <div class="package-detail yellow-plan-detail">
+                <div class="package-detail {{$_plan->class_name}}-plan-detail">
                     <div>
                         <i class="bi bi-check"></i>
                         <p> Monthly Job Postings: Post up to {{$_plan->job_limit}} jobs per month</p>
@@ -106,7 +106,7 @@
                         <p>Support: Standard customer support</p>
                     </div>
                 </div>
-                <div class="package-bottom-detail yellow-plan-desc">
+                <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
                     @php
                         $twelveMonthFees = $_plan->monthly_price*12;
                         $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
