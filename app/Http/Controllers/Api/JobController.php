@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{Job,HomeFeed};
-use App\Http\Resources\{JobResource,HomeFeedResource};
+use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
 class JobController extends BaseController
 {
     public function homeFeeds(Request $request){
@@ -20,13 +20,16 @@ class JobController extends BaseController
         $posts   = HomeFeed::query()
                     ->orderBy('created_at','desc')
                     ->paginate($pageSize);
-        return HomeFeedResource::collection($posts);
+        return new HomeFeedCollection($posts);
     }
     public function homeListing(Request $request)
     { 
         $validator = Validator::make($request->all(), [
             'latitude' => 'required',
             'logitude' => 'required',
+            'address' => 'nullable',
+            'status' => 'nullable',
+            'skill_id' => ['nullable','exists:skill_categories,id'],
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
@@ -42,6 +45,6 @@ class JobController extends BaseController
                 #->whereIn('id',$jobs)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
-        return JobResource::collection($jobs);
+        return new JobCollection($jobs);
     }
 }

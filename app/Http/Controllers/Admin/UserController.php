@@ -93,8 +93,8 @@ class UserController extends Controller
                 Cookie::queue('login_email',$request->email, 3600);
                 Cookie::queue('login_password',$request->password, 3600); 
             }else{
-                Cookie::forget('login_email');
-                Cookie::forget('login_password');
+                Cookie::queue('login_email','', -1);
+                Cookie::queue('login_password','', -1);
             }            
             return redirect()->route('dashboard')->with('success','Login successfully');
         }   

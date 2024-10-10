@@ -14,6 +14,12 @@ class JobCollection extends ResourceCollection
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'data' => $this->collection,
+            'links' =>[],
+            'meta'=>[],
+            'message'=>'Job fetched successfully',
+            'status'=>200,
+        ];
     }
 }

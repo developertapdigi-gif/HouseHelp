@@ -13,14 +13,19 @@ class JobResource extends JsonResource
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
-    {
+    {       
+        if(array_key_exists($this->experiance_range, Job::EXPERIENCE_RANGE)){
+           $range = Job::EXPERIENCE_RANGE[$this->experiance_range];
+        }else{
+            $range = Job::EXPERIENCE_RANGE[1];
+        }
         return [
             'id'=>$this->id,
             'title'=>$this->title,
             'location'=>$this->location,
             'latitude'=>$this->latitude,
             'longitude'=>$this->longitude,
-            'experiance_range'=>Job::EXPERIENCE_RANGE[$this->experiance_range],
+            'experiance_range'=>$range,
             'number_of_employees'=>$this->number_of_employees,
             'minimum_price'=>$this->minimum_price,
             'maximum_price'=>$this->maximum_price,
