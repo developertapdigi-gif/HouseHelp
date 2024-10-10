@@ -151,11 +151,12 @@ function activate(id) {
                     type: "POST",
                     data: {id:id},
                     success: function(response) {
-                        ajax_table.ajax.reload();
+                        
                         if (response.status==true) {
-                            Swal.fire("Done!", "Plan approved Successfully.", "success");
+                            Swal.fire("Done!", "Status change Successfully.", "success");
+                            window.location.reload();
                         } else {
-                            Swal.fire("Error Deleting!", "Plan cannot be Changes",
+                            Swal.fire("Error!", "Plan status cannot be Changed",
                                 "error");
                         }
                     },

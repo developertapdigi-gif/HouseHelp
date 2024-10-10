@@ -32,7 +32,7 @@
                         <select name="status" class="form-select form-select-lg @error('status') is-invalid @enderror">
                             <option value="">Select Status</option>
                             @foreach ($status as $key =>$statusname)
-                                <option value="{{ $key}}" @if($key==old('status')) selected @endif>{{ $statusname }}</option>
+                                <option value="{{ $key}}">{{ $statusname }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -81,7 +81,22 @@
                     @enderror
                 </div>
             </div>
-
+            <div class="row">
+            <div class="col-md-6">
+                    <label class="form-label">Class Name<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="class_name" class="form-select form-select-lg @error('class_name') is-invalid @enderror">
+                            <option value="">Select Class Name</option>
+                            @foreach ($classnames as $key =>$classname)
+                                <option value="{{ $key}}">{{ $classname }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('class_name')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div> 
+            </div>
             <div class="row">
                 <div class="col-md-12">
                     <label for="description" class="form-label">Description</label>
@@ -114,6 +129,7 @@
             job_limit       : {required: true},
             tradesman_limit : {required: true},
             description     : {required: true},
+            class_name     : {required: true},
         },
         submitHandler: function(form) {
            form.submit();

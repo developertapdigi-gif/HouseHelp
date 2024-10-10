@@ -31,7 +31,7 @@ class SubscriptionPlanController extends Controller
     public function create()
     {
         $status = Plan::STATUS; 
-        return view('admin.subscription-plans.create',['status'=>$status]);
+        return view('admin.subscription-plans.create',['status'=>$status,'classnames' =>Plan::CLASSNAME]);
     }
 
     /**
@@ -46,7 +46,8 @@ class SubscriptionPlanController extends Controller
             'job_limit' => 'required',
             'tradesman_limit' => 'required',
             'description'=>'required',
-            'status'=>'required'
+            'status'=>'required',
+            'class_name'=>'required'
         ]);     
         $input =    $request->all(); 
         $input['duration'] = 1;
@@ -71,7 +72,8 @@ class SubscriptionPlanController extends Controller
         return view('admin.subscription-plans.edit',
         [
             'model'=>$model,
-            'status' =>Plan::STATUS
+            'status' =>Plan::STATUS,
+            'classnames' =>Plan::CLASSNAME
         ]);
     }
 
@@ -88,7 +90,8 @@ class SubscriptionPlanController extends Controller
             'job_limit' => 'required',
             'tradesman_limit' => 'required',
             'description'=>'required',
-            'status'=>'required'
+            'status'=>'required',
+            'class_name'=>'required'
         ]);
         $input     = $request->all();
         $model->update($input);
@@ -113,9 +116,13 @@ class SubscriptionPlanController extends Controller
             $model->status = 1;
         else
             $model->status = 0;
-        $model->save();
-       
-        return redirect('plans')->with('success', 'Status has been updated successfully!');
+        
+        if ($model->save()) {           
+            return response()->json(['status' => true,'Status has been updated successfully!']);
+        } else {
+            return response()->json(['status' => false,'message'=>'Unable to Change status']);
+        }
+        
     }
     public function fetchData(Request $request){
         $user = Auth::user();

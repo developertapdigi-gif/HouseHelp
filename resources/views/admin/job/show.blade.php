@@ -38,8 +38,7 @@
                                     <img src="{{$thumbnail}}" />
                                     <h4>{{$model->agency->agency_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
-                                    <p><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                                            class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
+                                    <p><input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
                                     
                                     <div class="skill-sub-footer-icons company-social-icons mt-5">
                                     @if($model->agency->facebook_url)

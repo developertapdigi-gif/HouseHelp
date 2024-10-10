@@ -15,7 +15,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div> &nbsp;  | &nbsp; Showing 0 Traders Results
+      </div> &nbsp;  | &nbsp; Showing {{$traders->total()}} Traders Results
    
 </div>
 @if(!request()->mode || request()->mode=='list')
