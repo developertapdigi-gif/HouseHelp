@@ -90,7 +90,7 @@ $setting_link = route('setting.create');
              jobs
         </a>
     </li>
-    <li>
+    <li class = "{{ Str::contains(url()->current(), 'endrosement-post') ? 'active' : '' }}">
         <a href="{{route('endrosement-post.index')}}">
             <i class="agencies-icon"></i>
              Endrosement Posts
