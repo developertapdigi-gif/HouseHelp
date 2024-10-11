@@ -155,6 +155,7 @@ class JobController extends Controller
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
         $input['agency_id'] =Auth::user()->id;
+        $input['status'] =1;
        /*  if($request->hasfile('image'))
         {
             $fileName = time().'.'.$request->image->extension();
@@ -419,7 +420,7 @@ class JobController extends Controller
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
-                    $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->bidder_id.'">
+                    $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked"></i>
                     </button>';
                 }
@@ -444,6 +445,7 @@ class JobController extends Controller
     }
 
     public function ratingEmployee(Request $request){
+        //print_r($request->all());die;
         $request->validate([
             'rating' => 'required',
             'comment' => 'required',
@@ -452,8 +454,10 @@ class JobController extends Controller
           'rating.required'=>'Please enter rating',
           'comment.required'=>'Please enter comment',
       ]); 
-        $model = User::findOrFail($request->user_id);
-        $model->over_all_rating = $request->rating;
+        $model = JobApplication::findOrFail($request->task_id);
+        $model->rating = $request->rating;
+        $model->comment = $request->comment;
+        $model->agency_id = Auth::user()->id;
         $model->save();
         return response()->json(['data' => true]);
     }

@@ -228,8 +228,9 @@
             </div>
             <div class="row">
                 <div class="col-md-10">
-                    <label for="message" class="form-label">Comment</label>
-                    <textarea class="form-control" id="message" name="message" rows="6\4"></textarea>
+                    <label for="comment" class="form-label">Comment</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="6\4">{{ old('comment') }}</textarea>
+                    <div class="invalid-feedback" id="commentError"></div>
                 </div>
             </div>
             <div class="row mt-4">    
@@ -299,16 +300,25 @@ $(document).ready(function() {
             data:{
                 "_token": "{{ csrf_token() }}",
                 "rating": name,
-                "user_id": $('#userId').val()
+                "task_id": $('#userId').val()
             }
         }).done(function( response ) {
             ajax_table.ajax.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Rating added Successfully.", "success");
-                        } else {
+                        }else {
                             Swal.fire("Error!", "Rating cannot be added",
                                 "error");
                         }
+
+                        if(response.status === 422) {
+                    var errors = $.parseJSON(response.responseText).errors;
+                    Object.keys(errors).forEach(function (key) {                
+                        $("#" + key + "Input").addClass("is-invalid");
+                        $("#" + key + "Error").text(errors[key][0]);
+                    });
+                }
+                        
         });
     });
 });
