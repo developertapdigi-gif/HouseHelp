@@ -266,16 +266,28 @@ class JobController extends Controller
     //Approve Hired Employee
     public function approveEmployee(Request $request){
         $model = JobApplication::find($request->id);
-        if($model->status == 1){
-            $model->status = 2; //Rejected
-        }else{
             $model->status = 1; // Accepted
-        }
+            $model->agency_id = Auth::user()->id;
         $model->save();
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        Mail::to($trader_email)->send(new ApproveJobPost($name));
+        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        Mail::to($trader_email)->send(new ApproveJobPost($data));
+        return response()->json(['status' => true]);
+    }
+
+    //Reject Hired Employee
+    public function rejectEmployee(Request $request){
+        $model = JobApplication::find($request->id);
+            $model->status = 2; //Rejected
+            $model->agency_id = Auth::user()->id;
+        $model->save();
+        /* Send email to Trader*/
+        $name = $model->trader->first_name;
+        $trader_email = $model->trader->email;
+        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        Mail::to($trader_email)->send(new RejectJobPost($data));
         return response()->json(['status' => true]);
     }
 
@@ -336,9 +348,9 @@ class JobController extends Controller
             
             $buttons = '';
 
-            if($value->status==1){
+            /* if($value->status==1){
                 $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
-            }
+            } */
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
@@ -403,7 +415,7 @@ class JobController extends Controller
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
                 }else{
                     if($value->status != 2)
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';

@@ -114,7 +114,7 @@
                                 <div class="table-title">
                                     <b> <a class="employeetab primary-btn blue-button" data-status="All">All</a><a class="employeetab primary-btn white-button" data-status="Hired">Hired Employees</a> <a class="employeetab primary-btn white-button" data-status="Applicant">Applicant Tradesman</a></b>
                                     <input type="hidden" name="employee_status" id="employee_status" value="all"> 
-                                    <button class="transparent-button">View All</button>
+                                    <!-- <button class="transparent-button">View All</button> -->
                                 </div>
                                 <div class="table-responsive-lg">    
                                     <table class="table skill-table-list" id="ajax_table">
@@ -200,7 +200,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="client_popupLabel">Add Rating</h5>
+        <h5 class="modal-title" id="client_popupLabel">Feedback</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <!-- <span aria-hidden="true">&times;</span> -->
         </button>
@@ -209,8 +209,9 @@
         <form id="filter_form">   
             @csrf
             <div class="row">                   
-                <div class="col-md-6 mb-3">                       
+                <div class="col-md-8 mb-3">                       
                     <div class="input-group">
+                    <label for="rating" class="form-label">Rating</label>
                     <input
                     class="rating"
                     max="5"
@@ -224,6 +225,12 @@
                     </div>                    
                 </div> 
                 <input type="hidden" id="userId" />       
+            </div>
+            <div class="row">
+                <div class="col-md-10">
+                    <label for="message" class="form-label">Comment</label>
+                    <textarea class="form-control" id="message" name="message" rows="6\4"></textarea>
+                </div>
             </div>
             <div class="row mt-4">    
                 <div class="col-12 text-center">
@@ -307,11 +314,7 @@ $(document).ready(function() {
 });
 function approveEmployee(id,status) {
     if (id) {
-        if(status == 1){
-            message = 'Are you sure you want to block ?';
-        }else{
             message = 'Are you sure you want to approve ?';
-        }
         Swal.fire({
             text: message,
             icon: "warning",
@@ -340,12 +343,57 @@ function approveEmployee(id,status) {
                         if (response.status==true) {
                             Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
                         } else {
-                            Swal.fire("Error Deleting!", "Hired Employee cannot be deleted",
+                            Swal.fire("Error!", "Error, Please Try Again",
                                 "error");
                         }
                     },
                     error: function(xhr, ajaxOptions, thrownError) {
                         Swal.fire("Error approving!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+
+function rejectEmployee(id,status) {
+    if (id) {
+            message = 'Are you sure you want to block ?';
+    
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('.loader').show();
+                var url = "{{ route('job.rejectEmployee') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        $('.loader').hide();
+                        ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
+                        } else {
+                            Swal.fire("Error!", "Error, Please Try Again",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
                     }
                 });
             }
