@@ -13,8 +13,8 @@ class Job extends Model
     protected $table = 'tasks';
     protected $guarded = [];
     CONST STATUS = [
-        0=>'Draft',
-        1=>'Pending approval',
+        0=>'Approved',
+        1=>'Approved',
         2=>'Approved',
         3=>'Rejected',
         4=>'Ongoing',

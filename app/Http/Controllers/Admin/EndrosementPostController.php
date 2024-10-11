@@ -77,7 +77,7 @@ class EndrosementPostController extends Controller
     public function comment($post_id){
         $condition = 'post_id='.$post_id;
         $model = PostComment::whereRaw($condition)->orderby('created_at', 'desc')->paginate(5);
-        if(!empty($model))
+        if(count($model))
             $parent_id = $model[0]->id;
         else
             $parent_id = '';
