@@ -98,4 +98,10 @@ class EndrosementPostController extends Controller
         $model = PostComment::create($input);
         return redirect('endrosement-post')->with('success', 'Comment has been added successfully!');
     }
+
+    public function endroseRecord(Request $request){
+        $model = PostEndorsement::find($request->id);
+        $model->update(['status'=>1]);
+        return response()->json(['status' => true]);
+    }
 }

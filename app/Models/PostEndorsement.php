@@ -9,6 +9,12 @@ use App\Models\{SkillCategory,LikeEndorsement as Like};
 class PostEndorsement extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'user_id',
+        'post_id',
+        'skill_id',
+        'status',
+    ];
 
     public function SkillCategory(){
         return $this->hasOne(SkillCategory::class, 'id', 'skill_id');
