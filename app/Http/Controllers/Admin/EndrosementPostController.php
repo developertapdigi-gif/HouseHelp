@@ -77,9 +77,25 @@ class EndrosementPostController extends Controller
     public function comment($post_id){
         $condition = 'post_id='.$post_id;
         $model = PostComment::whereRaw($condition)->orderby('created_at', 'desc')->paginate(5);
+        if(!empty($model))
+            $parent_id = $model[0]->id;
+        else
+            $parent_id = '';
         return view('admin.endrosement-post.comments',
             [
             'comments'=>$model,
+            'post_id'=>$post_id,
+            'parent_id'=>$parent_id
         ]);
+    }
+
+    public function storeComment(Request $request){
+        $request->validate(['comment'=>'required']);
+        $request->except(['_token', '_method']);
+        $input = $request->all();
+        $input['user_id'] = Auth::user()->id;
+        //print_r($input);die;
+        $model = PostComment::create($input);
+        return redirect('endrosement-post')->with('success', 'Comment has been added successfully!');
     }
 }
