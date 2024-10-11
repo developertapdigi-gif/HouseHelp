@@ -444,6 +444,14 @@ class JobController extends Controller
     }
 
     public function ratingEmployee(Request $request){
+        $request->validate([
+            'rating' => 'required',
+            'comment' => 'required',
+                  
+        ],[
+          'rating.required'=>'Please enter rating',
+          'comment.required'=>'Please enter comment',
+      ]); 
         $model = User::findOrFail($request->user_id);
         $model->over_all_rating = $request->rating;
         $model->save();
