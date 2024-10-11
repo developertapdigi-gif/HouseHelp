@@ -91,10 +91,8 @@ class EndrosementPostController extends Controller
 
     public function storeComment(Request $request){
         $request->validate(['comment'=>'required']);
-        $request->except(['_token', '_method']);
         $input = $request->all();
         $input['user_id'] = Auth::user()->id;
-        //print_r($input);die;
         $model = PostComment::create($input);
         return redirect('endrosement-post')->with('success', 'Comment has been added successfully!');
     }

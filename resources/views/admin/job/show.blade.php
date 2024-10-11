@@ -294,13 +294,15 @@ $(document).ready(function() {
     $('#filter_form').submit(function(e){
         e.preventDefault();
         var name = $('.rating').prop('value');
+        var comment = $('#comment').val();
         $.ajax({
             type: "POST",
             url: "{{route('job.rating')}}",
             data:{
                 "_token": "{{ csrf_token() }}",
                 "rating": name,
-                "task_id": $('#userId').val()
+                "task_id": $('#userId').val(),
+                "comment": comment
             }
         }).done(function( response ) {
             ajax_table.ajax.reload();

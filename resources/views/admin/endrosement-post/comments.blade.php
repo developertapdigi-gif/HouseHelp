@@ -26,7 +26,7 @@
               <div class="col">
                 <label class="form-label">Comment<span class="text-danger">*</span></label>
                 <div class="input-group">
-				<textarea class="form-control" id="comment" name="comment" rows="6\4">{{ old('comment') }}</textarea>
+				<textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
                 </div>
                 @error('comment')
                     <div class="alert alert-danger">{{ $message }}</div>
