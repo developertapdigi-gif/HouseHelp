@@ -8,7 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Passport\HasApiTokens;
-
+use App\Http\Resources\BadgeResource;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens;
@@ -78,7 +78,7 @@ class User extends Authenticatable
             "abn_acn" => $user->abn_acn,
             "address" => $user->address,
             'skill_category_id' => (int) $user->skill_category_id,
-            'badge_id' => (int) $user->badge_id,
+            'badge_id' =>new BadgeResource($user->badge),
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  

@@ -153,7 +153,7 @@ class AuthController extends BaseController
             'skill_category_id'=>'required',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
-            'trader_licence' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
+            'trader_licence' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',

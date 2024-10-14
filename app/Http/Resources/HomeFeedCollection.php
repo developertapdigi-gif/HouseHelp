@@ -19,7 +19,7 @@ class HomeFeedCollection extends ResourceCollection
             'links' =>[],
             'meta'=>[],
             'message'=>'Feed fetched successfully',
-            'status'=>200,
+            'status'=>true,
         ];
     }
 }
