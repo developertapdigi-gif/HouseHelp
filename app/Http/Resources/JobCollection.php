@@ -19,7 +19,7 @@ class JobCollection extends ResourceCollection
             'links' =>[],
             'meta'=>[],
             'message'=>'Job fetched successfully',
-            'status'=>200,
+            'status'=>true,
         ];
     }
 }
