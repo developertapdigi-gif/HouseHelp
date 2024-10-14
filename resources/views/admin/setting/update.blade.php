@@ -6,9 +6,9 @@
 
     <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="newjob-black"></i>Settings</h2>
+            <h2 class="desktop-content"><i class="setting-black"></i>Settings</h2>
 
-            <h2 class="mobile-content"><i class="newjob-black"></i>Settings</h2>
+            <h2 class="mobile-content"><i class="setting-black"></i>Settings</h2>
         </div>
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('setting.update',$model->id) }}" method="POST" enctype="multipart/form-data">

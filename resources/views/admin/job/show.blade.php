@@ -38,7 +38,7 @@
                                     <img src="{{$thumbnail}}" />
                                     <h4>{{$model->agency->agency_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
-                                    <p><input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
+                                    <p><input class="rating left-right-auto"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
                                     
                                     <div class="skill-sub-footer-icons company-social-icons mt-5">
                                     @if($model->agency->facebook_url)
@@ -130,7 +130,7 @@
                                         </thead>       
                                     </table>
                                 </div>      
-                               
+                                
                                 
 
 
@@ -138,7 +138,7 @@
                         </div>
 
                         <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-0">
-                            <div class="dashboard-listing job-listing">
+                            <div class="dashboard-listing job-listing pt-0">
                                 <div class="listing-title">
                                     <b> Recent Activities</b>
                                     <button class="transparent-button">View All</button>
@@ -219,7 +219,7 @@
                     step="0.5"
                     style="--value:0"
                     type="range"
-                    name="over_all_rating"
+                    name="rating"
                    
                     > 
                     </div>                    
@@ -295,6 +295,8 @@ $(document).ready(function() {
         e.preventDefault();
         var name = $('.rating').prop('value');
         var comment = $('#comment').val();
+        /* alert($('.rating').getPropertyValue("value"));
+        alert(name); */
         $.ajax({
             type: "POST",
             url: "{{route('job.rating')}}",

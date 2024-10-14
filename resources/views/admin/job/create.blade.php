@@ -18,12 +18,37 @@
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
           <div class="form-group col-md-12">
-                            <h4>Upload Picture</h4>
+                         <!--  <h4>Upload Picture1</h4>
                             <div id="imgzone"  class="dropzone"></div>
                             <div class="fallback">
                                 <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                             </div>
-                        </div>
+                        </div>-->
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="upload" class="form-label">Upload Picture</label>
+                                <fieldset class="upload_dropZone text-center mb-3 p-4">
+
+                                    <legend class="visually-hidden">Image uploader</legend>
+
+                                    <i class="bi bi-upload bold-upload"></i>
+
+                                    
+                                    <input id="upload_image_background" data-post-name="image_background"
+                                        data-post-url="https://someplace.com/image/uploads/backgrounds/"
+                                        class="position-absolute invisible" type="file" multiple
+                                        accept="image/jpeg, image/png, image/svg+xml"  name="image" id="filenames" value="{{old('filenames')}}" />
+
+                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
+                                        </label>
+
+                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>           
             <div class="row">
                     @php  
                     $col = '';             

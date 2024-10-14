@@ -16,7 +16,7 @@
                                 <b>{{$_postendrose->SkillCategory->name}} Position: {{$_postendrose->post->short_description}}</b>
                                 <p> {{$_postendrose->post->location}}</p>
                             </div> 
-                            <div class="not-time">
+                            <div class="not-time comment-buttons">
                                 @if($_postendrose->like)
                                     @if($_postendrose->like->endorsement_id == $_postendrose->id)
                                     <form method="POST" action="{{ route('endrosement-post.destroy', $_postendrose->id) }}">

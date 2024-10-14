@@ -32,9 +32,9 @@
         </div>
     </div>
 @if(!request()->mode || request()->mode=='list')
-    <div class="skill-table-heading ps-3" id="acc_button">              
+    <div class="skill-table-heading ps-3 d-flex" id="acc_button">              
         {{$text[1]}}
-        <div class="d-flex">
+        <div class="filteroptions">
             <div class="sort-btns ms-auto">
                 <button class="primary-btn white-grey-btn"> 
                     <select class="no-border" id="filter_skill">

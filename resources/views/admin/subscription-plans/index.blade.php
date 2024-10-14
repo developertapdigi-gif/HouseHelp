@@ -5,8 +5,8 @@
     <div class="row">
         <div class="col-12">  
             <div class="page-title">
-                <h2 class="desktop-content"><i class="subsription-icon"></i>Subscription Plans</h2>                    
-                <h2 class="mobile-content"><i class="subsription-icon"></i>Subscription Plans</h2>
+                <h2 class="desktop-content"><i class="subscription-black"></i>Subscription Plans</h2>                    
+                <h2 class="mobile-content"><i class="subscription-black"></i>Subscription Plans</h2>
                 <div class="right-title  me-0">
                     <a href="{{ route('plans.create') }}" class="text-white">
                         <button class="primary-btn blue-button"><i class="icon-plus"></i>Add Subscription Plan</button>

@@ -4,7 +4,7 @@
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-        <div class="page-title">
+        <div class="page-title"> 
             <h2 class="desktop-content"><i class="agency-black"></i>Add New Agency</h2>
     
             <h2 class="mobile-content"><i class="agency-black"></i>Add New Agency</h2>
@@ -40,24 +40,25 @@
                         </div>
               
             <div class="row mt-3">
-              <div class="col-6">
-                <label class="form-label">First Name<span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <input id="first_name" name="first_name" class="form-control @error('first_name') is-invalid @enderror" type="text" value="{{ old('first_name') }}">
+                <div class="col-6">
+                  <label class="form-label">First Name1<span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <input id="first_name" name="first_name" class="form-control @error('first_name') is-invalid @enderror" type="text" value="{{ old('first_name') }}">
+                  </div>
+                  @error('first_name')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
                 </div>
-                @error('first_name')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-              <div class="col-6">
-                <label class="form-label">Last Name<span class="text-danger">*</span></label>
-                <div class="input-group">
-                  <input id="last_name" name="last_name" class="form-control @error('last_name') is-invalid @enderror" type="text" value="{{ old('last_name') }}">
+                <div class="col-6">
+                  <label class="form-label">Last Name<span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <input id="last_name" name="last_name" class="form-control @error('last_name') is-invalid @enderror" type="text" value="{{ old('last_name') }}">
+                  </div>
+                  @error('last_name')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
                 </div>
-                @error('last_name')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
+            </div>
               <div class="row">
             
                 <label class="form-label">Location<span class="text-danger">*</span></label>
@@ -70,7 +71,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               
-        </div>
+          </div>
             <div class="row mt-3">
               <div class="col-4">
                 <label class="form-label">Email<span class="text-danger">*</span></label>

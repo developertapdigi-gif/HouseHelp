@@ -5,9 +5,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="employees-icon"></i>Add New Agent</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Add New Agent</h2>
     
-            <h2 class="mobile-content"><i class="employees-icon"></i>Add New Agent</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Add New Agent</h2>
             <div class="right-title">
             <a href="{{ route('agent.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agents</button>
@@ -38,11 +38,12 @@
 
                                 </fieldset>
                             </div>
-                        </div>
+            </div>
               
                 <div class="row mt-3">
                 <div class="col-6">
-                <label class="form-label">First Name<span class="text-danger">*</span></label>
+               
+                 <label class="form-label">First Name<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="first_name" name="first_name" class="form-control @error('first_name') is-invalid @enderror" type="text" value="{{ old('first_name') }}">
                 </div>
@@ -59,6 +60,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+            </div>
               <div class="row mt-3">
             
                 <label class="form-label">Location<span class="text-danger">*</span></label>

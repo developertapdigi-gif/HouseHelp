@@ -1563,6 +1563,7 @@ header {
 	font-weight: bold !important;
 
 	font-size: 1.2rem;
+	vertical-align: -0.23em;
 
 }
 
@@ -2560,7 +2561,7 @@ a[data-toggle=collapse] {
 }
 
 .header-nav .nav-profile img {
-	height: 21px;
+	height: 36px;
 	width: 36px;
 }
 
@@ -3757,6 +3758,7 @@ ul.notification-list li div:first {
 	background-color: #8d9aaa;
 	color: #fff;
 	border-color: #8d9aaa;
+	margin-right: 8px;
 }
 
 .regular-form .btn-primary {
@@ -3773,6 +3775,8 @@ ul.notification-list li div:first {
 		background-color 0.2s ease-out;
 	margin-bottom: 0px !important;
 	border-radius: 5px;
+	height: 171px;
+    position: relative;
 
 }
 
@@ -3794,6 +3798,12 @@ i.bold-upload {
 .skill-reg-form .btn-upload {
 	font-weight: normal;
 	color: #636363;
+	    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    padding-top: 76px;
 }
 
 .newjob-black {
@@ -4039,7 +4049,18 @@ a[title]:hover::after {
 	color: #41afba;
 	border: 4px solid #41afba;
 }
-
+.purple-tag {
+	color: purple;
+	border: 4px solid purple;
+}
+.brown-tag {
+	color: brown;
+	border: 4px solid brown;
+}
+.red-tag {
+	color: #f80c0c;
+	border: 4px solid #f80c0c;
+}
 .bi-crown {
 	padding: 0px 6px 6px 8px !important;
 }
@@ -4410,7 +4431,7 @@ a.primary-btn{
 }
 .skill-table-heading>div:first-child{
 	padding-left: 20px;
-	padding-right: 20px;
+	padding-right: 15px;
 }
 select.no-border{
 	border:0px;
@@ -4484,7 +4505,7 @@ select.no-border{
 .skill-sub-plan h2{
     margin-bottom: 26px;
 }
-.plan-orange,.plan-blue,.plan-green{
+.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-purple, .plan-red{
     padding: 26px;
     background-color: #fff;
    border-radius: 5px;
@@ -4493,7 +4514,7 @@ select.no-border{
 .plan-header{
     display: flex;
 }
-.plan-header .yellow-tag::before,.plan-header .blue-tag::before,  .plan-header .green-tag::before{
+.plan-header i::before{
     scale: 1.3;
 }
 
@@ -4512,6 +4533,20 @@ select.no-border{
 .plan-orange .price{
     color: #fcb942;
 }
+.plan-brown .price{
+    color: brown;
+}
+.plan-purple .price{
+    color: purple;
+}
+.plan-red .price{
+    color: #f80c0c;
+}
+
+
+
+
+
 .price{
     font-size: 35px;
     line-height: 35px;
@@ -4549,7 +4584,7 @@ select.no-border{
     color: #004aad;
 }
 
-.plan-header .blue-tag{
+.plan-header>i{
     padding:11px 11px 0px 13px;
     border-radius: 50%;
     height: 50px;
@@ -4590,11 +4625,15 @@ select.no-border{
 .monthly-button{
     background-color: #004aad;
     color: #fff;
-
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
 }
 .yearly-button{
     background-color: #fff;
     color: #004aad;
+	
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
 }
 .cross-icon{
     scale: 1.4;
@@ -4652,6 +4691,12 @@ select.no-border{
     width: 24px;
     background: url(../images/icons/Profile-black.svg) no-repeat;
     scale: 0.8;
+}
+.setting-black {
+    height: 30px;
+    width: 30px;
+    background: url(../images/icons/settings-black.svg) no-repeat;
+    scale: 0.7;
 }
 /**********************subscription Start*******************************/
 .subscription-black {
@@ -4828,16 +4873,7 @@ select.no-border{
     padding: 6px 8px;
     font-weight: bold;
 }
-.sub-plan-btns button:first-child{
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
 
-}
-.sub-plan-btns button:last-child{
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-
-}
 .tick-check{
     height: 40px;
     width: 40px;
@@ -4907,6 +4943,18 @@ a.grey-button:hover{
   .job-listing img{
 	border-radius:50%;
   }
+  .comment-buttons{
+	display: flex;
+	min-width: 300px;
+  }
+  .red-border-btn {
+    border: 1px solid #e50808 !important;
+    background-color: #fff;
+    box-shadow: none;
+    color: #e50808;
+    padding: 9px 10px;
+    margin-right: 5px;
+}
 /**********************subscription end*******************************/
 /***********************subscribe colour***********************/
 
@@ -4967,6 +5015,16 @@ a.grey-button:hover{
 	color: brown;
 	background-color: rgb(235, 209, 209);
   }
+
+  .btn-close span{
+	display: none;
+  }
+  .logout-flex{
+	justify-content: center;
+    align-items: center;
+    margin-top: -19px;
+	display:flex !important;
+  }
   /**************************subscribe colour*********************************/
   /***********************************************************/
   
@@ -4986,6 +5044,22 @@ a.grey-button:hover{
 }
 .abt-blue-desc{
     padding-left: 6%;
+}
+.filteroptions{
+	margin-left: auto;
+}
+.left-right-auto{
+	margin-left: auto;
+	margin-right: auto;
+}
+.sub-plan-bottom>button.blue-button{
+    padding: 8px 15px 10px 15px !important;
+}
+#password.is-invalid{
+    background-size: calc(3em + .375rem) calc(.75em + .375rem);
+}
+.center_slider{
+	background-color: #fff !important;
 }
 @media (max-width :1399.9px) {
 .about-blue-footer-right{
@@ -5086,7 +5160,7 @@ a.grey-button:hover{
         margin:10px auto;
         width:100%;
     }
-    .plan-orange, .plan-blue, .plan-green{
+    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-purple, .plan-red{
         padding:15px;
         margin-right: 0px !important;
     }
@@ -5109,7 +5183,7 @@ a.grey-button:hover{
 }
 @media (max-width:768px ){
    
-    .plan-orange, .plan-blue, .plan-green{
+    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-purple, .plan-red{
         margin-right: 0px !important;
         margin-bottom: 10px;
     }
@@ -5229,6 +5303,10 @@ a.grey-button:hover{
 
 
 	}
+	.comment-buttons{
+		display: block;
+		min-width: 130px;
+	  }
 }
 
 @media (max-width :436px) {
@@ -5321,7 +5399,7 @@ a.grey-button:hover{
         padding-left: 10px !important;
         padding-right: 10px !important;
     }
-	.plan-orange,.plan-blue,.plan-green{
+	.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-purple, .plan-red{
 		padding-left: 10px !important;
         padding-right: 10px !important;
 	}

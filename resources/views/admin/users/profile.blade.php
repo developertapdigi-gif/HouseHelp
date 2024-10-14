@@ -5,7 +5,7 @@
 @section('content')
 <div class="container skill-reg-form pb-5">
   <div class="page-title">
-     <h2 class="mobile-hide"><i class="home-black"></i>Profile</h2>
+     <h2 class="mobile-hide"><i class="profile-black"></i>Profile</h2>
   </div>
   @if(Auth::user()->hasRole('agency') && empty($model->agency_name) )
    <div class="row">

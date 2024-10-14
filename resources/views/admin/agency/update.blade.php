@@ -33,12 +33,11 @@
                                     <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
                                         </label>
 
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
+                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0"></div>
 
                                 </fieldset>
                             </div>
-                        </div>
+          </div>
             <div class="row">
               <div class="col-6">
                 <label class="form-label">First Name<span class="text-danger">*</span></label>
@@ -58,6 +57,7 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+            </div>  
               <div class="row">
                 <div>
                     <label class="form-label">Location<span class="text-danger">*</span></label>

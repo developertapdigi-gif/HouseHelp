@@ -53,7 +53,7 @@
         <p>Find jobs effortlessly and receive real time notifications</p>
       </div>
       <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob4.png') }}" />
-        <p>Get connected to people</p>
+        <p>Get recognized for your work</p>
       </div>
     </div>
 

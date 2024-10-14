@@ -70,7 +70,7 @@
                             @if($_badge->status == '1')
                             <a href="{{route('badges.changestatus',$_badge->id)}}" class="primary-btn grey-button"><i class="bi bi-x cross-icon"></i>Deactivate</a>
                             @else
-                            <a href="{{route('badges.changestatus',$_badge->id)}}" class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</a>
+                            <a href="{{route('badges.changestatus',$_badge->id)}}" class="primary-btn blue-button me-2"><i class="bi bi-check2"></i>Activate</a>
                             @endif
                             <!-- <button class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</button> -->
                             <button class="primary-btn black-button badge-black-button" onclick="deleteRecord({{$_badge->id}})" ><i class="bi bi-trash"></i>Delete</button>

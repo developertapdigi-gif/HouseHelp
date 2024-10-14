@@ -5,8 +5,8 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
-        <h2 class="desktop-content"><i class="subsription-icon"></i>Add Subscription Plan</h2>    
-        <h2 class="mobile-content"><i class="subsription-icon"></i>Add Subscription Plan</h2>
+        <h2 class="desktop-content"><i class="subscription-black"></i>Add Subscription Plan</h2>    
+        <h2 class="mobile-content"><i class="subscription-black"></i>Add Subscription Plan</h2>
         <div class="right-title">             
             <a href="{{ route('plans.index') }}">
               <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Subscription Plan</button>
