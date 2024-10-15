@@ -20,11 +20,14 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
-        # Job APIS
+        # Post APIS
+        Route::post('post/comment/add', [PostController::class, 'addPostComment']);
+        Route::post('post/like-dislike', [PostController::class, 'postLikeDislike']);
         Route::post('post/update/{id}', [PostController::class, 'updatePost']);
         Route::post('post/add', [PostController::class,'savePost']);
+        Route::get('post/view/{id}', [PostController::class,'showPost']);  
         Route::get('post/listing', [PostController::class,'getListing']);  
-
+         # Job APIS
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
         Route::get('trader/jobs', [JobController::class, 'homeListing']);

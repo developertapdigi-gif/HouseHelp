@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use App\Models\PostLike;
 class PostResource extends JsonResource
 {
     /**
@@ -14,19 +14,24 @@ class PostResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user       = $request->user();  
+        $postLike   = PostLike::where('post_id',$this->id)
+                    ->where('user_id',$user->id)
+                    ->first();        
+        $comments   = $this->comments;
+        $likes      = $this->likes;
         return [
             'id'=>$this->id,
             'title'=>$this->title,
-            'location'=>$this->location,
-            'short_description'=>$this->short_description,
+            'location'=>$this->location,           
             'content'=>$this->content,
-            'skill_id'=>$this->skill_id,
+            'skill_id'=>new SkillResource($this->SkillCategory),
             'post_type'=>$this->post_type,
             'status'=>$this->status,
-            'created_at'=>$this->created_at,
-            'updated_at'=>$this->updated_at,                     
-            'likes'=>0,
-            'comments'=>0,
+            'created_at'=>$this->created_at, 
+            'comment_count'=>$comments->count(),
+            'like_count'=>$likes->count(),
+            'user_like'=>new LikeResource($postLike),           
             'author'=>new UserResource($this->author),
             'galleries'=>GalleryResource::collection($this->gallery),
         ];

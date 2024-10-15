@@ -34,4 +34,17 @@ class Post extends Model
     public function gallery(){
         return $this->hasMany(PostGallery::class,'post_id','id');
     }
+
+    public function comments(){
+        return $this->hasMany(PostComment::class,'post_id','id');
+    }
+    public function likes(){
+        return $this->hasMany(PostLike::class,'post_id','id');
+    }
+
+    public function like()
+    {
+        return $this->hasOne(PostLike::class, 'id', 'post_id');
+    }
+
 }
