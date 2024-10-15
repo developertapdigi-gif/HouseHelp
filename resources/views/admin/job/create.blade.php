@@ -17,8 +17,8 @@
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-          <div class="row">  
-                                 
+        <div class="row">  
+            <div class="col-md-12">        
                             <label>Upload Picture</label>                         
                                     <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
                                         <div id="upload-label">
@@ -27,7 +27,8 @@
                                     <div class="fallback">                            
                                         <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                                     </div>
-                </div>
+            </div>
+        </div>
            <!--<div class="form-group col-md-12">
                           <h4>Upload Picture1</h4>
                             <div id="imgzone"  class="dropzone"></div>
@@ -278,6 +279,9 @@ var dropzone = new Dropzone('div#imgzone', {
       });
     }     
 });  
+$('.dz-remove').on('click',function(){
+    $('#upload-label').css('visibility', 'visible');
+});
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);

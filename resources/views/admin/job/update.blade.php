@@ -43,8 +43,8 @@
                             </div>
                         </div> 
 </div> -->
-                       <div class="row">  
-                                 
+                <div class="row">  
+                    <div class="col-md-12">        
                             <label>Upload Picture</label>                         
                                     <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
                                         <div id="upload-label">
@@ -53,6 +53,7 @@
                                     <div class="fallback">                            
                                         <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                                     </div>
+                    </div>
                 </div>
                         
             <div class="row">
@@ -269,8 +270,12 @@ var dropzone = new Dropzone('div#imgzone', {
 });
 let mockFile = { name: "{{$model->image}}",size:100};
 if(mockFile.name){
+    $('#upload-label').css('visibility', 'hidden');
     dropzone.displayExistingFile(mockFile,"{{asset($model->image)}}");  
 }
+$('.dz-remove').on('click',function(){
+    $('#upload-label').css('visibility', 'visible');
+});
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
