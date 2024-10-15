@@ -33,7 +33,7 @@
                                         $thumbnail = asset($model->agency->logo);
                                     }else{
                                         $thumbnail = url('/').'/images/company-name.png';
-                                    }                           
+                                    }                       
                                 @endphp
                                     <img src="{{$thumbnail}}" />
                                     <h4>{{$model->agency->agency_name}}</h4>
@@ -43,7 +43,7 @@
                                     <div class="skill-sub-footer-icons company-social-icons mt-5">
                                     @if($model->agency->facebook_url)
                                     <p class="blue-circle facebook-icn me-2">
-                                        <a href="{{$model->agencyfacebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+                                        <a href="{{$model->agency->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
                                     </p>
                                     @endif
                                     @if($model->agency->twitter_url)
