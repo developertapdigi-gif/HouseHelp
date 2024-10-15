@@ -220,7 +220,8 @@
                     style="--value:0"
                     type="range"
                     name="rating"
-                   
+                    id="rating"
+                    required
                     > 
                     </div>                    
                 </div> 
@@ -229,7 +230,7 @@
             <div class="row">
                 <div class="col-md-10">
                     <label for="comment" class="form-label">Comment</label>
-                    <textarea class="form-control" id="comment" name="comment" rows="6\4">{{ old('comment') }}</textarea>
+                    <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
                     <div class="invalid-feedback" id="commentError"></div>
                 </div>
             </div>
@@ -295,14 +296,12 @@ $(document).ready(function() {
         e.preventDefault();
         var name = $('.rating').prop('value');
         var comment = $('#comment').val();
-        /* alert($('.rating').getPropertyValue("value"));
-        alert(name); */
         $.ajax({
             type: "POST",
             url: "{{route('job.rating')}}",
             data:{
                 "_token": "{{ csrf_token() }}",
-                "rating": name,
+                "rating": $('#rating').val(),
                 "task_id": $('#userId').val(),
                 "comment": comment
             }

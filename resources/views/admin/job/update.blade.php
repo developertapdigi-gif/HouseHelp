@@ -17,13 +17,44 @@
         <form id="createform" class="regular-form" action="{{ route('job.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <div class="form-group col-md-12">
-                            <h4>Upload Picture</h4>
-                            <div id="imgzone"  class="dropzone"></div>
-                            <div class="fallback">
-                                <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
+          <!-- <div class="form-group col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="upload" class="form-label">Upload Picture</label>
+                                <fieldset class="upload_dropZone text-center mb-3 p-4">
+
+                                    <legend class="visually-hidden">Image uploader</legend>
+
+                                    <i class="bi bi-upload bold-upload"></i>
+
+                                    
+                                    <input id="upload_image_background" data-post-name="image_background"
+                                        data-post-url="https://someplace.com/image/uploads/backgrounds/"
+                                        class="position-absolute invisible" type="file" multiple
+                                        accept="image/jpeg, image/png, image/svg+xml"  name="image" id="filenames" value="{{old('filenames')}}" />
+
+                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
+                                        </label>
+
+                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
+                                    </div>
+
+                                </fieldset>
                             </div>
-                        </div>
+                        </div> 
+</div> -->
+                       <div class="row">  
+                                 
+                            <label>Upload Picture</label>                         
+                                    <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
+                                        <div id="upload-label">
+                                <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
+                                    </div>
+                </div>
+                        
             <div class="row">
                 @php  
                     $col = '';             
@@ -81,10 +112,11 @@
 
             </div>
             <div class="row">
-                <div class="col-6">
+                <div class="col-4">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="experiance_range" id="experiance_range">
+                        <option value="">Select Experience Range</option>
                             @foreach ($experience_range as $key=>$experiance)
                                 <option value="{{ $experiance->id }}" @if($experiance->id == $model->experiance_range) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
                             @endforeach
@@ -95,7 +127,7 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                   </div>
-              <div class="col-6">
+              <div class="col-4">
                 <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="number_of_employees" name="number_of_employees" min="0" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ $model->number_of_employees }}">
@@ -104,7 +136,19 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-
+              <div class="col-4">
+                    <label class="form-label">Status<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="status" class="form-control form-select @error('status') is-invalid @enderror" aria-label="status" id="status">                       
+                            @foreach ([0=>'Draft',2=>'Approval'] as $key=> $_status)
+                                <option value="{{ $key }}" @if($key == $model->status) {{ 'selected' }} @endif>{{ $_status }}</option>
+                            @endforeach
+                          </select>
+                    </div>
+                    @error('status')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
             </div>
             <div class="row">
                 <div>
@@ -192,7 +236,11 @@
 <script src="{{asset('js/additional-methods.min.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
+<style>
+
+</style>
 <script type="text/javascript">
+
 Dropzone.autoDiscover = false;  
 var dropzone = new Dropzone('div#imgzone', {
     url: "{{ route('job.storeMedia') }}",
@@ -201,19 +249,28 @@ var dropzone = new Dropzone('div#imgzone', {
     thumbnailWidth: 200,
     uploadMultiple: false,
     maxFiles: 1,
+    clickable: true,
+    //clickable: "#upload-label",
+    dictDefaultMessage: "Drag & Drop or click to upload image",
     acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
     success: function(file, response) {
         $('#filenames').val(response.name);            
+        if($('#filenames').val(response.name)){
+            $('#upload-label').css('visibility', 'hidden');
+        }
     },     
     init: function() {
       this.on("maxfilesexceeded", function(file) {
             this.removeAllFiles();
             this.addFile(file);
+            
       });
     }     
 });
 let mockFile = { name: "{{$model->image}}",size:100};
+if(mockFile.name){
     dropzone.displayExistingFile(mockFile,"{{asset($model->image)}}");  
+}
 function initialize() {
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);

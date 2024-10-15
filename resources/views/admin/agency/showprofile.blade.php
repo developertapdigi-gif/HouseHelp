@@ -138,28 +138,28 @@
                                                 <td>06 Sept 2024</td>
                                                 <td>800 Howard Ave, New Haven,..</td>
                                                 
-                                                <td><span class='skill-red-warning'>Pending</span></td>
+                                                <td><span class='skill-red-warning'>Upcoming</span></td>
                                             </tr>
                                             <tr>
                                             <td>Wall Painting</td>
                                                 <td>06 Sept 2024</td>
                                                 <td>c1/210 Willoughby Rd, St Leonards...</td>
                                                 
-                                                <td><span class='skill-yellow-warning'>Inprogress</span></td>
+                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
                                             </tr>
                                             <tr>
                                             <td>Wall Painting</td>
                                                 <td>06 Sept 2024</td>
                                                 <td>Grand Commercial Tower, ...</td>
                                                 
-                                                <td><span class='skill-yellow-warning'>Inprogress</span></td>
+                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
                                             </tr>
                                             <tr>
                                             <td>Wall Painting</td>
                                                 <td>06 Sept 2024</td>
                                                 <td>4650 Harrison Blvd, Ogden, UT...</td>
                                                 
-                                                <td><span class='skill-red-warning'>Pending</span></td>
+                                                <td><span class='skill-red-warning'>Upcoming</span></td>
                                             </tr>
                                             <tr>
                                             <td>Wall Painting</td>

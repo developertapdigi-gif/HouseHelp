@@ -17,15 +17,26 @@
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
-          <div class="form-group col-md-12">
-                         <!--  <h4>Upload Picture1</h4>
+          <div class="row">  
+                                 
+                            <label>Upload Picture</label>                         
+                                    <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
+                                        <div id="upload-label">
+                                <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
+                                    </div>
+                </div>
+           <!--<div class="form-group col-md-12">
+                          <h4>Upload Picture1</h4>
                             <div id="imgzone"  class="dropzone"></div>
                             <div class="fallback">
                                 <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
                             </div>
                         </div>-->
 
-                        <div class="row">
+                        <!-- <div class="row">
                             <div class="col-md-12">
                                 <label for="upload" class="form-label">Upload Picture</label>
                                 <fieldset class="upload_dropZone text-center mb-3 p-4">
@@ -48,7 +59,7 @@
 
                                 </fieldset>
                             </div>
-                        </div>           
+                        </div> -->           
             <div class="row">
                     @php  
                     $col = '';             
@@ -107,10 +118,11 @@
               </div>
             <div class="row">
 
-                <div class="col-6">
+                <div class="col-4">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="experiance_range" id="experiance_range">
+                        <option value="">Select Experience Range</option>
                             @foreach ($experience_range as $key=>$experiance)
                                 <option value="{{ $experiance->id }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
                             @endforeach
@@ -121,7 +133,7 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                   </div>
-              <div class="col-6">
+              <div class="col-4">
                 <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="number_of_employees" name="number_of_employees" min="0" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ old('number_of_employees') }}">
@@ -130,7 +142,19 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-
+              <div class="col-4">
+                    <label class="form-label">Status<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="status" class="form-control form-select @error('status') is-invalid @enderror" aria-label="status" id="status">                       
+                            @foreach ([0=>'Draft',2=>'Approval'] as $key=> $_status)
+                                <option value="{{ $key }}" @if($key == old('status')) {{ 'selected' }} @endif>{{ $_status }}</option>
+                            @endforeach
+                          </select>
+                    </div>
+                    @error('status')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
             </div>
             <div class="row">
                 <div>
@@ -242,7 +266,10 @@ var dropzone = new Dropzone('div#imgzone', {
     maxFiles: 1,
     acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
     success: function(file, response) {
-        $('#filenames').val(response.name);            
+        $('#filenames').val(response.name);    
+        if($('#filenames').val(response.name)){
+            $('#upload-label').css('visibility', 'hidden');
+        }        
     },     
     init: function() {
       this.on("maxfilesexceeded", function(file) {

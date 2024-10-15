@@ -5454,3 +5454,40 @@ a.jobtab {
 	margin-top: 10px;
 }
 }
+
+
+
+
+/******* For DropZone ***********/
+#upload-label {
+    background: rgba(231, 97, 92, 0);
+    color: #fff;
+    position: absolute;
+    height: 65px;
+    top: 30%;
+    left: 0;
+    right: 0;
+    margin-right: auto;
+    margin-left: auto;
+    min-width: 15%;
+    text-align: center;
+    cursor: pointer;
+    z-index: 99;
+}
+#upload-label i {
+    text-align: center;
+    display: block;
+    color: #cccccc;
+    height: 74px;
+    font-size: 40px;
+    position: absolute;
+    top: -24px;
+    left: 0;
+    right: 0;
+    margin-right: auto;
+    margin-left: auto;
+    cursor: pointer;
+}.dropzone .dz-message {
+    text-align: center;
+    margin: 4em 0 !important;
+}

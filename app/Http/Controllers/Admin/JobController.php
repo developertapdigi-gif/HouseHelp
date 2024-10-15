@@ -459,6 +459,6 @@ class JobController extends Controller
         $model->comment = $request->comment;
         $model->agency_id = Auth::user()->id;
         $model->save();
-        return response()->json(['data' => true]);
+        return response()->json(['status' => true]);
     }
 }
