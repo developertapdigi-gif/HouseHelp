@@ -27,6 +27,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/add', [PostController::class,'savePost']);
         Route::get('post/view/{id}', [PostController::class,'showPost']);  
         Route::get('post/listing', [PostController::class,'getListing']);  
+        Route::get('post/videos', [PostController::class,'getListing']);  
+        Route::get('post/images', [PostController::class,'getListing']);  
          # Job APIS
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
