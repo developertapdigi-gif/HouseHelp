@@ -2,9 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController};
-
+use App\Http\Controllers\{HomeController,CkeditorController};
+use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController};
+/* Common Routes*/
+Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('ckeditor.image-upload');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
@@ -79,6 +80,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('badges',BadgesController::class);
         Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');
         Route::resource('post-over-wall',PostOverWallController::class);
+        Route::get('cms/list', [CmsController::class, 'fetchData'])->name('fetch.cms');
+        Route::resource('cms',CmsController::class); 
     });
 });
 
