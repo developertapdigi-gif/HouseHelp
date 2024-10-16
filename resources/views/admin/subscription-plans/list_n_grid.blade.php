@@ -19,9 +19,9 @@
                     <div class="sub-plan row equal-height-row d-flex flex-wrap">
                         @foreach($plans as $_plan)
                         <div class="col-md-4 my-2">
-                            <div class="plan-blue">
+                            <div class="plan-{{$_plan->class_name}}">
                                 <div class="plan-header">
-                                    <i class="bi bi-rocket-takeoff-fill blue-tag"></i>
+                                    <i class="bi bi-rocket-takeoff-fill {{$_plan->class_name}}-tag"></i>
                                     <b> {{$_plan->name}}</b>
                                     <div class="price">
                                     @if(request()->type == 'yearly')
