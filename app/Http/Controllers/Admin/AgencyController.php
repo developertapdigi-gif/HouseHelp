@@ -10,8 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\User;
-use App\Models\SkillCategory;
+use App\Models\{User,SkillCategory,AgencySubscription};
 use App\Mail\PasswordReset;
 use File;
 
@@ -151,15 +150,25 @@ class AgencyController extends Controller
         $searchValue = $search_arr['value']; 
         $userType = User::ROLE['agency'];
         $condition = "user_type=$userType";
-        if($searchValue){
-            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";
-        } 
         if($request->over_all_rating && $request->over_all_rating!='-1'){
             $condition .= " and over_all_rating={$request->over_all_rating}";
         }
         if($request->has_complain && $request->has_complain!='-1'){
             $condition .= " and has_complain=1";
         }
+        if($request->subscriber && $request->subscriber==1){
+            $activePlans = AgencySubscription::where('payment_status',1)
+            ->whereDate('end_date','>=',Carbon::today()) 
+            ->pluck('agency_id')
+            ->toArray();
+         if($activePlans){
+            $agenciIds = implode(',', $activePlans);
+            $condition .= " and id in($agenciIds)";
+         }
+        }
+        if($searchValue){
+            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";
+        } 
      
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
