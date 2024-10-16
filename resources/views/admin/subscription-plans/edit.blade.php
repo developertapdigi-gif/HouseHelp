@@ -33,7 +33,7 @@
                         <select name="status" class="form-select form-select-lg @error('status') is-invalid @enderror">
                             <option value="">Select Status</option>
                             @foreach ($status as $key =>$statusname)
-                                <option value="{{ $key}}" @if($key==$model->status || $key==old('status')) selected @endif>{{ $statusname }}</option>
+                                <option value="{{ $key}}" @if($key==$model->status) selected @endif>{{ $statusname }}</option>
                             @endforeach
                         </select>
                     </div>
