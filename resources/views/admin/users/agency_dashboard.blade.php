@@ -102,7 +102,7 @@
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
-                      <td>Plumer</td>
+                      <td>Plumber</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
                       <td>Completed</td>
@@ -162,7 +162,7 @@
                       <td>28 May 2024</td>
                    </tr>
                    <tr>
-                      <td>Plumer</td>
+                      <td>Plumber</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
                    </tr>
