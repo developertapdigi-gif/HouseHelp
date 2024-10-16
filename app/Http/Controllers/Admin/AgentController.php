@@ -223,9 +223,9 @@ class AgentController extends Controller
                             <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
                         </button>';
                 }  
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="fas fa-edit"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
            
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="fas fa-trash"></i>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             }
             $agency = 'N/A';
             if($value->agency){
