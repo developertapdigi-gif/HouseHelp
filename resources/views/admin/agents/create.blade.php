@@ -18,7 +18,7 @@
         <form id="createform" class="regular-form" action="{{ route('agent.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
             
-            <div class="row">
+            <!-- <div class="row">
                             <div class="col-md-12">
                                 <label for="upload" class="form-label">Upload Picture</label>
                                 <fieldset class="upload_dropZone text-center mb-3 p-4">
@@ -38,8 +38,19 @@
 
                                 </fieldset>
                             </div>
+            </div> -->
+            <div class="row">  
+            <div class="col-md-12">        
+                            <label>Upload Picture</label>                         
+                                    <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
+                                        <div id="upload-label">
+                                <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{old('filenames')}}" />
+                                    </div>
             </div>
-              
+        </div>
                 <div class="row mt-3">
                 <div class="col-6">
                
@@ -197,8 +208,36 @@
         }
     });
 </script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
+{{-- ...Some more scripts... --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">
+  Dropzone.autoDiscover = false;  
+var dropzone = new Dropzone('div#imgzone', {
+    url: "{{ route('agent.storeImage') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames').val(response.name);    
+        if($('#filenames').val(response.name)){
+            $('#upload-label').css('visibility', 'hidden');
+        }        
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+      });
+    }     
+});  
+$('.dz-remove').on('click',function(){
+    $('#upload-label').css('visibility', 'visible');
+});
     function initialize() {
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);

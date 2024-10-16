@@ -47,6 +47,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('job/rejectEmployee', [JobController::class, 'rejectEmployee'])->name('job.rejectEmployee');
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
+        Route::post('agent/image', [AgentController::class, 'storeImage'])->name('agent.storeImage');
         Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
         Route::resource('notifications',NotificationController::class);  

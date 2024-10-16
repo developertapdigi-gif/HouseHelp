@@ -33,6 +33,25 @@ class AgentController extends Controller
         return view('admin.agents.list_n_grid',compact('agents','skill_categories'));
         //return view('admin.trader.index');
     }
+    public function storeImage(Request $request)
+    {
+        $path = public_path('uploads/profile');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/profile/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
 
     /**
      * Show the form for creating a new resource.
@@ -119,6 +138,7 @@ class AgentController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        //echo'<pre>';print_r($request->all());die;
         $model  = User::find($id);
         $validator =  $request->validate([
             'first_name' => 'required',
@@ -128,17 +148,17 @@ class AgentController extends Controller
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            'profile_picture'=> ['nullable']
         ]);
         $input       = $request->all();
         $model->update($input);
-        if($request->hasfile('profile_picture')){
+       /*  if($request->hasfile('profile_picture')){
             $fileName = time().'.'.$request->profile_picture->extension();
             $request->profile_picture->move(public_path('uploads/profile'), $fileName);
             $request->request->remove('profile_picture');
             $model->profile_picture = 'uploads/profile/'.$fileName;
             $model->save();
-        }
+        } */
         return redirect('agent')->with('success', 'Agent has been updated successfully!');
     }
 
@@ -211,8 +231,8 @@ class AgentController extends Controller
             if($value->agency){
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
-                if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
-                    $url .= '<img src="'.asset($value->agency->logo).'" height="30px">';
+                if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
+                    $url .= '<img src="'.asset($value->profile_picture).'" height="30px">';
                 }else{
                     $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
                 } 
