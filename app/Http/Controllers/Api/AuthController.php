@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
 use App\Models\{User,SkillCategory,Badge,EmailOtp};
-use App\Http\Resources\UserResource;
+use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\Otp;
 class AuthController extends BaseController
 {    
@@ -353,6 +353,6 @@ class AuthController extends BaseController
                     ->whereRaw($condition)
                     ->orderBy('id','desc')
                     ->paginate($pageSize);
-        return UserResource::collection($posts);
+        return new UserCollection($posts);
     }
 }
