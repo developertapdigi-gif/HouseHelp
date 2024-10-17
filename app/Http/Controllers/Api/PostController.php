@@ -5,8 +5,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
-use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike};
+use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -28,7 +28,7 @@ class PostController extends BaseController
     */
     public function addPostComment(Request $request){
         $validator = Validator::make($request->all(), [
-            'post_id' => 'required',
+            'post_id' => ['required','exists:posts,id'],
             'comment' => 'required',
             'parent_id' => 'nullable',
         ]);
@@ -49,7 +49,7 @@ class PostController extends BaseController
     */
     public function postLikeDislike(Request $request){
         $validator = Validator::make($request->all(), [
-            'post_id' => 'required',
+            'post_id' => ['required','exists:posts,id'],
             'type' =>['required', 'integer', 'between:1,2'],
         ],[
             'type.between'=>'Type field must be 1 or 2'
@@ -127,9 +127,10 @@ class PostController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         } else {
-        	$user 		= $request->user();  
-        	$inputs 	= $request->all();
-        	$inputs['author_id'] 	= $user->id;
+        	$user 		          = $request->user();  
+        	$inputs 	          = $request->all();
+            $inputs['author_id']  = $user->id;
+        	$inputs['type'] 	  = 1;
         	$post = Post::create($inputs);     	
         	if($request->file('image')){
         		$images = $request->file('image');
@@ -152,6 +153,17 @@ class PostController extends BaseController
     		  		'post_id'=>$post->id,
     		  	]);  
         	}
+            if($request->users){
+                $endorseUsers = explode(',', $request->users);
+                foreach ($endorseUsers as $user_id) {
+                   PostEndorsement::create([
+                        'user_id'=>$user_id,
+                        'post_id'=>$post->id,
+                        'skill_id'=>$post->skill_id,
+                        'status'=>0,
+                   ]); 
+                }
+            }
         	return $this->responseApi(PostResource::make($post), true, 'Post added Successfully', 200);
         }
     }
@@ -207,6 +219,44 @@ class PostController extends BaseController
     		  	]);  
         	}
         	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
+        }
+    }
+    /*
+    * Delete Post
+    */
+    public function deletePost(Request $request){
+        $user       = $request->user();
+        $validator = Validator::make($request->all(), [
+            'post_id' => 'required|integer|exists:posts,id,author_id,'.$user->id,
+        ],[
+            'post_id.exists'=>'Invalid Post'
+        ]);
+        if ($validator->messages()->first()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        } else {           
+            $user       = $request->user();
+            Post::where('author_id',$user->id)->where('id',$request->post_id)->first()->delete();    
+            return $this->responseApi([], true, 'Post Deleted', 200);
+        }
+    }
+    /*
+    * Get all Videos
+    */
+    public function getMedia(Request $request){
+        $user       = $request->user();
+        $validator = Validator::make($request->all(), [           
+            'type' =>['required', 'integer', 'between:1,2'],
+        ],[
+            'type.between'=>'Type field must be 1 or 2'
+        ]);
+        if ($validator->messages()->first()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            $pageSize  = $request->page_size ?? 20;  
+            $videoes = PostGallery::where('type',$request->type)->whereHas("post", function ($q) use ($user) {
+                    $q->where('author_id', $user->id);
+            })->orderBy('id','desc')->paginate($pageSize);
+            return new GalleryCollection($videoes);
         }
     }
 }

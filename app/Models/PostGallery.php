@@ -9,4 +9,11 @@ class PostGallery extends Model
 {
     use HasFactory;
     protected $guarded = [];
+    /**
+     * Get the post that owns the comment.
+     */
+    public function post()
+    {
+        return $this->hasMany(Post::class,'id','post_id');
+    }
 }
