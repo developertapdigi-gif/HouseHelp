@@ -156,15 +156,18 @@ class AgencyController extends Controller
         if($request->has_complain && $request->has_complain!='-1'){
             $condition .= " and has_complain=1";
         }
-        if($request->subscriber && $request->subscriber==1){
+        if($request->subscriber && $request->subscriber!='-1'){
             $activePlans = AgencySubscription::where('payment_status',1)
             ->whereDate('end_date','>=',Carbon::today()) 
             ->pluck('agency_id')
             ->toArray();
-         if($activePlans){
-            $agenciIds = implode(',', $activePlans);
-            $condition .= " and id in($agenciIds)";
-         }
+            if($activePlans && $request->subscriber==1){
+                $agenciIds = implode(',', $activePlans);
+                $condition .= " and id in($agenciIds)";
+            }else if($activePlans && $request->subscriber==2){
+                $agenciIds = implode(',', $activePlans);
+                $condition .= " and id not in($agenciIds)";
+            }
         }
         if($searchValue){
             $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";

@@ -57,7 +57,7 @@
                 <select class="no-border" id="select_subscriber">
                     <option value="-1">Subscribe</option>
                     <option value="1">Yes</option>
-                    <option value="0">No</option>
+                    <option value="2">No</option>
                 </select>
             </button>
         </div>
