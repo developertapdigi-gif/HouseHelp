@@ -35,10 +35,10 @@
                 <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                 <div class="row">
                   <div class="col-6">
-                  <input id="minimum_range" name="minimum_range" class="form-control @error('minimum_range') is-invalid @enderror" type="number" value="{{ old('minimum_range') ?? $model->minimum_range }}">
+                  <input id="minimum_range" name="minimum_range" min="0" class="form-control @error('minimum_range') is-invalid @enderror" type="number" value="{{ old('minimum_range') ?? $model->minimum_range }}">
                   </div>
                   <div class="col-6">                   
-                  <input id="maximum_range" name="maximum_range" class="form-control @error('maximum_range') is-invalid @enderror" type="number" value="{{ old('maximum_range') ?? $model->maximum_range}}">
+                  <input id="maximum_range" name="maximum_range" min="0" class="form-control @error('maximum_range') is-invalid @enderror" type="number" value="{{ old('maximum_range') ?? $model->maximum_range}}">
                   </div> 
                 </div>                
               </div>

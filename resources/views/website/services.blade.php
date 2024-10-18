@@ -148,7 +148,7 @@
                                 </div>
                                 <div>
                                     <i class="bi bi-check"></i>
-                                    <p> Tradesmen Access: View profiles andportfolios of up to 20 tradesmen</p>
+                                    <p> Tradesmen Access: View profiles and portfolios of up to 20 tradesmen</p>
                                 </div>
                                 <div>
                                     <i class="bi bi-check"></i>

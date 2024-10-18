@@ -417,7 +417,7 @@ class JobController extends Controller
                 }else{
                     if($value->status != 2)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
@@ -428,8 +428,8 @@ class JobController extends Controller
                 $data_arr[] = array(
                     "id" =>$value->id,
                     "name" =>$value->trader->first_name,
-                    "start_date" => date('d M Y',strtotime($job->start_date)),
-                    "end_date" => date('d M Y',strtotime($job->end_date)),          
+                    "start_date" => date('d M Y',strtotime($value->start_date)),
+                    "end_date" => date('d M Y',strtotime($value->end_date)),          
                     "payment" =>$value->bid_amount ?? 0,                             
                     "buttons"=>$buttons
                   );
@@ -448,8 +448,7 @@ class JobController extends Controller
         //print_r($request->all());die;
         $request->validate([
             'rating' => 'required',
-            'comment' => 'required',
-                  
+            'comment' => 'required',       
         ],[
           'rating.required'=>'Please enter rating',
           'comment.required'=>'Please enter comment',
@@ -460,5 +459,14 @@ class JobController extends Controller
         $model->agency_id = Auth::user()->id;
         $model->save();
         return response()->json(['status' => true]);
+    }
+
+    public function extensionEmployee(Request $request){
+        $job_application = JobApplication::find($request->application_id);
+      if($job_application){
+        $job_application->end_date = $request->extension_date;
+        $job_application->save();
+        return response()->json(['status' => true]);
+      }
     }
 }

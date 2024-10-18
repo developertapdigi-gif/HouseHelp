@@ -195,6 +195,43 @@
 
 @endsection
 @section('script')
+<link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
+<script src="{{asset('js/flatpickr.js')}}"></script>
+<!-- Modals -->
+<div class="modal fade" id="extensionModal" tabindex="-1" role="dialog" aria-labelledby="extensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Extension</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="extension_form">   
+            @csrf
+            <div class="row">                   
+                <label for="payment" class="form-label">Extension Date</label>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="input-group">
+                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
+                            </div>
+                        </div>
+                <input type="hidden" id="applicationId" />       
+            </div>
+            
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
 <!-- Modals -->
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -292,6 +329,7 @@ $(document).ready(function() {
         var id = $(this).data('userid');
         $('#userId').val(id);
     })
+    // rating form
     $('#filter_form').submit(function(e){
         e.preventDefault();
         var name = $('.rating').prop('value');
@@ -324,6 +362,46 @@ $(document).ready(function() {
                         
         });
     });
+//Extension End date
+$(document).on('click', '#for_extension', function () {
+        var id = $(this).data('applicationid');
+        $('#applicationId').val(id);
+    })
+    $('#extensionModal').submit(function(e){
+        e.preventDefault();
+        $.ajax({
+            type: "POST",
+            url: "{{route('job.extension')}}",
+            data:{
+                "_token": "{{ csrf_token() }}",
+                "extension_date": $('#end_date').val(),
+                "application_id": $('#applicationId').val(),
+            }
+        }).done(function( response ) {
+            ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Extension added Successfully.", "success");
+                            window.reload();
+                        }else {
+                            Swal.fire("Error!", "Extension cannot be added",
+                                "error");
+                        }
+
+                        if(response.status === 422) {
+                    var errors = $.parseJSON(response.responseText).errors;
+                    Object.keys(errors).forEach(function (key) {                
+                        $("#" + key + "Input").addClass("is-invalid");
+                        $("#" + key + "Error").text(errors[key][0]);
+                    });
+                }
+                        
+        });
+    });
+});
+$('#end_date').flatpickr({
+    minDate: "today",
+    enableTime: false,
+    dateFormat: "Y-m-d",
 });
 function approveEmployee(id,status) {
     if (id) {
