@@ -32,7 +32,7 @@ $setting_link = route('setting.create');
     <li class="{{Str::contains(url()->current(), 'trader') ? 'active' : '' }}">
             <a href="{{ route('trader.index') }}">
                 <i class="employees-icon"></i>
-                 Traders Employees
+                 Traders
             </a>
         </li>
         

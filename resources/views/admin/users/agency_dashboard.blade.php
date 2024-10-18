@@ -68,7 +68,6 @@
                       <th scope="col">Job Name</th>
                       <th scope="col">Start Date</th>
                       <th scope="col">End Date</th>
-                      <th scope="col">Status</th>
                       <th scope="col">Actions</th>
                    </tr>
                 </thead>
@@ -77,35 +76,30 @@
                       <td>Wall Painting</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
-                      <td>Pending</td>
                       <td><i class="fa fa-eye view-entry active"></i></td>
                    </tr>
                    <tr>
                       <td>Auto Mechanic</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
-                      <td>Inprogress</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Sanitation Worker</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
-                      <td>Inprogress</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Solar Technician</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
-                      <td>Pending</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Plumber</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
-                      <td>Completed</td>
                       <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                 </tbody>
@@ -138,6 +132,7 @@
                       <th scope="col">Job Name</th>
                       <th scope="col">Start Date</th>
                       <th scope="col">End Date</th>
+                      <th scope="col">Actions</th>
                    </tr>
                 </thead>
                 <tbody>
@@ -145,26 +140,31 @@
                       <td>Wall Painting</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
+                      <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Auto Mechanic</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
+                      <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Sanitation Worker</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
+                      <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Solar Technician</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
+                      <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                    <tr>
                       <td>Plumber</td>
                       <td>06 May 2024</td>
                       <td>28 May 2024</td>
+                      <td><i class="fa fa-eye view-entry"></i></td>
                    </tr>
                 </tbody>
              </table>

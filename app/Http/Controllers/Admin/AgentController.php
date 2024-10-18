@@ -80,21 +80,14 @@ class AgentController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'address'=>'required',
-            'badge_id'=>'required',
-            'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            'profile_picture'=> ['nullable']
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
-        if($request->hasfile('profile_picture'))
-        {
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $input['profile_picture'] = 'uploads/profile/'.$fileName;
-        }
+        
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -138,7 +131,6 @@ class AgentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //echo'<pre>';print_r($request->all());die;
         $model  = User::find($id);
         $validator =  $request->validate([
             'first_name' => 'required',
@@ -146,19 +138,13 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            'badge_id'=>'required',
-            'skill_category_id'=>'required',
+            /* 'badge_id'=>'required',
+            'skill_category_id'=>'required', */
             'profile_picture'=> ['nullable']
         ]);
         $input       = $request->all();
         $model->update($input);
-       /*  if($request->hasfile('profile_picture')){
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $request->request->remove('profile_picture');
-            $model->profile_picture = 'uploads/profile/'.$fileName;
-            $model->save();
-        } */
+       
         return redirect('agent')->with('success', 'Agent has been updated successfully!');
     }
 
