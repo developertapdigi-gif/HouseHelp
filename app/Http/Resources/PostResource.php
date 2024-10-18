@@ -20,8 +20,13 @@ class PostResource extends JsonResource
                     ->first();        
         $comments   = $this->comments;
         $likes      = $this->likes;
+        $isOwner    = false;
+        if($user->id==$this->author_id){
+            $isOwner    = true;
+        }
         return [
             'id'=>$this->id,
+            'is_owner'=>$isOwner,
             'title'=>$this->title,
             'location'=>$this->location,           
             'content'=>$this->content,

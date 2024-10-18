@@ -58,8 +58,7 @@ class PostController extends BaseController
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         } else {
             $user       = $request->user();  
-            $isExists   = PostLike::where('user_id',$user->id)
-                        ->where('type',$request->type)
+            $isExists   = PostLike::where('user_id',$user->id)                      
                         ->where('post_id',$request->post_id)
                         ->first();
             if($isExists){
@@ -84,8 +83,13 @@ class PostController extends BaseController
         $post       = Post::findOrFail($id);
         $comments   = $post->comments;
         $likes      = $post->likes;
+        $isOwner    = false;
+        if($user->id==$post->author_id){
+            $isOwner    = true;
+        }
         $postDetail = [
             'id'=>$post->id,
+            'is_owner'=>$isOwner,
             'title'=>$post->title,
             'location'=>$post->location,
             'content'=>$post->content,
@@ -97,7 +101,7 @@ class PostController extends BaseController
             'like_count'=>$likes->count(),
             'author'=>new UserResource($post->author),
             'galleries'=>GalleryResource::collection($post->gallery),
-            'likes'=>$likes,
+            'likes'=>$post->likes,
             'comments'=>CommentResource::collection($comments),
         ];;
         return $this->responseApi($postDetail, true,'Post fetched Successfully', 200);
