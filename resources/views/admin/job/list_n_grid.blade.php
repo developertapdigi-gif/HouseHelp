@@ -75,7 +75,16 @@
                             <p>Start Date - <b>{{ date('d M Y',strtotime($_job->start_date)) }}</b></p>
                             <p>End Date - <b>{{ date('d M Y',strtotime($_job->end_date)) }}</b></p>
                         </div>
-                        <img title="job logo" src="../images/icons/job-list1.png" />
+                        @php
+                        if($_job->image && (File::exists(public_path($_job->image)))){
+                            $url = asset($_job->image);
+                        }elseif($_job->agency->logo && (File::exists(public_path($_job->agency->logo)))){
+                            $url = asset($_job->agency->logo);
+                        }else{
+                            $url = asset('images/company-name.png');
+                        } 
+                        @endphp
+                        <img title="job logo" src="{{ $url }}" height="30px"/>
                     </div>
                     <div class="amount">${{$_job->minimum_price}} - ${{$_job->maximum_price}}</div>
                     <p>No of employees - <b>{{ $_job->number_of_employees}} employess</b></p>
