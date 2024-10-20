@@ -21,6 +21,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
         # Post APIS
+        Route::get('post/comments/{id}', [PostController::class,'getComments']);  
+        Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);
         Route::post('post/comment/add', [PostController::class, 'addPostComment']);
         Route::post('post/like-dislike', [PostController::class, 'postLikeDislike']);
         Route::post('post/update/{id}', [PostController::class, 'updatePost']);
@@ -30,6 +32,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/get-media', [PostController::class,'getMedia']);  
         Route::post('post/delete', [PostController::class,'deletePost']);  
          # Job APIS
+        Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
         Route::get('trader/jobs', [JobController::class, 'homeListing']);

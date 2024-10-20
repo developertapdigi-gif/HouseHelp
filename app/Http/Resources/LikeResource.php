@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\PostLike;
 class LikeResource extends JsonResource
 {
     /**
@@ -14,9 +13,12 @@ class LikeResource extends JsonResource
      */
     public function toArray(Request $request): array
     {            
+        $user = $this->user;
         return [
             'id'=>$this->id,
             'user_id'=>$this->user_id,
+            'user'=>$user->first_name.' '.$user->last_name,
+            'profile_picture '=>$user->profile_picture  ? url($user->profile_picture ): '',
             'type'=>$this->type,
         ];
     }

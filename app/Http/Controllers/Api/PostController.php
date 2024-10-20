@@ -5,14 +5,23 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
-use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement};
+use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
+    public function getComments(Request $request,$id){      
+        $pageSize  = $request->page_size ?? $this->pageSize;     
+        $comments   = PostComment::query()
+                    ->where('post_id',$id)
+                    ->orderBy('id','asc')
+                    ->paginate($pageSize);  
+        return new CommentCollection($comments); 
+        
+    }
     public function getListing(Request $request)
     { 
-        $pageSize  = $request->page_size ?? 20;  
+        $pageSize  = $request->page_size ?? $request->page_size;  
         $condition = 'id>0';  
         if($request->author_id){
         	$condition .= ' and author_id='.$request->author_id;
@@ -70,8 +79,38 @@ class PostController extends BaseController
             ];
             $inputs     = $request->all();
             $inputs['user_id']  = $user->id;
-            $comment    = PostLike::create($inputs);    
-            return $this->responseApi($comment, true, $typeText[$request->type].' added Successfully', 200);
+            $likes    = PostLike::create($inputs);    
+            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
+            
+        }
+    }
+
+    public function commentsLikeDislike(Request $request){
+        $validator = Validator::make($request->all(), [
+            'comment_id' => ['required','exists:post_comments,id'],
+            'type' =>['required', 'integer', 'between:1,2'],
+        ],[
+            'type.between'=>'Type field must be 1 or 2'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        } else {
+            $user       = $request->user();  
+            $isExists   = PostCommentLike::where('user_id',$user->id)                      
+                        ->where('comment_id',$request->comment_id)->first();
+            if($isExists){
+                $isExists->delete();
+            }                        
+            $typeText = [
+                1=>'Like',
+                2=>'Dislike'
+            ];
+            $comment    = PostComment::find($request->comment_id);
+            $inputs     = $request->all();
+            $inputs['user_id']  = $user->id;
+            $inputs['post_id']  = $comment->post_id;
+            $likes    = PostCommentLike::create($inputs);    
+            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
             
         }
     }
@@ -99,9 +138,9 @@ class PostController extends BaseController
             'created_at'=>$post->created_at,
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),
+            'likes'=>LikeResource::collection($post->likes),
             'author'=>new UserResource($post->author),
-            'galleries'=>GalleryResource::collection($post->gallery),
-            'likes'=>$post->likes,
+            'galleries'=>GalleryResource::collection($post->gallery),            
             'comments'=>CommentResource::collection($comments),
         ];;
         return $this->responseApi($postDetail, true,'Post fetched Successfully', 200);
@@ -256,7 +295,7 @@ class PostController extends BaseController
         if ($validator->messages()->first()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         }else{
-            $pageSize  = $request->page_size ?? 20;  
+            $pageSize  = $request->page_size ?? $this->pageSize;  
             $videoes = PostGallery::where('type',$request->type)->whereHas("post", function ($q) use ($user) {
                     $q->where('author_id', $user->id);
             })->orderBy('id','desc')->paginate($pageSize);

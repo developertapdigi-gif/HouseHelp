@@ -13,14 +13,21 @@ class JobResource extends JsonResource
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
-    {       
+    {      
+        $user       = $request->user();   
         if(array_key_exists($this->experiance_range, Job::EXPERIENCE_RANGE)){
            $range = Job::EXPERIENCE_RANGE[$this->experiance_range];
         }else{
             $range = Job::EXPERIENCE_RANGE[1];
         }
+        $likes      = $this->likes;
+        $isOwner    = false;
+        if($user->id==$this->author_id){
+            $isOwner    = true;
+        }
         return [
             'id'=>$this->id,
+            'is_owner'=>$isOwner,
             'title'=>$this->title,
             'location'=>$this->location,
             'latitude'=>$this->latitude,
@@ -32,6 +39,8 @@ class JobResource extends JsonResource
             'start_date'=>$this->start_date,
             'end_date'=>$this->end_date,
             'note'=>$this->note,      
+            'like_count'=>$likes->count(),
+            'user_likes'=>JobLikeResource::collection($likes),           
             'image'=>$this->image ? url($this->image): '',
             'skill_category'=>$this->skill->name ?? '',
             'agency'=>new UserResource($this->agency)

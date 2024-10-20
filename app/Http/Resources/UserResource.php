@@ -26,6 +26,8 @@ class UserResource extends JsonResource
             'abn_acn'=>$this->abn_acn,      
             'over_all_rating'=>$this->over_all_rating,      
             'logo'=>$this->logo ? url($this->logo): '',
+            'skill_id'=>new SkillResource($this->SkillCategory),
+            'profile_picture '=>$this->profile_picture  ? url($this->profile_picture ): '',
         ];
     }
 }

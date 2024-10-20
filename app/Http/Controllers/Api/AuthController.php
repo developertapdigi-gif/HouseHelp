@@ -343,7 +343,7 @@ class AuthController extends BaseController
     }
 
     public function searchUsers(Request $request){
-        $pageSize  = $request->page_size ?? 20;  
+        $pageSize  = $request->page_size ?? $request->page_size;  
         $condition = 'user_type in(2,3)';  
         if($request->term){
             $query = $request->term;

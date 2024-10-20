@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 class BaseController extends Controller
 {
+    public $pageSize = 20;
     public function responseApi($data, $status, $message, $code)
     {
         return response()->json([
