@@ -20,6 +20,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
+        Route::post('user/report', [AuthController::class, 'flagUser']);         
         # Post APIS
         Route::get('post/comments/{id}', [PostController::class,'getComments']);  
         Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);

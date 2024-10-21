@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Models\PostCommentLike;
 class CommentResource extends JsonResource
 {
     /**
@@ -16,15 +17,19 @@ class CommentResource extends JsonResource
         $isOwner    = false;
         if($user->id==$this->user_id){
             $isOwner    = true;
-        } 
-        $likes      = $this->likes;
+        }        
+        $commentLike  = PostCommentLike::where('comment_id',$this->id)
+                    ->where('user_id',$user->id)
+                    ->first();  
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
             'user_id'=>$this->user_id,
             'comment'=>$this->comment,
-            'like_count'=>$likes->count(),
-            'user_likes'=>CommentLikeResource::collection($likes),     
+            'user'=>$user->first_name.' '.$user->last_name,
+            'profile_picture '=>$user->profile_picture  ? url($user->profile_picture ): '',
+            'like_count'=>$this->likes->count(),
+            'user_like'=>new CommentLikeResource($commentLike),     
             'parent_id'=>$this->parent_id,
             'created_at'=>$this->created_at,
         ];

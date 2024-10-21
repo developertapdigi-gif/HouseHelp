@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
-use App\Models\{User,SkillCategory,Badge,EmailOtp};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags};
 use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\Otp;
 class AuthController extends BaseController
@@ -354,5 +354,30 @@ class AuthController extends BaseController
                     ->orderBy('id','desc')
                     ->paginate($pageSize);
         return new UserCollection($posts);
+    }
+
+    public function flagUser(Request $request){
+        $validator = Validator::make(
+            $request->all(),
+            [
+               'model_id' =>'required',
+               'comment' =>'nullable',
+               'type' =>['required', 'integer', 'between:1,3'],
+            ],
+            [
+            'type.between'=>'Type field must be 1 or 3'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        }else{
+            $user       = $request->user(); 
+            UserFlags::create([
+                'model_id'=>$request->model_id,
+                'type'=>$request->type,
+                'comment'=>$request->comment,
+                'reported_by'=>$user->id,
+            ]);
+            return $this->responseApi([], true, 'Report added Successfully', 200);
+        }
     }
 }
