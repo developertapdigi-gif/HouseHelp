@@ -65,6 +65,20 @@
     </div>      
 @else
     <div class="row">
+        <div class="filteroptions">
+            <div class="sort-btns ms-auto">
+                <button class="primary-btn white-grey-btn"> 
+                    <select class="no-border" id="filter_skill">
+                        <option value="-1">Skill Category</option>
+                        @foreach($skill_categories as $_cat)
+                            <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                        @endforeach
+                    </select>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
         @if(count($jobs) > 0)
         @foreach($jobs as $_job)
             <div class="col-md-6 col-lg-4 col-xl-3">
