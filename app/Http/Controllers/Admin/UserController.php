@@ -32,7 +32,7 @@ class UserController extends Controller
             'first_name' =>'required',
             'last_name' =>'required',
             'email' => 'required|email|unique:users',
-            'mobile' =>'required|unique:users',
+            'mobile' =>'required|numeric|min:8|max:15|unique:users,mobile',
             'abn_acn' => 'required|unique:users',
         ],[
             'email.required'=>"Please enter valid username",
@@ -56,7 +56,7 @@ class UserController extends Controller
             'created_at' => Carbon::now()
         ]);
             $name = $user->first_name.' '.$user->last_name;
-            Mail::to($user->email)->send(new PasswordReset($name,$token));
+            Mail::to($user->email)->send(new PasswordReset($name,$token)); 
         return redirect('user/register')->with('success', 'Please check your email for password reset link.');
     }
 
