@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 use App\Models\Setting;
 use App\Mail\ContactForm;
+use App\Models\SubscriptionPlans as Plan;
 class HomeController  extends Controller
 {
 	public function index()
@@ -21,8 +22,9 @@ class HomeController  extends Controller
         return view('website.contact');
     }
 
-    public function services(){
-        return view('website.services');
+    public function services(){    
+        $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
+        return view('website.services',compact('plans'));
     }
     public function submitForm(Request $request){     
        $request->validate([
