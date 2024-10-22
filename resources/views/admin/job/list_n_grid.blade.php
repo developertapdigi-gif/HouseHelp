@@ -6,10 +6,19 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['type' => $text[1]])}}" class="primary-btn @if(request()->type==$text[1] || !request()->type) blue-button @else white-button @endif">{{$text[1]}}</a>
-                <a href="{{request()->fullUrlWithQuery(['type' => $text[2]])}}" class="primary-btn @if(request()->type==$text[2]) blue-button @else white-button @endif ">{{$text[2]}}</a> 
-                <a href="{{request()->fullUrlWithQuery(['type' => $text[3]])}}" class="primary-btn @if(request()->type==$text[3]) blue-button  @else white-button @endif">{{$text[3]}}</a>                           
-                <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[1]])}}" class="jobtab primary-btn @if(request()->type==$text[1] || !request()->type) blue-button @else white-button @endif">{{$text[1]}}</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[2]])}}" class="jobtab primary-btn @if(request()->type==$text[2]) blue-button @else white-button @endif ">{{$text[2]}}</a> 
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[3]])}}" class="jobtab primary-btn @if(request()->type==$text[3]) blue-button  @else white-button @endif">{{$text[3]}}</a>                           
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="jobtab primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
+               
+         
+                <select class="jobtab no-border" id="filter_skill">
+                    <option value="-1">Skill Category</option>
+                    @foreach($skill_categories as $_cat)
+                        <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                    @endforeach
+                </select>
+           
             @else
                 <a href="#" class="jobtab primary-btn blue-button" data-status="{{$text[1]}}">{{$text[1]}}</a>
                 <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[2]}}">{{$text[2]}}</a>
@@ -21,8 +30,9 @@
         <h2 class="mobile-content">
         <i class="jobs-black"></i>Jobs</h2>
         <div class="right-filter job-right-filter">
+        
         <div class="page-view">
-          
+        
             <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
             <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
         </div>
@@ -64,20 +74,7 @@
         </table>
     </div>      
 @else
-    <div class="row">
-        <div class="filteroptions">
-            <div class="sort-btns ms-auto">
-                <button class="primary-btn white-grey-btn"> 
-                    <select class="no-border" id="filter_skill">
-                        <option value="-1">Skill Category</option>
-                        @foreach($skill_categories as $_cat)
-                            <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                        @endforeach
-                    </select>
-                </button>
-            </div>
-        </div>
-    </div>
+    
     <div class="row">
         @if(count($jobs) > 0)
         @foreach($jobs as $_job)
