@@ -29,10 +29,12 @@ class JobController extends Controller
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
         }
-       
-        if(!empty($request->query('query'))){
-            $query = $request->query('query');
-            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+       //echo'<pre>';print_r($request->all());die;
+        if(!empty($request->all())){
+            //print_r($request->all());die;
+            $query = $request->query('title');
+            $skill = ($request->query('skill_id') && $request->skill!='-1')?$request->query('skill_id'):'';
+            $condition .= " and (title like '%$query%' or skill_category = '$skill') ";
         }
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
@@ -363,7 +365,7 @@ class JobController extends Controller
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
+              'minimum_price'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
               "buttons"=>$buttons
             );
         }

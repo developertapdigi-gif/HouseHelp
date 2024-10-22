@@ -28,8 +28,10 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                                @php               
-                                    if($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
+                                @php   
+                                    if($model->image){
+                                        $thumbnail = asset($model->image);
+                                    }elseif($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
                                         $thumbnail = asset($model->agency->logo);
                                     }else{
                                         $thumbnail = url('/').'/images/company-name.png';

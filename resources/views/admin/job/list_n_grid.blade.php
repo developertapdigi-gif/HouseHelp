@@ -36,16 +36,17 @@
     </div>
     @if(request()->mode=='grid')
     <div class="row">
-    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
+    <form method="GET" action="{{ request()->fullUrl() }}" id="form_grid">
+    <input type="hidden" name="mode" value="grid">
     <div class="form-check filter-block filter-grid" style="display:flex;justify-content:space-between;">
         <div class="col-md-3">
 	                        <input id="title_search" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}" placeholder="Search">
 	                    
                         </div>
-        <select class="jobtab no-border" id="">
+        <select class="jobtab no-border" id="filter_skill" name="skill_id">
                         <option value="-1">Skill Category</option>
                         @foreach($skill_categories as $_cat)
-                            <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                            <option value="{{ $_cat->id}}" @if($_cat->id == request()->skill_id) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
                         @endforeach
                     </select>
                     </div>
@@ -179,7 +180,7 @@ $(document).ready(function() {
             { data: 'end_date' },
             { data: 'location' },
             { data: 'number_of_employees' },
-            { data: 'payment'},         
+            { data: 'minimum_price'},         
             { data: 'buttons' }
         ],
         columnDefs: [          
@@ -197,7 +198,8 @@ $(document).ready(function() {
     });
     $(".mode_radio").change(function(){
         $('#form_check').submit();
-    });  
+    }); 
+    
 });
 function approveJob(id, user_type) {
     if (id) {
@@ -245,8 +247,11 @@ function approveJob(id, user_type) {
 <script type="text/javascript">
     $('#filter_skill').change(function(){
         $('#skill_id').val($(this).val());
-        $('#form_check').submit();
+        $('#form_grid').submit();
     });
+    $('#title_search').change(function(){
+        $('#form_grid').submit();
+    }); 
 </script>
 @else
 <script type="text/javascript">
