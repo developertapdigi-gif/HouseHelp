@@ -181,21 +181,21 @@
             <div class="row">
 
                 <div class="col-md-4">
-                    <label for="date" class="col-form-label">Start Date</label>
+                    <label for="date" class="col-form-label">Start Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="start_date_div">
                         <input type="date" class="form-control" id="start_date" name="start_date" value="{{ Carbon\Carbon::parse($model->start_date)->format('Y-m-d') }}" />
 
                       </div>
                     </div>
                     <div class="col-md-4">
-                         <label for="date" class="col-form-label">End Date</label>
+                         <label for="date" class="col-form-label">End Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="end_date_div">
                         <input type="date" class="form-control" id="end_date" name="end_date" value="{{ Carbon\Carbon::parse($model->end_date)->format('Y-m-d') }}" />
 
                       </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="payment" class="form-label">Payment Range</label>
+                        <label for="payment" class="form-label">Payment Range<span class="text-danger">*</span></label>
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="input-group">
