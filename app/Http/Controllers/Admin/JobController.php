@@ -34,7 +34,9 @@ class JobController extends Controller
             //print_r($request->all());die;
             $query = $request->query('title');
             $skill = ($request->query('skill_id') && $request->skill!='-1')?$request->query('skill_id'):'';
-            $condition .= " and (title like '%$query%' or skill_category = '$skill') ";
+            if($query)
+            $condition .= " and (title like '%$query%') ";
+           
         }
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
@@ -48,8 +50,8 @@ class JobController extends Controller
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
         }    
-        if($request->skill && $request->skill!='-1'){
-            $condition .= " and skill_category={$request->skill}";
+        if($request->skill_id && $request->skill_id!='-1'){
+            $condition .= " and skill_category={$request->skill_id}";
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
