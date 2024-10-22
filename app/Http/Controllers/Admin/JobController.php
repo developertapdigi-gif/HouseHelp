@@ -465,6 +465,7 @@ class JobController extends Controller
         $job_application = JobApplication::find($request->application_id);
       if($job_application){
         $job_application->end_date = $request->extension_date;
+        $job_application->agency_id = Auth::user()->id;
         $job_application->save();
         return response()->json(['status' => true]);
       }
