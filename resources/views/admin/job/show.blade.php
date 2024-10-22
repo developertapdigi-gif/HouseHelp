@@ -197,42 +197,7 @@
 @section('script')
 <link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
 <script src="{{asset('js/flatpickr.js')}}"></script>
-<!-- Modals -->
-<div class="modal fade" id="extensionModal" tabindex="-1" role="dialog" aria-labelledby="extensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="client_popupLabel">Extension</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-          <!-- <span aria-hidden="true">&times;</span> -->
-        </button>
-      </div>
-      <div class="modal-body">
-        <form id="extension_form">   
-            @csrf
-            <div class="row">                   
-                <label for="payment" class="form-label">Extension Date</label>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="input-group">
-                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
-                            </div>
-                        </div>
-                <input type="hidden" id="applicationId" />       
-            </div>
-            
-            <div class="row mt-4">    
-                <div class="col-12 text-center">
-                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
-                    <button type="submit" class="btn bg-primary text-white">Submit</button>
-                </div> 
-            </div>
-        </form>
-      </div>   
-    </div>
-  </div>
-</div>
-<!-- Modals -->
+<!-- Rating Modals -->
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -282,6 +247,42 @@
     </div>
   </div>
 </div>
+<!-- Extension Modals -->
+<div class="modal fade" id="extensionModal" tabindex="-1" role="dialog" aria-labelledby="extensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Extension</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="extension_form">   
+            @csrf
+            <div class="row">                   
+                <label for="payment" class="form-label">Extension Date</label>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="input-group">
+                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
+                            </div>
+                        </div>
+                <input type="hidden" id="applicationId" />       
+            </div>
+            
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
+
 <script type="text/javascript">
 
 var ajax_table;

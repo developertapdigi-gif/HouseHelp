@@ -12,13 +12,6 @@
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="jobtab primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
                
          
-                <select class="jobtab no-border" id="filter_skill">
-                    <option value="-1">Skill Category</option>
-                    @foreach($skill_categories as $_cat)
-                        <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
-                    @endforeach
-                </select>
-           
             @else
                 <a href="#" class="jobtab primary-btn blue-button" data-status="{{$text[1]}}">{{$text[1]}}</a>
                 <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[2]}}">{{$text[2]}}</a>
@@ -41,6 +34,24 @@
             
         </div>
     </div>
+    @if(request()->mode=='grid')
+    <div class="row">
+    <form method="GET" action="{{ request()->fullUrl() }}" id="form_check">
+    <div class="form-check filter-block filter-grid" style="display:flex;justify-content:space-between;">
+        <div class="col-md-3">
+	                        <input id="title_search" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}" placeholder="Search">
+	                    
+                        </div>
+        <select class="jobtab no-border" id="">
+                        <option value="-1">Skill Category</option>
+                        @foreach($skill_categories as $_cat)
+                            <option value="{{ $_cat->id}}">{{ $_cat->name }}</option>
+                        @endforeach
+                    </select>
+                    </div>
+    </form>
+    </div>
+    @endif
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-3 d-flex" id="acc_button">              
         {{$text[1]}}
