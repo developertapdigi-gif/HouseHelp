@@ -38,12 +38,12 @@
     <div class="row">
     <form method="GET" action="{{ request()->fullUrl() }}" id="form_grid">
     <input type="hidden" name="mode" value="grid">
-    <div class="form-check filter-block filter-grid" style="display:flex;justify-content:space-between;">
+    <div class="form-check filter-block filter-grid search-grid">
         <div class="col-md-3">
-	                        <input id="title_search" name="title" class="form-control @error('title') is-invalid @enderror" type="text" value="{{ old('title') }}" placeholder="Search">
+	                        <input id="title_search" name="title" class="form-control  @error('title') is-invalid @enderror" type="text" value="{{ request()->title??'' }}" placeholder="Search">
 	                    
                         </div>
-        <select class="jobtab no-border" id="filter_skill" name="skill_id">
+        <select class="no-border" id="filter_skill" name="skill_id">
                         <option value="-1">Skill Category</option>
                         @foreach($skill_categories as $_cat)
                             <option value="{{ $_cat->id}}" @if($_cat->id == request()->skill_id) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
@@ -75,7 +75,7 @@
                 <tr>
                     <th>ID</th>
                     <th>Job Name</th>
-                    <th>Start Date</th>
+                    <th>Start Date</th> 
                     <th>End Date</th>
                     <th>Location</th>
                     <th class="text-center">No of Employees</th>
@@ -107,7 +107,7 @@
                             $url = asset('images/company-name.png');
                         } 
                         @endphp
-                        <img title="job logo" src="{{ $url }}" height="30px"/>
+                        <img title="job logo" src="{{ $url }}" class="profile-image"/>
                     </div>
                     <div class="amount">${{$_job->minimum_price}} - ${{$_job->maximum_price}}</div>
                     <p>No of employees - <b>{{ $_job->number_of_employees}} employess</b></p>
