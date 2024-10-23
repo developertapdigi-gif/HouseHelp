@@ -103,10 +103,10 @@
 
  <section class="slider-section">
     <h2 class="mid-title">
-      Explore the Platform To Connect With Skilled Tradesmen
+    Explore the platform to connect with skilled tradesmen
     </h2>
-    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover a Hub to Connect with
-      Right Fit Tradesmen for Your Projects</p>
+    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover top talent, post job listings in minutes and manage jobs
+      seamlessly to hire the best tradesmen.</p>
     <div class="container-fluid text-center my-3">
 
 
