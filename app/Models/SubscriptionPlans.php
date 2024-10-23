@@ -10,7 +10,7 @@ class SubscriptionPlans extends Model
     use HasFactory;
     protected $guarded = [];
     CONST STATUS = [1=>'Enable',0=>'Disable'];
-    CONST CLASSNAME = ['mustard'=>'Mustard','blue'=>'Blue','yellow'=>'Yellow','purple'=>'Purple','brown'=>'Brown','green'=>'Green'];
+    CONST CLASSNAME = ['red'=>'Red','blue'=>'Blue','yellow'=>'Yellow','mustard'=>'Mustard','brown'=>'Brown','green'=>'Green'];
 
 
     

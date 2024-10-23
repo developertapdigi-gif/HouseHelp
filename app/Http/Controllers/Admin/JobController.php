@@ -29,10 +29,14 @@ class JobController extends Controller
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
         }
-       
-        if(!empty($request->query('query'))){
-            $query = $request->query('query');
-            $condition .= " and (name title '%$query%' or location like '%$query%') ";
+       //echo'<pre>';print_r($request->all());die;
+        if(!empty($request->all())){
+            //print_r($request->all());die;
+            $query = $request->query('title');
+            $skill = ($request->query('skill_id') && $request->skill!='-1')?$request->query('skill_id'):'';
+            if($query)
+            $condition .= " and (title like '%$query%') ";
+           
         }
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
@@ -46,8 +50,8 @@ class JobController extends Controller
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
         }    
-        if($request->skill && $request->skill!='-1'){
-            $condition .= " and skill_category={$request->skill}";
+        if($request->skill_id && $request->skill_id!='-1'){
+            $condition .= " and skill_category={$request->skill_id}";
         }
         $jobs = Job::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
@@ -363,7 +367,7 @@ class JobController extends Controller
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
-              'payment'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
+              'minimum_price'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
               "buttons"=>$buttons
             );
         }
@@ -465,6 +469,7 @@ class JobController extends Controller
         $job_application = JobApplication::find($request->application_id);
       if($job_application){
         $job_application->end_date = $request->extension_date;
+        $job_application->agency_id = Auth::user()->id;
         $job_application->save();
         return response()->json(['status' => true]);
       }

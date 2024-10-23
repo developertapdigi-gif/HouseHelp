@@ -5,12 +5,12 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="traders-black"></i>Add New Agent</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Add New Sub Users</h2>
     
-            <h2 class="mobile-content"><i class="traders-black"></i>Add New Agent</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Add New Sub Users</h2>
             <div class="right-title">
             <a href="{{ route('agent.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agents</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Sub Users</button>
 </a>
             </div>
         </div>
@@ -126,7 +126,7 @@
             </div>
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Add New Agent</button>
+              <button class="btn btn-primary" type="submit">Add New Sub User</button>
                 <a href="{{ route('agent.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-secondary btn btn-primary">Reset</a>
               </div>

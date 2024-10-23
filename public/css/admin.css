@@ -3164,6 +3164,9 @@ ul.notification-list li:nth-child(3n) {
 
 ul.notification-list li img {
 	padding-right: 10px;
+	height:64px;
+	object-fit: scale-down;
+	width: 80px;
 }
 
 ul.notification-list li b {
@@ -4049,17 +4052,17 @@ a[title]:hover::after {
 	color: #41afba;
 	border: 4px solid #41afba;
 }
-.purple-tag {
-	color: purple;
-	border: 4px solid purple;
+.mustard-tag {
+	color: #cda776;
+	border: 4px solid #cda776;
 }
 .brown-tag {
-	color: brown;
-	border: 4px solid brown;
+	color: #aa5f4a;
+	border: 4px solid #aa5f4a;
 }
 .red-tag {
-	color: #f80c0c;
-	border: 4px solid #f80c0c;
+	color: #e66a68;
+	border: 4px solid #e66a68;
 }
 .bi-crown {
 	padding: 0px 6px 6px 8px !important;
@@ -4083,16 +4086,22 @@ a[title]:hover::after {
 	;
 }
 
-.subscription-btn.blue-button {
-	background-color: #004aad;
+.skill-subscriptions a:nth-of-type(1) button {
 	border-top-left-radius: 9px;
 	border-bottom-left-radius: 9px;
+  }
+  .skill-subscriptions a:nth-of-type(2) button {
+	border-top-right-radius: 9px;
+	border-bottom-right-radius: 9px;
+  }
+.subscription-btn.blue-button {
+	background-color: #004aad;
+	
 }
 
 .subscription-btn.white-btn {
 	background: #fff;
-	border-top-right-radius: 9px;
-	border-bottom-right-radius: 9px;
+	
 }
 
 .skill-subscriptions h4 {
@@ -4505,7 +4514,7 @@ select.no-border{
 .skill-sub-plan h2{
     margin-bottom: 26px;
 }
-.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-purple, .plan-red{
+.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-mustard, .plan-red, .plan-yellow{
     padding: 26px;
     background-color: #fff;
    border-radius: 5px;
@@ -4534,16 +4543,41 @@ select.no-border{
     color: #fcb942;
 }
 .plan-brown .price{
-    color: brown;
+    color: #aa5f4a;
 }
-.plan-purple .price{
-    color: purple;
+.plan-mustard .price{
+    color: #cda776;
 }
 .plan-red .price{
-    color: #f80c0c;
+    color: #e66a68;
+}
+.plan-yellow .price{
+    color: #fcb942;
 }
 
+select[name="class_name"] option[value="blue"] {
+	background: #004aad;
+  }
+  
+  select[name="class_name"] option[value="red"] {
+	background:  #e66a68;
+  }
+  
+  select[name="class_name"] option[value="brown"] {
+	background: #aa5f4a;
 
+  }
+  
+  select[name="class_name"] option[value="yellow"] {
+	background:#fcb942;
+  }
+
+  select[name="class_name"] option[value="green"] {
+	background:#41afba;;
+  }
+  select[name="class_name"] option[value="mustard"] {
+	background:#cda776;
+  }
 
 
 
@@ -4623,17 +4657,23 @@ select.no-border{
     font-size: 13px;
 }
 .monthly-button{
-    background-color: #004aad;
-    color: #fff;
-	border-top-right-radius: 5px;
-	border-bottom-right-radius: 5px;
+   border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
 }
 .yearly-button{
-    background-color: #fff;
+   
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+	}
+
+.plan-blue-button{
+	background-color: #004aad;
+    color: #fff;
+}	
+
+.plan-white-button{
+	background-color: #fff;
     color: #004aad;
-	
-	border-top-left-radius: 5px;
-	border-bottom-left-radius: 5px;
 }
 .cross-icon{
     scale: 1.4;
@@ -4964,19 +5004,19 @@ a.grey-button:hover{
 	height: 50px;
   }
   .red-tag {
-	color: #f80c0c;
-	border: 4px solid #f80c0c;
+	color: #e66a68;
+	border: 4px solid #e66a68;
   }
   .red-plan-detail i::before {
-	color: #f80c0c;
-	background-color: #f8e3e3;
+	color: #e66a68;
+	background-color: #efcbcb;
   }
   .red-plan-desc b {
-	color: #f80c0c;
+	color: #e66a68;
   }
   .red-plan-desc button {
-	color: #f80c0c;
-	background-color: #f8e3e3;
+	color: #e66a68;
+	background-color: #efcbcb;
   }
   
   .plan-header .red-tag{
@@ -4984,36 +5024,37 @@ a.grey-button:hover{
 	border-radius: 50%;
 	height: 50px;
   }
-  .purple-tag {
-	color: purple;
-	border: 4px solid purple;
+  .mustard-tag {
+	color: #cda776;
+	border: 4px solid #cda776;
   }
-  .purple-plan-detail i::before {
-	color: purple;
-	background-color: rgb(241, 209, 241);
+  .mustard-plan-detail i::before {
+	color: #cda776;
+	background-color: #f1dfc6;
   }
-  .purple-plan-desc b {
-	color: purple;
+  .mustard-plan-desc b {
+	color: #cda776;
   }
-  .purple-plan-desc button {
-	color: purple;
-	background-color: rgb(241, 209, 241);
+  .mustard-plan-desc button {
+	color: #cda776;
+	background-color: #f1dfc6;
+
   }
   
   .brown-tag {
-	color: brown;
-	border: 4px solid brown;
+	color: #aa5f4a;
+	border: 4px solid #aa5f4a;
   }
   .brown-plan-detail i::before {
-	color: brown;
-	background-color:rgb(235, 209, 209);
+	color: #aa5f4a;
+	background-color:#ecc2b1;
   }
   .brown-plan-desc b {
-	color: brown;
+	color: #aa5f4a;
   }
   .brown-plan-desc button {
-	color: brown;
-	background-color: rgb(235, 209, 209);
+	color: #aa5f4a;
+	background-color:#ecc2b1;
   }
 
   .btn-close span{
@@ -5060,6 +5101,51 @@ a.grey-button:hover{
 }
 .center_slider{
 	background-color: #fff !important;
+}
+
+.profile-image{
+	border-radius:50%;
+	width:40px;
+	height: 40px;
+	max-width: 100%;
+	object-fit: cover;
+}
+.search-grid{
+	display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    padding-left: 0px;
+}
+.search-grid input{
+	width: 230px;
+}
+.regular-form .error{
+	margin-top: 0px !important;
+}
+i.person-gear::before{
+	background: url('../images/skills.png') no-repeat;
+	height: 20px;
+	width: 20px;
+	display: inline-block;
+	content: "";
+}
+
+@media (max-width :430.9px) {
+.search-grid{
+    display: block;
+    justify-content: center;
+    padding-bottom: 20px;
+    padding-left: 0px;
+   
+
+}
+.search-grid input{
+	margin-bottom: 10px;
+	width:100%;
+}
+.search-grid select{
+	width:100% !important;
+}
 }
 @media (max-width :1399.9px) {
 .about-blue-footer-right{
@@ -5160,7 +5246,7 @@ a.grey-button:hover{
         margin:10px auto;
         width:100%;
     }
-    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-purple, .plan-red{
+    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-mustard, .plan-red{
         padding:15px;
         margin-right: 0px !important;
     }
@@ -5183,7 +5269,7 @@ a.grey-button:hover{
 }
 @media (max-width:768px ){
    
-    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-purple, .plan-red{
+    .plan-orange, .plan-blue, .plan-green, .plan-brown, .plan-mustard, .plan-red{
         margin-right: 0px !important;
         margin-bottom: 10px;
     }
@@ -5399,7 +5485,7 @@ a.grey-button:hover{
         padding-left: 10px !important;
         padding-right: 10px !important;
     }
-	.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-purple, .plan-red{
+	.plan-orange,.plan-blue,.plan-green,.plan-brown, .plan-mustard, .plan-red{
 		padding-left: 10px !important;
         padding-right: 10px !important;
 	}

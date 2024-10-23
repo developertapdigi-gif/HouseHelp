@@ -94,7 +94,7 @@
                               $thumbnail = url('/').'/images/company-name.png';
                            }                           
                         @endphp
-                        <img title="job logo" src="{{$thumbnail}}" height="50px" />
+                        <img title="job logo" src="{{$thumbnail}}" height="50px" class="profile-image" />
                     </div>
                     <div class="amount"></div>
                     <p>Hired Employees - <b>{{ ($_agency->hired_employees)?$_agency->hired_employees:'10'}} employess</b></p>

@@ -3,8 +3,8 @@
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">
       <div class="col-md-6 col-sm-12">
-        <h1>Connecting skilled trades of Australia to their community</h1>
-        <h3>Share yours skills and get paid</h3>
+        <h1>Connecting skilled trades of Australia with opportunity in construction</h1>
+        <h3>Showcase your craft, find jobs and collaborate with Australia’s best tradesmen and companies in construction</h3>
         <div class="d-md-flex social-ads">
           <a href="#">
             <div class="applestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
@@ -40,20 +40,20 @@
   </div>
   <section class="empower-tools container">
     <h2 class="mid-title">
-      Empowering the community with the tools to thrive in today's competition
+    Empowering the trades community with the tools to thrive in today’s competition 
     </h2>
     <div class="empower-images  justify-content-center desktop-content1 row">
       <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob1.png') }}" />
-        <p>Get connected to people</p>
+        <p>Showcase your work</p>
       </div>
       <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob2.png') }}" />
-        <p>Showcase your Craft</p>
+        <p>Find jobs effortlessly</p>
       </div>
       <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob3.png') }}" />
-        <p>Find jobs effortlessly and receive real time notifications</p>
+        <p>Get recognised</p>
       </div>
       <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob4.png') }}" />
-        <p>Get recognized for your work</p>
+        <p>Join the community</p>
       </div>
     </div>
 
@@ -103,10 +103,10 @@
 
  <section class="slider-section">
     <h2 class="mid-title">
-      Explore the Platform To Connect With Skilled Tradesmen
+    Explore the platform to connect with skilled tradesmen
     </h2>
-    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover a Hub to Connect with
-      Right Fit Tradesmen for Your Projects</p>
+    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover top talent, post job listings in minutes and manage jobs
+      seamlessly to hire the best tradesmen.</p>
     <div class="container-fluid text-center my-3">
 
 

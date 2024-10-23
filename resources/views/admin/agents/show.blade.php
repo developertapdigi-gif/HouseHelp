@@ -6,9 +6,9 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="profile-black"></i>Agent Profile</h2>
+                    <h2 class="desktop-content"><i class="profile-black"></i>Sub User Profile</h2>
 
-                    <h2 class="mobile-content"><i class="profile-black"></i>Agent Profile</h2>
+                    <h2 class="mobile-content"><i class="profile-black"></i>Sub User Profile</h2>
                     <div class="right-title me-0">
                         <a href="{{route('agent.edit',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye bi bi-pencil-square"></i>Edit Profile</button></a>
 

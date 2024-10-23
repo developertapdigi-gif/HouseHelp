@@ -73,11 +73,11 @@
         </h2>        
         <div class="sub-plan-btns">
             @if(request()->type == 'yearly')
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button me-0">Yearly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button plan-white-button">Monthly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button plan-blue-button">Yearly</button></a>
             @else
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button">Yearly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0 plan-blue-button">Monthly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button plan-white-button">Yearly</button></a>
             @endif
         </div>
     </div>
