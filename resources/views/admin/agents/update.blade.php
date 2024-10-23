@@ -5,12 +5,12 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="traders-black"></i>Update Agent</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Update Sub User</h2>
     
-            <h2 class="mobile-content"><i class="traders-black"></i>Update Agent</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Update Sub User</h2>
             <div class="right-title">
             <a href="{{ route('agent.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agents</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Sub Users</button>
 </a>
             </div>
         </div>

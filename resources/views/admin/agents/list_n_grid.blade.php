@@ -3,14 +3,14 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="traders-black"></i>Agents/Sub Users</h2>
+        <h2 class="desktop-content"><i class="traders-black"></i>Sub Users</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="traders-black"></i>Agents/Sub Users</h2>
+        <h2 class="mobile-content"><i class="traders-black"></i>Sub Users</h2>
         <div class="right-title  me-0">
         <a href="{{ route('agent.create') }}" class="btn-primary">
-                <i class="bi bi-plus-lg"></i>New Agents
+                <i class="bi bi-plus-lg"></i>New Sub User
             </a>
             
         </div>
@@ -20,7 +20,7 @@
           
             <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
             <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-        </div> &nbsp; | &nbsp; Showing {{$agents->total()}} Agents Results
+        </div> &nbsp; | &nbsp; Showing {{$agents->total()}} Sub Users Results
             
         </div>
    
