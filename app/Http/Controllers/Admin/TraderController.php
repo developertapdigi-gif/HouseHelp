@@ -227,9 +227,9 @@ class TraderController extends Controller
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 
                 if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
-                    $url .= '<img src="'.asset($value->profile_picture).'" height="50px">';
+                    $url .= '<img src="'.asset($value->profile_picture).'" height="50px" class="profile-image">';
                 }else{
-                    $url .= '<img src="'.url('/').'/images/company-name.png" height="50px">';
+                    $url .= '<img src="'.url('/').'/images/company-name.png" height="50px" class="profile-image">';
                 }
             }else{
                 $url = '<img src="'.url('/').'/images/company-name.png" height="50px">';

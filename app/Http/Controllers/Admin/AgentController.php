@@ -218,9 +218,9 @@ class AgentController extends Controller
                 $agency = $value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
                 if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
-                    $url .= '<img src="'.asset($value->profile_picture).'" height="30px">';
+                    $url .= '<img src="'.asset($value->profile_picture).'" height="30px" class="profile-image">';
                 }else{
-                    $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                    $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px" class="profile-image">';
                 } 
                 
             }

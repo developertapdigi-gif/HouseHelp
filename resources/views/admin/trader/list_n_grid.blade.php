@@ -109,7 +109,7 @@
                                     $badge = '<a class="skill-activate">Experience</a>';
                                 }                         
                             @endphp
-	                    <img title="job logo" src="{{$thumbnail}}" height="50px" />
+	                    <img title="job logo" src="{{$thumbnail}}" height="50px" class="profile-image" />
 	                </div>
 	                <div class="amount"></div>
 	                <p>Skill - <b>{{ ($_trader->skill_category_id)?$_trader->skillCategory->name:'Painter'}}</b></p>

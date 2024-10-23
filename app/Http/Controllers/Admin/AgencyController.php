@@ -205,9 +205,9 @@ class AgencyController extends Controller
             }
             $url = '';
             if($value->logo && (File::exists(public_path($value->logo)))){
-                $url .= '<img src="'.asset($value->logo).'" height="30px">';
+                $url .= '<img src="'.asset($value->logo).'" height="30px" class="profile-image">';
             }else{
-                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px">';
+                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px" class="profile-image">';
             }
             $rating_value = $value->over_all_rating ?? 0;
             $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';

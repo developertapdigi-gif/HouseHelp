@@ -34,6 +34,11 @@
 	       
 	    </ul>  
 	</div>
+	<div class="row">
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
+            {{ $notifications->links() }}
+        </div>         
+    </div>
 	<!-- <div class="past-notifications">
 	    <h3> YESTERDAY</h3>
 	</div>
