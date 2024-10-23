@@ -32,7 +32,7 @@ class UserController extends Controller
             'first_name' =>'required',
             'last_name' =>'required',
             'email' => 'required|email|unique:users',
-            'mobile' =>'required|numeric|min:8|max:15|unique:users,mobile',
+            'mobile' =>'required|numeric|unique:users,mobile',
             'abn_acn' => 'required|unique:users',
         ],[
             'email.required'=>"Please enter valid username",
