@@ -23,6 +23,7 @@
     <div class="d-flex">     
         <div class="sort-btns ms-auto">
             <button class="primary-btn white-grey-btn"> 
+            <i class="bi person-gear"></i>
                 <select class="no-border" id="filter_skill">
                     <option value="-1">Skill Category</option>
                     @foreach($skill_categories as $_cat)

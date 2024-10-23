@@ -43,6 +43,7 @@
 	                        <input id="title_search" name="title" class="form-control  @error('title') is-invalid @enderror" type="text" value="{{ request()->title??'' }}" placeholder="Search">
 	                    
                         </div>
+                        <i class="bi person-gear"></i>
         <select class="no-border" id="filter_skill" name="skill_id">
                         <option value="-1">Skill Category</option>
                         @foreach($skill_categories as $_cat)
@@ -59,6 +60,7 @@
         <div class="filteroptions">
             <div class="sort-btns ms-auto">
                 <button class="primary-btn white-grey-btn"> 
+                <i class="bi person-gear"></i>
                     <select class="no-border" id="filter_skill">
                         <option value="-1">Skill Category</option>
                         @foreach($skill_categories as $_cat)
