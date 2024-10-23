@@ -8,7 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Passport\HasApiTokens;
-use App\Http\Resources\BadgeResource;
+use App\Http\Resources\{BadgeResource,SkillResource};
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens;
@@ -67,6 +67,9 @@ class User extends Authenticatable
     public function JobApplication(){
         return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
     }
+    public function posts(){
+        return $this->hasMany(Post::class,'author_id','id')->where('status','1');
+    }
 
     public function getApiData($user){
         return [            
@@ -77,8 +80,11 @@ class User extends Authenticatable
             "mobile" => $user->mobile,
             "abn_acn" => $user->abn_acn,
             "address" => $user->address,
-            'skill_category_id' => (int) $user->skill_category_id,
-            'badge_id' =>new BadgeResource($user->badge),
+            'over_all_rating'=>$user->over_all_rating, 
+            'post_count'=>$this->posts->count(), 
+            'connect_count'=>0, 
+            'skill_id' => $user->skill_category_id ? new SkillResource($this->SkillCategory) : null,
+            'badge_id' =>$user->badge ? new BadgeResource($user->badge) : null,
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  

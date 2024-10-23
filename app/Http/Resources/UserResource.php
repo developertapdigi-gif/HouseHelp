@@ -24,9 +24,12 @@ class UserResource extends JsonResource
             'mobile'=>$this->mobile,
             'address'=>$this->address,
             'abn_acn'=>$this->abn_acn,      
+            'post_count'=>$this->posts->count(), 
+            'connect_count'=>0, 
             'over_all_rating'=>$this->over_all_rating,      
-            'logo'=>$this->logo ? url($this->logo): '',
-            'skill_id'=>new SkillResource($this->SkillCategory),
+            'logo'=>$this->logo ? url($this->logo): '',          
+            'skill_id' => $this->skill_category_id ? new SkillResource($this->SkillCategory) : null,
+            'badge_id' =>$this->badge ? new BadgeResource($this->badge) : null,
             'profile_picture '=>$this->profile_picture  ? url($this->profile_picture ): '',
         ];
     }

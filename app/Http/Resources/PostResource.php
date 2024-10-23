@@ -32,7 +32,7 @@ class PostResource extends JsonResource
             'content'=>$this->content,
             'skill_id'=>new SkillResource($this->SkillCategory),
             'post_type'=>$this->post_type,
-            'status'=>$this->status,
+            'status'=>(int) $this->status,
             'created_at'=>$this->created_at, 
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),

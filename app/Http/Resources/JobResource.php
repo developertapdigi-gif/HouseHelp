@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\{Job,};
+use App\Models\{Job,JobLike};
 class JobResource extends JsonResource
 {
     /**
@@ -25,7 +25,7 @@ class JobResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
-        $jobLike   = JobLike::where('job_id',$this->id)
+        $jobLike   = JobLike::where('task_id',$this->id)
                     ->where('user_id',$user->id)
                     ->first(); 
         return [
