@@ -182,7 +182,7 @@
                                     $price = number_format($_plan->monthly_price,0);
                                 
                             @endphp
-                               <b id="monthly-price">${{$price}}</b>
+                               <b id="monthly-price" class="">${{$price}}</b>
                                <b id="yearly-price" class="d-none">${{$yearlyprice}}</b>
                                <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
 
@@ -229,14 +229,14 @@ $(document).ready(function() {
     $('#monthly').click(function(){
         $('#monthly').removeClass('white-btn').addClass('blue-button');
         $('#yearly').removeClass('blue-button').addClass('white-btn');
-        $('#yearly-price').removeClass('d-none');
-        $('#monthly-price').addClass('d-none');
+        $('.package-bottom-detail #yearly-price').addClass('d-none');
+        $('.package-bottom-detail #monthly-price').removeClass('d-none');
     });
     $('#yearly').click(function(){
         $('#yearly').removeClass('white-btn').addClass('blue-button');
         $('#monthly').removeClass('blue-button').addClass('white-btn');
-        $('#yearly-price').removeClass('d-none');
-        $('#monthly-price').addClass('d-none');
+        $('.package-bottom-detail #yearly-price').removeClass('d-none');
+        $('.package-bottom-detail #monthly-price').addClass('d-none');
     });
 });
 </script>
