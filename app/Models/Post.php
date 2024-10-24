@@ -46,7 +46,7 @@ class Post extends Model
         return $this->hasOne(PostLike::class, 'id', 'post_id');
     }
     public function endorsements(){
-        return $this->hasMany(PostEndorsement::class,'user_id','id');
+        return $this->hasMany(PostEndorsement::class,'post_id','id');
     }
 
 

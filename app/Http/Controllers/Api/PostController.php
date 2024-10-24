@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
 use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -126,6 +126,12 @@ class PostController extends BaseController
         if($user->id==$post->author_id){
             $isOwner    = true;
         }
+        $endorsements = $post->endorsements;
+        $taggedUsers = null;
+        if($endorsements){
+            $userIDs      = $endorsements->pluck('user_id')->toArray();
+            $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
+        }
         $postDetail = [
             'id'=>$post->id,
             'is_owner'=>$isOwner,
@@ -139,6 +145,7 @@ class PostController extends BaseController
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),
             'likes'=>LikeResource::collection($post->likes),
+            'users'=>$taggedUsers,
             'author'=>new UserResource($post->author),
             'galleries'=>GalleryResource::collection($post->gallery),            
             'comments'=>CommentResource::collection($comments),
