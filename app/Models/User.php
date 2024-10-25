@@ -81,6 +81,7 @@ class User extends Authenticatable
             "abn_acn" => $user->abn_acn,
             "address" => $user->address,
             'over_all_rating'=>$user->over_all_rating, 
+            'notification_status'=>$user->notification, 
             'post_count'=>$this->posts->count(), 
             'connect_count'=>0, 
             'skill_id' => $user->skill_category_id ? new SkillResource($this->SkillCategory) : null,

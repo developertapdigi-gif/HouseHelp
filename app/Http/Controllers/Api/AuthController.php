@@ -33,7 +33,7 @@ class AuthController extends BaseController
             return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
         } else {
             $credentials = $request->only(["email", "password"]);
-            $user = User::where('email', $credentials['email'])->first();          
+            $user = User::where('email', $credentials['email'])->where('status',1)->first();          
             if ($user && $user->hasRole('trader')) {
                 if (!Auth::attempt($credentials)) {
                     return $this->responseApi([], false, __('Invalid email or password'), 417);
@@ -380,4 +380,11 @@ class AuthController extends BaseController
             return $this->responseApi([], true, 'Report added Successfully', 200);
         }
     }
+    public function accountDeactivate(Request $request){
+        $user = $request->user(); 
+        $user->status = 2;
+        $user->save();
+        $user->token()->revoke();
+        return $this->responseApi([], true, 'Account deactivate successfully', 200);
+    }   
 }

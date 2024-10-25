@@ -1,0 +1,31 @@
+<?php
+namespace App\Http\Controllers\Api;
+
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use App\Models\{User,Notification};
+use App\Http\Resources\{NotificationCollection,NotificationResource};
+class NotificationController extends BaseController
+{
+	public function setting(Request $request)
+	{
+	    $user = $request->user(); 
+	    if($user->notification==1){
+	        $user->notification = 0;
+	        $message = 'Notification disabled now';
+	    }else{
+	        $message = 'Notification enabled now';
+	        $user->notification = 1;
+	    }        
+	    $user->save();        
+	    return $this->responseApi([], true,$message, 200);
+	}
+	public function getListing(request $request){
+		$user 		= $request->user(); 
+		$pageSize 	= $request->page_size ?? $this->pageSize;     
+		$notifications = Notification::orderBy('id','desc')
+                    	->paginate($pageSize);  
+        return new NotificationCollection($notifications); 
+	}
+}

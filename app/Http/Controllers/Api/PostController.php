@@ -10,6 +10,9 @@ use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommen
 class PostController extends BaseController
 {
 	use FileUploadTrait;
+    public function deleteMedia(Request $request){
+        
+    }
     public function getComments(Request $request,$id){      
         $pageSize  = $request->page_size ?? $this->pageSize;     
         $comments   = PostComment::query()

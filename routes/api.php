@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController,PostController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -32,10 +32,16 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('post/listing', [PostController::class,'getListing']);  
         Route::post('post/get-media', [PostController::class,'getMedia']);  
         Route::post('post/delete', [PostController::class,'deletePost']);  
+        Route::post('post/delete/media', [PostController::class,'deleteMedia']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
         Route::get('trader/jobs', [JobController::class, 'homeListing']);
+
+        # General APIS
+        Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
+        Route::get('notification/setting', [NotificationController::class, 'setting']);
+        Route::get('notification/listing', [NotificationController::class, 'getListing']);
     });
 });
