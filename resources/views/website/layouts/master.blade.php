@@ -66,14 +66,14 @@
   <section class="skill-sub-footer ">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-md-3">
+        <div class="col-md-4 col-lg-3 footer-logo">
           <img src="{{ asset('images/logo.png') }}" />
         </div>
-        <div class="col-md-6">
+        <div class="col-md-5 col-lg-7 text-center">
           <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@skillhouse.com</b>
           </p>
         </div>
-        <div class="col-md-3 skill-sub-footer-icons">
+        <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
           <p class="blue-circle facebook-icn">
            <a href="#"><i class="bi bi-only-facebook"></i></a>
           </p>

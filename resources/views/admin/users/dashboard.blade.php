@@ -84,9 +84,9 @@
                         }
                      @endphp
                      <tr>
-                     <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
+                     <td><img src="{{$thumbnail}}" class="profile-image"/></td>
                         <td>{{$_agency->agency_name}}</td>
-                        <td>{{mb_strimwidth(ucfirst($_agency->address),0,30,'...')}}</td>
+                        <td>{{mb_strimwidth(ucfirst($_agency->address),0,15,'...')}}</td>
                         <td class="text-center">101</td>
                         <td>
                            <div id="full-stars-example">

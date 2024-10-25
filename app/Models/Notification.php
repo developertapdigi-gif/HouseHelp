@@ -31,6 +31,19 @@ class Notification extends Model
         return $data;
     }
 
+    //Recent Activities
+    public static function getNotificationsForDashboard($userid){
+        $user = User::find($userid);
+        $data = [];
+        if($user->user_type == User::ROLE['agency']){
+           $data = Notification::where('receiver_id',$userid)->paginate(4);
+        }
+        else{
+           $data = Notification::orderby('id', 'desc')->paginate(4);
+        }        
+        return $data;
+    }
+
     public function Sender(){
         return $this->belongsTo(User::class, 'sender_id');
     }

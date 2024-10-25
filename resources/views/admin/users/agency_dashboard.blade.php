@@ -1,3 +1,7 @@
+@php
+use App\Models\Notification;
+
+@endphp
 @extends('admin.layouts.master')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -133,9 +137,10 @@
                   <div class="dashboard-listing job-listing">
                      <div class="listing-title">
                         <b> Recently Activity</b>
-                        <a class="ms-auto" ><button class="transparent-button">View All</button></a>
+                        <!-- <a class="ms-auto" ><button class="transparent-button">View All</button></a> -->
                      </div>
-                     <div class="listing-item  clearfix first-listing blue">
+                     @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $notify)
+                     <div class="listing-item ">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
                                     <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
@@ -143,40 +148,8 @@
                                     </div>
                                     <small>23 may</small>
                      </div>
-                     <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>13 may</small>
-                                  </div>
-
-                                  <div class="listing-item clearfix ">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>23 may</small>
-                                  </div>
-                                  <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
-
-                                  <div class="listing-item last-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
+                     @endforeach
+                                
                   </div>
                </div>
             </div>
