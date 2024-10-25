@@ -21,11 +21,17 @@ class NotificationController extends BaseController
 	    $user->save();        
 	    return $this->responseApi([], true,$message, 200);
 	}
-	public function getListing(request $request){
+	public function getListing(Request $request){
 		$user 		= $request->user(); 
 		$pageSize 	= $request->page_size ?? $this->pageSize;     
 		$notifications = Notification::orderBy('id','desc')
                     	->paginate($pageSize);  
         return new NotificationCollection($notifications); 
+	}
+
+	public function delete(Request $request){
+		$user = $request->user(); 
+		Notification::find($request->id)->delete();
+		return $this->responseApi([], true,'Notification deleted', 200);
 	}
 }

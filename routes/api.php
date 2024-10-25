@@ -43,5 +43,6 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
         Route::get('notification/setting', [NotificationController::class, 'setting']);
         Route::get('notification/listing', [NotificationController::class, 'getListing']);
+        Route::get('notification/delete/{id}', [NotificationController::class, 'delete']);
     });
 });
