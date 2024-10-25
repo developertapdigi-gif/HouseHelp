@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Notification;
+use App\Models\User;
 class NotificationController extends Controller
 {
     /**
@@ -12,7 +14,11 @@ class NotificationController extends Controller
      */
     public function index()
     {
-        $notifications = Notification::orderby('created_at', 'desc')->paginate(10);       
+        $condition = 'id>0';
+        if(Auth::user()->user_type == User::ROLE['agency']){
+            $condition = ' receiver_id ='. Auth::user()->id;
+        }
+        $notifications = Notification::whereRaw($condition)->orderby('created_at', 'desc')->paginate(10);       
         return view('admin.notifications.index',compact('notifications'));
     }
 

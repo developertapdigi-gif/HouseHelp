@@ -34,7 +34,13 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                
                  <i class="{{($notify->type == 1)?'bi bi-check-circle text-success':'bi bi-info-circle text-primary'}}"></i>
                  <div>
-                    <h4>{{$notify->sender->first_name}}</h4>
+                  @php
+                  $route = "#";
+                  if($notify->type == 3 || $notify->type == 4){
+                     $route = route('job.show',$notify->reference_id);
+                  }
+                  @endphp
+                    <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>2 hrs. ago</p>
                  </div>
