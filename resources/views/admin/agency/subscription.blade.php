@@ -11,7 +11,7 @@
             <div class="col-xl-4 col-lg-3 col-md-12">
                 <div class="border-sub-block">
                     <b>Current Plan</b>
-                    <p class="mt-2">Basic Plan</p>
+                    <p class="mt-2">{{$activeSubscription->plan->name}}</p>
                     <p>Pending Subscription Limits - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
                     <p class="blue-font"><b>Used Subscription Limits - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
                 </div>
@@ -167,33 +167,8 @@ function SubscribeNow(id) {
                 var type = 1;
                 if(subtype=='yearly'){
                     type = 2;
-                }       
-                $.ajax({
-                    method: "POST",
-                    url: "{{route('subscription.store')}}",
-                    data: {id: id, _token: token,type:type},
-                    success: function(response) {
-                        $('.loader').hide();
-                        if (response.status==200) {
-                           Swal.fire({
-                              title: 'Done!',
-                              text:response.message,
-                              icon: 'success',
-                              confirmButtonText: 'ok',
-                              showCloseButton: true,
-                                willClose: () => {
-                                location.reload();
-                              }
-                            });
-                        } else {
-                            Swal.fire("Error!", "Please try later");
-                        }
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                         $('.loader').hide();
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-                });
+                }
+                window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+type;
             }
         });
     }

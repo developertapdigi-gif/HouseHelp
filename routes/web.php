@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
-use App\Http\Controllers\{HomeController,CkeditorController};
+use App\Http\Controllers\{HomeController,CkeditorController,CheckoutController};
 use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController};
 /* Common Routes*/
 Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('ckeditor.image-upload');
@@ -12,9 +12,8 @@ Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitform');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 
-Route::get('login', function() {
-    return redirect(route('user.login'));
-})->name('login');
+Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
+Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
 
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');

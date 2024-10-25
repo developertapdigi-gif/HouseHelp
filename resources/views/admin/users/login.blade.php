@@ -35,8 +35,7 @@
                         <div class="login-user-details">
                             Login to your account
                             <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}" id='createform'>
-                               @csrf
-                               <input style="display: none;" type="password" name="whatever" autocomplete="new-password" />
+                               @csrf                          
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email</label>
                                   <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email" @if(Cookie::get('login_email')) value="{{ Cookie::get('login_email') }}" @endif>
