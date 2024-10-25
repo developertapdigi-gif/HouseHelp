@@ -32,7 +32,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('post/listing', [PostController::class,'getListing']);  
         Route::post('post/get-media', [PostController::class,'getMedia']);  
         Route::post('post/delete', [PostController::class,'deletePost']);  
-        Route::post('post/delete/media', [PostController::class,'deleteMedia']);  
+        Route::post('post/media/delete', [PostController::class,'deleteMedia']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
         Route::post('job/apply', [JobController::class,'bidOnJob']);       

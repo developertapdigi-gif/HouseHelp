@@ -17,7 +17,7 @@ class Notification extends Model
         4=>'Application rejected',
         5=>'Review received',
         6=>'Comment received',
-        6=>'Endorsement received',
+        7=>'Endorsement received',
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);

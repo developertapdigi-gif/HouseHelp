@@ -11,7 +11,16 @@ class PostController extends BaseController
 {
 	use FileUploadTrait;
     public function deleteMedia(Request $request){
-        
+        $validator = Validator::make($request->all(), [
+            'post_id' => ['required','exists:posts,id'],
+            'gallery_id' => ['required','exists:post_galleries,id'],
+        ]);
+         if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            PostGallery::where('id',$request->gallery_id)->first()->delete();
+            return $this->responseApi([], true, 'Attachment deleted Successfully', 200);
+        }
     }
     public function getComments(Request $request,$id){      
         $pageSize  = $request->page_size ?? $this->pageSize;     

@@ -14,9 +14,13 @@ class NotificationResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $type = 'job';
+        if(in_array($this->type,[6,7])){
+            $type = 'post';
+        }
         return [
            'message'=>$this->message,
-           'type'=>$this->type,
+           'type'=>$type,
            'reference_id'=>$this->reference_id,
         ];
     }
