@@ -18,8 +18,8 @@
                         <div class="col-lg-3 col-md-3">
                             <div class="border-right company-detail profile-detail">
                             @php               
-                                if($model->profile_picture && (File::exists(public_path($model->profile_picture)))){
-                                    $thumbnail = asset($model->profile_picture);
+                                if($model->logo && (File::exists(public_path($model->logo)))){
+                                    $thumbnail = asset($model->logo);
                                 }else{
                                     $thumbnail = url('/').'/images/company-name.png';
                                 }                           

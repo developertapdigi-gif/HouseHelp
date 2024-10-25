@@ -16,42 +16,42 @@
                 <div class="stat-card blue-card">
                    <i class="trades-tile"></i>
                    <div class="stat-card-text">Registered Tradesmen</div>
-                   <div class="stat-card-number">1305</div>
+                   <div class="stat-card-number">{{$traders->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
                    <i class="agencies-tile"></i>
                    <div class="stat-card-text">Registered Agencies</div>
-                   <div class="stat-card-number">50</div>
+                   <div class="stat-card-number">{{$agencies->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card green-card">
                    <i class="jobs-tile"></i>
                    <div class="stat-card-text">Jobs Posted</div>
-                   <div class="stat-card-number">43</div>
+                   <div class="stat-card-number">{{$totaljobs}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
                    <i class="skill-tile"></i>
                    <div class="stat-card-text">Skill Categories</div>
-                   <div class="stat-card-number">15</div>
+                   <div class="stat-card-number">{{$skill_category}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card grey-card">
                    <i class="badge-tile"></i>
                    <div class="stat-card-text">Badges</div>
-                   <div class="stat-card-number">03</div>
+                   <div class="stat-card-number">{{$badges}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
                    <i class="subscription-tile"></i>
                    <div class="stat-card-text">Subscription</div>
-                   <div class="stat-card-number">15</div>
+                   <div class="stat-card-number">{{$plans}}</div>
                 </div>
              </div>
           </div>
@@ -74,88 +74,28 @@
                    </tr>
                 </thead>
                 <tbody>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Steelbird</td>
-                      <td>800 Howard Ave, New Haven,..</td>
-                      <td class="text-center">101</td>
-                      <td>
-                        
-                         <div id="full-stars-example">
-                                                    <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
-                            </div>
-                         </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry active"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo2.png" /></th>
-                      <td>Brick & Mortar</td>
-                      <td>c1/210 Willoughby Rd, St Leonards...</td>
-                      <td class="text-center">20</td>
-                      <td>
-                      <div id="full-stars-example">
-                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
-                            </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Solid Solutions</td>
-                      <td>Grand Commercial Tower, ...</td>
-                      <td class="text-center">50</td>
-                      <td>
-                      <div id="full-stars-example">
-                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:4.50" type="range" value="4.50">
-                            </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                      <td>Ironworks</td>
-                      <td>4650 Harrison Blvd, Ogden, UT...</td>
-                      <td class="text-center">10</td>
-                      <td>
-                      <div id="full-stars-example">
-                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
-                            </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo4.png" /></th>
-                      <td>Rock Solid Builders</td>
-                      <td>03/251 Oxford St, Bondi Junction..</td>
-                      <td class="text-center">5</td>
-                      <td>
-                      <div id="full-stars-example">
-                                                    <input class="rating"  max="5" readonly step="0.05" style="--fill:orange;--value:3.37" type="range" value="3.37">
-                            </div>
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <th scope="row"><img src="../../images/icons/brand-logo3.png" /></th>
-                      <td>Larry the Bird</td>
-                      <td>4650 Harrison Blvd, Ogden, UT...</td>
-                      <td class="text-center">80</td>
-                      <td>
-                      <div id="full-stars-example">
-                     
-  <input
-    class="rating"
-    max="5"
-    oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
-    step="0.5"
-    style="--value:2.5"
-    type="range"
-    value="2.5">
-
-                      </td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
+                  @foreach($agencies as $_agency)
+                  @php
+                     $thumbnail= '';
+                        if($_agency->logo){
+                           $thumbnail = asset($_agency->logo);
+                        }else{
+                           $thumbnail = asset('/images/icons/brand-logo1.png');
+                        }
+                     @endphp
+                     <tr>
+                     <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
+                        <td>{{$_agency->agency_name}}</td>
+                        <td>{{mb_strimwidth(ucfirst($_agency->address),0,30,'...')}}</td>
+                        <td class="text-center">101</td>
+                        <td>
+                           <div id="full-stars-example">
+                              <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_agency->over_all_rating??0}}" type="range" value="{{$_agency->over_all_rating??0}}">
+                           </div>
+                        </td>
+                        <td><a href="{{route('agency.show', $_agency->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
+                     </tr>
+                  @endforeach
                 </tbody>
              </table>
           </div>
@@ -189,128 +129,27 @@
                            </tr>
                         </thead>
                         <tbody>
+                        @foreach($traders as $_trader)
+                        @php
+                        $thumbnail= '';
+                           if($_trader->profile_picture){
+                              $thumbnail = asset($_trader->profile_picture);
+                           }else{
+                              $thumbnail = asset('/images/icons/brand-logo1.png');
+                           }
+                        @endphp
                            <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Steelbird</td>
-                              <td>Auto Mechanic</td>
+                              <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
+                              <td>{{$_trader->first_name}} {{$_trader->last_name}}</td>
+                              <td>{{($_trader->skillCategory)?$_trader->skillCategory->name:'0'}}</td>
                               <td>
                               <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
+                              <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_trader->over_all_rating??0}}" type="range" value="{{$_trader->over_all_rating??0}}">
                                  </div>
                               </td>
                            </tr>
+                           @endforeach
                            
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo2.png" /></th>
-                              <td>Brick & Mortar</td>
-                              <td>Auto Mechanic</td>
-                              <td>
-                              <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="2.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Solid Solutions</td>
-                              <td>Plumber</td>
-                              <td>
-                                 <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                               
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo1.png" /></th>
-                              <td>Ironworks</td>
-                              <td>Solar Technician</td>
-                              <td>
-                              <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo4.png" /></th>
-                              <td>Sanitation Worker</td>
-                              <td>Electrition</td>
-                              <td>
-                              <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <th scope="row"><img src="../../images/icons/brand-logo3.png" /></th>
-                              <td>Larry the Bird</td>
-                              <td>Sanitation Worker</td>
-                              <td>
-                              <div class="full-stars-example">
-                                 <div id="" class="starrate mt-3" data-val="3.5" data-max="5">
-                                                   
-                                                   <span class="cont m-1">
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star"></i> 
-                                                   <i class="fas fa-fw fa-star-half-alt"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   <i class="far fa-fw fa-star"></i> 
-                                                   </span>
-                                                   
-                                                </div>
-                                 </div>
-                              </td>
-                           </tr>
                         </tbody>
                      </table>
                   </div>

@@ -29,8 +29,8 @@ class UserController extends Controller
     }
     public function registerpost(Request $request){
         $request->validate([
-            'first_name' =>'required',
-            'last_name' =>'required',
+            'first_name' =>'required|regex:/^[a-zA-Z ]*$/',
+            'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
             'mobile' =>'required|numeric|unique:users,mobile',
             'abn_acn' => 'required|unique:users',
@@ -77,7 +77,7 @@ class UserController extends Controller
         if(!$checkUserRole){
             return redirect()->back()
               ->withInput()
-              ->withErrors(['email' => 'Wrong email or password.' ]);
+              ->withErrors(['email' => "Password and Email don't match." ]);
         }
         $data = [
             'email' =>$request->email,
@@ -100,7 +100,7 @@ class UserController extends Controller
         }   
         return redirect()->back()
               ->withInput()
-              ->withErrors(['email' => 'Wrong email or password.' ]);
+              ->withErrors(['email' => "Password and Email don't match." ]);
     }
 
     public function updateAgency(Request $request){

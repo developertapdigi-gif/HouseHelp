@@ -16,35 +16,35 @@
                 <div class="stat-card blue-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Total Jobs</div>
-                   <div class="stat-card-number">1305</div>
+                   <div class="stat-card-number">{{$totaljobs}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Ongoing Jobs</div>
-                   <div class="stat-card-number">50</div>
+                   <div class="stat-card-number">{{$ongoingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card green-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Upcoming Jobs</div>
-                   <div class="stat-card-number">43</div>
+                   <div class="stat-card-number">{{$upcomingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Assigned Jobs</div>
-                   <div class="stat-card-number">15</div>
+                   <div class="stat-card-number">{{$asignedJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card grey-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Completed Jobs</div>
-                   <div class="stat-card-number">03</div>
+                   <div class="stat-card-number">{{$completedJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
@@ -72,36 +72,16 @@
                    </tr>
                 </thead>
                 <tbody>
+                 
+                  @foreach($ongoingJobs as $_ongoing_job)
                    <tr>
-                      <td>Wall Painting</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry active"></i></td>
+                      <td>{{$_ongoing_job->title}}</td>
+                      <td>{{date('d M Y',strtotime($_ongoing_job->start_date))}}</td>
+                      <td>{{date('d M Y',strtotime($_ongoing_job->end_date))}}</td>
+                      <td><a href="{{route('job.show', $_upcoming->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
                    </tr>
-                   <tr>
-                      <td>Auto Mechanic</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Sanitation Worker</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Solar Technician</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Plumber</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
+                   @endforeach
+                  
                 </tbody>
              </table>
           </div>
@@ -136,36 +116,15 @@
                    </tr>
                 </thead>
                 <tbody>
-                   <tr>
-                      <td>Wall Painting</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
+                  @foreach($upcomingJobs as $_upcoming)
+                  <tr>
+                  <td>{{$_upcoming->title}}</td>
+                      <td>{{date('d M Y',strtotime($_upcoming->start_date))}}</td>
+                      <td>{{date('d M Y',strtotime($_upcoming->end_date))}}</td>
+                      <td><a href="{{route('job.show', $_upcoming->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
                    </tr>
-                   <tr>
-                      <td>Auto Mechanic</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Sanitation Worker</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Solar Technician</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
-                   <tr>
-                      <td>Plumber</td>
-                      <td>06 May 2024</td>
-                      <td>28 May 2024</td>
-                      <td><i class="fa fa-eye view-entry"></i></td>
-                   </tr>
+                  @endforeach
+                   
                 </tbody>
              </table>
                   </div>
