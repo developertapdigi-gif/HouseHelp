@@ -19,6 +19,7 @@ class NotificationResource extends JsonResource
             $type = 'post';
         }
         return [
+           'id'=>$this->id,
            'message'=>$this->message,
            'type'=>$type,
            'reference_id'=>$this->reference_id,

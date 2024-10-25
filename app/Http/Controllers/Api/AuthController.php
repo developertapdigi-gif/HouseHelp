@@ -286,6 +286,9 @@ class AuthController extends BaseController
 
     public function getProfile(Request $request){
         $user = $request->user();        
+        if($request->user_id){
+            $user = User::find($request->user_id);
+        }
         if($user){
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Profile data fetched Successfully', 200);
