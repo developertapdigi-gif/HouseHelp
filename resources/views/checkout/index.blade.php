@@ -5,23 +5,30 @@
     <div class="page-title mobile-page-title">
         <h2 class=""><i class="subscription-black"></i>Checkout</h2>
     </div>
-     <div class="subscription-detail">
-        <div class="card">
-            <div class="card-body">                      
-                <form id='checkout-form' method='post' action="{{route('stripe.charge')}}">   
-                    @csrf             
-                    <input type='hidden' name='stripeToken' id='stripe-token-id'>                              
-                    <label for="card-element" class="mb-5">Please make payment</label>
-                    <br>
-                    <div id="card-element" class="form-control" ></div>
-                    <button 
-                        id='pay-btn'
-                        class="btn btn-success mt-3"
-                        type="button"
-                        style="margin-top: 20px; width: 100%;padding: 7px;"
-                        onclick="createToken()">PAY {{$amount}}
-                    </button>
-                <form>
+     <div class="subscription-detail2">
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="card ">
+                    <div class="card-body p-5">                      
+                        <form id='checkout-form' method='post' action="{{route('stripe.charge')}}">   
+                            @csrf             
+                            <input type='hidden' name="stripeToken" id="stripe-token-id">                              
+                            <input type='hidden' name="amount" value="{{$amount}}">
+                            <input type='hidden' name="plan_id" value="{{$plan->id}}">
+                            <input type='hidden' name="type" value="{{request()->type}}">                              
+                            <label for="card-element" class="mb-5">Please make payment for</label>
+                            <br>
+                            <div id="card-element" class="form-control" ></div>
+                            <button 
+                                id='pay-btn'
+                                class="btn btn-success mt-3"
+                                type="button"
+                                style="margin-top: 20px; width: 100%;padding: 7px;"
+                                onclick="createToken()">PAY {{$amount}}
+                            </button>
+                        <form>
+                    </div>
+                </div>
             </div>
         </div>
      </div>

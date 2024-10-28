@@ -36,24 +36,82 @@ class CheckoutController extends Controller
      * @throws ApiErrorException
      */
     public function charge(Request $request)
-    {
-     
-       $customer = \Stripe\Customer::create(array(
+    {     
+        $plan = Plan::find($request->plan_id);
+        if($request->type==1){   
+            $amount   = $plan->monthly_price;
+        }else{           
+            $amount   = $plan->yearly_price;
+        }
+        $customer = \Stripe\Customer::create(array(
             'name' => 'Arunendra Pratap Rai',
-            'description' => 'test description',
+            'description' => $plan->description,
             'email' =>'dev.aprai@gmail.com',
             'source' => $request->stripeToken,
-            "address" => ["city" =>'Mohali', "country" =>'India', "line1" =>'Line 1', "line2" => "", "postal_code" =>'160055', "state" =>'Punjab']
+            "address" => [
+                "city" =>'Mohali', 
+                "country" =>'India', 
+                "line1" =>'Line 1', 
+                "line2" => "", 
+                "postal_code" =>'160055', 
+                "state" =>'Punjab'
+            ]
         ));
-       $charge = \Stripe\Charge::create(array( 
-        'customer' => $customer->id, 
-        'amount'   => '100', 
-        'currency' => 'inr', 
-        'description' => "TrueCAD 2021 Premium", 
-    ));
-    echo "<pre>";
-    print_r($charge);
-    die;
+        $charge = \Stripe\Charge::create(array( 
+            'customer' => $customer->id, 
+            'amount'   =>100, 
+            'currency' => 'inr', 
+            'description' =>'Subscribed plan name: '$plan->name, 
+        ));
+        if($charge->id && $charge->amount_captured){
+            $user       = Auth::user();             
+            $start_date = date('Y-m-d H:i:s');  
+            if($request->type==1){           
+                $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
+                $amount     = $plan->monthly_price;
+            }else{
+                $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
+                $amount     = $plan->yearly_price;
+            }                         
+            $activeSub = AgencySubscription::where('agency_id',$user->id)
+                ->where('payment_status',1)
+                ->whereDate('end_date','>=',Carbon::today()) 
+                ->first();
+            if($activeSub){
+                $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
+                $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
+                $activeSub->subscription_type   = $request->type;
+
+                $start_date         = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));      
+                if($request->type==1){           
+                   $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 1 months")); 
+                }else{
+                   $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
+                }
+                $activeSub->end_date    = $end_date;
+                $activeSub->plan_id     = $plan->id;
+                $activeSub->amount      = $amount+$activeSub->amount;
+                $activeSub->save();
+            
+            }else {    
+                AgencySubscription::create([            
+                    'agency_id'=>$user->id,
+                    'plan_id'=>$plan->id,
+                    'payment_status'=>1,          
+                    'tradesman_limit'=>$plan->tradesman_limit,
+                    'job_limit'=>$plan->job_limit,
+                    'subscription_type'=>$request->type,
+                    'amount'=>$amount,
+                    'used_job_qty'=>0,
+                    'used_tradesman_qty'=>0,
+                    'start_date'=>$start_date,
+                    'end_date'=>$end_date,
+                ]);
+            }
+            return redirect('subscription')->with('success', 'Your subscription activated now');
+        }else{
+           return redirect('subscription')->with('error', 'Payment Failed');
+        }   
 
     }
 }
