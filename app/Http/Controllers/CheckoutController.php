@@ -37,7 +37,8 @@ class CheckoutController extends Controller
      */
     public function charge(Request $request)
     {     
-        $plan = Plan::find($request->plan_id);
+        $plan  = Plan::find($request->plan_id);
+        $user  = Auth::user();
         if($request->type==1){   
             $amount   = $plan->monthly_price;
         }else{           
@@ -59,12 +60,11 @@ class CheckoutController extends Controller
         ));
         $charge = \Stripe\Charge::create(array( 
             'customer' => $customer->id, 
-            'amount'   =>100, 
+            'amount'   =>$amount*100, 
             'currency' => 'inr', 
-            'description' =>'Subscribed plan name: '$plan->name, 
+            'description' =>'Subscribed plan: '.$plan->name, 
         ));
-        if($charge->id && $charge->amount_captured){
-            $user       = Auth::user();             
+        if($charge->id && $charge->amount_captured){                         
             $start_date = date('Y-m-d H:i:s');  
             if($request->type==1){           
                 $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
