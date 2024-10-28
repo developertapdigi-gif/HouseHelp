@@ -19,9 +19,9 @@
                         </a>
                         <div class="left-login-top-text">
                             <h1>
-                                Explore the Platform To Connect With Skilled Tradesmen
+                                Explore the platform to connect with skilled tradesmen
                             </h1>
-                            <p>Discover a Hub to Connect with Right Fit Tradesmen for Your Projects</p>
+                            <p>Discover a hub to connect with right fit tradesmen for your projects</p>
                         </div>
                         <div class="left-login-banner">
                             <img src="{{ asset('images/psd-images/mobile.png') }}" class="img-fluid"/>

@@ -99,7 +99,7 @@ $setting_link = route('setting.create');
     <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
         <a href="{{route('agent.index')}}">
             <i class="employees-icon"></i>
-             Agents
+             Sub Users
         </a>
     </li>
     
