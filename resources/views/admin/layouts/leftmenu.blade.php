@@ -72,7 +72,8 @@ $setting_link = route('setting.create');
              Setting
         </a>
     </li>
-    @else
+    @endhasrole
+    @hasrole('agency')
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
         <a href="{{ route('dashboard') }}">
         <i class="dashboard-icon"></i>

@@ -67,7 +67,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-4 col-lg-3 footer-logo">
-          <img src="{{ asset('images/logo.png') }}" />
+        <a href="/"><img src="{{ asset('images/logo.png') }}" /></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
           <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@skillhouse.com</b>
