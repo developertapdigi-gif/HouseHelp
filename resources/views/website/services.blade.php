@@ -3,9 +3,10 @@
 <div class="top-content banner-outer">
         <div class="row skill-title text-center">
             <h1>
-                Connected Skilled Teades of
+            Tradehook empowers skilled tradesmen to showcase their work  
             </h1>
-            <h3> Australia to their Community</h3>
+            <h3> and companies to
+            easily find the right fit for their projects</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
                 <li>Home <i class="bi bi-arrow-right"></i></li>
