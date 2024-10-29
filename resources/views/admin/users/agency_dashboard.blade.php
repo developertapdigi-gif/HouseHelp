@@ -144,9 +144,9 @@ use App\Models\Notification;
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
                                     <h4><a href="#">{{$notify->message}}</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    <p></p>
                                     </div>
-                                    <small>23 may</small>
+                                    <small>{{date('d M',strtotime($notify->created_at))}}</small>
                      </div>
                      @endforeach
                                 
