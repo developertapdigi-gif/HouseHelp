@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Skill House</title>
+  <title>Trade Hook</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -40,8 +40,8 @@
              <li class="mobile-content"><a href="{{  route('dashboard') }}">Dashboard</a></li>
              @endauth
              @guest
-            <li class="mobile-content"><a href="{{ route('user.login') }}">Login</a></li>
-            <li class="mobile-content"><a href="{{ route('user.register') }}">Register</a></li>
+            <li class="mobile-content"><a style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;" class="btn btn-primary ms-1 me-1"  href="{{ route('user.login') }}">Login</a></li>
+            <li class="mobile-content"><a  style="color:#fff; text-align:center" class="btn btn-primary btn-black text-decoration-none" href="{{ route('user.register') }}">Register</a></li>
             @endguest
 
           </ul>
@@ -70,7 +70,7 @@
         <a href="/"><img src="{{ asset('images/logo.png') }}" /></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
-          <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@skillhouse.com</b>
+          <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@tradehook.com</b>
           </p>
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
@@ -91,11 +91,12 @@
   </section>
   <footer class="skill-website-footer">
     <div class="container">
-      <p class="footer-text-left">© 2024 SkillHouse. All Right Reserved.</p>
+      <p class="footer-text-left">© 2024 TradeHook. All Right Reserved.</p>
       <p class="footer-text-right">Community Guidelines</p>
     </div>
   </footer>
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
 <script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
 @yield('script')

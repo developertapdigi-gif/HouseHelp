@@ -112,7 +112,7 @@
                     </div>
                     <div class="reserved">  
                     <p>Terms and Conditions </p>
-                    <p>All Rights Reserved by Skill House </p></div>
+                    <p>All Rights Reserved by Trade Hook </p></div>
                 </div>
               </div>
         </main>

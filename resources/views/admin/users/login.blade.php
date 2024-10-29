@@ -80,7 +80,7 @@
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">All Rights Reserved by Skill House</div>
+                    <div class="reserved">All Rights Reserved by Trade Hook</div>
                 </div>
               </div>
         </main>

@@ -59,29 +59,35 @@
 
 
     <div id="carouselExampleControls" class="carousel slide mobile-content1" data-bs-ride="carousel">
+    <ol class="carousel-indicators app-image-indicators">
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="3" aria-label="Slide 3"></button>
+  </ol>
       <div class="carousel-inner">
-        <div class="carousel-item active" data-bs-interval="100000000">
+        <div class="carousel-item active" >
           <div>
             <img class="d-block" src="{{ asset('images/psd-images/mob1.png') }}"  />
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <p>Showcase your work</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
             <img class="d-block" src="{{ asset('images/psd-images/mob2.png') }}" />
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <p>Find jobs effortlessly</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
             <img class="d-block" src="{{ asset('images/psd-images/mob3.png') }}"/>
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <p>Get recognised</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
             <img class="d-block" src="{{ asset('images/psd-images/mob4.png') }}"/>
-            <p>Get connected to people</p>
+            <p>Join the community</p>
           </div>
         </div>
       </div>
@@ -105,9 +111,9 @@
     <h2 class="mid-title">
     Explore the platform to connect with skilled tradesmen
     </h2>
-    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover top talent, post job listings in minutes and manage jobs
+    <p class="slider-sub-detail">Discover top talent, post job listings in minutes and manage jobs
       seamlessly to hire the best tradesmen.</p>
-    <div class="container-fluid text-center my-3">
+    <div class="container-fluid text-center my-3"> 
 
 
         <!-----------------new slider--------->
