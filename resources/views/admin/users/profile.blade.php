@@ -84,6 +84,7 @@
   <hr/>
   @hasrole('admin')
   @else
+  @if(Auth::user()->user_type == 2)
   <div class="row py-1 mt-3">
     <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
@@ -145,6 +146,7 @@
       </form>
     </div>
   </div>
+  @endif
 </hr>
   @endhasrole
   <div class="row  py-1 mt-3">

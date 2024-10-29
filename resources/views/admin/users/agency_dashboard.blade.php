@@ -143,7 +143,7 @@ use App\Models\Notification;
                      <div class="listing-item ">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
+                                    <h4><a href="#">{{$notify->message}}</a></h4>
                                     <p>40 E 7th St, New York, NY 10003, USA.</p>
                                     </div>
                                     <small>23 may</small>

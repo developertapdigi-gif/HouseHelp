@@ -1,5 +1,6 @@
 @php 
-use App\Models\Setting;
+use App\Models\{Setting,User};
+use Illuminate\Support\Facades\Auth;
 $condition = 'id>0';
 $setting = Setting::whereRaw($condition)->orderby('id', 'desc')->paginate(1); 
 if(count($setting))
@@ -73,6 +74,7 @@ $setting_link = route('setting.create');
         </a>
     </li>
     @else
+    @if(Auth::user()->user_type == User::ROLE['agency'])
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
         <a href="{{ route('dashboard') }}">
         <i class="dashboard-icon"></i>
@@ -109,6 +111,25 @@ $setting_link = route('setting.create');
             Subscription 
         </a>
     </li>
+    @else
+    <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
+        <a href="{{ route('dashboard') }}">
+        <i class="dashboard-icon"></i>
+        <span> Dashboard</span></a>
+    </li>
+    <li class="{{Str::endSWith(url()->current(), 'job/create') ? 'active' : '' }}">
+        <a href="{{ route('job.create') }}">
+            <i class="post-icon"></i>
+             Post New Job
+        </a>
+    </li>
+    <li class="{{Str::endSWith(url()->current(), 'job') ? 'active' : '' }}">
+        <a href="{{ route('job.index') }}">
+            <i class="jobs-icon"></i>
+             jobs
+        </a>
+    </li>
+    @endif
     @endhasrole
     
     <li class="{{Str::contains(url()->current(), 'profile') ? 'active' : '' }}">
