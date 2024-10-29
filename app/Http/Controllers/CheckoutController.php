@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\AgencySubscription;
+use App\Models\{AgencySubscription,SubscriptionTransaction};
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Stripe\Stripe;
@@ -28,7 +28,8 @@ class CheckoutController extends Controller
         }else{           
             $amount     = $plan->yearly_price;
         }
-        return view('checkout.index',['plan'=>$plan,'amount'=>$amount]);
+        $user  = Auth::user();
+        return view('checkout.index',['plan'=>$plan,'amount'=>$amount,'user'=>$user]);
     }
 
     /**
@@ -37,6 +38,15 @@ class CheckoutController extends Controller
      */
     public function charge(Request $request)
     {     
+        $request->validate([
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'street'=>'required',
+            'city'=>'required',
+            'state'=>'required',
+            'pincode'=>'required',
+            'country'=>'required',
+        ]);
         $plan  = Plan::find($request->plan_id);
         $user  = Auth::user();
         if($request->type==1){   
@@ -44,22 +54,29 @@ class CheckoutController extends Controller
         }else{           
             $amount   = $plan->yearly_price;
         }
-        $customer = \Stripe\Customer::create(array(
-            'name' => 'Arunendra Pratap Rai',
-            'description' => $plan->description,
-            'email' =>'dev.aprai@gmail.com',
-            'source' => $request->stripeToken,
-            "address" => [
-                "city" =>'Mohali', 
-                "country" =>'India', 
-                "line1" =>'Line 1', 
-                "line2" => "", 
-                "postal_code" =>'160055', 
-                "state" =>'Punjab'
-            ]
-        ));
+
+        if($user->payment_cust_id){
+            $stripeId = $user->payment_cust_id;
+        }else{
+            $customer = \Stripe\Customer::create(array(
+                'name' => $request->first_name.' '.$request->last_name,
+                'description' => $plan->description,
+                'email' =>$user->email,
+                'source' => $request->stripeToken,
+                "address" => [
+                    "line1" =>$request->street,   
+                    "city" =>$request->city, 
+                    "postal_code" =>$request->pincode, 
+                    "state" =>$request->state,
+                    "country" =>$request->country, 
+                ]
+            ));
+            $stripeId = $customer->id;
+            $user->payment_cust_id = $customer->id;
+            $user->save();
+        }
         $charge = \Stripe\Charge::create(array( 
-            'customer' => $customer->id, 
+            'customer' => $stripeId, 
             'amount'   =>$amount*100, 
             'currency' => 'inr', 
             'description' =>'Subscribed plan: '.$plan->name, 
@@ -92,9 +109,16 @@ class CheckoutController extends Controller
                 $activeSub->plan_id     = $plan->id;
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
+                SubscriptionTransaction::create([
+                    'agency_id'=>$user->id,
+                    'plan_id'=>$plan->id,
+                    'subscription_id'=>$activeSub->id,
+                    'transaction_id'=>$charge->id,
+                    'additional_information'=>json_encode($charge),
+                ]);
             
             }else {    
-                AgencySubscription::create([            
+                $activeSub = AgencySubscription::create([            
                     'agency_id'=>$user->id,
                     'plan_id'=>$plan->id,
                     'payment_status'=>1,          
@@ -106,6 +130,13 @@ class CheckoutController extends Controller
                     'used_tradesman_qty'=>0,
                     'start_date'=>$start_date,
                     'end_date'=>$end_date,
+                ]);
+                SubscriptionTransaction::create([
+                    'agency_id'=>$user->id,
+                    'plan_id'=>$plan->id,
+                    'subscription_id'=>$activeSub->id,
+                    'transaction_id'=>$charge->id,
+                    'additional_information'=>json_encode($charge),
                 ]);
             }
             return redirect('subscription')->with('success', 'Your subscription activated now');
