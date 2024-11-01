@@ -35,10 +35,11 @@ class Notification extends Model
     public static function getNotificationsForDashboard($userid){
         $user = User::find($userid);
         $data = [];
-        if($user->user_type == User::ROLE['agency']){
-           $data = Notification::where('receiver_id',$userid)->paginate(4);
-        }
-        else{
+        if($user->user_type == User::ROLE['agency_sub_user']){
+            $data = Notification::where('receiver_id',$user->agency_id)->paginate(4);
+        }elseif($user->user_type == User::ROLE['agency']){
+            $data = Notification::where('receiver_id',$userid)->paginate(4);
+        }else{
            $data = Notification::orderby('id', 'desc')->paginate(4);
         }        
         return $data;

@@ -23,13 +23,15 @@ class DashboardController extends Controller
             $plans = SubscriptionPlans::where(['status'=>1])->count();
             return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders'));
         }else{
-            $totaljobs = Job::whereRaw('agency_id ='.Auth::user()->id)->orderby('id', 'desc')->count();
-            $ongoingJobs = Job::whereRaw('agency_id ='.Auth::user()->id.' and DATE(start_date) <= '.$today.' and DATE(end_date) >= '.$today.' and is_hired=1')->paginate(5)->withQueryString();
-            $upcomingJobs = Job::whereRaw('agency_id ='.Auth::user()->id.' and DATE(start_date) > '.$today.' and is_hired=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $asignedJobs = Job::whereRaw('agency_id ='.Auth::user()->id.' and DATE(end_date) > '.$today.' and is_hired!=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $completedJobs = Job::whereRaw('agency_id ='.Auth::user()->id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $ongoingJobs = Job::whereRaw('agency_id ='.Auth::user()->id.' and DATE(start_date) <= '.$today.' and DATE(end_date) >= '.$today.' and is_hired=1')->paginate(5)->withQueryString();
-        return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs'));
+            $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
+                $totaljobs = Job::whereRaw('agency_id ='.$user_id)->orderby('id', 'desc')->count();
+                $ongoingJobs = Job::whereRaw('agency_id ='.$user_id.' and DATE(start_date) <= '.$today.' and DATE(end_date) >= '.$today.' and is_hired=1')->paginate(5)->withQueryString();
+                $upcomingJobs = Job::whereRaw('agency_id ='.$user_id.' and DATE(start_date) > '.$today.' and is_hired=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
+                $asignedJobs = Job::whereRaw('agency_id ='.$user_id.' and DATE(end_date) > '.$today.' and is_hired!=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
+                $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
+                $ongoingJobs = Job::whereRaw('agency_id ='.$user_id.' and DATE(start_date) <= '.$today.' and DATE(end_date) >= '.$today.' and is_hired=1')->paginate(5)->withQueryString();
+                return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs'));
+            
         }
     }    
     

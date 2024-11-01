@@ -28,10 +28,10 @@ class JobController extends Controller
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
         }
-       //echo'<pre>';print_r($request->all());die;
         if(!empty($request->all())){
-            //print_r($request->all());die;
             $query = $request->query('title');
             $skill = ($request->query('skill_id') && $request->skill!='-1')?$request->query('skill_id'):'';
             if($query)
@@ -105,6 +105,10 @@ class JobController extends Controller
             $company_address = Auth::user()->address;
             $company_latitude = Auth::user()->latitude;
             $company_longitude = Auth::user()->longitude;
+        }elseif(Auth::user()->user_type == User::ROLE['agency_sub_user']){
+            $company_address = Auth::user()->agency->address;
+            $company_latitude = Auth::user()->agency->latitude;
+            $company_longitude = Auth::user()->agency->longitude;
         }
         $experience_range = Badge::getAllBadges();
         return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
@@ -158,14 +162,10 @@ class JobController extends Controller
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
-        $input['agency_id'] =Auth::user()->id;
-        $input['status'] =1;
-       /*  if($request->hasfile('image'))
-        {
-            $fileName = time().'.'.$request->image->extension();
-            $request->image->move(public_path('uploads/jobs'), $fileName);
-            $input['image'] = 'uploads/jobs/'.$fileName;
-        } */
+        $input['created_by'] =Auth::user()->id;
+        $input['updated_by'] =Auth::user()->id;
+        $input['status'] =2;
+       
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
@@ -222,17 +222,8 @@ class JobController extends Controller
             'end_date.after' => 'Please select greater than Start Date',
             'maximum_price'=> 'Please add greater than Minimum price'
         ]);      
-        //echo'<pre>';print_r($request->all());die;
+        $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
-        /* if($request->hasfile('image'))
-        {
-
-            $fileName = time().'.'.$request->image->extension();
-            $request->image->move(public_path('uploads/jobs'), $fileName);
-            $input['image'] = 'uploads/jobs/'.$fileName;
-        }else{
-            $input['image'] = $model->image;
-        } */
         $model->update($input);
         return redirect('job')->with('success', 'Job has been updated successfully!');
     }
@@ -252,11 +243,11 @@ class JobController extends Controller
         $model = Job::find($request->id);  
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model->update(['status'=>2]);
-            /* $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
+            $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
             if(!empty($subscription)){
                 $subscription->used_job_qty += 1;
                 $subscription->update($subscription->used_job_qty);
-            } */
+            }
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
@@ -317,6 +308,8 @@ class JobController extends Controller
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
         }
 
         if($searchValue){
@@ -353,9 +346,6 @@ class JobController extends Controller
             
             $buttons = '';
 
-            /* if($value->status==1){
-                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
-            } */
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         

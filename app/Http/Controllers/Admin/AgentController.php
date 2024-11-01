@@ -27,11 +27,10 @@ class AgentController extends Controller
             $query = $request->query('query');
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
-        $condition .= ' and user_type='.User::ROLE['trader'] .' and agency_id = '.Auth::user()->id;
+        $condition .= ' and user_type='.User::ROLE['agency_sub_user'] .' and agency_id = '.Auth::user()->id;
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
         return view('admin.agents.list_n_grid',compact('agents','skill_categories'));
-        //return view('admin.trader.index');
     }
     public function storeImage(Request $request)
     {
@@ -83,13 +82,13 @@ class AgentController extends Controller
             'profile_picture'=> ['nullable']
         ]); 
         $input              = $request->all();
-        $input['user_type'] = User::ROLE['trader'];
+        $input['user_type'] = User::ROLE['agency_sub_user'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
         
         $model = User::create($input);
-        $model->assignRole('trader');
+        $model->assignRole('agency_sub_user');
         $token =Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $model->email,
@@ -176,7 +175,7 @@ class AgentController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
-        $userType = User::ROLE['trader'];
+        $userType = User::ROLE['agency_sub_user'];
         $condition = "(user_type=$userType and agency_id = $user->id)";
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";

@@ -12,7 +12,7 @@ use App\Http\Resources\{BadgeResource,SkillResource};
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens;
-    CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3];
+    CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3,'agency_sub_user'=>4];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
 

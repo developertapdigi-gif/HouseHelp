@@ -72,7 +72,7 @@ class UserController extends Controller
             'email.required'=>"Please enter valid username",
             'email.exists'=>"Please enter valid username and password",
         ]);
-        $checkUserRole = User::where('email',$request->email)->whereIn('user_type',[1,2])->first();
+        $checkUserRole = User::where('email',$request->email)->whereIn('user_type',[1,2,4])->first();
         
         if(!$checkUserRole){
             return redirect()->back()

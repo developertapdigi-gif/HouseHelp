@@ -3,9 +3,10 @@
 <div class="top-content banner-outer">
         <div class="row skill-title text-center">
             <h1>
-                Connected Skilled Teades of
+            Tradehook empowers skilled tradesmen to showcase their work  
             </h1>
-            <h3> Australia to their Community</h3>
+            <h3> and companies to
+            easily find the right fit for their projects</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
                 <li>Home <i class="bi bi-arrow-right"></i></li>
@@ -14,7 +15,7 @@
         </div>
     </div>
 
-    <div class="container-fluid">
+    <div class="service-secnd-section container-fluid">
         <div class="mid-content skill-about-content">
             <div class="row">
                 <div class="col-lg-6 col-xl-5 col-sm-12 col-md-12">
@@ -29,7 +30,7 @@
                     <h4>Empowering the community with the tools to thrive in today's Competition</h4>
 
                     <div class="about-detail">
-                        <p>At Skill House, we believe in the power of skilled tradesmen and the difference they make in
+                        <p>At Trade Hook, we believe in the power of skilled tradesmen and the difference they make in
                             our daily lives. From crafting beautiful
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
                             dedicated to connecting these talented
@@ -75,7 +76,7 @@
                     <h4 class="me-5">Empowering the community with the tools to thrive in today's Competition</h4>
 
                     <div class="about-detail me-5">
-                        <p>At Skill House, we believe in the power of skilled tradesmen and the difference they make in
+                        <p>At Trade Hook, we believe in the power of skilled tradesmen and the difference they make in
                             our daily lives. From crafting beautiful
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
                             dedicated to connecting these talented
@@ -210,7 +211,7 @@
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
             <h3>Join the growing number of construction companies that  </h3>
-            <p>trust Skill House for their hiring needs.</p>
+            <p>trust Trade Hook for their hiring needs.</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img

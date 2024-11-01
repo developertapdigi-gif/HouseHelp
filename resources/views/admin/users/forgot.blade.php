@@ -19,7 +19,7 @@
                         </a>
                         <div class="left-login-top-text">
                             <h1>
-                            Reset Your Skill House <br>Password for Account Access
+                            Reset your Trade Hook <br>password for account access
                             </h1>
                             <p>No worries , we'll send you instruction for reset</p>
                         </div>
@@ -53,7 +53,7 @@
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">All Rights Reserved by Skill House  </div>
+                    <div class="reserved">All Rights Reserved by Trade Hook  </div>
                 </div>
               </div>
         </main>

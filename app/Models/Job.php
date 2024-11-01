@@ -56,4 +56,7 @@ class Job extends Model
     public function likes(){
         return $this->hasMany(JobLike::class,'task_id','id');
     }
+    public function agent(){
+        return $this->hasOne(User::class,'id','created_by');
+    }
 }

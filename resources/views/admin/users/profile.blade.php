@@ -84,6 +84,7 @@
   <hr/>
   @hasrole('admin')
   @else
+  @if(Auth::user()->user_type == 2)
   <div class="row py-1 mt-3">
     <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
@@ -106,6 +107,11 @@
                   <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->address }}">
                   <input type="hidden" id="latitude" name="latitude" value="{{$model->latitude }}">
                   <input type="hidden" id="longitude" name="longitude" value="{{ $model->longitude }}">
+                  <input type="hidden" id="street" name="street" value="{{ $model->street }}">
+                  <input type="hidden" id="city" name="city" value="{{ $model->city }}">
+                  <input type="hidden" id="pincode" name="pincode" value="{{ $model->pincode }}">
+                  <input type="hidden" id="state" name="state" value="{{ $model->state }}">
+                  <input type="hidden" id="country" name="country" value="{{ $model->country }}">
                 </div>
                 @error('address')
                     <div class="alert alert-danger">{{ $message }}</div>
@@ -145,6 +151,7 @@
       </form>
     </div>
   </div>
+  @endif
 </hr>
   @endhasrole
   <div class="row  py-1 mt-3">
@@ -219,8 +226,24 @@
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();
+            console.log(place);
             $('#latitude').val(place.geometry.location.lat());
             $('#longitude').val(place.geometry.location.lng());
+            for (var i = 0; i < place.address_components.length; i++) {
+              for (var j = 0; j < place.address_components[i].types.length; j++) {
+                if (place.address_components[i].types[j] == "postal_code") { /* pincode */
+                  $('#pincode').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "route") {
+                    $('#street').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "locality") {
+                    $('#city').val(place.address_components[i].long_name);
+                }else if (place.address_components[i].types[j] == "administrative_area_level_1") {
+                    $('#state').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "country") {
+                    $('#country').val(place.address_components[i].long_name);
+                }
+              }
+            }
         });
     }
 </script>
