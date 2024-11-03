@@ -3,11 +3,11 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class=""><i class="subscription-black"></i>Checkout</h2>
+        <h2><i class="subscription-black"></i>Checkout</h2>
     </div>
-     <div class="subscription-detail2">
-        <div class="row">
-            <div class="col-md-7 mx-auto">
+     <div class="subscription-detail">
+        <div class="row my-5">
+            <div class="col-md-8 mx-auto">
                 <div class="card ">
                     <div class="card-body p-5">                      
                         <form id='checkout-form' method='post' action="{{route('stripe.charge')}}">   
@@ -16,7 +16,7 @@
                             <input type='hidden' name="amount" value="{{$amount}}">
                             <input type='hidden' name="plan_id" value="{{$plan->id}}">
                             <input type='hidden' name="type" value="{{request()->type}}">
-                            <h3 class="mb-3">Please enter billing address</h3>
+                            <h3 class="mb-3">Please enter billing address:</h3>
                             <div class="row mb-3">
                                 <div class="col-6">
                                   <label class="form-label">First Name<span class="text-danger">*</span></label>
@@ -41,7 +41,7 @@
                                 <div>
                                     <label class="form-label">Street<span class="text-danger">*</span><span class="text-danger">*</span></label>
                                     <div class="input-group">
-                                      <input id="street" name="street" class="form-control @error('street') is-invalid @enderror" type="text" required>                                      
+                                      <input id="street" name="street" class="form-control @error('street') is-invalid @enderror" type="text" value="{{ old('street') ?? $user->street }}" required>                                      
                                     </div>
                                     @error('street')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -52,7 +52,7 @@
                                  <div class="col-6">
                                   <label class="form-label">City<span class="text-danger">*</span></label>
                                   <div class="form-group">
-                                    <input id="city" name="city" class="form-control @error('city') is-invalid @enderror" type="text" required>
+                                    <input id="city" name="city" class="form-control @error('city') is-invalid @enderror" type="text" value="{{ old('city') ?? $user->city }}" required>
                                   </div>
                                   @error('city')
                                       <div class="alert alert-danger">{{ $message }}</div>
@@ -61,7 +61,7 @@
                                 <div class="col-6">
                                   <label class="form-label">State/Province<span class="text-danger">*</span></label>
                                   <div class="form-group">
-                                    <input id="state" name="state" class="form-control @error('state') is-invalid @enderror" type="text" required>
+                                    <input id="state" name="state" class="form-control @error('state') is-invalid @enderror" type="text" value="{{ old('state') ?? $user->state }}" required>
                                   </div>
                                   @error('state')
                                       <div class="alert alert-danger">{{ $message }}</div>
@@ -72,7 +72,7 @@
                                  <div class="col-6">
                                   <label class="form-label">Pincode<span class="text-danger">*</span></label>
                                   <div class="form-group">
-                                    <input id="pincode" name="pincode" class="form-control @error('pincode') is-invalid @enderror" type="text" required>
+                                    <input id="pincode" name="pincode" class="form-control @error('pincode') is-invalid @enderror" type="text" value="{{ old('pincode') ?? $user->pincode }}"  required>
                                   </div>
                                   @error('pincode')
                                       <div class="alert alert-danger">{{ $message }}</div>
@@ -83,8 +83,9 @@
                                   <div class="form-group">
                                    <select name="country" id="country" class="form-control form-select" aria-label="country" required>
                                       <option>Select Country</option>    
-                                      <option value="India">India</option>    
-                                      <option value="Australia">Australia</option>    
+                                    @foreach(['Australia','India'] as $country)
+                                      <option value="{{$country}}" @if($country==$user->country) selected @endif>{{$country}}</option>      
+                                    @endforeach
                                     </select>
                                   </div>
                                   @error('state')
@@ -93,13 +94,13 @@
                                 </div>
                             </div> 
                             <div id="card-element" class="form-control" ></div>
-                            <button 
-                                id='pay-btn'
-                                class="btn btn-success mt-3"
-                                type="button"
-                                style="margin-top: 20px; width: 100%;padding: 7px;"
-                                onclick="createToken()">PAY {{$amount}}
-                            </button>
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <a class="btn btn-secondary me-2" href="/subscription" style="width:48%;">Back</a>
+                                    <button id="pay-btn" class="btn btn-success w-50" type="button" onclick="createToken()">PAY {{$amount}}
+                                    </button>
+                                </div>
+                            </div>                            
                         <form>
                     </div>
                 </div>

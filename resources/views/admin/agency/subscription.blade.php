@@ -72,7 +72,7 @@
             @endif           
         </h2>        
         <div class="sub-plan-btns">
-            @if(request()->type == 'yearly')
+            @if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2))
                 <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button plan-white-button">Monthly</button></a>
                 <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button plan-blue-button">Yearly</button></a>
             @else
@@ -111,7 +111,7 @@
                         $twelveMonthFees = $_plan->monthly_price*12;
                         $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
                         
-                        if(request()->type == 'yearly'){
+                        if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2)){
                             $subscriptionType = 2;
                             $price = number_format($_plan->yearly_price,0);
                         }else{

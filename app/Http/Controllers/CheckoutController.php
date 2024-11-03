@@ -72,8 +72,7 @@ class CheckoutController extends Controller
                 ]
             ));
             $stripeId = $customer->id;
-            $user->payment_cust_id = $customer->id;
-            $user->save();
+            $user->payment_cust_id = $customer->id;            
         }
         $charge = \Stripe\Charge::create(array( 
             'customer' => $stripeId, 
@@ -139,6 +138,12 @@ class CheckoutController extends Controller
                     'additional_information'=>json_encode($charge),
                 ]);
             }
+            $user->street = $request->street;
+            $user->city = $request->city;
+            $user->pincode = $request->pincode;
+            $user->state = $request->state;
+            $user->country = $request->country;
+            $user->save();
             return redirect('subscription')->with('success', 'Your subscription activated now');
         }else{
            return redirect('subscription')->with('error', 'Payment Failed');
