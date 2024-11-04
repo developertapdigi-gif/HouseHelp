@@ -20,6 +20,7 @@ use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Mail\PasswordReset;
+use App\Rules\AbnExists;
 
 class UserController extends Controller
 {
@@ -33,7 +34,7 @@ class UserController extends Controller
             'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
             'mobile' =>'required|numeric|unique:users,mobile',
-            'abn_acn' => 'required|unique:users',
+            'abn_acn' => ['required','min:9','max:11',new AbnExists],
         ],[
             'email.required'=>"Please enter valid username",
             'abn_acn.required'=>"The ABN or ACN field is required",
