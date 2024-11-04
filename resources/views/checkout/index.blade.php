@@ -39,7 +39,7 @@
                             </div>
                             <div class="row mb-3">
                                 <div>
-                                    <label class="form-label">Street<span class="text-danger">*</span><span class="text-danger">*</span></label>
+                                    <label class="form-label">Street<span class="text-danger">*</span></label>
                                     <div class="input-group">
                                       <input id="street" name="street" class="form-control @error('street') is-invalid @enderror" type="text" value="{{ old('street') ?? $user->street }}" required>                                      
                                     </div>

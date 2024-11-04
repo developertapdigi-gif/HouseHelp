@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController,ConnectionController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -21,6 +21,11 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
         Route::post('user/report', [AuthController::class, 'flagUser']);         
+        # Connection APIS
+        Route::post('connection/add', [ConnectionController::class, 'addUser']);
+        Route::post('connection/remove', [ConnectionController::class, 'removeUser']);
+        Route::post('connection/action', [ConnectionController::class, 'statusUpdate']);
+        Route::get('connection/listing', [ConnectionController::class, 'listUser']);
         # Post APIS
         Route::get('post/comments/{id}', [PostController::class,'getComments']);  
         Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);
