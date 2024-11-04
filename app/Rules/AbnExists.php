@@ -17,56 +17,41 @@ class AbnExists implements Rule
     protected $apiKey;
 
     public function __construct()
-    {
-        // Add your ABR API key here or load it from .env
-        $this->apiKey = env('ABR_API_KEY');
+    {        
+        $this->apiKey = env('ABR_API_KEY') ?? '72b70995-6b75-42fb-bdd7-e3720b97c3b1';
     }
     public function passes($attribute, $value)
-    {
-        // Remove any spaces from the input
+    {        
         $value = str_replace(' ', '', $value);
-
-        // Check if ABN is 11 digits
-        if (!preg_match('/^\d{11}$/', $value)) {
-            return false;
-        }
-
-        try {
-            // Send the request to the ABR API
-            $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
-                'abn' => $value,
-                'guid' => $this->apiKey,
-            ]);
-
-            // Log the entire response for debugging purposes
-            Log::info('ABN API response:', [
+        try {   
+            if(strlen($value)==11){         
+                $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
+                    'abn' => $value,
+                    'guid' => $this->apiKey,
+                ]); 
+            }else{
+                $response = Http::get("https://abr.business.gov.au/json/AcnDetails.aspx", [
+                    'acn' => $value,
+                    'guid' => $this->apiKey,
+                ]);    
+            }   
+            Log::info('ABN/ACN API response:', [
                 'status' => $response->status(),
                 'body' => $response->body(),
-            ]);
-
-            // Ensure the request was successful
+            ]);        
             if ($response->failed()) {
                 return false;
             }
-
-            $data = $response->json();
-
-            // Check if we have a valid data structure
-            if (is_null($data) || !isset($data['Abn']) || !isset($data['EntityStatus']['EntityStatusCode'])) {
-                Log::warning("Invalid ABN response data", ['data' => $data]);
-                return false;
+            $body = $response->body();
+            if(str_contains($body,'Active') && str_contains($body,$value)){
+                return true;
             }
 
-            // Check if the ABN status is "Active"
-            return $data['EntityStatus']['EntityStatusCode'] === 'Active';
-
-        } catch (\Exception $e) {
-            // Log the exception for troubleshooting
+        } catch (\Exception $e) {           
             Log::error("Error during ABN validation: " . $e->getMessage());
             return false;
         }
     }
-
     public function message()
     {
         return 'The :attribute does not exist or is inactive.';

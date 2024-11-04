@@ -42,7 +42,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="fname">First Name</label>
-                                             <input type="text" name="first_name" id="fname" class="form-control" placeholder="" >
+                                             <input type="text" name="first_name" id="fname" class="form-control" value="{{old('first_name')}}">
                                              @error('first_name')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -51,7 +51,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="lname">Last Name</label>
-                                             <input type="text" name="last_name" id="lname" class="form-control" placeholder="">
+                                             <input type="text" name="last_name" id="lname" class="form-control" value="{{old('last_name')}}">
                                              @error('last_name')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -62,7 +62,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="email">Email</label>
-                                             <input type="email" name="email" id="email" class="form-control" placeholder="" placeholder="email@example.com">
+                                             <input type="email" name="email" id="email" class="form-control" placeholder="email@example.com" value="{{old('email')}}">
                                             @error('email')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -71,7 +71,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="Phone">Phone</label>
-                                             <input type="text" name="mobile" id="phone" class="form-control" placeholder="">
+                                             <input type="text" name="mobile" id="mobile" class="form-control" value="{{old('mobile')}}">
                                              @error('mobile')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -82,7 +82,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="address">Address</label>
-                                             <input type="text" name="address" id="address" class="form-control" placeholder="">
+                                             <input type="text" name="address" id="address" class="form-control" value="{{old('address')}}">
                                              <input type="hidden" id="latitude" name="latitude" value="">
                                             <input type="hidden" id="longitude" name="longitude" value="">
                                              @error('address')
@@ -93,7 +93,7 @@
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
                                              <label for="abnacn">ABN or ACN</label>
-                                             <input type="text" name="abn_acn" id="abnacn" class="form-control" placeholder="">
+                                             <input type="text" name="abn_acn" id="abnacn" class="form-control" value="{{old('abn_acn')}}">
                                              @error('abn_acn')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -171,7 +171,6 @@
                 required: true
             },
         },
-
         submitHandler: function(form) {
            form.submit();
         }
