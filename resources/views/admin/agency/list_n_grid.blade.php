@@ -115,9 +115,11 @@
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_agency->status == 1)
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},0)"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
                     @else
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},1)"><i class="skill-table-action bi bi-x-lg"></i></button>
                     @endif
                     
                     <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
@@ -211,6 +213,13 @@ function activateRecord(id,status){
                     success: function(response) {
                         ajax_table.ajax.reload();
                         if (response.data) {
+                            if(status == 1){
+                                $('.approve-'+id).removeClass('d-none');
+                                $('.decline-'+id).addClass('d-none');                                
+                            }else{
+                                $('.approve-'+id).addClass('d-none');
+                                $('.decline-'+id).removeClass('d-none');
+                            }
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
                             Swal.fire("Error!", "This row cannot be chnaged",

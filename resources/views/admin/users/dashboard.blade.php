@@ -4,7 +4,7 @@
     <div class="page-title">
        <h2 class="mobile-hide"><i class="home-black"></i>Dashboard</h2>
        <div class="right-title">
-          <button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button>
+         <a href="{{ route('plans.create') }}" class="text-white"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button></a>
           <a href ="{{ route('skill-categories.index') }}" class="primary-btn black-button"><i class="icon-eye"></i>Skill Categories</a>
        </div>
     </div>
@@ -158,7 +158,7 @@
                   <div class="dashboard-listing">
                      <div class="listing-title">
                         <b> Subscription Expired This Month</b>
-                        <a class="ms-auto"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('subscriber.view') }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <div class="listing-item clearfix">
                         <img src="../../images/icons/brand-logo3.png" alt="">

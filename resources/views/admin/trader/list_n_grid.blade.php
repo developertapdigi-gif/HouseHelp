@@ -132,17 +132,23 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_trader->status == 1)
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
-                    <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
-                        <!-- <i class="fas fa-check"></i> -->
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_trader->id}}" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                        <i class="skill-table-action bi bi-x-lg {{($_trader->status == 0? 'd-none' : '')}}" id="close" ></i>
+                            <!-- <i class="fas fa-check"></i> -->
                         </button>
-	                
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_trader->id}} d-none" onclick="activateRecord({{$_trader->id}},0)">
+                        <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
+                        <!-- <i class="fas fa-window-close"></i> -->
+                        </button>
                         @else
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_trader->id}}" onclick="activateRecord({{$_trader->id}},{{$_trader->status}})">
                         <i class="skill-table-action bi bi-check skill-tooltip {{($_trader->status == 1? 'd-none' : '')}}" id="check"></i>
                         <!-- <i class="fas fa-window-close"></i> -->
                         </button>
-                        
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_trader->id}} d-none" onclick="activateRecord({{$_trader->id}},1)">
+                        <i class="skill-table-action bi bi-x-lg" id="close" ></i>
+                            <!-- <i class="fas fa-check"></i> -->
+                        </button>
                         @endif
                         
                     
@@ -194,6 +200,13 @@ function activateRecord(id,status){
                     success: function(response) {
                         ajax_table.ajax.reload();
                         if (response.data) {
+                            if(status == 1){
+                                $('.approve-'+id).removeClass('d-none');
+                                $('.decline-'+id).addClass('d-none');                                
+                            }else{
+                                $('.approve-'+id).addClass('d-none');
+                                $('.decline-'+id).removeClass('d-none');
+                            }
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
                             Swal.fire("Error!", "This row cannot be chnaged",

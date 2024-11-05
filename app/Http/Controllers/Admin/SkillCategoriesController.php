@@ -180,6 +180,6 @@ class SkillCategoriesController extends Controller
             $model->status = 1;
         $model->save();
         }
-        return redirect('skill-categories');
+        return redirect('skill-categories?mode=grid');
     }
 }
