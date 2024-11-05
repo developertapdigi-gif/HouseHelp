@@ -203,6 +203,14 @@ $(document).ready(function() {
     }); 
     
 });
+
+const parsedUrl = new URLSearchParams(window.location.search);
+if(parsedUrl.has('type')){
+    console.log(parsedUrl.get('type'));
+    $(".jobtab").trigger("click");
+    $('#job_status').val(parsedUrl.get('type'));
+}
+
 function approveJob(id, user_type) {
     if (id) {
             var message = "Are you sure you want submit for approval this job?";

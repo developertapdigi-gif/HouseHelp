@@ -64,7 +64,7 @@ use App\Models\Notification;
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Ongoing Jobs</b>
-                <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'ongoing']) }}"><button  class="transparent-button">View All</button></a>
+                <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'Ongoing']) }}"><button  class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
@@ -108,7 +108,7 @@ use App\Models\Notification;
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Upcoming Jobs</b>
-                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'upcoming']) }}"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Upcoming']) }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table ">
                 <thead>
