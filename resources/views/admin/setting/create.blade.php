@@ -32,6 +32,12 @@
               
 
               </div>
+              <div class="row mt-3">
+            <label for="site_logo">Website FavIcon</label>
+             <div class="form-group">
+                <input type="file" class="form-control @error('favicon') is-invalid @enderror" name="favicon" accept="image/*">
+             </div>
+         </div>
             <div class="row">
                 <div class="col-12">
                 <label class="form-label">Email<span class="text-danger">*</span></label>
