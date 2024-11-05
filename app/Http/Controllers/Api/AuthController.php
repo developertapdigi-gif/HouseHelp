@@ -6,13 +6,13 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Rules\MatchOldPassword;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use App\Mail\PasswordReset;
-use Carbon\Carbon;
+use App\Rules\{MatchOldPassword,AbnExists};
 use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags};
 use App\Http\Resources\{UserResource,UserCollection};
+use App\Mail\PasswordReset;
+use Carbon\Carbon;
 use App\Mail\Otp;
 class AuthController extends BaseController
 {    
@@ -79,7 +79,7 @@ class AuthController extends BaseController
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
-            'abn_acn'=>'required|unique:users,abn_acn',
+            'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AbnExists],
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
