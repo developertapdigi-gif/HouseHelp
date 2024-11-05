@@ -39,7 +39,7 @@
                             </div>
                             <div class="row mb-3">
                                 <div>
-                                    <label class="form-label">Street<span class="text-danger">*</span></label>
+                                    <label class="form-label">Street Address<span class="text-danger">*</span></label>
                                     <div class="input-group">
                                       <input id="street" name="street" class="form-control @error('street') is-invalid @enderror" type="text" value="{{ old('street') ?? $user->street }}" required>                                      
                                     </div>
@@ -70,7 +70,7 @@
                             </div>    
                             <div class="row mb-3">
                                  <div class="col-6">
-                                  <label class="form-label">Pincode<span class="text-danger">*</span></label>
+                                  <label class="form-label">Postal Code<span class="text-danger">*</span></label>
                                   <div class="form-group">
                                     <input id="pincode" name="pincode" class="form-control @error('pincode') is-invalid @enderror" type="text" value="{{ old('pincode') ?? $user->pincode }}"  required>
                                   </div>
