@@ -28,10 +28,10 @@ class HomeController  extends Controller
     }
     public function submitForm(Request $request){     
        $request->validate([
-              'first_name' => 'required',
-              'last_name' => 'required',
+              'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
+              'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'email' => 'required|email:rfc,dns',        
-              'phone' => ['required','min:10'],           
+              'phone' => ['required','numeric','min:10'],           
               'subject' => 'required',        
               'message' => 'required',        
           ],[

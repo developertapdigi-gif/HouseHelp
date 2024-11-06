@@ -106,8 +106,37 @@
 @endsection
 @section('script')
 <script src="{{asset('js/sweetalert.min.js')}}"></script>
+<script src="{{asset('js/jquery.validate.min.js')}}"></script>
 <script type="text/javascript">
-$('#createform').submit(function (e) {
+    var createform = $('#createform');
+   createform.validate({
+       ignore: [],
+       rules: {
+        first_name: {
+               required: true,
+               minlength: 3,
+           },
+           last_name: {
+               required: true,
+               minlength: 3,
+           },
+           email: {
+               required: true,
+           },
+           phone: {
+               required: true,
+           },
+           subject: {
+               required: true,
+           },
+           message: {
+               required: true,
+               minlength: 3,
+           },
+       },
+   
+       submitHandler: function(form) {
+        $('#createform').submit(function (e) {
         e.preventDefault();
         $('#statussubmit').attr("disabled", true).text("Please wait..!");      
         var form = $("#createform");
@@ -150,5 +179,8 @@ $('#createform').submit(function (e) {
             }
         })
 });
+       }
+   });
+
 </script>
 @endsection
