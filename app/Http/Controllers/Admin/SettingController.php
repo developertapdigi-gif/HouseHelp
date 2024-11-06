@@ -28,7 +28,7 @@ class SettingController extends Controller
             'monthly_reminder'=>'nullable',
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
-            'instagram_link'=>'nullable'
+            'linkedIn_link'=>'nullable'
         ]);
         $input = $request->all();
         if($request->hasfile('site_logo'))
@@ -69,7 +69,7 @@ class SettingController extends Controller
             'monthly_reminder'=>'nullable',
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
-            'instagram_link'=>'nullable'
+            'linkedIn_link'=>'nullable'
         ]);
         //echo'<pre>';print_r($request->all());die;
 

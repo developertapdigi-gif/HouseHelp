@@ -98,11 +98,11 @@
                 @enderror
               </div>
               <div class="col-4">
-              <label class="form-label">Instagram Link<span class="text-danger">*</span></label>
+              <label class="form-label">LinkedIn Link<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="instagram_link" name="instagram_link" class="form-control @error('instagram_link') is-invalid @enderror" type="instagram_link" value="{{ old('instagram_link') }}">
+                  <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ old('instagram_link') }}">
                 </div>
-                @error('instagram_link')
+                @error('linkedIn_link')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>

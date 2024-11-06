@@ -44,7 +44,7 @@
 
               </div>
               <div class="row mt-3">
-            <label for="site_logo">Website FavIcon</label>
+            <label for="site_logo">Website Favicon</label>
             @php
             if($model->favicon && (File::exists(public_path($model->favicon)))){
               $thumbnail = asset($model->favicon);
@@ -119,11 +119,11 @@
                 @enderror
               </div>
               <div class="col-4">
-              <label class="form-label">Instagram Link<span class="text-danger">*</span></label>
+              <label class="form-label">LinkedIn Link<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="instagram_link" name="instagram_link" class="form-control @error('instagram_link') is-invalid @enderror" type="instagram_link" value="{{ $model->instagram_link }}">
+                  <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->instagram_link }}">
                 </div>
-                @error('instagram_link')
+                @error('linkedIn_link')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
