@@ -201,15 +201,16 @@ $(document).ready(function() {
     $(".mode_radio").change(function(){
         $('#form_check').submit();
     }); 
-    
-});
-
-const parsedUrl = new URLSearchParams(window.location.search);
+ 
+    const parsedUrl = new URLSearchParams(window.location.search);
 if(parsedUrl.has('type')){
     console.log(parsedUrl.get('type'));
     $(".jobtab").trigger("click");
     $('#job_status').val(parsedUrl.get('type'));
 }
+});
+
+
 
 function approveJob(id, user_type) {
     if (id) {
