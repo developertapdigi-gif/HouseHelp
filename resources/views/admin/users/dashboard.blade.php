@@ -158,7 +158,7 @@
                   <div class="dashboard-listing">
                      <div class="listing-title">
                         <b> Subscription Expired This Month</b>
-                        <a class="ms-auto" href="{{ route('subscriber.view') }}"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('subscriber.view',['status'=>'3']) }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <div class="listing-item clearfix">
                         <img src="../../images/icons/brand-logo3.png" alt="">

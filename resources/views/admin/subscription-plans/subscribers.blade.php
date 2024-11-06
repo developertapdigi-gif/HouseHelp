@@ -8,10 +8,10 @@
                 <h2 class="desktop-content"><i class="subscription-black"></i>Subscribers</h2>
                 <h2 class="mobile-content"><i class="subscription-black"></i>Subscribers</h2>
                 <div class="middle-title job-middle-title">
-                    <button class="subtab primary-btn blue-button" data-status="1">All</button>                    
-                    <button class="subtab primary-btn white-button" data-status="2">Expiring this week</button>
-                    <button class="subtab primary-btn white-button" data-status="3">Expiring this Month</button>
-                    <button class="subtab primary-btn white-button" data-status="4">Expired Subscription</button>  
+                    <button class="subtab primary-btn blue-button 1" data-status="1">All</button>                    
+                    <button class="subtab primary-btn white-button 2" data-status="2">Expiring this week</button>
+                    <button class="subtab primary-btn white-button 3" data-status="3">Expiring this Month</button>
+                    <button class="subtab primary-btn white-button 4" data-status="4">Expired Subscription</button>  
                     <input type="hidden" name="expiring" id="expiring" value="1">                     
                     <button class="primary-btn blue-button bg-warning" data-bs-toggle="modal" data-bs-target="#filterModal">
                         <i class="fas fa-sliders-h"></i>
@@ -142,6 +142,12 @@ $(document).ready(function() {
         ajax_table.draw(); 
         $('#filterCloseBtn').click();
     }); 
+    const parsedUrl = new URLSearchParams(window.location.search);
+if(parsedUrl.has('status')){
+    let jobClass = parsedUrl.get('status');
+    $(".subtab."+jobClass).trigger("click");
+    $('#expiring').val(parsedUrl.get('status'));
+}
 });
 $('#from').flatpickr({
     maxDate: "today",
