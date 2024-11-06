@@ -8,7 +8,7 @@
             <h3> Connect with us</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li>Home <i class="bi bi-arrow-right"></i></li>
+                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
                 <li>Contact</li>
             </ul>
         </div>
@@ -36,7 +36,7 @@
                             <i class="bi bi-envelope-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Email Address</b>
-                                <p>Support@skillhouse.com</p>
+                                <p>Support@tradehook.com</p>
 
                             </div>
                         </div>

@@ -9,7 +9,7 @@
             easily find the right fit for their projects</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li>Home <i class="bi bi-arrow-right"></i></li>
+                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
                 <li>Service</li>
             </ul>
         </div>

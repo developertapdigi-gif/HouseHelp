@@ -10,7 +10,7 @@
             
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li>Home <i class="bi bi-arrow-right"></i></li>
+                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
                 <li>About Us</li>
             </ul>
         </div>
