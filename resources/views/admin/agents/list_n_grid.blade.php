@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-@section('title','Agents')
+@section('title','Sub Users')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">

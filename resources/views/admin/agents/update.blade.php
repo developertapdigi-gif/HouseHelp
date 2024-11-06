@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Update Agent
+  Update Sub User
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">

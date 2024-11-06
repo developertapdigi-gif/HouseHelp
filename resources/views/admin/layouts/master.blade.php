@@ -1,25 +1,14 @@
 @php
 use App\Models\Setting;
-$model = Setting::orderBy('id', 'DESC')->get();
-//echo'<pre>';print_r($model[0]->favicon);die;
-  if($model[0]->favicon && (File::exists(public_path($model[0]->favicon)))){
-    $thumbnail = asset($model[0]->favicon);
-  }else{
-    $thumbnail = url('/').'/images/favicon.png';
-  }   
-  if($model[0]->site_logo && (File::exists(public_path($model[0]->site_logo)))){
-    $thumbnail_logo = asset($model[0]->site_logo);
-  }else{
-    $thumbnail_logo = url('/').'/images/logo.png';
-  } 
+$model = Setting::setting();
 @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="{{ $thumbnail }}" rel="icon" type="image/x-icon">
-    <title>@yield('title') | {{($model[0]->site_name)??config('app.name')}}</title>
+    <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
+    <title>@yield('title') | {{$model['name_of_website']}}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <META NAME="robots" CONTENT="noindex,nofollow">
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
@@ -41,7 +30,7 @@ $model = Setting::orderBy('id', 'DESC')->get();
         </nav>
         @include('flash-message')
         @yield('content')
-        <div class="footer"> All Rights Reserved by {{($model[0]->site_name)??config('app.name')}} @ 2024</div>
+        <div class="footer"> All Rights Reserved by {{$model['name_of_website']}} @ 2024</div>
     </div>
 </div>
 <script src="{{ asset('js/jquery.js') }}"></script>

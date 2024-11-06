@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Add new Agent
+  Add new Sub User
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
