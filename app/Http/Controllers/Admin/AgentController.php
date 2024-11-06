@@ -96,7 +96,7 @@ class AgentController extends Controller
             'created_at' => Carbon::now()
         ]);
         Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
-        return redirect('agent')->with('success', 'Agent has been created successfully!');
+        return redirect('agent')->with('success', 'Sub User has been created successfully!');
     }
 
     /**
@@ -144,7 +144,7 @@ class AgentController extends Controller
         $input       = $request->all();
         $model->update($input);
        
-        return redirect('agent')->with('success', 'Agent has been updated successfully!');
+        return redirect('agent')->with('success', 'Sub User has been updated successfully!');
     }
 
     /**

@@ -124,7 +124,7 @@
             </div>
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Update Trader</button>
+              <button class="btn btn-primary" type="submit">Update Sub User</button>
                 <a href="{{ route('agent.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-secondary btn btn-primary">Reset</a>
               </div>

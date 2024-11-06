@@ -1,25 +1,14 @@
 @php
 use App\Models\Setting;
-$model = Setting::orderBy('id', 'DESC')->get();
-//echo'<pre>';print_r($model[0]->favicon);die;
-  if($model[0]->favicon && (File::exists(public_path($model[0]->favicon)))){
-    $thumbnail = asset($model[0]->favicon);
-  }else{
-    $thumbnail = url('/').'/images/favicon.png';
-  }   
-  if($model[0]->site_logo && (File::exists(public_path($model[0]->site_logo)))){
-    $thumbnail_logo = asset($model[0]->site_logo);
-  }else{
-    $thumbnail_logo = url('/').'/images/logo.png';
-  } 
+$model = Setting::setting();
 @endphp
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="{{ $thumbnail }}" rel="icon" type="image/x-icon">
-    <title>{{($model[0]->site_name)??config('app.name')}} - Reset Password</title>
+    <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
+    <title>{{$model['name_of_website']}} - Reset Password</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
@@ -30,11 +19,11 @@ $model = Setting::orderBy('id', 'DESC')->get();
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
                         <a href="/user/login">
-                            <img src="{{ $thumbnail_logo }}" class="login-logo d-sm-block d-md-none"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
                             <h1>
-                            Reset your {{($model[0]->site_name)??config('app.name')}} <br>password for account access
+                            Reset your {{$model['name_of_website']}} <br>password for account access
                             </h1>
                             <p>No worries , we'll send you instruction for reset</p>
                         </div>
@@ -46,7 +35,7 @@ $model = Setting::orderBy('id', 'DESC')->get();
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
                         <a href="/user/login">
-                            <img src="{{ $thumbnail_logo }}" class="login-logo d-none d-md-block"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Forgot Password
@@ -68,7 +57,7 @@ $model = Setting::orderBy('id', 'DESC')->get();
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">All Rights Reserved by {{($model[0]->site_name)??config('app.name')}}  </div>
+                    <div class="reserved">All Rights Reserved by {{$model['name_of_website']}}  </div>
                 </div>
               </div>
         </main>

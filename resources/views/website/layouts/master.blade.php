@@ -40,7 +40,7 @@ $model = Setting::setting();
             <li ><a href="{{  route('services') }}" class="{{Str::contains(url()->current(), 'services') ? 'active' : '' }}"><span>Services</span></a></li>
             <li ><a href="{{  route('contact') }}" class="{{Str::contains(url()->current(), 'contact') ? 'active' : '' }}">Contact</a></li>
             @auth
-             <li class="mobile-content"><a href="{{  route('dashboard') }}">Dashboard</a></li>
+             <li class="mobile-content"><a  style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;"  class="btn btn-primary ms-1 me-1" href="{{  route('dashboard') }}">Dashboard</a></li>
              @endauth
              @guest
             <li class="mobile-content"><a style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;" class="btn btn-primary ms-1 me-1"  href="{{ route('user.login') }}">Login</a></li>
