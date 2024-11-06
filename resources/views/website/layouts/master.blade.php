@@ -1,11 +1,26 @@
+@php
+use App\Models\Setting;
+$model = Setting::orderBy('id', 'DESC')->get();
+//echo'<pre>';print_r($model[0]->favicon);die;
+  if($model[0]->favicon && (File::exists(public_path($model[0]->favicon)))){
+    $thumbnail = asset($model[0]->favicon);
+  }else{
+    $thumbnail = url('/').'/images/favicon.png';
+  }   
+  if($model[0]->site_logo && (File::exists(public_path($model[0]->site_logo)))){
+    $thumbnail_logo = asset($model[0]->site_logo);
+  }else{
+    $thumbnail_logo = url('/').'/images/logo.png';
+  } 
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <link href="{{ asset('images/favicon.png') }}" rel="icon" type="image/x-icon">
-  <title>{{config('app.name')}}</title>
+  <link href="{{ $thumbnail }}" rel="icon" type="image/x-icon">
+  <title>{{($model[0]->site_name)??config('app.name')}}</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
@@ -25,7 +40,7 @@
       <div class="top-content  position-relative d-flex align-items-center justify-content-between">
         <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
           <!-- Uncomment the line below if you also wish to use an image logo -->
-          <img src="{{ asset('images/logo.png') }}" alt="">
+          <img src="{{ $thumbnail_logo }}" alt="">
 
         </a>
 
@@ -66,7 +81,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-4 col-lg-3 footer-logo">
-        <a href="/"><img src="{{ asset('images/logo.png') }}" /></a>
+        <a href="/"><img src="{{ $thumbnail_logo }}" /></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
           <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@tradehook.com</b>
@@ -74,13 +89,13 @@
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
           <p class="blue-circle facebook-icn">
-           <a href="#"><i class="bi bi-only-facebook"></i></a>
+           <a href="{{$model[0]->fb_link ?? '#'}}" target="_blank"><i class="bi bi-only-facebook"></i></a>
           </p>
           <p class="twitter-icn">
-            <a href="#"><i class="bi bi-only-twitter"></i></a>
+            <a href="{{$model[0]->twitter_link ?? '#'}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
           </p>
           <p class="linkdin-icn">
-            <a href="#"><i class="bi bi-only-linkdin"></i></a>
+            <a href="{{$model[0]->instagram_link ?? '#'}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
           </p>
 
 
@@ -90,7 +105,7 @@
   </section>
   <footer class="skill-website-footer">
     <div class="container">
-      <p class="footer-text-left">© 2024 TradeHook. All Right Reserved.</p>
+      <p class="footer-text-left">© 2024 {{($model[0]->site_name)??config('app.name')}}. All Right Reserved.</p>
       <p class="footer-text-right">Community Guidelines</p>
     </div>
   </footer>

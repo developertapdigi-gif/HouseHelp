@@ -23,14 +23,14 @@
                             </h1>
                             <p>Discover a hub to connect with right fit tradesmen for your projects</p>
                         </div>
-                        <div class="left-login-banner">
+                        <div class="left-login-banner register-banner">
                             <img src="{{ asset('images/psd-images/mobile.png') }}" class="img-fluid"/>
                         </div>
                     </div>
 
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
-                    <div class="right-login-section">
+                    <div class="right-login-section register-right-section">
                         <a href="/">
                             <img src="{{ asset('images/logo.png') }}" class="login-logo d-none d-md-block"/>
                         </a>

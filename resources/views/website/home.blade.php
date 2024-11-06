@@ -43,16 +43,16 @@
     Empowering the trades community with the tools to thrive in today’s competition 
     </h2>
     <div class="empower-images  justify-content-center desktop-content1 row">
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
         <p>Showcase your work</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob2.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/FindJobsEffortlessly.png') }}" />
         <p>Find jobs effortlessly</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob3.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/GetRecognised.png') }}" />
         <p>Get recognised</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob4.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/JointheCommunity.png') }}" />
         <p>Join the community</p>
       </div>
     </div>
@@ -68,41 +68,31 @@
       <div class="carousel-inner">
         <div class="carousel-item active" >
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob1.png') }}"  />
+            <img class="d-block" src="{{ asset('images/ShowcaseYourWork.png') }}"  />
             <p>Showcase your work</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob2.png') }}" />
+            <img class="d-block" src="{{ asset('images/FindJobsEffortlessly.png') }}" />
             <p>Find jobs effortlessly</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob3.png') }}"/>
+            <img class="d-block" src="{{ asset('images/GetRecognised.png') }}"/>
             <p>Get recognised</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob4.png') }}"/>
+            <img class="d-block" src="{{ asset('images/JointheCommunity.png') }}"/>
             <p>Join the community</p>
           </div>
         </div>
       </div>
 
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon bi bi-chevron-compact-left" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon bi bi-chevron-compact-right" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-
+    
     </div>
 
   </section>

@@ -18,13 +18,13 @@
             <label for="site_logo">Website Logo</label>
             @php
             if($model->site_logo && (File::exists(public_path($model->site_logo)))){
-              $thumbnail = asset($model->site_logo);
+              $thumbnail_logo = asset($model->site_logo);
             }else{
-              $thumbnail = url('/').'/images/logo.png';
+              $thumbnail_logo = url('/').'/images/logo.png';
             }   
             @endphp
             <div class="col-4">
-            <img src="{{$thumbnail}}" height="80px" width="100px"/>
+            <img src="{{$thumbnail_logo}}" height="80px" width="100px"/>
           </div>
              <div class="form-group">
                 <input type="file" class="form-control @error('site_logo') is-invalid @enderror" name="site_logo" accept="image/*">
