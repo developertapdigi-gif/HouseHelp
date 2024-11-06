@@ -28,11 +28,11 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12 col-sm-12">
-                    <h4>Welcome to Trade Hook</h4>
+                    <h4>Welcome to Tradehook</h4>
 
                     <div class="about-detail">
                         <h5>Your Gateway to Quality Tradesmen Services and Job Opportunities!</h5>
-                        <p>At Trade Hook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
+                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
                          professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>
 
@@ -43,7 +43,7 @@
 
                             <br>
                          <h5>Our Story</h5>
-                        <p>Trade Hook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
+                        <p>Tradehook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
                              saw a need for a centralised platform that could not only help tradesmen showcase their skills but also streamline the job-finding process. </p>
 
                     </div>

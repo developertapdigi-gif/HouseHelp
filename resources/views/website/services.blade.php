@@ -30,7 +30,7 @@
                     <h4>Empowering the community with the tools to thrive in today's Competition</h4>
 
                     <div class="about-detail">
-                        <p>At Trade Hook, we believe in the power of skilled tradesmen and the difference they make in
+                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
                             our daily lives. From crafting beautiful
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
                             dedicated to connecting these talented
@@ -76,7 +76,7 @@
                     <h4 class="me-5">Empowering the community with the tools to thrive in today's Competition</h4>
 
                     <div class="about-detail me-5">
-                        <p>At Trade Hook, we believe in the power of skilled tradesmen and the difference they make in
+                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
                             our daily lives. From crafting beautiful
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
                             dedicated to connecting these talented
@@ -211,7 +211,7 @@
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
             <h3>Join the growing number of construction companies that  </h3>
-            <p>trust Trade Hook for their hiring needs.</p>
+            <p>trust Tradehook for their hiring needs.</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
