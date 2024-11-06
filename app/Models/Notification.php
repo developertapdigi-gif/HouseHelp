@@ -41,7 +41,7 @@ class Notification extends Model
             $data = Notification::where('receiver_id',$userid)->paginate(4);
         }else{
            $data = Notification::orderby('id', 'desc')->paginate(4);
-        }        
+        }   
         return $data;
     }
 
