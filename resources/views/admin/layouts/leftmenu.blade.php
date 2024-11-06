@@ -7,9 +7,14 @@ if(count($setting))
 $setting_link = route("setting.edit", $setting[0]->id);
 else
 $setting_link = route('setting.create');
+if($setting[0]->favicon && (File::exists(public_path($setting[0]->favicon)))){
+    $thumbnail = asset($setting[0]->favicon);
+  }else{
+    $thumbnail = url('/').'/images/logo-small.png';
+  } 
 @endphp
 <h1><a href="{{url('/')}}" class="logo">
-    <img src="{{ asset('images/logo-small.png') }}" /></a>
+    <img src="{{ $thumbnail }}" /></a>
 </h1>
 <ul class="list-unstyled components mb-5">
     @hasrole('admin')
