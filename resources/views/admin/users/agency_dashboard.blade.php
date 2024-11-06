@@ -88,6 +88,14 @@ use App\Models\Notification;
                   
                 </tbody>
              </table>
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
+         @php
+         $text = '';
+         if($ongoingJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         {{$text}}      
+    </div>
           </div>
        </div>
     </div>
@@ -131,6 +139,12 @@ use App\Models\Notification;
                    
                 </tbody>
              </table>
+             @php
+         $text = '';
+         if($upcomingJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         {{$text}}  
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
@@ -139,6 +153,9 @@ use App\Models\Notification;
                         <b> Recently Activity</b>
                         <!-- <a class="ms-auto" ><button class="transparent-button">View All</button></a> -->
                      </div>
+                     @php 
+                     if(count(Notification::getNotificationsForDashboard(Auth::user()->id))){
+                     @endphp
                      @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $notify)
                      <div class="listing-item ">
                                     <img src="../images/icons/brand-logo3.png" alt="">
@@ -149,7 +166,12 @@ use App\Models\Notification;
                                     <small>{{date('d M',strtotime($notify->created_at))}}</small>
                      </div>
                      @endforeach
-                                
+                      @php
+                     }else{
+                        $text = 'No Result Found';
+                     }
+                     @endphp 
+                     {{$text}}         
                   </div>
                </div>
             </div>
