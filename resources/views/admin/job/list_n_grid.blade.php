@@ -13,10 +13,10 @@
                
          
             @else
-                <a href="#" class="jobtab primary-btn blue-button" data-status="{{$text[1]}}">{{$text[1]}}</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[2]}}">{{$text[2]}}</a>
-                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[3]}}">{{$text[3]}}</a>                            
-                <a href="#" class="jobtab primary-btn white-button" data-status="{{$text[4]}}">{{$text[4]}}</a>
+                <a href="#" class="jobtab primary-btn blue-button {{$text[1]}}" data-status="{{$text[1]}}">{{$text[1]}}</a>
+                <a href="#" class="jobtab primary-btn white-button {{$text[2]}}" data-status="{{$text[2]}}">{{$text[2]}}</a>
+                <a href="#" class="jobtab primary-btn white-button {{$text[3]}}" data-status="{{$text[3]}}">{{$text[3]}}</a>
+                <a href="#" class="jobtab primary-btn white-button {{$text[4]}}" data-status="{{$text[4]}}">{{$text[4]}}</a>
             <input type="hidden" name="job_status" id="job_status" value="$text[1]d">  
             @endif          
         </div>
@@ -201,15 +201,16 @@ $(document).ready(function() {
     $(".mode_radio").change(function(){
         $('#form_check').submit();
     }); 
-    
-});
-
-const parsedUrl = new URLSearchParams(window.location.search);
+ 
+    const parsedUrl = new URLSearchParams(window.location.search);
 if(parsedUrl.has('type')){
-    console.log(parsedUrl.get('type'));
-    $(".jobtab").trigger("click");
+    let jobClass = parsedUrl.get('type');
+    $(".jobtab."+jobClass).trigger("click");
     $('#job_status').val(parsedUrl.get('type'));
 }
+});
+
+
 
 function approveJob(id, user_type) {
     if (id) {

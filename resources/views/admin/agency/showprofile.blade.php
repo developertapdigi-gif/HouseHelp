@@ -91,26 +91,11 @@
                                     <div class="row mt-3">
                                         
                                         <div class="col-md-4 col-sm-4">
-                                            <b>Total Earning</b>
-                                            <p>$40000</p>
-                                        </div>
-                             
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Agencies</b>
-                                            <p>300</p>
-                                        </div>
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Tradesmen</b>
-                                            <p>100</p>
+                                            <b>ABN ACN Details</b>
+                                            <p>{{$model->abn_acn}}</p>
                                         </div>
                                     </div>
-                                    <div class="row mt-3 no-border">
-                                        
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Subscriptions </b>
-                                            <p>50</p>
-                                        </div>
-                                    </div>
+                                   
                                 </div>
                             </div>
                         </div>
@@ -202,7 +187,7 @@
                                 <div class="dashboard-listing">
                                     <div class="listing-title">
                                         <b>Completed Jobs</b>
-                                        <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <div class="listing-item  clearfix">
                                     <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
