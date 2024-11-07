@@ -10,7 +10,7 @@
 
             <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
-                <a href="{{route('job.preview')}}" target="_blank"><button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button></a>
+                <button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
 
             </div>
         </div>
@@ -269,6 +269,9 @@ function initialize() {
 $(function() {
     $( ".datepicker" ).datepicker({ dateFormat: "yyyy-mm-dd" });
 });
+$('.preview-post').click(function(){
+    $('#createform').trigger("submit");
+});
 /********* Validation start from here ***********/
  var createform = $('#createform');
     createform.validate({
@@ -316,9 +319,15 @@ $(function() {
             }
         },
         submitHandler: function(form) {
-           form.submit();
+            if($('.preview-post').clicked == true){
+                alert('okok');
+            }else{
+                form.submit();
+            }
+           
         }
     });
-    
+ 
+ 
 </script>
 @endsection

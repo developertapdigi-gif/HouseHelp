@@ -8,8 +8,7 @@ use Illuminate\Http\Request;
 class PreviewPostJobController extends Controller
 {
     public function preview(Request $request){
-        echo'vjfdnd';die;
-        print_r($request->all());die;
-        return view('admin.job.preview');
+        $data = $request->session()->all();
+        return view('admin.job.preview')->with('data',$data);
     }
 }
