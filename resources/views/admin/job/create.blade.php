@@ -10,7 +10,7 @@
 
             <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
-                <a href="{{route('job.preview')}}" target="_blank"><button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button></a>
+                <a href="{{route('job.preview')}}" target="_blank"><button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button></a>
 
             </div>
         </div>

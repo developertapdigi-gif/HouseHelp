@@ -43,7 +43,7 @@ class User extends Authenticatable
         if($status == 1){
             return "<a class='skill-activate'>Approve</a>";
         }elseif($status == 2){
-            return "<a class='skill-deactivate'>Blocked</a>";
+            return "<a class='skill-red-warning'>Blocked</a>";
         }else{
             return "<a class='skill-deactivate'>Pending</a>";
         }

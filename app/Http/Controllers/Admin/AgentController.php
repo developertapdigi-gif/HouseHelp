@@ -79,7 +79,7 @@ class AgentController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'address'=>'required',
-            'profile_picture'=> ['nullable']
+            //'profile_picture'=> ['nullable']
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency_sub_user'];
@@ -140,10 +140,7 @@ class AgentController extends Controller
             //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
-        if(!$request->profile_picture){
-            if($model->profile_picture)
-            $input['profile_picture'] = $model->profile_picture;
-         }
+        
         $model->update($input);
        
         return redirect('agent')->with('success', 'Sub User has been updated successfully!');
@@ -251,7 +248,7 @@ class AgentController extends Controller
         $model = User::find($id);
         if($model){
             if($model->status == 1)
-                $model->status = 0;
+                $model->status = 2;
             else
             $model->status = 1;
         $model->save();
