@@ -249,11 +249,11 @@ $(document).ready(function() {
           columns: [
             { data: "logo" },        
             { data: 'first_name' },
-            { data: 'skill'},
-            { data: 'Completed_job'},
+            { data: 'skill_category_id'},
+            { data: 'completed_jobs'},
             { data: 'address' },
-            { data: 'badge' },
-            { data: 'rating'},
+            { data: 'badge_id' },
+            { data: 'over_all_rating'},
             { data: 'buttons' }
         ]
     });

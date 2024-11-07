@@ -217,7 +217,7 @@ class AgencyController extends Controller
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
               "hiring_count" => $value->hiring_count,
               "completed_jobs" => $value->completed_jobs ?? 0,
-              'rating' => $rating,        
+              'over_all_rating' => $rating,        
               "buttons"=>$buttons
             );
         }

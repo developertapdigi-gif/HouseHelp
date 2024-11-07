@@ -253,11 +253,11 @@ class TraderController extends Controller
             $data_arr[] = array(
                 "logo"=> $url,
               "first_name" => ucfirst($value->first_name).' '.ucfirst($value->last_name),
-              'skill'=>($value->skill_category_id)?$value->skillCategory->name:'0',
-              'Completed_job' => ($value->JobApplication)? count($value->JobApplication):'0',
+              'skill_category_id'=>($value->skill_category_id)?$value->skillCategory->name:'0',
+              'completed_jobs' => ($value->JobApplication)? count($value->JobApplication):'0',
               "address" => ($value->address)?mb_strimwidth(ucfirst($value->address),0,30,'...'):'NA',
-              'badge'=> $badge,
-              'rating' => $rating,           
+              'badge_id'=> $badge,
+              'over_all_rating' => $rating,           
               "buttons"=>$buttons
             );
         }

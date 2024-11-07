@@ -168,7 +168,7 @@
                 { data: 'address' },
                 { data: 'hiring_count' },
                 { data: 'completed_jobs' },
-                { data: 'rating'},        
+                { data: 'over_all_rating'},        
                 { data: 'buttons' }
             ]
     }); 
