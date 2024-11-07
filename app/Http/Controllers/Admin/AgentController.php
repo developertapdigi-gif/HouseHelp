@@ -83,7 +83,7 @@ class AgentController extends Controller
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency_sub_user'];
-        $input['status']    = 1;
+        //$input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
         

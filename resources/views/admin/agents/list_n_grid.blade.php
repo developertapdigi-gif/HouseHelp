@@ -81,16 +81,23 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_agent->status == 1)
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+	                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agent->id}}" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
                        
                         <i class="skill-table-action bi bi-x-lg"></i>
                         </button>
-                        @else
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agent->id}} d-none" onclick="activateRecord({{$_agent->id}},0)">
                        
                         <i class="skill-table-action bi bi-check skill-tooltip"></i>
                         </button>
-                        
+                        @else
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agent->id}}" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+                       
+                        <i class="skill-table-action bi bi-check skill-tooltip"></i>
+                        </button>
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agent->id}} d-none" onclick="activateRecord({{$_agent->id}},1)">
+                       
+                        <i class="skill-table-action bi bi-x-lg"></i>
+                        </button>
                         @endif
                         
                     
@@ -177,14 +184,12 @@ function activateRecord(id,status){
                     url: url,
                     success: function(response) {
                         if(status == 1){
-                            $("#close").removeClass("d-none");
-                            $("#check").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }else{
-                            $("#check").removeClass("d-none");
-                            $("#close").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }
+                                $('.approve-'+id).removeClass('d-none');
+                                $('.decline-'+id).addClass('d-none');                                
+                            }else{
+                                $('.approve-'+id).addClass('d-none');
+                                $('.decline-'+id).removeClass('d-none');
+                            }
                         ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
