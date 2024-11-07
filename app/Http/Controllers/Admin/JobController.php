@@ -164,7 +164,7 @@ class JobController extends Controller
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
         $input['created_by'] =Auth::user()->id;
         $input['updated_by'] =Auth::user()->id;
-        $input['status'] =2;
+        //$input['status'] =2;
        
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');

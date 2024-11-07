@@ -9,7 +9,7 @@ $model = Setting::setting();
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
-  <title>{{$model['name_of_website']}}</title>
+  <title>@yield('title') | {{$model['name_of_website']}}</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">

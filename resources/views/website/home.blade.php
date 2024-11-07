@@ -1,4 +1,7 @@
 @extends('website.layouts.master')
+@section('title')
+Home
+@endsection
 @section('content')
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">

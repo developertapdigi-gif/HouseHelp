@@ -1,4 +1,7 @@
 @extends('admin.layouts.master')
+@section('title')
+Dashboard
+@endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">

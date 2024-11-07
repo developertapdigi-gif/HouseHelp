@@ -72,7 +72,7 @@
                           <th>Location</th>
                           <th>Badge</th> 
                           <th>Rating</th>                          
-                          <th>Action</th>
+                          <th>Actions</th>
                       </tr>
                   </thead>
               </table>

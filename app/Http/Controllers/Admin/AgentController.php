@@ -137,11 +137,13 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            /* 'badge_id'=>'required',
-            'skill_category_id'=>'required', */
-            'profile_picture'=> ['nullable']
+            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
+        if(!$request->profile_picture){
+            if($model->profile_picture)
+            $input['profile_picture'] = $model->profile_picture;
+         }
         $model->update($input);
        
         return redirect('agent')->with('success', 'Sub User has been updated successfully!');

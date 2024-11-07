@@ -72,7 +72,7 @@
                     <th>Hired Employees</th>
                     <th>No of Jobs</th>
                     <th>Rating</th>                              
-                    <th>Action</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
         </table>

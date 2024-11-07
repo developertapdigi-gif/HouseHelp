@@ -71,7 +71,7 @@ $model = Setting::setting();
     <li class="{{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
         <a href="{{ $setting_link }}">
             <i class="setting-icon"></i>
-             Setting
+             Settings
         </a>
     </li>
     @else
