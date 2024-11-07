@@ -105,9 +105,9 @@ class SubscriptionPlanController extends Controller
     {
         $model  = Plan::find($id);       
         if ($model->delete()) {           
-            return response()->json(['status' => true,'User deleted successfully']);
+            return response()->json(['data' => true,'Plan deleted successfully']);
         } else {
-            return response()->json(['status' => false,'message'=>'Unable to delete this user, As there is quotation']);
+            return response()->json(['data' => false,'message'=>'Unable to delete this plan, As there is quotation']);
         }
     }
     public function activateSubscription(Request $request){
