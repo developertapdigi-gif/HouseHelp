@@ -187,6 +187,7 @@ $(document).ready(function() {
         ],
         columnDefs: [          
         { className: 'text-center', targets: [5,6,7] },
+        {"targets": 7,"orderable": false}
         ],
     });  
     ajax_table.column( 0 ).visible( false );  

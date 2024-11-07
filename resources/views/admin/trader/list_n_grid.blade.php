@@ -225,7 +225,8 @@ var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         "columnDefs": [
-                {"className": "text-center", "targets": [3,5,6,7]}
+                {"className": "text-center", "targets": [3,5,6,7]},
+                {"targets": 7,"orderable": false}
             ],
          language: {
                 'paginate': {
