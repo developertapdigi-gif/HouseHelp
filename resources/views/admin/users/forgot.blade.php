@@ -18,7 +18,7 @@ $model = Setting::setting();
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/user/login">
+                        <a href="/">
                             <img src="{{ $model['website_logo'] }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
@@ -34,7 +34,7 @@ $model = Setting::setting();
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box">
                     <div class="right-login-section">
-                        <a href="/user/login">
+                        <a href="/">
                             <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">

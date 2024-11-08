@@ -29,7 +29,7 @@ class Otp extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Skillhouse OTP',
+            subject: 'Tradehook OTP',
         );
     }
 

@@ -64,7 +64,7 @@
             @if($upgradeAble)
                 Upgrade your subscription plan    
             @elseif($activeSubscription && !$upgradeAble)
-                You are already on a heigher plan
+                You are already on a higher plan
             @elseif(!$activeSubscription && $expiredSubscription)        
                 Renew your subscription plan   
             @else  
