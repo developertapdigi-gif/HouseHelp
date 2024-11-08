@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,SkillCategory,AgencySubscription};
+use App\Models\{User,SkillCategory,AgencySubscription,Job};
 use App\Mail\PasswordReset;
 use File;
 
@@ -97,7 +97,8 @@ class AgencyController extends Controller
     public function show(string $id)
     {
         $model = User::find($id);
-        return view('admin.agency.show')->with(['model'=>$model]);
+        $completedJobs = Job::whereRaw('agency_id ='.$id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
+        return view('admin.agency.show')->with(['model'=>$model,'completedJobs'=>$completedJobs]);
     }
 
     /**
@@ -255,5 +256,68 @@ class AgencyController extends Controller
         $model->save();
         }
         return response()->json(['data' => true]);
+    }
+
+    public function fetchRecentData(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $userType = User::ROLE['admin'];
+        $today  = date('Y-m-d 00:00:00');
+        $text   = Job::JOBLABEL;
+        if($user->user_type == User::ROLE['agency']){
+            $condition = "agency_id = '$user->id'";
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $condition = 'id>0';
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
+        }
+
+        if($searchValue){
+            $condition .= " and (title like '%$searchValue%' or location like '%$searchValue%')";
+        }
+       
+        
+        $totalRecords = Job::select('count(*) as allcount')  
+            ->whereRaw($condition)        
+            ->count();
+        $totalRecordswithFilter = Job::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
+                    ->count();
+        $collection = Job::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('tasks.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+        foreach ($collection as $key => $value) {
+            
+            
+            $data_arr[] = array(
+              "title" =>ucfirst($value->title),
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              'location'=>mb_strimwidth($value->location,0,30,'...'),  
+              'status'=>$value->status,          
+             
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
     }
 }

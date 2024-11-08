@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Job;
 use App\Mail\PasswordReset;
 use App\Rules\AbnExists;
 
@@ -224,10 +225,13 @@ class UserController extends Controller
     }
     public function showProfile(){
         $model = User::findOrFail(Auth::id());
-        if($model->user_type == User::ROLE['admin'])
+        if($model->user_type == User::ROLE['admin']){
             return view('admin.users.showprofile',['model'=>$model]);
-        else
-        return view('admin.agency.showprofile',['model'=>$model]);
+        }else{
+            $userid = ($model->user_type == User::ROLE['agency'])?$model->id:$model->agency_id;
+            $completedJobs = Job::whereRaw('agency_id ='.$userid.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
+            return view('admin.agency.showprofile',['model'=>$model,'completedJobs'=>$completedJobs]);
+        }
     }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());

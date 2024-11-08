@@ -185,44 +185,21 @@
                                         <b>Completed Jobs</b>
                                         <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
+                                    @foreach($completedJobs as $_completed)
                                     <div class="listing-item  clearfix">
                                     <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
                                         <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                            <h4><a href="{{ route('job.show',$_completed->id) }}">{{$_completed->title}}</a></h4>
+                                            <p>{{$_completed->location}}</p>
                                         </div>
                                     </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item clearfix ">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item last-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
+                                    @endforeach
+                                    @php
+                                    $text = '';
+                                    if($completedJobs->total() == 0)
+                                    $text = 'No Result Found';
+                                    @endphp   
+                                    {{$text}}
 
                                 </div>
                             </div>
