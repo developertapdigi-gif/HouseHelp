@@ -68,6 +68,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('trader',TraderController::class);
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
         Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
+        Route::post('agency/image', [AgencyController::class, 'storeImage'])->name('agency.storeImage');
         Route::resource('agency',AgencyController::class);
         Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
         Route::resource('role',RoleController::class);

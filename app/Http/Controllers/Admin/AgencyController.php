@@ -32,6 +32,26 @@ class AgencyController extends Controller
         return view('admin.agency.list_n_grid',compact('agencies','skill_categories'));
     }
 
+    public function storeImage(Request $request)
+    {
+        $path = public_path('uploads/logo');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/logo/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -53,7 +73,7 @@ class AgencyController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'address'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency'];
@@ -105,17 +125,11 @@ class AgencyController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'logo'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
         $model->update($input);
-        if($request->hasfile('profile_picture')){
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $request->request->remove('profile_picture');
-            $model->profile_picture = 'uploads/profile/'.$fileName;
-            $model->save();
-        }
+        
         return redirect('agency')->with('success', 'Agency has been updated successfully!');
     }
 
