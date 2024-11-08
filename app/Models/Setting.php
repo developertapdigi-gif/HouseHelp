@@ -31,7 +31,7 @@ class Setting extends Model
             'twitter_link'=> $model->twitter_link??'https://twitter.com/',
             'linkedIn_link'=> $model->linkedIn_link??'https://www.linkedin.com/',
             'phone_number' => '789 756 9546',
-            'support_email'=> 'support@tradehook.com'
+            'support_email'=> 'support@tradehook.com.au'
         ];
         return $values;
     }

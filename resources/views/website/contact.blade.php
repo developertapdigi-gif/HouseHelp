@@ -2,6 +2,10 @@
 @section('title')
 Contact Us
 @endsection
+@php
+use App\Models\Setting;
+$model = Setting::setting();
+@endphp
 @section('content')
 <div class="top-content banner-outer">
         <div class="row skill-title text-center">
@@ -23,14 +27,12 @@ Contact Us
                 <div class="col-lg-6 col-sm-12">
                     <div class="contact-left-content">
                         <h4> Get In Touch</h4>
-                        <p class="mt-1 regular-grey-txt">Nam erat orci, dictum eu iaculis a,
-                            scelerisque commodo risus. Mauris eu egestas ipsum. In hac habitasse platea dictumst. Duis
-                            in consequat finibus est.</p>
-                        <div class="skill-tiles d-flex">
+                        <p class="mt-1 regular-grey-txt">Looking to collaborate? Contact us on the details below and we will get in touch soon.</p>
+                       <div class="skill-tiles d-flex">
                             <i class="bi bi-telephone-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Phone Number</b>
-                                <p>789 789 4545</p>
+                                <p>{{$model['phone_number']}}</p>
 
                             </div>
                         </div>
@@ -39,11 +41,11 @@ Contact Us
                             <i class="bi bi-envelope-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Email Address</b>
-                                <p>Support@tradehook.com</p>
+                                <p>{{$model['support_email']}}</p>
 
                             </div>
                         </div>
-
+ 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-geo-alt-fill"></i>
                             <div>
@@ -56,7 +58,7 @@ Contact Us
                     </div>
                 </div>
                 <div class="col-lg-6 col-sm-12">
-                    <h4>You Have Problem? Feal Free Contact Us</h4>
+                    <h4>Got a question? Fill in the details below to find the answers</h4>
                     <form action="{{ route('submitform')}}" class="no-label-form" id="createform"  method="POST">
                         @csrf
                         <div class="row">
@@ -95,8 +97,8 @@ Contact Us
         <div class="container">
             <div class="row">
                 <div class="col-md-8">
-                    <h3>Find skilled tradesman and meet best skilled persons.</h3>
-                    <p>Explore platform to connect with expert tradesman</p>
+                    <h3>Take your construction jobs to the next level!?</h3>
+                    <p>Register now to get top-notch trades of the industry around you.</p>
                 </div>
                 <div class="col-md-4">
                 <a href="{{ route('user.register') }}"><button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img

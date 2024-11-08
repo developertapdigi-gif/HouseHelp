@@ -6,10 +6,10 @@ Services
 <div class="top-content banner-outer">
         <div class="row skill-title text-center">
             <h1>
-            Tradehook empowers skilled tradesmen to showcase their work  
+            Elevate your trade career or construction business by connecting with the right
+professionals.  
             </h1>
-            <h3> and companies to
-            easily find the right fit for their projects</h3>
+            <h3>  Sign up now and start exploring opportunities!</h3>
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
                 <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
@@ -30,21 +30,23 @@ Services
                     </div>
                 </div>
                 <div class="col-lg-6 col-xl-7 col-md-12 col-sm-12">
-                    <h4>Empowering the community with the tools to thrive in today's Competition</h4>
+                    <h4> A go-to platform designed for plumbers, electricians, carpenters, or any other
+                    skilled tradesperson.</h4>
 
                     <div class="about-detail">
-                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
-                            our daily lives. From crafting beautiful
-                            homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
-                            dedicated to connecting these talented
-                            professionals with the opportunities they deserve and providing clients with access to the
-                            best tradesmen for their needs.</p>
+                        <p>At Tradehook, we believe in the power of skilled tradesmen and the
+                        difference they make in our daily lives. From crafting beautiful homes to fixing
+                        essential utilities, tradesmen are the backbone of our communities. We are
+                        dedicated to connecting these talented professionals with the opportunities
+                        they deserve and providing clients with access to the best tradesmen for their
+                        needs.</p>
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-link-45deg"></i>
                             <div>
-                                <b class="black-tile-txt">Stay organized and connected </b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
+                                <b class="black-tile-txt">Stay connected </b>
+                                <p>Upload high-quality images of your work to attract potential clients, build your network
+                                and your reputation with client reviews and ratings.</p>
 
                             </div>
                         </div>
@@ -52,8 +54,10 @@ Services
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-tools"></i>
                             <div>
-                                <b class="black-tile-txt">Automate routine work </b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus. copy</p>
+                                <b class="black-tile-txt">Automate routine work</b>
+                                <p>Receive tailored job openings based on your skills and location that fit your expertise
+                                while managing your project schedules and timelines on the app.
+                                </p>
 
                             </div>
                         </div>
@@ -61,8 +65,9 @@ Services
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-phone-fill"></i>
                             <div>
-                                <b class="black-tile-txt">Available for ios and android </b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus. copy 2
+                                <b class="black-tile-txt">Mobile- Friendly </b>
+                                <p>Access TradeHook on-the-go with our mobile app, ensuring you never miss a job
+                                    opportunity.
                                 </p>
 
                             </div>
@@ -89,8 +94,8 @@ Services
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-list-check"></i>
                             <div>
-                                <b class="black-tile-txt">Proper planning of the project</b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
+                                <b class="black-tile-txt">Find your right FIT</b>
+                                <p>Search through a diverse database of skilled tradesmen at your fingertips.</p>
 
 
                             </div>
@@ -99,8 +104,8 @@ Services
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-gear"></i>
                             <div>
-                                <b class="black-tile-txt">Executing & monitoring the project</b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
+                                <b class="black-tile-txt">Post Job openings</b>
+                                <p>Easily post job listings and receive applications directly through the platform.</p>
 
                             </div>
                         </div>
@@ -108,8 +113,8 @@ Services
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-person-check-fill"></i>
                             <div>
-                                <b class="black-tile-txt"> Better control of the project</b>
-                                <p>Purus cursus tincidunt commodo sapien pulvinar purus.
+                                <b class="black-tile-txt">Execute and monitor your jobs</b>
+                                <p>Use our web portal to line up trades for your jobs at different locations for better control.
                                 </p>
 
                             </div>
