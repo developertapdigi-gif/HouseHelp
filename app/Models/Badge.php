@@ -21,4 +21,7 @@ class Badge extends Model
         $badges = Badge::where('status','1')->get();
         return $badges;
     }
+    public function JobBadge(){
+        return $this->hasOne(Job::class,'experiance_range','id')->where('status', 2);
+    }
 }

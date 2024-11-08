@@ -30,4 +30,8 @@ class SkillCategory extends Model
         $skillcategory = SkillCategory::where('status','1')->get();
         return $skillcategory;
     }
+
+    public function JobSkillCategory(){
+        return $this->hasOne(Job::class,'skill_category','id')->where('status', 2);
+    }
 }

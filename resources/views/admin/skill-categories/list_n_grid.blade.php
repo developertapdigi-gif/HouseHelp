@@ -60,11 +60,19 @@
                                 <a  href="{{route('skill-categories.edit',$_skill->id)}}"><i class="bi bi-pencil-square"></i></a>
                             </div>
                             @if($_skill->status == '1')
+                            @if($_skill->JobSkillCategory)
+                            <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn grey-button d-none"><i class="bi bi-x cross-icon"></i>Deactivate</a>
+                            <button class="primary-btn black-button d-none" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            @else
                             <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn grey-button"><i class="bi bi-x cross-icon"></i>Deactivate</a>
+                            <button class="primary-btn black-button" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            @endif
+                            
                             @else
                             <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</a>
                             @endif
-                            <button class="primary-btn black-button" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            
+                            
                             
                            
                         </div>
