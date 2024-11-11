@@ -101,6 +101,12 @@
             </div>
         </div>
         <div class="row">
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">About Agency</label>
+                    <textarea class="form-control" id="about_agency" name="about_agency" rows="6\4" value="{{  $model->about_agency }}">{{$model->about_agency}}</textarea>
+                </div>
+            </div>
+        <div class="row">
             <div>
                 <label class="form-label">Location<span class="text-danger">*</span></label>
                 <div class="input-group">

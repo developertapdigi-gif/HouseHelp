@@ -64,26 +64,33 @@
 
 
                     <div class="col-md-9">
-                        <div class="row profile-detail-desc">
-                            <div class="col-md-12 white-background">
-                                <div class="company-detail-1 profile-detail-1">
+                        <div class="row profile-detail-desc white-background">
+                            <div class="col-md-6 white-background">
+                                <div class="company-detail-1 profile-detail-1 border-right">
                                     <h4> Info</h4>
 
                                     <div class="row">
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-6 col-sm-4">
                                             <b>First Name</b>
                                             <p>{{$model->first_name}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-6 col-sm-4">
                                             <b>Last Name</b>
                                             <p>{{$model->last_name}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                        <!-- <div class="col-md-4 col-sm-4">
+                                            <b>Address</b>
+                                            <p>{{$model->address}}</p>
+                                        </div> -->
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-md-12">
                                             <b>Address</b>
                                             <p>{{$model->address}}</p>
                                         </div>
+                                        
                                     </div>
-                                    <div class="row mt-3">
+                                    <div class="row mt-3 no-border">
                                         
                                         <div class="col-md-4 col-sm-4">
                                         <b>ABN ACN Details</b>
@@ -93,6 +100,10 @@
                                     </div>
                                     
                                 </div>
+                            </div>
+                            <div class="col-md-6 job-desc ">
+                                <h4> About Agency</h4>
+                                <p>{{$model->about_agency}}</p>
                             </div>
                         </div>
 
