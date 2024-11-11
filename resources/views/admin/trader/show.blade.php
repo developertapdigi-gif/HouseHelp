@@ -181,7 +181,6 @@ $(document).ready(function() {
           serverSide: true,
           searching: false,
           bLengthChange: false,
-          searchable:false,
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('fetch.recentjobs')}}",
@@ -197,7 +196,8 @@ $(document).ready(function() {
             
         ],
         columnDefs: [          
-            { "searchable": false, targets: [1,2,3] },
+            //{ "searchable": false, targets: [1,2,3] },
+            { "orderable": false, "targets": [1,2,3] }
         ],
     });  
     ajax_table.column( 0 ).visible( false ); 

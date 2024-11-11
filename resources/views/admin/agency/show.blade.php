@@ -167,10 +167,6 @@
      var ajax_table;
     $(document).ready(function() {
         ajax_table = $('#ajax_table').DataTable({
-           /*  "columnDefs": [
-                {"className": "text-center", "targets": [3,4,5,6]},
-                {"targets": 6,"orderable": false}
-            ], */
             "bLengthChange" : false, //thought this line could hide the LengthMenu
             searching: false,    
              language: {
@@ -193,7 +189,11 @@
             { data: 'start_date' },
             { data: 'location' },
             { data: 'status'},   
-            ]
+            ],
+            columnDefs: [          
+            //{ "searchable": false, targets: [1,2,3] },
+            { "orderable": false, "targets": [1,2,3] }
+        ],
     }); 
     
       
