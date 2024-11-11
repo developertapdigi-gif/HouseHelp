@@ -307,7 +307,7 @@ class AgencyController extends Controller
               "title" =>ucfirst($value->title),
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),  
-              'status'=>$value->status,          
+              'status'=>$value->getStatusValue($value->status),          
              
             );
         }

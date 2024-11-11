@@ -128,21 +128,7 @@
                                         </thead>
                                         
                                     </table>
-                                    <div class="skill-table-pagintion d-flex">
-                                        <span> Showing 5 of 25 records</span>
-                                        <nav aria-label="Page navigation example float-right">
-                                            <ul class="pagination">
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-left"></i></a></li>
-                                                <li class="page-item"><a class="page-link active" href="#">1</a>
-                                                </li>
-                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-right"></i></a></li>
-                                            </ul>
-                                        </nav>
-                                    </div>
+                                    
 
 
                                 </div>
@@ -184,10 +170,12 @@
      var ajax_table;
     $(document).ready(function() {
         ajax_table = $('#ajax_table').DataTable({
-            "columnDefs": [
+           /*  "columnDefs": [
                 {"className": "text-center", "targets": [3,4,5,6]},
                 {"targets": 6,"orderable": false}
-            ],
+            ], */
+            "bLengthChange" : false, //thought this line could hide the LengthMenu
+            searching: false,    
              language: {
                 'paginate': {
                     'previous': '<i class="bi bi-arrow-left"></i>',

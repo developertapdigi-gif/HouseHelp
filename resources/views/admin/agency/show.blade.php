@@ -104,7 +104,7 @@
                                         <b> Recent Job Posts</b>
                                         <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <table class="table mb-0">
+                                    <table class="table mb-0" id="ajax_table">
                                         <thead>
                                             <tr>
                                                 <th scope="col">Job Name</th>
@@ -113,69 +113,8 @@
                                                 <th scope="col">Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>800 Howard Ave, New Haven,..</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>c1/210 Willoughby Rd, St Leonards...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>Grand Commercial Tower, ...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>03/251 Oxford St, Bondi Junction..</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-
-                                        </tbody>
                                     </table>
-                                    <div class="skill-table-pagintion d-flex">
-                                        <span> Showing 5 of 25 records</span>
-                                        <nav aria-label="Page navigation example float-right">
-                                            <ul class="pagination">
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-left"></i></a></li>
-                                                <li class="page-item"><a class="page-link active" href="#">1</a>
-                                                </li>
-                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-right"></i></a></li>
-                                            </ul>
-                                        </nav>
-                                    </div>
-
-
+                                   
                                 </div>
                             </div>
 
@@ -210,4 +149,41 @@
 
             </div>   
 
+@endsection
+@section('script')
+<script type="text/javascript">
+     var ajax_table;
+    $(document).ready(function() {
+        ajax_table = $('#ajax_table').DataTable({
+           /*  "columnDefs": [
+                {"className": "text-center", "targets": [3,4,5,6]},
+                {"targets": 6,"orderable": false}
+            ], */
+            "bLengthChange" : false, //thought this line could hide the LengthMenu
+            searching: false,    
+             language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
+              processing: true,
+              serverSide: true,            
+              order: [[0, 'desc']],
+              ajax: {
+                url:"{{route('fetch.recentjobs')}}",
+              },
+              columns: [         
+            { data: 'title' },
+            { data: 'start_date' },
+            { data: 'location' },
+            { data: 'status'},   
+            ]
+    }); 
+    
+      
+});
+
+
+</script>
 @endsection
