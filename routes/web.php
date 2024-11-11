@@ -30,7 +30,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
-    Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentjobs');
+    Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');
     Route::get('showprofile', [UserController::class, 'showProfile'])->name('showprofile');
     Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
@@ -65,6 +65,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('skill-categories/changestatus/{id}',[SkillCategoriesController::class, 'changeStatus'])->name('skill-categories.changestatus');
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
+        Route::get('trader/fetch-recentjobs', [TraderController::class, 'fetchRecentData'])->name('fetch.recentjobs');
         Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');
         Route::resource('trader',TraderController::class);
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');

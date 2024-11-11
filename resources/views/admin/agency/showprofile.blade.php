@@ -124,7 +124,7 @@
                                         <b> Recent Job Posts</b>
                                         <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <table class="table mb-0" id="ajax_table">
+                                    <table class="table skill-table-list" id="ajax_table">
                                         <thead>
                                             <tr>
                                                 <th scope="col">Job Name</th>
@@ -193,7 +193,7 @@
               serverSide: true,            
               order: [[0, 'desc']],
               ajax: {
-                url:"{{route('fetch.recentjobs')}}",
+                url:"{{route('fetch.recentagencyjobs')}}",
               },
               columns: [         
             { data: 'title' },

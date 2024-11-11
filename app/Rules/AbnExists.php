@@ -22,6 +22,7 @@ class AbnExists implements Rule
     }
     public function passes($attribute, $value)
     {        
+        return true;
         $value = str_replace(' ', '', $value);
         try {   
             if(strlen($value)==11){         

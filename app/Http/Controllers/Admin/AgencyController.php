@@ -278,7 +278,7 @@ class AgencyController extends Controller
         if($user->user_type == User::ROLE['agency']){
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
-            $condition = 'id>0';
+            $condition = "agency_id = '$request->agency_id'";
         }else{
             $condition = "agency_id = '$user->agency_id'";
         }
@@ -304,6 +304,7 @@ class AgencyController extends Controller
             
             
             $data_arr[] = array(
+               // "id" => $value->id,
               "title" =>ucfirst($value->title),
               "start_date" => date('Y-m-d',strtotime($value->start_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),  

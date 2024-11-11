@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{Badge,SkillCategory,User};
+use App\Models\{Badge,SkillCategory,User,JobApplication};
 use App\Mail\PasswordReset;
 use File;
 class TraderController extends Controller
@@ -281,5 +281,58 @@ class TraderController extends Controller
         $model->save();
         }
         return response()->json(['data' => true,]);
+    }
+
+    public function fetchRecentData(Request $request){
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $condition = "bidder_id  = '$request->trader_id'";
+        
+        #hiredstatus 
+        if($request->employee_status=='Hired'){
+            $condition .= " and status=1";
+        }else if($request->employee_status=='Applicant'){
+            $condition .= " and status=2";
+        }
+        $totalRecords = JobApplication::select('count(*) as allcount')  
+            ->whereRaw($condition)        
+            ->count();
+        $totalRecordswithFilter = JobApplication::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
+                    ->count();
+        $collection = JobApplication::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('task_applications.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+            foreach ($collection as $key => $value) {
+                
+                //$job = Job::find($request->job_id);           
+                $data_arr[] = array(
+                    "id" =>$value->id,
+                    "title" =>$value->job->title,
+                    "start_date" => date('d M Y',strtotime($value->start_date)),         
+                    "status" =>$value->job->getStatusValue($value->job->status), 
+                  );
+            }
+            $response = array(
+                "draw" => intval($draw),
+                "iTotalRecords" => $totalRecords,
+                "iTotalDisplayRecords" => $totalRecordswithFilter,
+                "aaData" => $data_arr
+            );
+        echo json_encode($response);
+        exit;
     }
 }
