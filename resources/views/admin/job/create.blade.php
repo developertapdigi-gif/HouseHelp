@@ -11,7 +11,7 @@
             <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
                 <button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
-
+                <input type="hidden" id="preview_value" name="preview_value" value="0">
             </div>
         </div>
       <div class="skill-reg-form">
@@ -270,6 +270,7 @@ $(function() {
     $( ".datepicker" ).datepicker({ dateFormat: "yyyy-mm-dd" });
 });
 $('.preview-post').click(function(){
+    $('#preview_value').val('1');
     $('#createform').trigger("submit");
 });
 /********* Validation start from here ***********/
@@ -319,8 +320,27 @@ $('.preview-post').click(function(){
             }
         },
         submitHandler: function(form) {
-            if($('.preview-post').clicked == true){
-                alert('okok');
+            if($('#preview_value').val() == 1){
+                var form = $("#createform");
+                var formData = new FormData(form[0]);
+                $.ajax({
+                method: "POST",
+                processData: false,
+                contentType: false,
+                url:"{{route('job.preview')}}",
+                data: formData,
+                success: (response) =>{
+                $('.loader').hide();
+                if(response.status==200){
+                   var url = "{{route('job.previewdata')}}";
+                   window.open(url+JSON.stringify(response.data));
+                   $('#preview_value').val('0');
+                }
+                },
+                error: (response) => {
+                    
+                }
+            })
             }else{
                 form.submit();
             }
