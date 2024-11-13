@@ -133,7 +133,10 @@ class JobController extends Controller
         $input['created_by'] =Auth::user()->id;
         $input['updated_by'] =Auth::user()->id;
         //$input['status'] =2;
-       
+       $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription)){
+                $subscription->increment('used_job_qty', 1);
+            }
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
@@ -168,7 +171,7 @@ class JobController extends Controller
         'over_all_rating'=>$agency->over_all_rating
         ];
         //echo'<pre>';print_r($request->all());die('okok');
-       // return view('admin.job.preview')->with('data',$data);
+        return view('admin.job.preview')->with('data',$data);
         $html = View('admin.job.preview', $data );
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.','data'=>$data]); 
     }
