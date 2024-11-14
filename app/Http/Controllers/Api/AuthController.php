@@ -36,7 +36,7 @@ class AuthController extends BaseController
             $user = User::where('email', $credentials['email'])->where('status',1)->first();          
             if ($user && $user->hasRole('trader')) {
                 if (!Auth::attempt($credentials)) {
-                    return $this->responseApi([], false, __('Invalid email or password'), 417);
+                    return $this->responseApi([], false, __('Invalid email or password'), 400);
                 }              
                 $tokenResult = $user->createToken('authToken');
                 $token = $tokenResult->token;
@@ -54,7 +54,7 @@ class AuthController extends BaseController
                 $userData['token'] = $tokenResult->accessToken;
                 return $this->responseApi($userData, true, 'User Login Successfully', 200);
             } else {
-                return $this->responseApi([], false, __('Sorry, This User does not exist'), 401);
+                return $this->responseApi([], false, __('Sorry, This User does not exist'),400);
             }
         }
     }
@@ -125,7 +125,7 @@ class AuthController extends BaseController
                 $userData = $user->getApiData($user);
                 return $this->responseApi($userData, true, 'Email verified Successfully.', 200);
             }else{
-                return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
+                return $this->responseApi([], false, __('OTP expired or incorrect'), 400);
             }
         }
     }
@@ -153,7 +153,7 @@ class AuthController extends BaseController
             'skill_category_id'=>'required',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
-            'trader_licence' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
+            'trader_licence' => 'nullable|max:5120'
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',
@@ -258,7 +258,7 @@ class AuthController extends BaseController
                 $userData['token'] = $token;
                 return $this->responseApi($userData, true, 'OTP verified Successfully.', 200);
             }else{
-                return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
+                return $this->responseApi([], false, __('OTP expired or incorrect'), 400);
             }
         }
     }
@@ -293,7 +293,7 @@ class AuthController extends BaseController
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Profile data fetched Successfully', 200);
         } else {
-            return $this->responseApi([], false, __('Sorry, User does not exist'), 401);
+            return $this->responseApi([], false, __('Sorry, User does not exist'), 400);
         }
     }
     public function updateProfileImage(Request $request)
