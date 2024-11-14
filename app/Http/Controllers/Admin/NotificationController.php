@@ -69,4 +69,14 @@ class NotificationController extends Controller
     {
         //
     }
+
+    public function viewed($id){
+        $model = Notification::find($id);
+       // print_r($model);die;
+        if($model){
+            $model->is_viewed = 1;
+            $model->update($model->is_viewed);
+            return response()->json(['status' => 200]);
+        }
+    }
 }
