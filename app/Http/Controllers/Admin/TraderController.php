@@ -98,7 +98,9 @@ class TraderController extends Controller
         $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
         else
         $agencyName = 'NA';
-        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName]);
+        $completedJobs = JobApplication::with(['jobTraderCompleted'])->whereRaw('bidder_id ='.$id)->orderby('id', 'desc')->get();
+        //echo'<pre>';print_r($completedJobs);die;
+        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs]);
     }
 
     /**

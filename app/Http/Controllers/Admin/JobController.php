@@ -59,39 +59,7 @@ class JobController extends Controller
         return view('admin.job.list_n_grid',compact('jobs','skill_categories','text','notfound'));
         
     }
-    public function gridIndex(){
-        $user = Auth::user();
-        if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
-        }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
-        }
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);      
-        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
-    }
-
-    public function gridOngoingIndex(){
-        $user = Auth::user();
-        if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
-        }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
-        }
-        $currentDate = date('Y-m-d');  
-        $condition .= "(start_date <= '$currentDate' and end_date >= '$currentDate')";
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);     
-        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
-    }
-
-    public function upcoming(){
-        return view('admin.job.upcoming');
-    }
-    public function ongoing(){
-        return view('admin.job.ongoing');
-    }
-    public function completed(){
-        return view('admin.job.completed');
-    }
+   
     /**
      * Show the form for creating a new resource.
      */
@@ -165,11 +133,52 @@ class JobController extends Controller
         $input['created_by'] =Auth::user()->id;
         $input['updated_by'] =Auth::user()->id;
         //$input['status'] =2;
-       
+       $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription)){
+                $subscription->increment('used_job_qty', 1);
+            }
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
 
+    public function preview(Request $request){
+        $data = $request->session()->all();
+        $agency = User::find($request->agency_id);
+        $data = ['image'=>$request->image,
+        'title'=>$request->title,
+        'skill_category'=>$request->skill_category,
+        'agency_id'=>$request->agency_id,
+        'experiance_range'=>$request->experiance_range,
+        'number_of_employees'=>$request->number_of_employees,
+        'status'=>$request->status,
+        'company_address'=>$request->company_address,
+        'company_latitude'=>$request->company_latitude,
+        'company_longitude'=>$request->company_longitude,
+        'location'=>$request->location,
+        'latitude'=>$request->latitude,
+        'longitude'=>$request->longitude,
+        'start_date'=>$request->start_date,
+        'end_date'=>$request->end_date,
+        'minimum_price'=>$request->minimum_price,
+        'maximum_price'=>$request->maximum_price,
+        'note'=>$request->note,
+        'agency_name'=>$agency->agency_name,
+        'logo'=>$agency->logo,
+        'address'=>$agency->address,
+        'facebook'=>$agency->facebook_url,
+        'linkedin'=>$agency->linkedin_url,
+        'twitter'=>$agency->twitter_url,
+        'over_all_rating'=>$agency->over_all_rating
+        ];
+        //echo'<pre>';print_r($request->all());die('okok');
+        return view('admin.job.preview')->with('data',$data);
+        $html = View('admin.job.preview', $data );
+        return response()->json(['status'=>200,'message'=>'Email has been sent successfully.','data'=>$data]); 
+    }
+    public function previewdata($data){
+        echo'<pre>';print_r($data);die;
+        return view('admin.job.preview')->with('data',$data);
+    }
     /**
      * Display the specified resource.
      */

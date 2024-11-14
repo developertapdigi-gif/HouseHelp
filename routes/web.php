@@ -46,7 +46,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('job/hired-employees', [JobController::class, 'hiredEmployee'])->name('fetch.hiredemployees');
         Route::post('job/approveemployee', [JobController::class, 'approveEmployee'])->name('job.approveemployee');
         Route::post('job/rejectEmployee', [JobController::class, 'rejectEmployee'])->name('job.rejectEmployee');
-        Route::post('job/preview', [PreviewPostJobController::class, 'preview'])->name('job.preview');
+        Route::post('job/preview', [JobController::class, 'preview'])->name('job.preview');
+        Route::get('job/previewdata', [JobController::class, 'previewData'])->name('job.previewdata');
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::post('agent/image', [AgentController::class, 'storeImage'])->name('agent.storeImage');
