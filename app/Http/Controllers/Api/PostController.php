@@ -33,10 +33,13 @@ class PostController extends BaseController
     }
     public function getListing(Request $request)
     { 
+        $user      = $request->user(); 
         $pageSize  = $request->page_size ?? $request->page_size;  
         $condition = 'id>0';  
         if($request->author_id){
-        	$condition .= ' and author_id='.$request->author_id;
+        	$condition .= ' and status=1 and author_id='.$request->author_id;
+        }else{
+            $condition .= ' and author_id='.$user->id;
         }    
         $posts   = Post::query()
         			->whereRaw($condition)

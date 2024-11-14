@@ -4,10 +4,124 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\{Job,HomeFeed,JobApplication,JobLike};
+use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post};
 use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
 class JobController extends BaseController
 {
+    public function homeFeeds(Request $request){
+        $validator = Validator::make($request->all(), [
+            'latitude' => 'required',
+            'logitude' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }
+        $user      = $request->user();  
+        $skillId   = $user->skill_category_id;   
+        $lat       = $request->latitude;
+        $long      = $request->logitude;
+        $today     = date('Y-m-d 00:00:00');
+        if($long){
+            $user->longitude = $long;
+            $user->latitude = $lat;
+            $user->save();
+        }
+        /* Find user posts with same location**/
+        $condition  = "skill_category=$skillId";
+        $usersIdsInSameLocation = User::select( "users.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
+            )  
+            ->whereRaw("user_type=3")        
+            ->having("distance",'<',50) 
+            ->pluck('id')
+            ->toArray();  
+        $connectionIds = UserConnection::where('user_id',$user->id)
+                        ->where('status',1)
+                        ->pluck('id')
+                        ->toArray();
+        $allUserIds = array_merge($usersIdsInSameLocation, $connectionIds);        
+        $postIds = Post::whereIn('author_id',$allUserIds)
+                ->where('status',1)
+                ->pluck('id')
+                ->toArray();         
+        /**** Find same with same skill *************/
+        $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)
+                        ->where('status',0)
+                        ->pluck('task_id')
+                        ->toArray();              
+       
+        $condition  = "(DATE(start_date) <= '$today' and DATE(end_date) >= '$today')";
+        $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
+            )
+            ->whereRaw($condition)        
+            ->having("distance",'<',50)        
+            ->pluck('id')
+            ->toArray();
+        $allJobIds  = array_merge($pendingApplicationsJobIds, $jobsids);        
+        $postIds    = $postIds ? implode(',', $postIds):  0;  
+        $jobIds     = $allJobIds ? implode(',', $allJobIds):  0;  
+        $condition  = "(job_id in($jobIds) and type=1) or ( post_id in($postIds) and type=2 )";
+        $pageSize   = $request->page_size ?? $request->page_size;  
+        $posts   = HomeFeed::query()
+                    ->whereRaw($condition)
+                    ->orderBy('created_at','desc')
+                    ->paginate($pageSize);
+        return new HomeFeedCollection($posts);
+    }
+    public function homeListing(Request $request)
+    { 
+        $validator = Validator::make($request->all(), [
+            'latitude' => 'required',
+            'logitude' => 'required',
+            'address' => 'nullable',
+            'status' => 'nullable',
+            'skill_id' => ['nullable','exists:skill_categories,id'],
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }
+        $user       = $request->user();      
+        if($request->logitude){
+            $user->longitude = $request->logitude;
+            $user->latitude = $request->latitude;
+            $user->save();
+        } 
+        $lat        = $request->latitude;
+        $long       = $request->logitude;
+        $skillId    = $user->skill_category_id;        
+        $today      = date('Y-m-d 00:00:00');        
+        if($request->status)
+        {
+            // fetch users Job Only for work tab
+            $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)->where('status',0)->pluck('task_id')->toArray();
+            $acceptedApplicationsJobIds = JobApplication::where('bidder_id',$user->id)->where('status',1)->pluck('task_id')->toArray();
+            $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
+            $condition  = "status!=888";
+            if(strtolower($request->status)=='ongoing'){
+                $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1) and id in($acids)";
+            }else if(strtolower($request->status)=='upcoming'){
+                $condition .= " and (DATE(start_date) < '$today' and is_hired=1) and id in($acids)";
+            }else if(strtolower($request->status)=='new'){
+                $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
+               $condition .= " and id in($ids)";
+            }else{ // completed
+                $condition .= " and status=6 and id in($acids)";           
+            }
+            $jobsids = Job::whereRaw($condition)->pluck('id');
+        }else{
+            $condition  = "(DATE(start_date) <= '$today' and DATE(end_date) >= '$today')";
+            $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
+            )
+            ->whereRaw($condition)        
+            ->having("distance",'<',50)        
+            ->pluck('id');
+        }
+        $pageSize  = $request->page_size ?? $request->page_size;        
+        $jobs      = Job::query()
+                ->whereIn('id',$jobsids)
+                ->orderBy('id','desc')
+                ->paginate($pageSize);
+        return new JobCollection($jobs);
+    }
     public function bidOnJob(Request $request){        
         $validator = Validator::make($request->all(), [
             'job_id' => ['required','exists:tasks,id'],
@@ -31,46 +145,7 @@ class JobController extends BaseController
         ]);
         return $this->responseApi([], true, 'Your application accepted successfully', 200);
 
-    }
-    public function homeFeeds(Request $request){
-        $validator = Validator::make($request->all(), [
-            'latitude' => 'required',
-            'logitude' => 'required',
-        ]);
-        if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
-        }
-        $pageSize  = $request->page_size ?? $request->page_size;  
-        $posts   = HomeFeed::query()
-                    ->orderBy('created_at','desc')
-                    ->paginate($pageSize);
-        return new HomeFeedCollection($posts);
-    }
-    public function homeListing(Request $request)
-    { 
-        $validator = Validator::make($request->all(), [
-            'latitude' => 'required',
-            'logitude' => 'required',
-            'address' => 'nullable',
-            'status' => 'nullable',
-            'skill_id' => ['nullable','exists:skill_categories,id'],
-        ]);
-        if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
-        }
-        $lat    = $request->latitude;
-        $long   = $request->logitude;
-        $jobs = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
-        )        
-        ->having("distance",'<',101)        
-        ->pluck('id');
-        $pageSize  = $request->page_size ?? $request->page_size;        
-        $jobs      = Job::query()
-                #->whereIn('id',$jobs)
-                ->orderBy('id','desc')
-                ->paginate($pageSize);
-        return new JobCollection($jobs);
-    }
+    }      
     /*
     * 
     * 
