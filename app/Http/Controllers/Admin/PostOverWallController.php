@@ -73,11 +73,11 @@ class PostOverWallController extends Controller
         $model = Post::find($id);
         if($model){
             if($model->status == 1)
-                $model->status = 0;
+                $model->status = 2;
             else
             $model->status = 1;
         $model->save();
         }
-        return redirect('post-over-wall');
+        return redirect('post-over-wall')->with('success', 'Blocked successfully!');
     }
 }

@@ -41,6 +41,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                   }
                   @endphp
                     <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
+                    <button type="button" id="dismiss-btn" onclick="isViewed({{$notify->id}})">Dismiss</button>
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>2 hrs. ago</p>
                  </div>
@@ -176,3 +177,27 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
      </ul>
   </nav>
 </div>
+@section('script')
+<script type="text/javascript">
+$(document).ready(function() {
+
+  function isViewed(id){
+      alert(id);
+      var url = "{{ route('notification.viewed', ':id') }}";
+                url = url.replace(':id', id);
+      $.ajax({
+         url:url,
+         success: function(response) {
+                        window.reload();
+                        if (response.status == 200) {}
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+
+      });
+   }
+
+});
+</script>
+@endsection

@@ -18,7 +18,12 @@
                             </div> 
                             <div class="not-time">
 							    <button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button>
+                                @if($_postwall->status == 2)
+                                <button class="grey-border-btn primary-btn" disabled><i class="bi bi-ban bi-bold"></i>Blocked</button>
+                                @else
                                 <a href="{{route('post-over-wall.changestatus',$_postwall->id)}}"><button class="grey-border-btn primary-btn"><i class="bi bi-ban bi-bold"></i>Block</button></a>
+                                @endif
+                                
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>   
                         </li>
