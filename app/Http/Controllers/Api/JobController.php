@@ -102,7 +102,7 @@ class JobController extends BaseController
                 $condition .= " and (DATE(start_date) < '$today' and is_hired=1) and id in($acids)";
             }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
                 $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
-               $condition .= " and id in($ids)";
+               $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
             }else{ // completed
                 $condition .= " and status=6 and id in($acids)";           
             }
