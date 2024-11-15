@@ -159,8 +159,17 @@ Dashboard
                      @php 
                      if(count(Notification::getNotificationsForDashboard(Auth::user()->id))){
                      @endphp
-                     @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $notify)
-                     <div class="listing-item ">
+                     @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $key=>$notify)
+                     @php 
+                        if($key == 0)
+                        $class = 'first-listing blue';
+                        elseif($key == (count(Notification::getNotificationsForDashboard(Auth::user()->id))-1))
+                        $class = 'last-item';
+                        else
+                        $class = '';
+                     @endphp
+                        
+                     <div class="listing-item clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
                                     <h4><a href="#">{{$notify->message}}</a></h4>
@@ -193,7 +202,7 @@ Dashboard
           enabled: false
         },
         responsive: [{
-          breakpoint: 480,
+          breakpoint: 320,
           options: {
             chart: {
               width: 200

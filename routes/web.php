@@ -28,6 +28,7 @@ Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {
 
 Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
+    Route::get('/search', [DashboardController::class,'search'])->name('dashbord.search');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
     Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');

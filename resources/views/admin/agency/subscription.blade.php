@@ -85,7 +85,7 @@
     @foreach($plans as $_plan)   
         <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
-                <div class="title"><i class="bi bi-tag-fill {{$_plan->class_name}}-tag"></i>
+                <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
                     <h3>{{$_plan->name}}</h3>
                 </div>
                 <div class="package-detail {{$_plan->class_name}}-plan-detail">

@@ -62,6 +62,22 @@ $(document).ready(function(){
 
       });
    } */
+$('#search-submit').click(function(){
+    var form = $("#search-top");
+    var formData = new FormData(form[0]);
+    $.ajax({
+            method: "POST",
+            processData: false,
+            contentType: false,
+            url:form.attr('action'),
+            data: formData,
+            success: (response) =>{
+             
+            },
+            
+        })
+});
+
 </script>
 </body>
 </html>

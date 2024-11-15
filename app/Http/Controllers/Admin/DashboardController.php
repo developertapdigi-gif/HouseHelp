@@ -33,6 +33,15 @@ class DashboardController extends Controller
                 return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs'));
             
         }
-    }    
+    } 
+    
+    public function search(Request $request){
+        $search = $request->input('query');
+        $user_results = User::where('first_name', 'like', "%$search%")->get();
+        $job_result = Job::where('title', 'like', "%$search%")->get();
+        $skill_result = SkillCategory::where('name', 'like', "%$search%")->get();
+        $plans_result = SubscriptionPlans::where('name', 'like', "%$search%")->get();
+        echo'<pre>';print_r($plans_result);die;
+    }
     
 }
