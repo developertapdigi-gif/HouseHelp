@@ -46,7 +46,7 @@ $model = Setting::setting();
 $(document).ready(function(){
   setTimeout(function() { $(".alert").alert('close'); },5000);
 });
-function isViewed(id){
+/* function isViewed(id){
       var url = "{{ route('notification.viewed', ':id') }}";
                 url = url.replace(':id', id);
       $.ajax({
@@ -61,7 +61,7 @@ function isViewed(id){
                     }
 
       });
-   }
+   } */
 </script>
 </body>
 </html>

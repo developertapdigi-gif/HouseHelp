@@ -36,12 +36,12 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <div>
                   @php
                   $route = "#";
-                  if($notify->type == 3 || $notify->type == 4){
+                  if($notify->type == 1 || $notify->type == 3 || $notify->type == 4){
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
                     <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
-                    <button type="button" id="dismiss-btn" onclick="isViewed({{$notify->id}})">Dismiss</button>
+                    
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>2 hrs. ago</p>
                  </div>
