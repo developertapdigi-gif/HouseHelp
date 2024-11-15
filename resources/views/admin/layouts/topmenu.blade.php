@@ -8,7 +8,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
   <!----------------Search Bar start---------->
   <div class="search-bar">
      <form class="top-search-form d-flex align-items-center" action="#">
-        <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+        <input type="text" id="search-top" name="query" placeholder="Search" title="Enter search keyword">
         <button type="submit" title="Search"><i class="bi bi-search"></i></button>
      </form>
   </div>
@@ -177,27 +177,3 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
      </ul>
   </nav>
 </div>
-@section('script')
-<script type="text/javascript">
-$(document).ready(function() {
-
-  function isViewed(id){
-      alert(id);
-      var url = "{{ route('notification.viewed', ':id') }}";
-                url = url.replace(':id', id);
-      $.ajax({
-         url:url,
-         success: function(response) {
-                        window.reload();
-                        if (response.status == 200) {}
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-
-      });
-   }
-
-});
-</script>
-@endsection

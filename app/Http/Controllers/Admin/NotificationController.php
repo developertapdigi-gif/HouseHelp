@@ -75,7 +75,7 @@ class NotificationController extends Controller
        // print_r($model);die;
         if($model){
             $model->is_viewed = 1;
-            $model->update($model->is_viewed);
+            $model->update();
             return response()->json(['status' => 200]);
         }
     }

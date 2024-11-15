@@ -46,6 +46,22 @@ $model = Setting::setting();
 $(document).ready(function(){
   setTimeout(function() { $(".alert").alert('close'); },5000);
 });
+function isViewed(id){
+      var url = "{{ route('notification.viewed', ':id') }}";
+                url = url.replace(':id', id);
+      $.ajax({
+         url:url,
+         success: function(response) {
+                        if (response.status == 200) {
+                            location.reload();
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+
+      });
+   }
 </script>
 </body>
 </html>
