@@ -23,7 +23,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
               <li class="dropdown-header">
                  You have {{$count}} new notifications
-                 <a href="{{route('notifications.index')}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 <a href="{{route('notifications.index',['isviewed=1'])}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
@@ -53,7 +53,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               
              
               <li class="dropdown-footer">
-                 <a href="{{route('notifications.index')}}">Show all notifications</a>
+                 <a href="{{route('notifications.index',['isviewed=1'])}}">Show all notifications</a>
               </li>
            </ul>
            <!-- End Notification Dropdown Items -->
