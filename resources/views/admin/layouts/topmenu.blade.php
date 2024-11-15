@@ -7,9 +7,9 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <form class="top-search-form d-flex align-items-center" action="#">
-        <input type="text" name="query" placeholder="Search" title="Enter search keyword">
-        <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+     <form id="form-search" class="top-search-form d-flex align-items-center" action="{{ route('dashbord.search') }}">
+        <input type="text" id="search-top" name="query" placeholder="Search" title="Enter search keyword">
+        <button type="submit" title="Search" id="search-submit"><i class="bi bi-search"></i></button>
      </form>
   </div>
   <!----------------Search Bar end---------->
@@ -23,7 +23,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
               <li class="dropdown-header">
                  You have {{$count}} new notifications
-                 <a href="{{route('notifications.index')}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 <a href="{{route('notifications.index',['isviewed=1'])}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
@@ -36,12 +36,12 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <div>
                   @php
                   $route = "#";
-                  if($notify->type == 3 || $notify->type == 4){
+                  if($notify->type == 1 || $notify->type == 3 || $notify->type == 4){
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
                     <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
-                    <button type="button" id="dismiss-btn" onclick="isViewed({{$notify->id}})">Dismiss</button>
+                    
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>2 hrs. ago</p>
                  </div>
@@ -53,7 +53,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               
              
               <li class="dropdown-footer">
-                 <a href="{{route('notifications.index')}}">Show all notifications</a>
+                 <a href="{{route('notifications.index',['isviewed=1'])}}">Show all notifications</a>
               </li>
            </ul>
            <!-- End Notification Dropdown Items -->
@@ -177,27 +177,3 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
      </ul>
   </nav>
 </div>
-@section('script')
-<script type="text/javascript">
-$(document).ready(function() {
-
-  function isViewed(id){
-      alert(id);
-      var url = "{{ route('notification.viewed', ':id') }}";
-                url = url.replace(':id', id);
-      $.ajax({
-         url:url,
-         success: function(response) {
-                        window.reload();
-                        if (response.status == 200) {}
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-
-      });
-   }
-
-});
-</script>
-@endsection

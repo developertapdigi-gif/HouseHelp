@@ -28,6 +28,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
+    Route::get('/search', [DashboardController::class,'search'])->name('dashbord.search');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
     Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');
@@ -53,7 +54,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('agent/image', [AgentController::class, 'storeImage'])->name('agent.storeImage');
         Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
-        Route::get('notification/viewed/{id}',[TraderController::class, 'viewed'])->name('notification.viewed');
+        Route::get('notification/viewed/{id}',[NotificationController::class, 'viewed'])->name('notification.viewed');
         Route::resource('notifications',NotificationController::class);  
         Route::resource('subscription',AgencySubscriptionController::class); 
         Route::get('like-endorse/{id}',[EndrosementPostController::class,'likeEndorse'])->name('like-endorse');
