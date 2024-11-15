@@ -12,9 +12,7 @@ Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitform');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 
-Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
-Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
-
+Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');
         Route::post('loginpost', [UserController::class, 'loginPost'])->name('loginpost');
@@ -27,6 +25,8 @@ Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {
 });   
 
 Route::group(['middleware' => ['auth']], function() {
+    Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
+    Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile

@@ -38,12 +38,12 @@ class Post extends Model
         return $this->hasMany(PostComment::class,'post_id','id');
     }
     public function likes(){
-        return $this->hasMany(PostLike::class,'post_id','id');
+        return $this->hasMany(PostLike::class,'post_id','id')->where('type',1);
     }
 
     public function like()
     {
-        return $this->hasOne(PostLike::class, 'id', 'post_id');
+        return $this->hasOne(PostLike::class, 'id', 'post_id')->where('type',1);
     }
     public function endorsements(){
         return $this->hasMany(PostEndorsement::class,'post_id','id');

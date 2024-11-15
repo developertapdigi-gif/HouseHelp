@@ -66,7 +66,6 @@ class PostController extends BaseController
             return $this->responseApi($comment, true, 'Comment added Successfully', 200);
         }
     }
-
     /*
     * 
     * 
@@ -84,18 +83,26 @@ class PostController extends BaseController
             $user       = $request->user();  
             $isExists   = PostLike::where('user_id',$user->id)                      
                         ->where('post_id',$request->post_id)
-                        ->first();
+                        ->first();    
             if($isExists){
+                $likes = [
+                    'type'=>2,
+                    'user_id'=>$isExists->user_id,                   
+                    'post_id'=>$isExists->post_id,
+                    'updated_at'=>$isExists->updated_at,
+                    'created_at'=>$isExists->created_at,
+                    'id'=>$isExists->id,
+                ];
                 $isExists->delete();
-            }                        
-            $typeText = [
-                1=>'Like',
-                2=>'Dislike'
-            ];
-            $inputs     = $request->all();
-            $inputs['user_id']  = $user->id;
-            $likes    = PostLike::create($inputs);    
-            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
+                $message = 'Like removed Successfully';               
+            }else{
+                $inputs     = $request->all();
+                $inputs['user_id']  = $user->id;
+                $inputs['type']     = 1;
+                $message    = 'Like added Successfully';
+                $likes      = PostLike::create($inputs);    
+            }              
+            return $this->responseApi($likes, true,$message, 200);
             
         }
     }
@@ -112,20 +119,27 @@ class PostController extends BaseController
         } else {
             $user       = $request->user();  
             $isExists   = PostCommentLike::where('user_id',$user->id)                      
-                        ->where('comment_id',$request->comment_id)->first();
-            if($isExists){
+                        ->where('comment_id',$request->comment_id)->first();                              
+           if($isExists){
+                $likes = [
+                    'type'=>2,
+                    'comment_id'=>$isExists->comment_id,                   
+                    'user_id'=>$isExists->user_id,
+                    'updated_at'=>$isExists->updated_at,
+                    'created_at'=>$isExists->created_at,
+                    'id'=>$isExists->id,
+                ];
                 $isExists->delete();
-            }                        
-            $typeText = [
-                1=>'Like',
-                2=>'Dislike'
-            ];
-            $comment    = PostComment::find($request->comment_id);
-            $inputs     = $request->all();
-            $inputs['user_id']  = $user->id;
-            $inputs['post_id']  = $comment->post_id;
-            $likes    = PostCommentLike::create($inputs);    
-            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
+                $message    = 'Like removed Successfully';                                
+            }else{
+                $message = 'Like added Successfully';
+                $comment    = PostComment::find($request->comment_id);
+                $inputs     = $request->all();
+                $inputs['user_id']  = $user->id;
+                $inputs['post_id']  = $comment->post_id;
+                $likes    = PostCommentLike::create($inputs);  
+            }            
+            return $this->responseApi($likes, true,$message, 200);
             
         }
     }

@@ -15,7 +15,7 @@ class JobObserver
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
         #add Job in feed
-        if($job->status==1){
+        if(in_array($job->status,[1,2])){
             HomeFeed::create([
                 'job_id'=>$job->id,
                 'type'=>1,
@@ -33,7 +33,7 @@ class JobObserver
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
         #add Job in feed
-        if($job->status==1){
+        if( in_array($job->status,[1,2]) ){
             HomeFeed::updateOrCreate(
                 [
                     'job_id'=>$job->id

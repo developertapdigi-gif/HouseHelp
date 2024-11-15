@@ -106,10 +106,8 @@ class JobController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        //echo'<pre>';print_r($request->all());die;   
-        $request->validate([
-            //'image'=> 'nullable',
+    {        
+        $request->validate([         
             'title'=>'required',
             'skill_category'=> 'required',
             'agency_id'=> 'required',
@@ -131,8 +129,7 @@ class JobController extends Controller
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
         $input['created_by'] =Auth::user()->id;
-        $input['updated_by'] =Auth::user()->id;
-        //$input['status'] =2;
+        $input['updated_by'] =Auth::user()->id;        
        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
             if(!empty($subscription)){
                 $subscription->increment('used_job_qty', 1);
@@ -169,8 +166,7 @@ class JobController extends Controller
         'linkedin'=>$agency->linkedin_url,
         'twitter'=>$agency->twitter_url,
         'over_all_rating'=>$agency->over_all_rating
-        ];
-        //echo'<pre>';print_r($request->all());die('okok');
+        ];      
         return view('admin.job.preview')->with('data',$data);
         $html = View('admin.job.preview', $data );
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.','data'=>$data]); 

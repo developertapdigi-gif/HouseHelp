@@ -68,7 +68,7 @@ class User extends Authenticatable
         return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
     }
     public function posts(){
-        return $this->hasMany(Post::class,'author_id','id')->where('status','1');
+        return $this->hasMany(Post::class,'author_id','id');
     }
 
     public function getApiData($user){

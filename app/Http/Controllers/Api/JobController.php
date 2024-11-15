@@ -49,7 +49,7 @@ class JobController extends BaseController
                         ->pluck('task_id')
                         ->toArray();              
        
-        $condition  = "(DATE(start_date) <= '$today' and DATE(end_date) >= '$today')";
+        $condition  = "(DATE(end_date) >= '$today')";
         $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
             ->whereRaw($condition)        
@@ -100,7 +100,7 @@ class JobController extends BaseController
                 $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1) and id in($acids)";
             }else if(strtolower($request->status)=='upcoming'){
                 $condition .= " and (DATE(start_date) < '$today' and is_hired=1) and id in($acids)";
-            }else if(strtolower($request->status)=='new'){
+            }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
                 $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
                $condition .= " and id in($ids)";
             }else{ // completed
@@ -108,7 +108,10 @@ class JobController extends BaseController
             }
             $jobsids = Job::whereRaw($condition)->pluck('id');
         }else{
-            $condition  = "(DATE(start_date) <= '$today' and DATE(end_date) >= '$today')";
+            $condition  = "(DATE(end_date) >= '$today')";
+            if($request->skill_id){
+                $condition  .="  and skill_category in({$request->skill_id})";
+            }
             $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
             ->whereRaw($condition)        
@@ -134,7 +137,9 @@ class JobController extends BaseController
         $job    = Job::find($request->job_id);
         $isAlreadyApplied = JobApplication::where('bidder_id',$bidder->id)->where('task_id',$job->id)->first();
         if ($isAlreadyApplied) {
-            return $this->responseApi([], false,"You already applied on this job", 417);
+            $isAlreadyApplied->bid_amount = $request->bid_amount;
+            $isAlreadyApplied->save();
+            return $this->responseApi([], true,"Application Updated", 200);
         }
         JobApplication::create([
             'task_id'=>$job->id,
