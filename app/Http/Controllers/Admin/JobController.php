@@ -141,38 +141,38 @@ class JobController extends Controller
     public function preview(Request $request){
         $data = $request->session()->all();
         $agency = User::find($request->agency_id);
-        $data = ['image'=>$request->image,
-        'title'=>$request->title,
-        'skill_category'=>$request->skill_category,
-        'agency_id'=>$request->agency_id,
-        'experiance_range'=>$request->experiance_range,
-        'number_of_employees'=>$request->number_of_employees,
-        'status'=>$request->status,
-        'company_address'=>$request->company_address,
-        'company_latitude'=>$request->company_latitude,
-        'company_longitude'=>$request->company_longitude,
-        'location'=>$request->location,
-        'latitude'=>$request->latitude,
-        'longitude'=>$request->longitude,
-        'start_date'=>$request->start_date,
-        'end_date'=>$request->end_date,
-        'minimum_price'=>$request->minimum_price,
-        'maximum_price'=>$request->maximum_price,
-        'note'=>$request->note,
-        'agency_name'=>$agency->agency_name,
-        'logo'=>$agency->logo,
-        'address'=>$agency->address,
-        'facebook'=>$agency->facebook_url,
-        'linkedin'=>$agency->linkedin_url,
-        'twitter'=>$agency->twitter_url,
-        'over_all_rating'=>$agency->over_all_rating
+        $data = [
+            'image'=>$request->image,
+            'title'=>$request->title,
+            'skill_category'=>$request->skill_category,
+            'agency_id'=>$request->agency_id,
+            'experiance_range'=>$request->experiance_range,
+            'number_of_employees'=>$request->number_of_employees,
+            'status'=>$request->status,
+            'company_address'=>$request->company_address,
+            'company_latitude'=>$request->company_latitude,
+            'company_longitude'=>$request->company_longitude,
+            'location'=>$request->location,
+            'latitude'=>$request->latitude,
+            'longitude'=>$request->longitude,
+            'start_date'=>$request->start_date,
+            'end_date'=>$request->end_date,
+            'minimum_price'=>$request->minimum_price,
+            'maximum_price'=>$request->maximum_price,
+            'note'=>$request->note,
+            'agency_name'=>$agency->agency_name,
+            'logo'=>$agency->logo,
+            'address'=>$agency->address,
+            'facebook'=>$agency->facebook_url,
+            'linkedin'=>$agency->linkedin_url,
+            'twitter'=>$agency->twitter_url,
+            'over_all_rating'=>$agency->over_all_rating
         ];      
-        return view('admin.job.preview')->with('data',$data);
-        $html = View('admin.job.preview', $data );
-        return response()->json(['status'=>200,'message'=>'Email has been sent successfully.','data'=>$data]); 
+        $request->session()->put($data);  
+        return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']); 
     }
-    public function previewdata($data){
-        echo'<pre>';print_r($data);die;
+    public function previewdata(Request $request){
+        $data = $request->session()->all();
         return view('admin.job.preview')->with('data',$data);
     }
     /**
@@ -443,8 +443,7 @@ class JobController extends Controller
         exit;
     }
 
-    public function ratingEmployee(Request $request){
-        //print_r($request->all());die;
+    public function ratingEmployee(Request $request){        
         $request->validate([
             'rating' => 'required',
             'comment' => 'required',       
@@ -462,11 +461,12 @@ class JobController extends Controller
 
     public function extensionEmployee(Request $request){
         $job_application = JobApplication::find($request->application_id);
-      if($job_application){
-        $job_application->end_date = $request->extension_date;
-        $job_application->agency_id = Auth::user()->id;
-        $job_application->save();
-        return response()->json(['status' => true]);
-      }
+        if($job_application)
+        {
+            $job_application->end_date = $request->extension_date;
+            $job_application->agency_id = Auth::user()->id;
+            $job_application->save();
+            return response()->json(['status' => true]);
+        }
     }
 }

@@ -10,7 +10,9 @@
 
             <h2 class="mobile-content"><i class="newjob-black"></i>Post New Job</h2>
             <div class="right-title">
-                <button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
+                <button class="primary-btn blue-button preview-post">
+                    <i class="fas fa-eye btn-eye"></i>Preview Post
+                </button>
                 <input type="hidden" id="preview_value" name="preview_value" value="0">
             </div>
         </div>
@@ -324,23 +326,22 @@ $('.preview-post').click(function(){
                 var form = $("#createform");
                 var formData = new FormData(form[0]);
                 $.ajax({
-                method: "POST",
-                processData: false,
-                contentType: false,
-                url:"{{route('job.preview')}}",
-                data: formData,
-                success: (response) =>{
-                $('.loader').hide();
-                if(response.status==200){
-                   var url = "{{route('job.previewdata')}}";
-                   window.open(url+JSON.stringify(response.data));
-                   $('#preview_value').val('0');
-                }
-                },
-                error: (response) => {
-                    
-                }
-            })
+                    method: "POST",
+                    processData: false,
+                    contentType: false,
+                    url:"{{route('job.preview')}}",
+                    data: formData,
+                    success: (response) =>{
+                    $('.loader').hide();
+                        if(response.status==200){
+                           var url = "{{route('job.previewdata')}}";
+                            window.open(url, '_blank').focus();                        
+                        }
+                    },
+                    error: (response) => {
+                        
+                    }
+                });
             }else{
                 form.submit();
             }

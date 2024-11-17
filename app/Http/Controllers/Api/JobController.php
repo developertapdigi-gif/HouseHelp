@@ -112,6 +112,9 @@ class JobController extends BaseController
             if($request->skill_id){
                 $condition  .="  and skill_category in({$request->skill_id})";
             }
+            if($request->address){
+                $condition  .="  and (title like '%{$request->address}%' or location like '%{$request->address}%')";
+            }
             $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
             ->whereRaw($condition)        
