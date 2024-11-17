@@ -169,7 +169,7 @@ class JobController extends Controller
             'over_all_rating'=>$agency->over_all_rating
         ];      
         $request->session()->put($data);  
-        return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']); 
+        return response()->json(['status'=>200,'message'=>'']); 
     }
     public function previewdata(Request $request){
         $data = $request->session()->all();
