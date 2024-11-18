@@ -9,6 +9,18 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
   <div class="search-bar">
      <form id="form-search" class="top-search-form d-flex align-items-center" action="{{ route('dashbord.search') }}">
         <input type="text" id="search-top" name="query" placeholder="Search" title="Enter search keyword">
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow search-dropdown" data-bs-popper="none">
+                                <li class="dropdown-header">
+                                   Option 1
+                                </li>
+                                <li class="dropdown-header">
+                                    Option 2
+                                </li>  <li class="dropdown-header">
+                                    Option 3
+                                </li>
+                               
+
+                            </ul>
         <button type="submit" title="Search" id="search-submit"><i class="bi bi-search"></i></button>
      </form>
   </div>

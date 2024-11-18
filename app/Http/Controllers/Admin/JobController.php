@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
+use App\Mail\RejectJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
@@ -141,6 +142,7 @@ class JobController extends Controller
     public function preview(Request $request){
         $data = $request->session()->all();
         $agency = User::find($request->agency_id);
+        $jobmodel = new Job;
         $data = [
             'image'=>$request->image,
             'title'=>$request->title,
@@ -148,7 +150,7 @@ class JobController extends Controller
             'agency_id'=>$request->agency_id,
             'experiance_range'=>$request->experiance_range,
             'number_of_employees'=>$request->number_of_employees,
-            'status'=>$request->status,
+            'status'=> $jobmodel->getStatusValue($request->status),
             'company_address'=>$request->company_address,
             'company_latitude'=>$request->company_latitude,
             'company_longitude'=>$request->company_longitude,
@@ -222,15 +224,18 @@ class JobController extends Controller
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
         ],
-        [
-            //'start_date.after' => 'Please select current date or greater than current date',
+        [            
             'end_date.after' => 'Please select greater than Start Date',
             'maximum_price'=> 'Please add greater than Minimum price'
         ]);      
         $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
         $model->update($input);
-        return redirect('job')->with('success', 'Job has been updated successfully!');
+        if($request->ajax()){
+            return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
+        }else{
+            return redirect('job')->with('success', 'Job has been updated successfully!');
+        }
     }
 
     /**
@@ -395,7 +400,7 @@ class JobController extends Controller
         if($request->employee_status=='Hired'){
             $condition .= " and status=1";
         }else if($request->employee_status=='Applicant'){
-            $condition .= " and status=2";
+            $condition .= " and status=0";
         }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        

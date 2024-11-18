@@ -41,7 +41,12 @@ class DashboardController extends Controller
         $job_result = Job::where('title', 'like', "%$search%")->get();
         $skill_result = SkillCategory::where('name', 'like', "%$search%")->get();
         $plans_result = SubscriptionPlans::where('name', 'like', "%$search%")->get();
-        echo'<pre>';print_r($plans_result);die;
+        return response()->json([
+            'users'=> $users,
+            'posts'=> $job_result,
+            'skills'=> $skill_result,
+            'subscription_plan'=> $plans_result
+        ]);
     }
     
 }

@@ -34,17 +34,17 @@ class Job extends Model
     }
     public function getStatusValue($value){
         if($value == 1)
-        return 'Submit for approval';
+        return '<span class="skill-activate">Submit for approval</span>';
         elseif($value== 2)
-        return 'Approved';
+        return '<span class="skill-activate">Approved</span>';
         elseif($value== 3)
-        return 'Rejected';
+        return '<span class="skill-red-warning">Rejected</span>';
         elseif($value== 4)
-        return 'Ongoing';
+        return '<span class="skill-yellow-warning">Ongoing</span>';
         elseif($value== 5)
-        return 'Upcoming';
+        return '<span class="skill-deactivate skill-grey-warninng">Upcoming</span>';
         elseif($value== 6)
-        return 'Completed';
+        echo '<span class="skill-activate">Completed</span>';
         else
         return 'Draft';
 
@@ -58,5 +58,8 @@ class Job extends Model
     }
     public function agent(){
         return $this->hasOne(User::class,'id','created_by');
+    }
+    public function trader(){
+        return $this->hasOne(User::class,'id','bidder_id');
     }
 }
