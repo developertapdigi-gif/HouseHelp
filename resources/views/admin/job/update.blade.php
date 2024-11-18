@@ -25,7 +25,7 @@
                                 <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
                             </div> </div>
                                     <div class="fallback">                            
-                                        <input type="hidden" name="image" id="filenames" value="{{old('filenames')}}" />
+                                        <input type="hidden" name="image" id="filenames" value="{{$model->image}}" />
                                     </div>
                     </div>
                 </div>
@@ -250,6 +250,7 @@ if(mockFile.name){
 }
 $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
 });
 function initialize() {
         const input = document.getElementById('location');
