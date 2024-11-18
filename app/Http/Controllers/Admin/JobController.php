@@ -141,6 +141,7 @@ class JobController extends Controller
     public function preview(Request $request){
         $data = $request->session()->all();
         $agency = User::find($request->agency_id);
+        print_r($request->all());die;
         $data = [
             'image'=>$request->image,
             'title'=>$request->title,
@@ -222,15 +223,18 @@ class JobController extends Controller
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
         ],
-        [
-            //'start_date.after' => 'Please select current date or greater than current date',
+        [            
             'end_date.after' => 'Please select greater than Start Date',
             'maximum_price'=> 'Please add greater than Minimum price'
         ]);      
         $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
         $model->update($input);
-        return redirect('job')->with('success', 'Job has been updated successfully!');
+        if($request->ajax()){
+            return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
+        }else{
+            return redirect('job')->with('success', 'Job has been updated successfully!');
+        }
     }
 
     /**

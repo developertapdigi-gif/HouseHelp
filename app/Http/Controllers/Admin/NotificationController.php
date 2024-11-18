@@ -18,9 +18,9 @@ class NotificationController extends Controller
             $user = User::find(Auth::user()->id);
         $data = [];
         if($user->user_type == User::ROLE['agency']){
-           $data = Notification::where('receiver_id',$userid.' and is_viewed =0')->paginate(4);
+           $data = Notification::where('receiver_id',$user->id.' and is_viewed =0')->paginate(4);
         }elseif($user->user_type == User::ROLE['agency_sub_user']){
-            $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->paginate(4);
+            $data = Notification::whereRaw('receiver_id ='.$user->agency_id.' and is_viewed =0')->paginate(4);
         }
         else{
            $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);

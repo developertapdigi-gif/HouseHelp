@@ -9,40 +9,14 @@
 
         <h2 class="mobile-content"><i class="jobs-black"></i>Update Post Job</h2>
         <div class="right-title">
-            <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
-
+            <button class="primary-btn blue-button preview-post"><i class="fas fa-eye btn-eye"></i>Preview Post</button>
+            <input type="hidden" id="preview_value" name="preview_value" value="0">
         </div>
     </div>
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('job.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <!-- <div class="form-group col-md-12">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" data-post-name="image_background"
-                                        data-post-url="https://someplace.com/image/uploads/backgrounds/"
-                                        class="position-absolute invisible" type="file" multiple
-                                        accept="image/jpeg, image/png, image/svg+xml"  name="image" id="filenames" value="{{old('filenames')}}" />
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-                        </div> 
-</div> -->
                 <div class="row">  
                     <div class="col-md-12">        
                             <label>Upload Picture</label>                         
@@ -292,6 +266,10 @@ function initialize() {
 $(function() {
     $( ".datepicker" ).datepicker({ dateFormat: "yyyy-mm-dd" });
 });
+$('.preview-post').click(function(){
+    $('#preview_value').val('1');
+    $('#createform').trigger("submit");
+});
 /********* Validation start from here ***********/
  var createform = $('#createform');
     createform.validate({
@@ -339,7 +317,29 @@ $(function() {
             }
         },
         submitHandler: function(form) {
-           form.submit();
+            if($('#preview_value').val() == 1){
+                var form = $("#createform");
+                var formData = new FormData(form[0]);
+                $.ajax({
+                    method: "POST",
+                    processData: false,
+                    contentType: false,
+                    url:form.attr('action'),
+                    data: formData,
+                    success: (response) =>{
+                    $('.loader').hide();
+                        if(response.status==200){
+                            window.open(response.url, '_blank').focus();                        
+                        }
+                    },
+                    error: (response) => {
+                        
+                    }
+                });
+            }else{
+                form.submit();
+            }
+           
         }
     });
 </script>

@@ -94,7 +94,8 @@ $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [4]},
-                {"targets": 4,"orderable": false}
+                {"targets": 4,"orderable": false},
+                {"className":"d-none", "targets": [0]},
             ],
          language: {
                 'paginate': {
