@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
+use App\Mail\RejectJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;

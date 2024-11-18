@@ -59,4 +59,7 @@ class Job extends Model
     public function agent(){
         return $this->hasOne(User::class,'id','created_by');
     }
+    public function trader(){
+        return $this->hasOne(User::class,'id','bidder_id');
+    }
 }
