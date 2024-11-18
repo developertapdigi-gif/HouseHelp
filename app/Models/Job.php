@@ -62,4 +62,8 @@ class Job extends Model
     public function trader(){
         return $this->hasOne(User::class,'id','bidder_id');
     }
+    public function applications()
+    {
+        return $this->hasMany(JobApplication::class,'task_id','id')->where('task_applications.status',1);
+    } 
 }

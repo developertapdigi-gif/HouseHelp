@@ -157,7 +157,7 @@
                 <div class="col-md-4">
                     <label for="date" class="col-form-label">Start Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="start_date_div">
-                        <input type="date" class="form-control" id="start_date" name="start_date" value="{{ Carbon\Carbon::parse($model->start_date)->format('Y-m-d') }}" />
+                        <input type="date" class="form-control" id="start_date" name="start_date" value="{{ Carbon\Carbon::parse($model->start_date)->format('Y-m-d') }}" {{count($model->applications)?'readonly':''}} />
 
                       </div>
                     </div>
