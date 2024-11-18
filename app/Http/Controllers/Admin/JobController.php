@@ -400,7 +400,7 @@ class JobController extends Controller
         if($request->employee_status=='Hired'){
             $condition .= " and status=1";
         }else if($request->employee_status=='Applicant'){
-            $condition .= " and status=2";
+            $condition .= " and status=0";
         }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
