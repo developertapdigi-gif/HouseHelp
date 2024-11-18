@@ -97,9 +97,9 @@ class JobController extends BaseController
             $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
             $condition  = "status!=888";
             if(strtolower($request->status)=='ongoing'){
-                $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1) and id in($acids)";
+                $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today') and id in($acids)";
             }else if(strtolower($request->status)=='upcoming'){
-                $condition .= " and (DATE(start_date) < '$today' and is_hired=1) and id in($acids)";
+                $condition .= " and ('$today' < DATE(start_date) ) and id in($acids)";
             }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
                 $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
                $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
@@ -146,6 +146,8 @@ class JobController extends BaseController
         }
         JobApplication::create([
             'task_id'=>$job->id,
+            'start_date'=>$job->start_date,
+            'end_date'=>$job->end_date,
             'bidder_id'=>$bidder->id,
             'bid_amount'=>$request->bid_amount,
             'agency_id'=>$job->agency_id,           
