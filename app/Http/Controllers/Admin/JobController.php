@@ -141,7 +141,7 @@ class JobController extends Controller
     public function preview(Request $request){
         $data = $request->session()->all();
         $agency = User::find($request->agency_id);
-        print_r($request->all());die;
+        $jobmodel = new Job;
         $data = [
             'image'=>$request->image,
             'title'=>$request->title,
@@ -149,7 +149,7 @@ class JobController extends Controller
             'agency_id'=>$request->agency_id,
             'experiance_range'=>$request->experiance_range,
             'number_of_employees'=>$request->number_of_employees,
-            'status'=>$request->status,
+            'status'=> $jobmodel->getStatusValue($request->status),
             'company_address'=>$request->company_address,
             'company_latitude'=>$request->company_latitude,
             'company_longitude'=>$request->company_longitude,
