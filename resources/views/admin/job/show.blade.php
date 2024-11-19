@@ -18,11 +18,10 @@
                             $style= "pointer-events: none;";
                         }
                         @endphp
-                        @hasrole('agency')
-                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Cancel Job</button></a>
-                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Complete Job</button></a>
+                        <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-edit"></i>Cancel Job</button>
+                        <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-edit"></i>Complete Job</button>
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
-                        @endrole
+                        
                     </div>
                 </div>
                 <div class="post-job">
@@ -483,6 +482,51 @@ function rejectEmployee(id,status) {
                         ajax_table.ajax.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
+                        } else {
+                            Swal.fire("Error!", "Error, Please Try Again",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+
+function completeJob(id) {
+    if (id) {
+            message = 'Are you sure you want to complete this job ?';
+    
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('.loader').show();
+                var url = "{{ route('job.completeJob') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        $('.loader').hide();
+                        ajax_table.ajax.reload();
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Job has been completed Successfully.", "success");
                         } else {
                             Swal.fire("Error!", "Error, Please Try Again",
                                 "error");

@@ -481,4 +481,12 @@ class JobController extends Controller
             return response()->json(['status' => true]);
         }
     }
+
+    public function completeJob(Request $request){
+        $model = Job::find($request->id);
+        $traders = JobApplication::where('task_id',$request->id)->get();
+        if(count($traders)){
+            
+        }
+    }
 }
