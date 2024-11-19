@@ -44,7 +44,7 @@ class JobController extends Controller
         if($request->type==$text[3]){ // ongoing
             $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
         }else if($request->type==$text[2]){ //upcoming
-            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
             $condition .= " and status = 6";

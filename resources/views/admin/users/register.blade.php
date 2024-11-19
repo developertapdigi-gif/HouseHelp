@@ -13,7 +13,7 @@ $model = Setting::setting();
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
     <body>
-       
+    @include('flash-message')   
         <main role="main" class="container-fluid full-height">
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
@@ -124,19 +124,12 @@ $model = Setting::setting();
         <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
         <script src="{{asset('js/jquery.validate.min.js')}}"></script>
         <style type="text/css">
-            .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
-            @keyframes slideflash { 100% { top: 30px; }     }
+            
             .error {width: 100%;color: red !important;margin-top: 5px;    }
-            @media screen and (max-width: 668px)
-            {
-                .alert{ left: 10px;right: 10px; }
-            }
+            
         </style>
         <script type="text/javascript">
-            /* auto close flash message*/
-            $(document).ready(function(){
-              setTimeout(function() { $(".alert").alert('close'); }, 3000);
-            });
+           
         </script>
         <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?key=AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8&libraries=places,geometry&callback=initialize&loading=async"></script>
 <script type="text/javascript">

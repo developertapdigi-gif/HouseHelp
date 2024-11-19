@@ -85,7 +85,7 @@ Dashboard
                       <td>{{$_ongoing_job->title}}</td>
                       <td>{{date('d M Y',strtotime($_ongoing_job->start_date))}}</td>
                       <td>{{date('d M Y',strtotime($_ongoing_job->end_date))}}</td>
-                      <td><a href="{{route('job.show', $_upcoming->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
+                      <td><a href="{{route('job.show', $_ongoing_job->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
                    </tr>
                    @endforeach
                   

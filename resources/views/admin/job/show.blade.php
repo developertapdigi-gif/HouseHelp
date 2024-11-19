@@ -19,6 +19,8 @@
                         }
                         @endphp
                         @hasrole('agency')
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Cancel Job</button></a>
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Complete Job</button></a>
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
                         @endrole
                     </div>
