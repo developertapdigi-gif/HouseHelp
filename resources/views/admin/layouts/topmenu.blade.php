@@ -7,9 +7,11 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <form id="form-search" class="top-search-form d-flex align-items-center" action="{{ route('dashbord.search') }}">
+     <form id="form-search" class="top-search-form d-flex align-items-center" action="{{ route('dashbord.search') }}" method="POST">
+     @csrf
         <input type="text" id="search-top" name="query" placeholder="Search" title="Enter search keyword">
-        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow search-dropdown" data-bs-popper="none">
+        <div id="user-list"></div>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow search-dropdown" data-bs-popper="none" id="dropdown-search">
                                 <li class="dropdown-header">
                                    Option 1
                                 </li>

@@ -28,7 +28,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
-    Route::get('/search', [DashboardController::class,'search'])->name('dashbord.search');
+    Route::post('/search', [DashboardController::class,'search'])->name('dashbord.search');
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
     Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');

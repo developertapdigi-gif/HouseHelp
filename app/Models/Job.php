@@ -34,19 +34,19 @@ class Job extends Model
     }
     public function getStatusValue($value){
         if($value == 1)
-        echo '<span class="skill-activate">Submit for approval</span>';
+        return 'Submit for approval';
         elseif($value== 2)
-        echo '<span class="skill-activate">Approved</span>';
+        return 'Approved';
         elseif($value== 3)
-        echo '<span class="skill-red-warning">Rejected</span>';
+        return 'Rejected';
         elseif($value== 4)
-        echo '<span class="skill-yellow-warning">Ongoing</span>';
+        return 'Ongoing';
         elseif($value== 5)
-        echo '<span class="skill-deactivate skill-grey-warninng">Upcoming</span>';
+        return 'Upcoming';
         elseif($value== 6)
-        echo '<span class="skill-activate">Completed</span>';
+        return 'Completed';
         else
-        echo 'Draft';
+        return 'Draft';
 
     }
     public function agency()

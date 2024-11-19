@@ -37,12 +37,20 @@ class DashboardController extends Controller
     
     public function search(Request $request){
         $search = $request->input('query');
-        $user_results = User::where('first_name', 'like', "%$search%")->get();
+        $agency_results=$trader_results=$sub_user_results=$job_result=$skill_result=$plans_result=0;
+        if(!empty($search)){
+        $agency_results = User::whereRaw("first_name like '%$search%' and user_type = 2")->get();
+        $trader_results = User::whereRaw("first_name like '%$search%' and user_type = 3")->get();
+        $sub_user_results = User::whereRaw("first_name like '%$search%' and user_type = 4")->get();
         $job_result = Job::where('title', 'like', "%$search%")->get();
         $skill_result = SkillCategory::where('name', 'like', "%$search%")->get();
         $plans_result = SubscriptionPlans::where('name', 'like', "%$search%")->get();
+        }
         return response()->json([
-            'users'=> $users,
+            'status'=>200,
+            'agencies'=> $agency_results,
+            'traders'=> $trader_results,
+            'sub_users'=> $sub_user_results,
             'posts'=> $job_result,
             'skills'=> $skill_result,
             'subscription_plan'=> $plans_result

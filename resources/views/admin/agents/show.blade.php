@@ -68,7 +68,7 @@
                                     <div class="row mt-3">
                                         
                                         <div class="col-md-4 col-sm-4">
-                                        <b>ABN ACN Details</b>
+                                        <b>ACN Details</b>
                                         <p>{{$model->abn_acn}}</p>
                                         </div>
                              
