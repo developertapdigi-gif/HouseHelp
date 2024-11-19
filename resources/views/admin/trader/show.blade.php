@@ -70,7 +70,7 @@ if($model->profile_picture)
                                                  <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="{{$model->over_all_rating}}" readonly />
                                             </p> -->
                                             
-                                            <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}">
+                                            <input class="rating trader-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}">
                                             
                                                 
                                             
