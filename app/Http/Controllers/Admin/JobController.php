@@ -275,6 +275,8 @@ class JobController extends Controller
             $model->status = 1; // Accepted
             $model->agency_id = Auth::user()->id;
         $model->save();
+        $job = Job::find($model->task_id);
+        $job->update(['is_hired'=>1]);
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
@@ -289,6 +291,11 @@ class JobController extends Controller
             $model->status = 2; //Rejected
             $model->agency_id = Auth::user()->id;
         $model->save();
+        $jobapp = JobApplication::where('task_id',$model->task_id)->get();
+        if(count($jobapp)<=1){
+            $job = Job::find($model->task_id);
+            $job->update(['is_hired'=>0]);
+        }
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
