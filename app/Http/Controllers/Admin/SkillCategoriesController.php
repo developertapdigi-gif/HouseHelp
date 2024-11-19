@@ -152,6 +152,7 @@ class SkillCategoriesController extends Controller
                 $buttons .= ' <a  href="' . route("skill-categories.edit", $value->id) . '"><i class="skill-table-action bi-pencil-square "></i></a>';
             }
             if ($user->can('admin-skillCategories-delete')) {
+                if(!empty($_skill->JobSkillCategory))
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action bi-trash3-fill"></i>';
             }
             $data_arr[] = array(

@@ -96,7 +96,7 @@ $model = Setting::setting();
                                      </div>
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
-                                             <label for="abnacn">ABN or ACN</label>
+                                             <label for="abnacn">ACN</label>
                                              <input type="text" name="abn_acn" id="abnacn" class="form-control" value="{{old('abn_acn')}}">
                                              @error('abn_acn')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>

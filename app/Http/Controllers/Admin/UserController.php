@@ -38,10 +38,10 @@ class UserController extends Controller
             'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AbnExists],
         ],[
             'email.required'=>"Please enter valid username",
-            'abn_acn.required'=>"The ABN or ACN field is required",
+            'abn_acn.required'=>"The ACN field is required",
             'email.unique'=>"This email address already exists",
             'mobile.unique'=>"This mobile number already exists",
-            'abn_acn.unique'=>"This ABN/ACN already exists",
+            'abn_acn.unique'=>"This ACN already exists",
         ]);
         $input  = $request->all();
         $input['user_type'] = User::ROLE['agency'];
