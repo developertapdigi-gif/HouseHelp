@@ -2,6 +2,10 @@
 @section('title')
  Job Detail
 @endsection
+@php 
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+@endphp
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
 <input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
@@ -17,11 +21,26 @@
                         }else{
                             $style= "pointer-events: none;";
                         }
+                        if(Auth::user()->user_type == User::ROLE['agency']){
+                        if($model->is_hired == 1 && $model->start_date > $today){
+                            
+
+                            
                         @endphp
                         <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-edit"></i>Cancel Job</button>
+                        @php 
+                        }elseif($model->is_hired == 1 && $model->start_date <= $today && $model->end_date >= $today){
+                        @endphp
                         <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-edit"></i>Complete Job</button>
-                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
+                        @php
+                        }
+                        @endphp
                         
+                        
+                        <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
+                        @php 
+                        }
+                        @endphp
                     </div>
                 </div>
                 <div class="post-job">
@@ -525,8 +544,9 @@ function completeJob(id) {
                     success: function(response) {
                         $('.loader').hide();
                         ajax_table.ajax.reload();
-                        if (response.status==true) {
+                        if (response.status==200) {
                             Swal.fire("Done!", "Job has been completed Successfully.", "success");
+                            location.reload();
                         } else {
                             Swal.fire("Error!", "Error, Please Try Again",
                                 "error");
@@ -540,5 +560,52 @@ function completeJob(id) {
         });
     }
 }
+
+function cancelJob(id) {
+    if (id) {
+            message = 'Are you sure you want to cancel this job ?';
+    
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('.loader').show();
+                var url = "{{ route('job.cancelJob') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        $('.loader').hide();
+                        ajax_table.ajax.reload();
+                        if (response.status==200) {
+                            Swal.fire("Done!", "Job has been canceled Successfully.", "success");
+                            location.reload();
+                        } else {
+                            Swal.fire("Error!", "Error, Please Try Again",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+
 </script>
 @endsection

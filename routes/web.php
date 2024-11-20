@@ -48,6 +48,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('job/approveemployee', [JobController::class, 'approveEmployee'])->name('job.approveemployee');
         Route::post('job/rejectEmployee', [JobController::class, 'rejectEmployee'])->name('job.rejectEmployee');
         Route::post('job/completeJob', [JobController::class, 'completeJob'])->name('job.completeJob');
+        Route::post('job/cancelJob', [JobController::class, 'cancelJob'])->name('job.cancelJob');
         Route::post('job/preview', [JobController::class, 'preview'])->name('job.preview');
         Route::get('preview/job', [JobController::class, 'previewData'])->name('job.previewdata');
         Route::resource('job',JobController::class);   
