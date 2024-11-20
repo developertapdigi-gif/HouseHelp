@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post};
+use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews};
 use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
 class JobController extends BaseController
 {
@@ -134,7 +134,7 @@ class JobController extends BaseController
             'bid_amount' => 'required|numeric|min:1',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
         }       
         $bidder = $request->user(); 
         $job    = Job::find($request->job_id);
@@ -156,6 +156,54 @@ class JobController extends BaseController
         return $this->responseApi([], true, 'Your application accepted successfully', 200);
 
     }      
+    public function withdrawBid(Request $request){
+        $validator = Validator::make($request->all(), [
+            'job_id' => ['required','exists:tasks,id'],
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
+        } 
+        $bidder = $request->user(); 
+        $job    = Job::find($request->job_id);
+        $bid    = JobApplication::where('task_id',$job->id)
+                ->where('bidder_id',$bidder->id)
+                ->first();
+        if($bid){
+            $bid->delete();
+            return $this->responseApi([], true, 'Your application withdraw successfully', 200);
+        }else{
+            return $this->responseApi([], true, 'Your application alredy withdraw or does not exists', 400);
+        }
+    }
+    public function jobReview(Request $request){
+        $validator = Validator::make($request->all(), [
+            'job_id' => ['required','exists:tasks,id'],
+            'over_all_rating' =>['required'],
+            'comment'=>'required'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
+        } 
+        $trader = $request->user();
+        $review = JobReviews::where('user_id',$trader->id)->where('job_id',$request->job_id)->first();
+        if($review){
+            $review->update([              
+                'over_all_rating'=>$request->over_all_rating,
+                'comment'=>$request->comment,
+            ]);
+            $message ='Your review updated successfully';
+        }else{        
+            $review = JobReviews::create([
+                'user_id'=>$trader->id,
+                'job_id'=>$request->job_id,
+                'over_all_rating'=>$request->over_all_rating,
+                'comment'=>$request->comment,
+                'status'=>1,
+            ]);
+            $message ='Your review added successfully';
+        }
+        return $this->responseApi($review, true,$message, 200);
+    }
     /*
     * 
     * 

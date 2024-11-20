@@ -20,7 +20,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
-        Route::post('user/report', [AuthController::class, 'flagUser']);         
+        Route::post('user/report', [AuthController::class, 'flagUser']);   
+        Route::get('search/traders', [AuthController::class, 'searchTraders']);      
         # Connection APIS
         Route::post('connection/add', [ConnectionController::class, 'addUser']);
         Route::post('connection/remove', [ConnectionController::class, 'removeUser']);
@@ -40,6 +41,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/media/delete', [PostController::class,'deleteMedia']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
+        Route::post('job/review', [JobController::class,'jobReview']);       
+        Route::post('job/withdraw', [JobController::class,'withdrawBid']);       
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
         Route::get('trader/jobs', [JobController::class, 'homeListing']);

@@ -77,8 +77,14 @@ class ConnectionController extends BaseController
 
 	public function listUser(Request $request)
 	{
+        $user      = $request->user(); 
 		$pageSize  = $request->page_size ?? $request->page_size;        
+        $condition = "user_id={$user->id}";
+        if(in_array($request->status,[0,1])){
+            $condition .=" and status={$request->status}";
+        }
         $connections      = UserConnection::query()
+                ->whereRaw($condition)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
         return new ConnectionCollection($connections);

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Rules\{MatchOldPassword,AbnExists};
-use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection};
 use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
@@ -356,6 +356,25 @@ class AuthController extends BaseController
                     ->whereRaw($condition)
                     ->orderBy('id','desc')
                     ->paginate($pageSize);
+        return new UserCollection($posts);
+    }
+    public function searchTraders(Request $request){
+        $user      = $request->user();  
+        $pageSize  = $request->page_size ?? $request->page_size;  
+        $connectionIds = UserConnection::where('user_id',$user->id)
+            ->where('status',1)
+            ->pluck('id')
+            ->toArray();
+        $friendsIds    = $connectionIds ? implode(',', $connectionIds):  0;      
+        $condition = "user_type=3 and id not in($friendsIds)";  
+        if($request->term){
+            $query = $request->term;
+            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
+        }    
+        $posts   = User::query()
+                ->whereRaw($condition)
+                ->orderBy('id','desc')
+                ->paginate($pageSize);
         return new UserCollection($posts);
     }
 
