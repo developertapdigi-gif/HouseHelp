@@ -16,7 +16,7 @@ class Job extends Model
         0=>'Approved',
         1=>'Approved',
         2=>'Approved',
-        3=>'Rejected',
+        3=>'Cancelled',
         4=>'Ongoing',
         5=>'Upcoming',
         6=>'Completed',
@@ -38,7 +38,7 @@ class Job extends Model
         elseif($value== 2)
         return 'Approved';
         elseif($value== 3)
-        return 'Rejected';
+        return 'Cancelled';
         elseif($value== 4)
         return 'Ongoing';
         elseif($value== 5)
