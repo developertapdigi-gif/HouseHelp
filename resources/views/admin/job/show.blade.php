@@ -22,24 +22,21 @@ use App\Models\User;
                             $style= "pointer-events: none;";
                         }
                         if(Auth::user()->user_type == User::ROLE['agency']){
-                        if($model->is_hired == 1 && $model->start_date > $today){
-                            
-
-                            
+                        if($model->is_hired == 1 && $model->start_date > $today && $model->status != 3){   
                         @endphp
-                        <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-edit"></i>Cancel Job</button>
+                        <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
                         @php 
-                        }elseif($model->is_hired == 1 && $model->start_date <= $today && $model->end_date >= $today){
+                        }elseif($model->is_hired == 1 && $model->start_date <= $today && $model->end_date >= $today && $model->status != 6){
                         @endphp
-                        <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-edit"></i>Complete Job</button>
+                        <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-check"></i>Complete Job</button>
                         @php
                         }
+                        if($model->status != 6){
                         @endphp
-                        
-                        
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
                         @php 
                         }
+                    }
                         @endphp
                     </div>
                 </div>

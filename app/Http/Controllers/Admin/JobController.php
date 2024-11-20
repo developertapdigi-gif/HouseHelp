@@ -44,8 +44,8 @@ class JobController extends Controller
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
         if($request->type==$text[3]){ // ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->type==$text[2]){ //upcoming
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
+        }else if($request->type==$text[2]){ //upcoming 
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
@@ -338,7 +338,7 @@ class JobController extends Controller
        
         # Job Tab filter starts from here        
         if($request->job_status==$text[3]){ //ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
         }else if($request->job_status==$text[2]){ //upcoming
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
