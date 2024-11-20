@@ -17,7 +17,7 @@
                                 <p> {{$_postwall->location}}</p>
                             </div> 
                             <div class="not-time">
-							    <button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button>
+                            <a href="{{route('post-over-wall.show',$_postwall->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                                 @if($_postwall->status == 2)
                                 <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->id}},{{$_postwall->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
                                 @else

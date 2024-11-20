@@ -40,7 +40,8 @@ class PostOverWallController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = Post::find($id);
+        return view('admin.post-over-wall.show')->with(['model'=>$model]);
     }
 
     /**
