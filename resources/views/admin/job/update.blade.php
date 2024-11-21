@@ -105,7 +105,7 @@
               <div class="col-4">
                 <label class="form-label">Number of Employees<span class="text-danger">*</span></label>
                 <div class="input-group">
-                  <input id="number_of_employees" name="number_of_employees" min="0" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ $model->number_of_employees }}">
+                  <input id="number_of_employees" name="number_of_employees" min="1" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ $model->number_of_employees }}">
                 </div>
                 @error('number_of_employees')
                     <div class="alert alert-danger">{{ $message }}</div>
