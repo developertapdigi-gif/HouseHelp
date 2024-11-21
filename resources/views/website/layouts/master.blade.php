@@ -73,7 +73,7 @@ $model = Setting::setting();
         <a href="/"><img src="{{ $model['website_logo'] }}" /></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
-          <p>Customer Care - <b>{{$model['phone_number']}} </b> | Need Support? - <b>{{$model['support_email']}}</b>
+          Need Support? - <b>{{$model['support_email']}}</b>
           </p>
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
