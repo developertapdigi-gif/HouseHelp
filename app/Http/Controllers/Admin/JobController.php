@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
+use App\Mail\CompleteJob;
+use App\Mail\CancelJob;
 use App\Mail\RejectJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
@@ -42,8 +44,8 @@ class JobController extends Controller
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
         if($request->type==$text[3]){ // ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->type==$text[2]){ //upcoming
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
+        }else if($request->type==$text[2]){ //upcoming 
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
@@ -183,7 +185,8 @@ class JobController extends Controller
     public function show(string $id)
     {
         $model = Job::find($id);
-        return view('admin.job.show')->with(['model'=>$model]);
+        $today  = date('Y-m-d 00:00:00');
+        return view('admin.job.show')->with(['model'=>$model,'today'=>$today]);
     }
 
     /**
@@ -335,7 +338,7 @@ class JobController extends Controller
        
         # Job Tab filter starts from here        
         if($request->job_status==$text[3]){ //ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
         }else if($request->job_status==$text[2]){ //upcoming
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
@@ -484,9 +487,30 @@ class JobController extends Controller
 
     public function completeJob(Request $request){
         $model = Job::find($request->id);
+        $model->status = 6;
+        $model->update();
         $traders = JobApplication::where('task_id',$request->id)->get();
         if(count($traders)){
-            
+            foreach($traders as $_trader){
+                $name = $_trader->trader->first_name;
+                $trader_email = $_trader->trader->email;
+                Mail::to($trader_email)->send(new CompleteJob($name));
+                return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
+            }
+        }
+    }
+    public function cancelJob(Request $request){
+        $model = Job::find($request->id);
+        $model->status = 3;
+        $model->update();
+        $traders = JobApplication::where('task_id',$request->id)->get();
+        if(count($traders)){
+            foreach($traders as $_trader){
+                $name = $_trader->trader->first_name;
+                $trader_email = $_trader->trader->email;
+                Mail::to($trader_email)->send(new CancelJob($name));
+                return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
+            }
         }
     }
 }

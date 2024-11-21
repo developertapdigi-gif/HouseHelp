@@ -40,7 +40,8 @@ class PostOverWallController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = Post::find($id);
+        return view('admin.post-over-wall.show')->with(['model'=>$model]);
     }
 
     /**
@@ -75,9 +76,9 @@ class PostOverWallController extends Controller
             if($model->status == 1)
                 $model->status = 2;
             else
-            $model->status = 1;
+                $model->status = 1;
         $model->save();
         }
-        return redirect('post-over-wall')->with('success', 'Blocked successfully!');
+        return response()->json(['data' => true,]);
     }
 }

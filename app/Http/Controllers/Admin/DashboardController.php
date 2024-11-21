@@ -28,7 +28,7 @@ class DashboardController extends Controller
                 $upcomingJobs = Job::whereRaw(" agency_id ='$user_id' and DATE(start_date) > '$today' and is_hired=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
-                $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1")->paginate(5)->withQueryString();
+                $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6")->paginate(5)->withQueryString();
                 return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs'));
             
         }
