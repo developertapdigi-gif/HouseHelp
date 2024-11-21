@@ -16,8 +16,14 @@
                         <div class="col-md-12 col-lg-7 border-right">
                             <div class="row">
                                 <div class="col-md-12 col-lg-5 border-right company-detail">
-                               
-                                    <img src="" />
+                                @php   
+                                    if($model->author->profile_picture){
+                                        $thumbnail = asset($model->author->profile_picture);
+                                    }else{
+                                        $thumbnail = "";
+                                    }                       
+                                @endphp
+                                    <img src="{{$thumbnail}}" />
                                     <h4>{{$model->author->first_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->author->address}}</p>
                                     
@@ -51,7 +57,17 @@
                             <p>{{$model->content}}</p>
                         </div>
                     </div>
-                    
+                    <div class="row white-background">
+                        <div class="col-md-12">
+                            <div class="row">
+                                @foreach($model->gallery as $_gallery)
+                                <div class="col-md-6 col-sm-6">
+                                    <img src="{{asset($_gallery->path)}}" />
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
 
