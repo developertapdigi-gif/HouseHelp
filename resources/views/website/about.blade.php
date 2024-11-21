@@ -58,7 +58,7 @@ About Us
                 <div class="clients-ads">
                 <div class="col-md-12 text-center">
                     <div class="sub-heading-logo">
-                        Trusted by 100+ clients around the world. Lorem ipsum dolor sit Trusted by 100+ clients around the world. Lorem ipsum dolor sit
+                        Trusted by many trades around Australia ….
                     </div>  
                 </div>
                 <div class="client-logo-section mb-5">
