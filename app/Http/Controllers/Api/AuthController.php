@@ -361,21 +361,24 @@ class AuthController extends BaseController
     public function searchTraders(Request $request){
         $user      = $request->user();  
         $pageSize  = $request->page_size ?? $request->page_size;  
-        $connectionIds = UserConnection::where('user_id',$user->id)
-            ->where('status',1)
-            ->pluck('id')
+        $sentFriedIds = UserConnection::where('user_id',$user->id)          
+            ->pluck('connection_id')
             ->toArray();
-        $friendsIds    = $connectionIds ? implode(',', $connectionIds):  0;      
-        $condition = "user_type=3 and id not in($friendsIds)";  
+        $recievedFriedIds = UserConnection::where('connection_id',$user->id)          
+            ->pluck('user_id')
+            ->toArray();
+        $allUserIds = array_merge($sentFriedIds, $recievedFriedIds);
+        $friendsIds    = $allUserIds ? implode(',', $allUserIds):  0;      
+        $condition = "user_type=3 and id not in($friendsIds)";         
         if($request->term){
             $query = $request->term;
             $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
         }    
-        $posts   = User::query()
+        $users   = User::query()
                 ->whereRaw($condition)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
-        return new UserCollection($posts);
+        return new UserCollection($users);
     }
 
     public function flagUser(Request $request){

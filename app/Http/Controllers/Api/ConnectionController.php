@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{User,UserConnection};
-use App\Http\Resources\ConnectionCollection;
+use App\Http\Resources\{ConnectionCollection,UserCollection};
 class ConnectionController extends BaseController
 {
 	public function addUser(Request $request)
@@ -37,15 +37,16 @@ class ConnectionController extends BaseController
 	{
 		$user = $request->user(); 
         $validator = Validator::make($request->all(), [          
-            'id' => 'required|exists:user_connections,id',
+            'id' => 'required',
         ],[
             'id.exists'=>'Invalid connection'
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
-        	$connection = UserConnection::where('id',$request->id)->first();
-        	if($connection && $connection->delete()){
+            $connection = UserConnection::where('connection_id',$request->id)->where('user_id',$user->id)->first();
+        	$connection2 = UserConnection::where('connection_id',$user->id)->where('user_id',$request->id)->first();
+        	if( ($connection && $connection->delete() ) || ( $connection2 && $connection2->delete()) ){
         		return $this->responseApi([], true, 'Connection removed successfully', 200);
         	}else{
         		return $this->responseApi([], true, 'Please try again', 400);
@@ -56,15 +57,13 @@ class ConnectionController extends BaseController
 	{
 		$user = $request->user(); 
         $validator = Validator::make($request->all(), [          
-            'id' => 'required|exists:user_connections,id',
+            'id' => 'required',
             'status' =>['required', 'integer', 'between:1,2'],
-        ],[
-            'id.exists'=>'Invalid connection'
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
-        	$connection = UserConnection::where('id',$request->id)->first();
+        	$connection = UserConnection::where('user_id',$request->id)->where('connection_id',$user->id)->first();
         	$connection->status = $request->status;
         	$connection->save();
         	$typeText = [
@@ -78,15 +77,24 @@ class ConnectionController extends BaseController
 	public function listUser(Request $request)
 	{
         $user      = $request->user(); 
-		$pageSize  = $request->page_size ?? $request->page_size;        
-        $condition = "user_id={$user->id}";
-        if(in_array($request->status,[0,1])){
-            $condition .=" and status={$request->status}";
-        }
-        $connections      = UserConnection::query()
-                ->whereRaw($condition)
+		$pageSize  = $request->page_size ?? $request->page_size;     
+        if($request->status == 1){
+            // my connection lists
+            $condition  = "connection_id={$user->id} and status=1";          
+            $connectionIds = UserConnection::whereRaw($condition)
+            ->pluck('user_id')
+            ->toArray();            
+        }else{
+            // I have to accept connection request
+            $condition = "connection_id={$user->id} and status=0";
+            $connectionIds = UserConnection::whereRaw($condition)          
+                ->pluck('user_id')
+            ->toArray();
+        }        
+        $users   = User::query()
+                ->whereIn('id',$connectionIds)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
-        return new ConnectionCollection($connections);
+        return new UserCollection($users);    
 	}
 }

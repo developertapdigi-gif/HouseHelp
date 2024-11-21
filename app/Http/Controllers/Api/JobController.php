@@ -159,6 +159,7 @@ class JobController extends BaseController
     public function withdrawBid(Request $request){
         $validator = Validator::make($request->all(), [
             'job_id' => ['required','exists:tasks,id'],
+            'reason'=>'required'
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 400);
