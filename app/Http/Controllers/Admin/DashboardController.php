@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans};
+use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription};
 class DashboardController extends Controller
 {
 
@@ -21,7 +21,11 @@ class DashboardController extends Controller
             $skill_category = SkillCategory::where(['status'=>1])->count();
             $badges = Badge::where(['status'=>1])->count();
             $plans = SubscriptionPlans::where(['status'=>1])->count();
-            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders'));
+            $now        = Carbon::now();
+            $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
+            $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
+            $subscribers = AgencySubscription::whereRaw("end_date BETWEEN '$startOfMonth' and '$endOfMonth'")->orderby('id', 'desc')->paginate(4)->withQueryString();
+            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers'));
         }else{
             $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $totaljobs = Job::whereRaw('agency_id ='.$user_id)->orderby('id', 'desc')->count();

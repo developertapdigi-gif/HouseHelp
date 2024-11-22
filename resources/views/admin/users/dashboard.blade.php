@@ -163,39 +163,28 @@ Dashboard
                         <b> Subscription Expired This Month</b>
                         <a class="ms-auto" href="{{ route('subscriber.view',['status'=>'3']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
+                     @php 
+                     $text ='';
+                     if(count($subscribers)){
+                     @endphp
+                        @foreach($subscribers as $_subscribe)
+                        <div class="listing-item clearfix">
+                        <img src="{{($_subscribe->agency->logo)?asset($_subscribe->agency->logo):'../../images/icons/brand-logo3.png'}}" alt="">
                         <div style="width:80%">
-                           <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
+                           <h4><a href="#">{{$_subscribe->agency->agency_name}}</a></h4>
+                           <p>{{date('d M',strtotime($_subscribe->start_date))}}</p>
                         </div>
-                        <small>23 may</small>
+                        <small>{{date('d M',strtotime($_subscribe->end_date))}}</small>
                      </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>13 may</small>
-                     </div>
+                        @endforeach
+                     @php 
+                     }else{
+                        $text = 'No Result Found';
+                     }
+                     @endphp
+                     {{$text}}
                      
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo4.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
+                     
                   </div>
                </div>
             </div>
