@@ -147,11 +147,11 @@ Dashboard
          if($upcomingJobs->total() == 0)
          $text = 'No Result Found';
          @endphp   
-         {{$text}}  
+         <p class="ms-2">{{$text}}  </p>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="dashboard-listing job-listing">
+                  <div class="dashboard-listing job-listing agency-dashboard-listing">
                      <div class="listing-title">
                         <b> Recently Activity</b>
                         <!-- <a class="ms-auto" ><button class="transparent-button">View All</button></a> -->
@@ -172,10 +172,10 @@ Dashboard
                      <div class="listing-item clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">{{$notify->message}}</a></h4>
+                                    <h4 class="mt-2"><a href="#">{{$notify->message}}</a></h4>
                                     <p></p>
                                     </div>
-                                    <small>{{date('d M',strtotime($notify->created_at))}}</small>
+                                    <small class="mt-2">{{date('d M',strtotime($notify->created_at))}}</small>
                      </div>
                      @endforeach
                       @php

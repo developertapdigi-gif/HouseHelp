@@ -160,10 +160,10 @@ professionals.
                 
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas brown-tag"></i>
+                            <div class="title"><i class="fas yellow-tag"></i>
                                 <h3>Starter Plan</h3>
                             </div>
-                            <div class="package-detail brown-plan-detail">
+                            <div class="package-detail yellow-plan-detail">
                             <div> <i class="bi bi-check"></i>Upto 5 job postings</div>
                             <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
                             <div> <i class="bi bi-check"></i>In-app messaging with trades </div>
@@ -172,7 +172,7 @@ professionals.
                             <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
                             </div>
 
-                            <div class="package-bottom-detail brown-plan-desc">
+                            <div class="package-bottom-detail yellow-plan-desc">
                                 <b>$69</b>
                                 <p>Annually Save 15%</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
@@ -184,10 +184,10 @@ professionals.
                     </div>
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas yellow-tag"></i>
+                            <div class="title"><i class="fas blue-tag"></i>
                                 <h3>Growth Plan</h3>
                             </div>
-                            <div class="package-detail yellow-plan-detail">
+                            <div class="package-detail blue-plan-detail">
                             <div> <i class="bi bi-check"></i>Upto 10 job postings</div>
                             <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
                             <div> <i class="bi bi-check"></i>In-app messaging with trades</div>
@@ -198,7 +198,7 @@ professionals.
                             <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
                             </div>
 
-                            <div class="package-bottom-detail yellow-plan-desc">
+                            <div class="package-bottom-detail blue-plan-desc">
                             <b>$119</b>
                             <p>Annually Save 15%</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
@@ -210,10 +210,10 @@ professionals.
                     </div>
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas red-tag"></i>
+                            <div class="title"><i class="fas green-tag"></i>
                                 <h3>Premium Plan</h3>
                             </div>
-                            <div class="package-detail red-plan-detail">
+                            <div class="package-detail green-plan-detail">
                             <div> <i class="bi bi-check"></i>Unlimited job postings</div>
                             <div><i class="bi bi-check"></i>Gain real-time insights on dashboard</div>
                             <div><i class="bi bi-check"></i>In-app messaging with trades</div>
@@ -225,7 +225,7 @@ professionals.
                             <div><i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
                             </div>
 
-                            <div class="package-bottom-detail red-plan-desc">
+                            <div class="package-bottom-detail green-plan-desc">
                             <b>$279</b>
                             <p>Annually Save 15%</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
@@ -237,17 +237,17 @@ professionals.
                     </div>
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas green-tag"></i>
+                            <div class="title"><i class="fas brown-tag"></i>
                                 <h3>Pay-as-you-go</h3>
                             </div>
-                            <div class="package-detail green-plan-detail">
+                            <div class="package-detail brown-plan-detail">
                             <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
                             <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
                             <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
                             <div> <i class="bi bi-check"></i>Banner ad slots: $30 per job</div>
                             </div>
 
-                            <div class="package-bottom-detail green-plan-desc">
+                            <div class="package-bottom-detail brown-plan-desc">
                             
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
@@ -270,7 +270,7 @@ professionals.
             <p>to all the features at no cost!</p>
         </div>
         <div class="col-xl-3 col-md-4">
-         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now </text><p class="blue-circle"><img
                 src="../images/icons/start-now.png" /></p></button></a>
 
         </div>

@@ -182,7 +182,7 @@ Dashboard
                         $text = 'No Result Found';
                      }
                      @endphp
-                     {{$text}}
+                    <p class="ms-4"> {{$text}}</P>
                      
                      
                   </div>
