@@ -214,7 +214,7 @@
             </div>
          
             <div class="mt-5">
-                <button class="btn btn-primary" type="submit">Post New Job</button>
+                <button class="btn btn-primary" type="submit" id="post-job">Post New Job</button>
                 <a href="{{ route('job.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-primary btn-secondary">Reset</a>
             </div>
@@ -273,6 +273,10 @@ $(function() {
 });
 $('.preview-post').click(function(){
     $('#preview_value').val('1');
+    $('#createform').trigger("submit");
+});
+$('#post-job').click(function(){
+    $('#preview_value').val('0');
     $('#createform').trigger("submit");
 });
 /********* Validation start from here ***********/

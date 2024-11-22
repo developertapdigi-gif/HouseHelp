@@ -109,7 +109,7 @@ Dashboard
                   <div class="bar-chart">
                      <div class="table-title">
                         <b> Job Status</b>
-                        <a class="ms-auto" ><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('job.index') }}"><button class="transparent-button">View All</button></a>
                         <!--span class="chart-total">$25,000</span-->
                      </div>
                      <div id="myChart" width="900" height="600"></div>
@@ -193,7 +193,7 @@ Dashboard
 <script src="{{ asset('js/apexcharts.min.js') }}"></script> 
 <script>
   var options = {
-          series: [44, 55, 17, 41],
+          series: [{{$ongoingJobs->total()}}, {{$upcomingJobs->total()}}, {{$completedJobs->total()}}, {{$asignedJobs->total()}}],
           chart: {
           type: 'donut',
         },
