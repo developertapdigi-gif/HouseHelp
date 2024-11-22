@@ -66,4 +66,8 @@ class Job extends Model
     {
         return $this->hasMany(JobApplication::class,'task_id','id')->where('task_applications.status',1);
     } 
-}
+
+    public function notification(){
+        return $this->hasMany(Notification::class,'reference_id','id')->where('notifications.type','!=',1);
+    }
+ }

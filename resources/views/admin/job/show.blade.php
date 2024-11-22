@@ -160,52 +160,37 @@ use App\Models\User;
                             <div class="dashboard-listing job-listing pt-0">
                                 <div class="listing-title">
                                     <b> Recent Activities</b>
-                                    <button class="transparent-button">View All</button>
+                                    <!-- <button class="transparent-button">View All</button> -->
                                 </div>
-                                <div class="listing-item  clearfix first-listing blue">
+                                @php 
+                                $text = '';
+                                if(count($model->notification)){
+                                @endphp 
+                                @foreach($model->notification as $key=>$notify) 
+                                @php 
+                                    if($key == 0)
+                                    $class = 'first-listing blue';
+                                    elseif($key == (count($model->notification)-1))
+                                    $class = 'last-item';
+                                    else
+                                    $class = '';
+                                @endphp
+                                <div class="listing-item  clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    <h4><a href="#">{{$notify->message}}</a></h4>
+                                    <!-- <p>40 E 7th St, New York, NY 10003, USA.</p> -->
                                     </div>
-                                    <small>23 may</small>
+                                    <small>{{date('d M',strtotime($notify->created_at))}}</small>
                                   </div>
-                                  <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>13 may</small>
-                                  </div>
-
-                                  <div class="listing-item clearfix ">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>23 may</small>
-                                  </div>
-                                  <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
-
-                                  <div class="listing-item last-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
-
-
+                                @endforeach
+                                @php
+                                }else{
+                                    $text = 'No Result Found';
+                                }
+                                @endphp 
+                                {{$text}} 
+                                
                             </div>
                         </div>
                     </div>
