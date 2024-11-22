@@ -157,32 +157,24 @@ professionals.
                 <button class="subscription-btn white-btn" id="yearly">Yearly</button>
                 <div class="row equal-height-row  
                 d-flex flex-wrap">
-                @foreach($plans as $_plan) 
+                
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
-                                <h3>{{$_plan->name}}</h3>
+                            <div class="title"><i class="fas brown-tag"></i>
+                                <h3>Starter Plan</h3>
                             </div>
-                            <div class="package-detail {{$_plan->class_name}}-plan-detail">
-                                {!! $_plan->description !!}
+                            <div class="package-detail brown-plan-detail">
+                            <div> <i class="bi bi-check"></i>Upto 5 job postings</div>
+                            <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
+                            <div> <i class="bi bi-check"></i>In-app messaging with trades </div>
+                            <div> <i class="bi bi-check"></i>Get a total of 5 best talents matched from the tradehook hiring team.</div>
+                            <div> <i class="bi bi-check"></i>Standard customer support.</div>
+                            <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
                             </div>
 
-                            <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
-                            @php
-                                $twelveMonthFees = $_plan->monthly_price*12;
-                                $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
-                                
-                                    $subscriptionType = 2;
-                                    $yearlyprice = number_format($_plan->yearly_price,0);
-                                
-                                    $subscriptionType = 1;
-                                    $price = number_format($_plan->monthly_price,0);
-                                
-                            @endphp
-                               <b id="monthly-price" class="">${{$price}}</b>
-                               <b id="yearly-price" class="d-none">${{$yearlyprice}}</b>
-                               <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
-
+                            <div class="package-bottom-detail brown-plan-desc">
+                                <b>$69</b>
+                                <p>Annually Save 15%</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -190,8 +182,80 @@ professionals.
 
                         </div>
                     </div>
-                    @endforeach
-                    
+                    <div class="col-md-4">
+                        <div class="sub-service">
+                            <div class="title"><i class="fas yellow-tag"></i>
+                                <h3>Growth Plan</h3>
+                            </div>
+                            <div class="package-detail yellow-plan-detail">
+                            <div> <i class="bi bi-check"></i>Upto 10 job postings</div>
+                            <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
+                            <div> <i class="bi bi-check"></i>In-app messaging with trades</div>
+                            <div> <i class="bi bi-check"></i>Get a total of 5 best talents matched from the tradehook hiring team.</div>
+                            <div> <i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations. </div>
+                            <div> <i class="bi bi-check"></i>1 banner ad slot for company branding.</div>
+                            <div> <i class="bi bi-check"></i>Standard customer support.</div>
+                            <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
+                            </div>
+
+                            <div class="package-bottom-detail yellow-plan-desc">
+                            <b>$119</b>
+                            <p>Annually Save 15%</p>
+                               <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="sub-service">
+                            <div class="title"><i class="fas red-tag"></i>
+                                <h3>Premium Plan</h3>
+                            </div>
+                            <div class="package-detail red-plan-detail">
+                            <div> <i class="bi bi-check"></i>Unlimited job postings</div>
+                            <div><i class="bi bi-check"></i>Gain real-time insights on dashboard</div>
+                            <div><i class="bi bi-check"></i>In-app messaging with trades</div>
+                            <div><i class="bi bi-check"></i>Get a total of 10 best talents matched from the tradehook hiring team.</div>
+                            <div><i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations.</div>
+                            <div><i class="bi bi-check"></i>Optimisation of 5 banner ad slots for company branding.</div>
+                            <div><i class="bi bi-check"></i>Free optimization on extra purchase of banner ad slots.</div>
+                            <div><i class="bi bi-check"></i>Priority customer support from tradehook.</div>
+                            <div><i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
+                            </div>
+
+                            <div class="package-bottom-detail red-plan-desc">
+                            <b>$279</b>
+                            <p>Annually Save 15%</p>
+                               <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="sub-service">
+                            <div class="title"><i class="fas green-tag"></i>
+                                <h3>Pay-as-you-go</h3>
+                            </div>
+                            <div class="package-detail green-plan-detail">
+                            <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
+                            <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
+                            <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
+                            <div> <i class="bi bi-check"></i>Banner ad slots: $30 per job</div>
+                            </div>
+
+                            <div class="package-bottom-detail green-plan-desc">
+                            
+                               <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+
+                            </div>
+
+
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
