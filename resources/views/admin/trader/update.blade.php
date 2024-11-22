@@ -19,27 +19,7 @@
           <form id="createform" class="regular-form" action="{{ route('trader.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <!-- <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-                        </div> -->
+        
                         <div class="row">  
                           <div class="col-md-12">        
                             <label>Upload Picture</label>                         
@@ -228,7 +208,7 @@
 <script type="text/javascript">
   Dropzone.autoDiscover = false;  
 var dropzone = new Dropzone('div#imgzone', {
-    url: "{{ route('agent.storeImage') }}",
+    url: "{{ route('trader.storeImage') }}",
     headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
     addRemoveLinks:true,
     thumbnailWidth: 200,

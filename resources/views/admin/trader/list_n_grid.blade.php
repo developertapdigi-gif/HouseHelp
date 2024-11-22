@@ -113,7 +113,7 @@
 	                    <img title="job logo" src="{{$thumbnail}}" height="50px" class="profile-image" />
 	                </div>
 	                <div class="amount"></div>
-	                <p>Skill - <b>{{ ($_trader->skill_category_id)?$_trader->skillCategory->name:'Painter'}}</b></p>
+	                <p>Skill - <b>{{ ($_trader->skillCategory)?$_trader->skillCategory->name:'NA'}}</b></p>
                     <p>Badge - <b>{{ ($_trader->badge)?$_trader->badge->name:'Experience'}}</b></p>
 	                <div class="address">
 	                    <img src="../images/icons/address.png" />{{ ucfirst($_trader->address) }}

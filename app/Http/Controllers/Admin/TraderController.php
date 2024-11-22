@@ -31,6 +31,25 @@ class TraderController extends Controller
         $badges =Badge::getAllBadges();
         return view('admin.trader.list_n_grid',compact('skill_categories','badges','traders'));      
     }
+    public function storeImage(Request $request)
+    {
+        $path = public_path('uploads/profile');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/profile/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
 
     /**
      * Show the form for creating a new resource.
@@ -64,18 +83,13 @@ class TraderController extends Controller
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+           // 'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
-        if($request->hasfile('profile_picture'))
-        {
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $input['profile_picture'] = 'uploads/profile/'.$fileName;
-        }
+        
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -136,17 +150,11 @@ class TraderController extends Controller
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();     
         $model->update($input);
-        if($request->hasfile('profile_picture')){
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $request->request->remove('profile_picture');
-            $model->profile_picture = 'uploads/profile/'.$fileName;
-            $model->save();
-        }
+        
         return redirect('trader')->with('success', 'Trader has been updated successfully!');
     }
 

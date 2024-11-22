@@ -55,7 +55,6 @@
 
                                 <div class="sub-list">
                                     <h3>{{$_skill->name}}</h3>
-                                    <p>Lorem Ipsum has been the industry's standard dummy text ever si</p>
                                 </div>
                                 <a  href="{{route('skill-categories.edit',$_skill->id)}}"><i class="bi bi-pencil-square"></i></a>
                             </div>

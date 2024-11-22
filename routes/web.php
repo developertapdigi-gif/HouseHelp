@@ -71,6 +71,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
         Route::get('trader/fetch-recentjobs', [TraderController::class, 'fetchRecentData'])->name('fetch.recentjobs');
+        Route::post('trader/image', [TraderController::class, 'storeImage'])->name('trader.storeImage');
         Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');
         Route::resource('trader',TraderController::class);
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
