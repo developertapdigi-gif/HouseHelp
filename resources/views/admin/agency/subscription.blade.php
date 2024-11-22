@@ -89,22 +89,9 @@
                     <h3>{{$_plan->name}}</h3>
                 </div>
                 <div class="package-detail {{$_plan->class_name}}-plan-detail">
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Monthly Job Postings: Post up to {{$_plan->job_limit}} jobs per month</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Tradesmen Access: View profiles and portfolios of up to {{$_plan->tradesman_limit}} tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Communication: In-app messaging with tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p>Support: Standard customer support</p>
-                    </div>
+                
+                    {!! $_plan->description !!}
+                    
                 </div>
                 <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
                     @php

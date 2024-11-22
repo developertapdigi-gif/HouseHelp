@@ -34,7 +34,7 @@ professionals.
                     skilled tradesperson.</h4>
 
                     <div class="about-detail">
-                        <p>At Tradehook, we believe in the power of skilled tradesmen and the
+                        <p class="mb-3">At Tradehook, we believe in the power of skilled tradesmen and the
                         difference they make in our daily lives. From crafting beautiful homes to fixing
                         essential utilities, tradesmen are the backbone of our communities. We are
                         dedicated to connecting these talented professionals with the opportunities
@@ -84,7 +84,7 @@ professionals.
                     <h4 class="me-5">Empowering the community with the tools to thrive in today's Competition</h4>
 
                     <div class="about-detail me-5">
-                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
+                        <p class="mb-3">At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
                             our daily lives. From crafting beautiful
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
                             dedicated to connecting these talented
@@ -138,10 +138,14 @@ professionals.
             </div>
         </div>
 
-        <div class="mid-content grey-background">
+       
+
+        
+    </div>
+    <div class="mid-content grey-background service-plans">
             <section class="skill-subscriptions"> 
-                <h4>Affordable Subscription Plan</h4>
-                <p>Purus cursus tincidunt commodo sapien pulvinar purus.</p>
+                <h4>Find Skilled Tradespeople Faster. Manage Jobs Smarter. </h4>
+                <p>Get access to top-rated tradespeople, streamline job management and grow your business with ease.</p>
                 <!-- @if(request()->type == 'yearly')
                 <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="subscription-btn white-btn">Monthly</button></a>
                 <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="subscription-btn blue-button">Yearly</button></a>
@@ -156,27 +160,11 @@ professionals.
                 @foreach($plans as $_plan) 
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="bi bi-tag-fill {{$_plan->class_name}}-tag"></i>
+                            <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
                                 <h3>{{$_plan->name}}</h3>
                             </div>
                             <div class="package-detail {{$_plan->class_name}}-plan-detail">
-                                <div>
-                                    <i class="bi bi-check"></i>
-                                    <p> Monthly Job Postings: Post up to 5 jobs per month</p>
-                                </div>
-                                <div>
-                                    <i class="bi bi-check"></i>
-                                    <p> Tradesmen Access: View profiles and portfolios of up to 20 tradesmen</p>
-                                </div>
-                                <div>
-                                    <i class="bi bi-check"></i>
-                                    <p> Communication: In-app messaging
-                                        with tradesmen</p>
-                                </div>
-                                <div>
-                                    <i class="bi bi-check"></i>
-                                    <p>Support: Standard customer support</p>
-                                </div>
+                                {!! $_plan->description !!}
                             </div>
 
                             <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
@@ -208,18 +196,14 @@ professionals.
             </section>
         </div>
 
-        
-    </div>
-
-
 
 
   <section class="blue-footer mt-0">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
-            <h3>Join the growing number of construction companies that  </h3>
-            <p>trust Tradehook for their hiring needs.</p>
+            <h3>Start your 7-days free trial today and get access  </h3>
+            <p>to all the features at no cost!</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
