@@ -226,7 +226,7 @@ class TraderController extends Controller
             }
             
             if ($user->can('admin-trader-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a></button>';
             } 
             if ($value->has_complain==1) {
                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';

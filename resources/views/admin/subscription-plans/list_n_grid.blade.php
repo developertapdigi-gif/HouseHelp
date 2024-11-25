@@ -41,7 +41,7 @@
                                     @endif
                                     <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button badge-black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
                                     @php 
-                                    if(count($_plan->AgencySubscription)){
+                                    if(!count($_plan->AgencySubscription)){
                                     @endphp
                                     <button onclick="deleteRecord({{$_plan->id}})" ><i class="bi bi-trash float-end"></i></button>
                                     @php 

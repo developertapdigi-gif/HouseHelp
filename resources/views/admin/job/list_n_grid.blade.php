@@ -56,7 +56,7 @@
     @endif
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-3 d-flex" id="acc_button">              
-        {{$text[1]}}
+        <span>{{$text[1]}}</span>
         <div class="filteroptions">
             <div class="sort-btns ms-auto">
                 <button class="primary-btn white-grey-btn"> 
@@ -193,8 +193,8 @@ $(document).ready(function() {
     ajax_table.column( 0 ).visible( false );  
     $('.jobtab').click(function(){       
         $('#job_status').val($(this).attr('data-status'));
-        $('#acc_button').empty();
-        $('#acc_button').append($('#job_status').val());
+        $('#acc_button span').empty();
+        $('#acc_button span').append($('#job_status').val());
         $('.jobtab').addClass('white-button');
         $(this).removeClass('white-button').addClass('blue-button');
         ajax_table.draw(); 

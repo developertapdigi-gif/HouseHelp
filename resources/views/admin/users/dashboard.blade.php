@@ -144,7 +144,7 @@ Dashboard
                            <tr>
                               <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
                               <td>{{$_trader->first_name}} {{$_trader->last_name}}</td>
-                              <td>{{($_trader->skillCategory)?$_trader->skillCategory->name:'0'}}</td>
+                              <td>{{($_trader->SkillCategory)?$_trader->skillCategory->name:'NA'}}</td>
                               <td>
                               <div class="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_trader->over_all_rating??0}}" type="range" value="{{$_trader->over_all_rating??0}}">
