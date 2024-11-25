@@ -73,8 +73,8 @@
                  <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
               </div>
           </div> -->
-          <div class="row">  
-                    <div class="col-md-12">        
+            <div class="row">  
+                  <div class="col-md-12">        
                             <label>Upload Profile Picture</label>                         
                                     <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
                                         <div id="upload-label">
@@ -83,8 +83,8 @@
                                     <div class="fallback">                            
                                         <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
                                     </div>
-                    </div>
-                </div>
+                  </div>
+            </div>
           <div class="row">
               <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Update Profile</button>
@@ -158,6 +158,18 @@
                  </div>
              </div>
         </div>
+        <div class="row">  
+                    <div class="col-md-12">        
+                            <label>Agency</label>                         
+                                    <div id="logozone"  class="dropzone_logo upload_dropZone_logo" style="height:auto;border:0">
+                                        <div id="upload-label-logo">
+                                <i class="bi bi-upload bold-upload-logo" id="display-bold-logo" onclick="$('.dropzone_logo').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="logo" id="filenames_logo" value="{{$model->logo}}" />
+                                    </div>
+                    </div>
+                </div>
         <div class="row">
               <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Update Agency Details</button>

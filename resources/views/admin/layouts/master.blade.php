@@ -44,11 +44,11 @@ $model = Setting::setting();
 <div class="loader" style="display: none;"></div>
 <style type="text/css">
     #search-results {
-    border: 1px solid #ccc;
+    border: 1px solid #eee;
     max-height: 200px;
     overflow-y: auto;
-    margin-top: 5px;
     padding: 10px;
+    display: none;
 }
 #search-results div {
     padding: 5px 0;
@@ -94,6 +94,7 @@ $(document).ready(function(){
                             if(plan)
                             resultsHtml += `<div><a href="/job/${plan.id}"> ${plan.name} </a>in Plan</div>`;
                         });
+                        $('#search-results').show();
                         $('#search-results').html(resultsHtml);
                     },
                     error: function () {

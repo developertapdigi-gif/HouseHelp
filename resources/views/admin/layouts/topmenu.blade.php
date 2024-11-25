@@ -7,26 +7,12 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <!-- <form id="form-search" class="top-search-form d-flex align-items-center" action="" method="POST">
-     @csrf
-        <input type="text" id="search-top" name="query" placeholder="Search" title="Enter search keyword">
-        <div id="user-list"></div>
-        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow search-dropdown" data-bs-popper="none" id="dropdown-search">
-                                <li class="dropdown-header">
-                                   Option 1
-                                </li>
-                                <li class="dropdown-header">
-                                    Option 2
-                                </li>  <li class="dropdown-header">
-                                    Option 3
-                                </li>
-                               
-
-                            </ul>
-        <button type="submit" title="Search" id="search-submit"><i class="bi bi-search"></i></button>
-     </form> -->
-     <input type="text" id="search-input" placeholder="Search..." />
-   <div id="search-results"></div>
+     
+     <div class="top-search-form d-flex align-items-center" >
+         <input type="text" id="search-input" placeholder="Search..." />
+         <i class="bi bi-search"></i>
+      </div>
+   <div class="d-absolute" id="search-results"></div>
   </div>
   <!----------------Search Bar end---------->
   <nav class="header-nav ms-auto">
