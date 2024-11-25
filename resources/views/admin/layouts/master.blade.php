@@ -42,84 +42,69 @@ $model = Setting::setting();
 <script src="{{asset('js/jquery.validate.min.js')}}"></script>
 @yield('script')
 <div class="loader" style="display: none;"></div>
+<style type="text/css">
+    #search-results {
+    border: 1px solid #ccc;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 5px;
+    padding: 10px;
+}
+#search-results div {
+    padding: 5px 0;
+    //border-bottom: 1px solid #eee;
+}
+</style>
 <script type="text/javascript">
 $(document).ready(function(){
   setTimeout(function() { $(".alert").alert('close'); },5000);
-});
-   var createform = $('#form-search');
-   createform.validate({
-       ignore: [],
-       rules: {
-        /* query: {
-               required: true,
-               minlength: 3,
-           }, */
-           
-       },
-   
-       submitHandler: function(form) {
-        $('#form-search').submit(function (e) {
-        e.preventDefault();
-        $('#statussubmit').attr("disabled", true).text("Please wait..!");      
-        var form = $("#form-search");
-        var formData = new FormData(form[0]);
-        //$('.loader').show();
-        $.ajax({
-            method: "POST",
-            processData: false,
-            contentType: false,
-            url:form.attr('action'),
-            data: formData,
-            success: (response) =>{
-              if(response.status==200){
-                let resultsHtml = '';
-                   if(response.traders){
-                        response.traders.forEach(trader => {
-                            resultsHtml += '<li>Trader: ${trader.first_name}</div>';
-                        });
-                   }
-                    if(response.agencies){
-                        response.agencies.forEach(agency => {
-                            resultsHtml += `<li>Agency: ${agency.first_name}</li>`;
-                        });
-                   }
-                   /*if(response.sub_users){
-                        response.sub_users.forEach(sub_user => {
-                            resultsHtml += `<li>Agency: ${sub_user.first_name}</div>`;
-                        });
-                   }
-                   if(response.posts){
-                        response.posts.forEach(post => {
-                            resultsHtml += `<li>Job: ${post.title}</div>`;
-                        });
-                   }
-                   if(response.skills){
-                        response.skills.forEach(skill => {
-                            resultsHtml += `<li>Skill Category: ${skill.name}</div>`;
-                        });
-                   } */
-                  console.log(resultsHtml);
-                   $('#dropdown-search').innerHTML(resultsHtml);
-                   $('#user-list').innerHTML(resultsHtml);
-              }
-            },
-            error: (response) => {
-                 $('.loader').hide();
-                if(response.status === 422) {
-                    var errors = $.parseJSON(response.responseText).errors;
-                    Object.keys(errors).forEach(function (key) {                
-                        $("#" + key + "Input").addClass("is-invalid");
-                        $("#" + key + "Error").text(errors[key][0]);
-                    });
-                } else {
-                   window.location.reload();
-                }
-            }
-        })
-        });
-       }
-   });
 
+  $('#search-input').on('input', function () {
+            let query = $(this).val();
+
+            if (query.length > 2) {
+                $.ajax({
+                    url: "{{ route('global.search') }}",
+                    method: "GET",
+                    data: { query: query },
+                    success: function (response) {
+                        let resultsHtml = '';
+                        
+                        response.agencies.forEach(agency => {
+                            if(agency)
+                            resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.agency_name} </a> in Agency</div>`;
+                        });
+                        response.traders.forEach(trader => {
+                            if(trader)
+                            resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                        });
+                        response.sub_users.forEach(sub_user => {
+                            if(sub_user)
+                            resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} </a>in Sub Users</div>`;
+                        });
+                        response.skills.forEach(skill => {
+                            if(skill)
+                            resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.first_name} </a>in skill category</div>`;
+                        });
+                        response.posts.forEach(post => {
+                            if(post)
+                            resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} </a>in post</div>`;
+                        });
+                        response.subscription_plan.forEach(plan => {
+                            if(plan)
+                            resultsHtml += `<div><a href="/job/${plan.id}"> ${plan.name} </a>in Plan</div>`;
+                        });
+                        $('#search-results').html(resultsHtml);
+                    },
+                    error: function () {
+                        $('#search-results').html('<div>Error occurred.</div>');
+                    }
+                });
+            } else {
+                $('#search-results').html('');
+            }
+  });
+});
 
 </script>
 </body>
