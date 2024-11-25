@@ -235,6 +235,25 @@ class UserController extends Controller
             return view('admin.agency.showprofile',['model'=>$model,'completedJobs'=>$completedJobs]);
         }
     }
+    public function storeMedia(Request $request)
+    {
+        $path = public_path('uploads/profile');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/profile/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
      public function getProfile(){
         $model = User::findOrFail(Auth::id());
         return view('admin.users.profile',['model'=>$model]);
@@ -246,17 +265,11 @@ class UserController extends Controller
         'last_name' => 'required',
         'email' => 'required|email|unique:users,email,'.$model->id,
         'mobile' => 'required|unique:users,mobile,'.$model->id,
-        'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+        //'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
     ]);
     $request->request->set('mobile',str_replace(' ','',$request->mobile));
     $model->update($request->all());
-    if($request->hasfile('profile_picture')){
-        $fileName = time().'.'.$request->profile_picture->extension();
-        $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-        $request->request->remove('profile_picture');
-        $model->profile_picture = 'uploads/profile/'.$fileName;
-        $model->save();
-    }
+    
     return redirect()
           ->route('showprofile')
           ->with('success','Profile has been updated successfully!');

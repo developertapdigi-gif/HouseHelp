@@ -67,12 +67,24 @@
               @enderror
             </div>
           </div>
-          <div class="row mt-3">
+          <!-- <div class="row mt-3">
              <label for="profile_picture">Profile Picture</label>
               <div class="form-group">
                  <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
               </div>
-          </div>
+          </div> -->
+          <div class="row">  
+                    <div class="col-md-12">        
+                            <label>Upload Profile Picture</label>                         
+                                    <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
+                                        <div id="upload-label">
+                                <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
+                                    </div>
+                    </div>
+                </div>
           <div class="row">
               <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Update Profile</button>
@@ -197,7 +209,45 @@
 </div>
 @endsection
 @section('script')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
+{{-- ...Some more scripts... --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script type="text/javascript">
+  Dropzone.autoDiscover = false;  
+var dropzone = new Dropzone('div#imgzone', {
+    url: "{{ route('user.storeMedia') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    clickable: true,
+    //clickable: "#upload-label",
+    dictDefaultMessage: "Drag & Drop or click to upload image",
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames').val(response.name);            
+        if($('#filenames').val(response.name)){
+            $('#upload-label').css('visibility', 'hidden');
+        }
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+            
+      });
+    }     
+});
+let mockFile = { name: "{{$model->profile_picture}}",size:100};
+if(mockFile.name){
+    $('#upload-label').css('visibility', 'hidden');
+    dropzone.displayExistingFile(mockFile,"{{asset($model->profile_picture)}}");  
+}
+$('.dz-remove').on('click',function(){
+    $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
+});
     var createform = $('#createform');
     createform.validate({
         ignore: [],
