@@ -62,7 +62,7 @@
                             <div class="row">
                                 @foreach($model->gallery as $_gallery)
                                 <div class="col-md-6 col-sm-6">
-                                    <img src="{{asset($_gallery->path)}}" />
+                                    <img style="width:100%; padding:40px;"src="{{asset($_gallery->path)}}" />
                                 </div>
                                 @endforeach
                             </div>

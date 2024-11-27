@@ -90,7 +90,7 @@ Dashboard
                      <td><img src="{{$thumbnail}}" class="profile-image"/></td>
                         <td>{{$_agency->agency_name}}</td>
                         <td>{{mb_strimwidth(ucfirst($_agency->address),0,15,'...')}}</td>
-                        <td class="text-center">101</td>
+                        <td class="text-center">{{$_agency->completed_jobs??0}}</td>
                         <td>
                            <div id="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_agency->over_all_rating??0}}" type="range" value="{{$_agency->over_all_rating??0}}">
