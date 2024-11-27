@@ -92,7 +92,7 @@ $(document).ready(function(){
                         });
                         response.subscription_plan.forEach(plan => {
                             if(plan)
-                            resultsHtml += `<div><a href="/job/${plan.id}"> ${plan.name} </a>in Plan</div>`;
+                            resultsHtml += `<div><a href="/plans"> ${plan.name} </a>in Plan</div>`;
                         });
                         $('#search-results').show();
                        
