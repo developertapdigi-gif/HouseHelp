@@ -151,39 +151,38 @@ Dashboard
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="dashboard-listing job-listing agency-dashboard-listing">
-                     <div class="listing-title">
-                        <b> Recently Activity</b>
-                        <!-- <a class="ms-auto" ><button class="transparent-button">View All</button></a> -->
+               <div class="table-responsive dashboard-table">
+                     <div class="table-title">
+                        <b> Completed Jobs</b>
+                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Completed']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     @php 
-                     if(count(Notification::getNotificationsForDashboard(Auth::user()->id))){
-                     @endphp
-                     @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $key=>$notify)
-                     @php 
-                        if($key == 0)
-                        $class = 'first-listing blue';
-                        elseif($key == (count(Notification::getNotificationsForDashboard(Auth::user()->id))-1))
-                        $class = 'last-item';
-                        else
-                        $class = '';
-                     @endphp
-                        
-                     <div class="listing-item clearfix {{$class}}">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4 class="mt-2"><a href="#">{{$notify->message}}</a></h4>
-                                    <p></p>
-                                    </div>
-                                    <small class="mt-2">{{date('d M',strtotime($notify->created_at))}}</small>
-                     </div>
-                     @endforeach
-                      @php
-                     }else{
-                        $text = 'No Result Found';
-                     }
-                     @endphp 
-                     {{$text}}         
+                     <table class="table ">
+                <thead>
+                   <tr>
+                      <th scope="col">Job Name</th>
+                      <th scope="col">Start Date</th>
+                      <th scope="col">End Date</th>
+                      <th scope="col">Actions</th>
+                   </tr>
+                </thead>
+                <tbody>
+                  @foreach($completedJobs as $_completed)
+                  <tr>
+                  <td>{{$_completed->title}}</td>
+                      <td>{{date('d M Y',strtotime($_completed->start_date))}}</td>
+                      <td>{{date('d M Y',strtotime($_completed->end_date))}}</td>
+                      <td><a href="{{route('job.show', $_completed->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
+                   </tr>
+                  @endforeach
+                   
+                </tbody>
+             </table>
+             @php
+         $text = '';
+         if($completedJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         <p class="ms-2">{{$text}}  </p>
                   </div>
                </div>
             </div>
