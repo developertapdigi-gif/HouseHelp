@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->integer('connecttion_count')->nullable()->default(0)->after('hiring_count');
+            $table->integer('connection_count')->nullable()->default(0)->after('hiring_count');
         });
     }
 
