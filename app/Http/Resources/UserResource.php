@@ -26,7 +26,7 @@ class UserResource extends JsonResource
             'abn_acn'=>$this->abn_acn,     
             'notification_status'=>$this->notification,  
             'post_count'=>$this->posts->count(), 
-            'connect_count'=>0, 
+            'connect_count'=>$this->connection_count, 
             'over_all_rating'=>$this->over_all_rating,      
             'logo'=>$this->logo ? url($this->logo): '',          
             'skill_id' => $this->skill_category_id ? new SkillResource($this->SkillCategory) : null,

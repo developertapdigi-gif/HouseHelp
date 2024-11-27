@@ -47,6 +47,14 @@ class ConnectionController extends BaseController
             $connection = UserConnection::where('connection_id',$request->id)->where('user_id',$user->id)->first();
         	$connection2 = UserConnection::where('connection_id',$user->id)->where('user_id',$request->id)->first();
         	if( ($connection && $connection->delete() ) || ( $connection2 && $connection2->delete()) ){
+                
+                $user->connection_count = $user->connection_count-1;
+                $user->save();
+                
+                $secondUser = User::find($request->id);
+                $secondUser->connection_count = $secondUser->connection_count-1;
+                $secondUser->save();
+
         		return $this->responseApi([], true, 'Connection removed successfully', 200);
         	}else{
         		return $this->responseApi([], true, 'Please try again', 400);
@@ -69,7 +77,14 @@ class ConnectionController extends BaseController
         	$typeText = [
                 1=>'accepted',
                 2=>'rejected'
-            ];    
+            ]; 
+            if($request->status==1){
+                $user->connection_count = $user->connection_count+1;
+                $user->save();
+                $secondUser = User::find($request->id);
+                $secondUser->connection_count = $secondUser->connection_count+1;
+                $secondUser->save();
+            }   
         	return $this->responseApi([], true, 'Connection '.$typeText[$request->status].' successfully', 200);  	
         }
 	}
