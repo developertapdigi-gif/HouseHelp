@@ -50,7 +50,7 @@ class DashboardController extends Controller
                 $skill_result = SkillCategory::where('name', 'like', "%$search%")->get();
                 $plans_result = SubscriptionPlans::where('name', 'like', "%$search%")->get();
             }else{
-                $trader_results = $agency_results = [];
+                $plans_result = $skill_result = $trader_results = $agency_results = [];
                 $sub_user_results = User::whereRaw("first_name like '%$search%' and user_type = 4 and first_name!=''")->get();
             }
         
