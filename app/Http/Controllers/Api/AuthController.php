@@ -351,7 +351,7 @@ class AuthController extends BaseController
         $condition = "user_type in(2,3) and id!={$user->id}";  
         if($request->term){
             $query = $request->term;
-            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
+            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or agency_name  like '%$query%')";
         }    
         $posts   = User::query()
                     ->whereRaw($condition)
