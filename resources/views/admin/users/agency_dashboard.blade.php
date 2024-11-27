@@ -57,8 +57,8 @@ Dashboard
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
                    <i class="skill-tile"></i>
-                   <div class="stat-card-text">Skillers</div>
-                   <div class="stat-card-number">15</div>
+                   <div class="stat-card-text">Endrosement Post</div>
+                   <div class="stat-card-number">{{count($endrosementposts)}}</div>
                 </div>
              </div>
           </div>

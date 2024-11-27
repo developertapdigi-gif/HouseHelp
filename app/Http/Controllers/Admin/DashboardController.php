@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription};
+use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement};
 class DashboardController extends Controller
 {
 
@@ -33,7 +33,9 @@ class DashboardController extends Controller
                 $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6")->paginate(5)->withQueryString();
-                return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs'));
+                $endrosementposts = PostEndorsement::whereRaw('user_id='.$user_id)->orderby('created_at', 'desc')->get();
+                
+                return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts'));
             
         }
     } 
