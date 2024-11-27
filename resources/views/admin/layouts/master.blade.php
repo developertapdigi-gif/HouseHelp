@@ -95,14 +95,19 @@ $(document).ready(function(){
                             resultsHtml += `<div><a href="/job/${plan.id}"> ${plan.name} </a>in Plan</div>`;
                         });
                         $('#search-results').show();
+                       
                         $('#search-results').html(resultsHtml);
+                        
+                        if(response.data == 'no')
+                        $('#search-results').css('display', 'none');
                     },
                     error: function () {
                         $('#search-results').html('<div>Error occurred.</div>');
                     }
                 });
             } else {
-                $('#search-results').html('');
+                //$('#search-results').html('');
+                $('#search-results').css('display', 'none');
             }
   });
 });

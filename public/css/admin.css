@@ -948,12 +948,15 @@ header {
 
 .strt-now p img {
 
-	margin-top: -13px;
+	margin-top: -15px;
 
 	margin-left: -2px;
 
 }
-
+.service-plans{
+	padding: 61px 14% !important;
+	margin:0px !important;
+}
 .skill-sub-footer-icons p {
 
 	padding: 4px 13px 7px 13px;
@@ -2341,8 +2344,13 @@ h2 {
 	padding: 0;
 	-webkit-transition: .3s;
 	-o-transition: .3s;
-	transition: .3s
+	transition: .3s;
+	
 }
+#sidebar>ul.components {
+	min-height: calc(100vh - 28vh);
+}
+
 
 @media(prefers-reduced-motion:reduce) {
 	#sidebar ul.components {
@@ -2355,9 +2363,13 @@ h2 {
 #sidebar ul li {
 	font-size: 16px
 }
-
+.dashboard-table .table tr th img{
+	max-width: 40px;
+	max-height: 40px;
+}
 #sidebar ul li>ul {
-	margin-left: 10px
+	margin-left: 10px;
+    padding: 0px;
 }
 
 #sidebar ul li>ul li {
@@ -2858,6 +2870,7 @@ a[data-toggle=collapse] {
 	font-size: 14px;
 	color: #202124;
 	font-family: proximaNovaBold;
+	padding: 0.8rem .5rem 0.8rem .5rem;
 }
 
 .dashboard-table table {
@@ -3720,8 +3733,8 @@ ul.notification-list li div:first {
 
 	font-size: 30px;
 
-	padding: 1px 3px;
-
+	padding: 0px 3px;
+    margin-top: -9px;
 }
 
 .agency-action-icons i {
@@ -3730,6 +3743,12 @@ ul.notification-list li div:first {
 
 }
 
+.leftnav-deepmenu ul li a{
+	padding: 0px 8px !important;
+}
+.leftnav-deepmenu ul{
+	padding:0px !important
+}
 /************tooltip*******/
 
 .skill-tooltip {
@@ -4160,6 +4179,7 @@ a[title]:hover::after {
 }
 .yellow-tag:before {
     content: "\f02b";
+	font-size: 20px;
 }
 .blue-tag {
 	color: #004aad;
@@ -4174,6 +4194,7 @@ a[title]:hover::after {
 }
 .green-tag:before {
     content: "\f521";
+	font-size: 19px;
 }
 .mustard-tag {
 	color: #cda776;
@@ -4258,8 +4279,8 @@ a[title]:hover::after {
 
 .package-detail div {
 	display: flex;
-	align-items: center;
-	margin-bottom: 25px;
+	margin-bottom: 32px;
+	text-align: left;
 }
 
 .package-detail i::before {
@@ -4353,6 +4374,8 @@ a[title]:hover::after {
 
 ul.leftnav-deepmenu>li>a {
 	text-align: left !important;
+	padding: 14px 8px !important;
+	margin:0px;
 }
 
 .leftnav .dropdown:hover>ul {
@@ -5207,13 +5230,15 @@ a.grey-button:hover{
   
 /**********************about Start*******************************/
 
-
+.agency-dashboard-listing{
+	padding-top:1px !important;
+}
 .abt-img-box{
     height: 403px;
     overflow: hidden;
     padding-bottom: 0px;
     position: absolute;
-    margin-top: -37px;
+    margin-top: -36px;
 
 }
 .abt-arrow-img{
@@ -5292,6 +5317,10 @@ i.person-gear::before{
 .search-dropdown::before{
     display: none !important;
 }
+.trader-rating{
+	top: 7px !important;
+    left: 4px !important;
+}
 @media (min-width :1980px) {
     .header .container-fluid {
         max-width: 2043px;
@@ -5356,6 +5385,24 @@ i.person-gear::before{
 }
 
 /**********************about end*******************************/
+.skill-subscriptions .col-md-4{
+	margin-bottom: 40px;
+}
+@media (max-width:1900px ){
+.service-plans {
+    padding: 61px 11% !important;
+}
+}
+@media (max-width:1780px ){
+	.service-plans {
+		padding: 61px 10% !important;
+	}
+	}
+	@media (max-width:1680px ){
+		.service-plans {
+			padding: 61px 6% !important;
+		}
+		}
 @media (max-width:1440px ){
 .border-sub-block{
     margin-right: 0px;
@@ -5367,6 +5414,7 @@ i.person-gear::before{
     margin-left: 8px;
     margin-right: 5px;
 }
+
 }
 @media (max-width:1300px ){
 	  .about-blue-footer{
@@ -5851,4 +5899,18 @@ a.jobtab {
 .app-image-indicators [data-bs-target]{
     border:1px solid transparent;   
 }
+#search-results{
+	position: absolute;
+	z-index: 999;
+    width: 258px;
+   background-color: #fff;
+    margin-top: -2px;
+    margin-left: 19px;
+    border-radius: 9px;
+    border-color: #eee;
+}
 
+.top-search-form i.bi-search {
+	right: 10px;
+    position: absolute;
+}

@@ -43,7 +43,7 @@ Dashboard
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
                    <i class="jobs-grey"></i>
-                   <div class="stat-card-text">Assigned Jobs</div>
+                   <div class="stat-card-text">Opened Jobs</div>
                    <div class="stat-card-number">{{$asignedJobs->total()}}</div>
                 </div>
              </div>
@@ -197,7 +197,7 @@ Dashboard
           chart: {
           type: 'donut',
         },
-        labels: ['Ongoing', 'Upcoming', 'Completed', 'New'],
+        labels: ['Ongoing', 'Upcoming', 'Completed', 'Open'],
         dataLabels: {
           enabled: false
         },

@@ -427,7 +427,7 @@ class JobController extends Controller
             foreach ($collection as $key => $value) {
                 $buttons = '';
                 if(Auth::user()->user_type == User::ROLE['admin']){
-                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
+                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->bidder_id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
                 }else{
                     if($value->status != 2)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
