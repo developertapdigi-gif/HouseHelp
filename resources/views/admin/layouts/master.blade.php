@@ -84,7 +84,7 @@ $(document).ready(function(){
                         });
                         response.skills.forEach(skill => {
                             if(skill)
-                            resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.first_name} </a>in skill category</div>`;
+                            resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.name} </a>in skill category</div>`;
                         });
                         response.posts.forEach(post => {
                             if(post)
