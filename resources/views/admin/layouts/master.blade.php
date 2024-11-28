@@ -71,24 +71,61 @@ $(document).ready(function(){
                         let resultsHtml = '';
                         
                         response.agencies.forEach(agency => {
-                            if(agency)
-                            resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.agency_name} </a> in Agency</div>`;
+                            if(agency){
+                                if (agency.agency_name.toLowerCase().includes(query.toLowerCase())) {
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.agency_name} </a> in Agency</div>`;
+                                }else if(agency.first_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.first_name} </a> in Agency</div>`;
+                                }else if(agency.last_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.last_name} </a> in Agency</div>`;
+                                }else if(agency.address.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.address} </a> in Agency</div>`;
+                                }else if(agency.email.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.email} </a> in Agency</div>`;
+                                }
+
+                            }
                         });
                         response.traders.forEach(trader => {
-                            if(trader)
-                            resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                            if(trader){
+                                if(trader.first_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                }else if(trader.last_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                }
+                                else if(trader.address.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                }else if(trader.email.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.email} </a> in Trader</div>`;
+                                }
+                            }
                         });
                         response.sub_users.forEach(sub_user => {
-                            if(sub_user)
-                            resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} </a>in Sub Users</div>`;
+                            if(sub_user){
+                                if(trader.first_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} </a>in Sub Users</div>`;
+                                }else if(trader.last_name.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.last_name} </a>in Sub Users</div>`;
+                                }
+                                else if(trader.address.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.address} </a>in Sub Users</div>`;
+                                }else if(trader.email.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.email} </a>in Sub Users</div>`;
+                                }
+                            }
                         });
                         response.skills.forEach(skill => {
                             if(skill)
                             resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.name} </a>in skill category</div>`;
                         });
                         response.posts.forEach(post => {
-                            if(post)
-                            resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} </a>in post</div>`;
+                            if(post){
+                                if(post.title.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} </a>in Job Post</div>`;
+                                }else if(post.location.toLowerCase().includes(query.toLowerCase())){
+                                    resultsHtml += `<div><a href="/agent/${post.id}"> ${post.location} </a>in Job Post</div>`;
+                                }
+                            }
                         });
                         response.subscription_plan.forEach(plan => {
                             if(plan)
@@ -99,14 +136,13 @@ $(document).ready(function(){
                         $('#search-results').html(resultsHtml);
                         
                         if(response.data == 'no')
-                        $('#search-results').css('display', 'none');
+                        $('#search-results').html('No Result Found');
                     },
                     error: function () {
                         $('#search-results').html('<div>Error occurred.</div>');
                     }
                 });
             } else {
-                //$('#search-results').html('');
                 $('#search-results').css('display', 'none');
             }
   });
