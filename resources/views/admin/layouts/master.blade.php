@@ -136,14 +136,13 @@ $(document).ready(function(){
                         $('#search-results').html(resultsHtml);
                         
                         if(response.data == 'no')
-                        $('#search-results').css('display', 'none');
+                        $('#search-results').html('No Result Found');
                     },
                     error: function () {
                         $('#search-results').html('<div>Error occurred.</div>');
                     }
                 });
             } else {
-                //$('#search-results').html('');
                 $('#search-results').css('display', 'none');
             }
   });

@@ -44,7 +44,8 @@ class DashboardController extends Controller
         $search = $request->input('query');
         $agency_results=$trader_results=$sub_user_results=$job_result=$skill_result=$plans_result=0;
         if(!empty($search)){
-            $job_result = Job::where('title', 'like', "%$search% or location like '%$search%'")->get();
+            //$job_result = Job::where('title', 'like', "%$search% or location like '%$search%'")->get();
+            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
             if(Auth::user()->hasRole('admin')){
                 $agency_results = User::whereRaw("(first_name like '%$search%' or email like '%$search%' or last_name like '%$search%' or agency_name like '%$search%' or address like '%$search%') and user_type = 2 and agency_name IS NOT NULL ")->get();
                 $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
