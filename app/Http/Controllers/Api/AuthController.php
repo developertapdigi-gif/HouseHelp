@@ -33,7 +33,7 @@ class AuthController extends BaseController
             return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
         } else {
             $credentials = $request->only(["email", "password"]);
-            $user = User::where('email', $credentials['email'])->where('status',1)->first();          
+            $user = User::where('email', $credentials['email'])->first();          
             if ($user && $user->hasRole('trader')) {
                 if (!Auth::attempt($credentials)) {
                     return $this->responseApi([], false, __('Invalid email or password'), 400);
@@ -153,7 +153,8 @@ class AuthController extends BaseController
             'skill_category_id'=>'required',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
-            'trader_licence' => 'nullable|max:5120'
+            'trader_licence' => 'nullable|max:5120',
+            'experience_certificate' => 'nullable|max:5120',
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',
@@ -161,13 +162,22 @@ class AuthController extends BaseController
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
-        } else {
-            $licence      = $request->file('trader_licence');
+        } else {            
             $input        = $request->all();    
             $user->update($input);            
             /*Save Licence*/
+            if($request->hasfile('experience_certificate')){
+                $certificate    = $request->file('experience_certificate');
+                $fileName      = strtolower($certificate->getClientOriginalName());
+                $fileName      = explode('.', $fileName)[0];
+                $fileName      = str_replace(' ', '-', $fileName);
+                $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $certificate->getClientOriginalExtension();
+                $certificate->move(public_path() . '/uploads/licence/',$fileName);
+                $image_url = 'uploads/licence/' . $fileName;
+                $user->experience_certificate = $image_url;
+            }
             if($request->hasfile('trader_licence')){
-                $licence      = $request->file('trader_licence');
+                $licence    = $request->file('trader_licence');
                 $file_name  = strtolower($licence->getClientOriginalName());
                 $file_name  = explode('.', $file_name)[0];
                 $file_name  = str_replace(' ', '-', $file_name);
@@ -175,8 +185,9 @@ class AuthController extends BaseController
                 $licence->move(public_path() . '/uploads/licence/',$filename);
                 $image_url = 'uploads/licence/' . $filename;
                 $user->trader_licence = $image_url;
-                $user->save();
+                
             }
+            $user->save();
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
         }

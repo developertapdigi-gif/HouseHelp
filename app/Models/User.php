@@ -89,6 +89,7 @@ class User extends Authenticatable
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
+            'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
         ];
     }
 }
