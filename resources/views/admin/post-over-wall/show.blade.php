@@ -4,7 +4,6 @@
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-<input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="post-icon"></i>Post Over Wall Detail</h2>
 
