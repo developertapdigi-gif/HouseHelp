@@ -39,6 +39,7 @@ class PostResource extends JsonResource
             'user_like'=>new LikeResource($postLike),           
             'author'=>new UserResource($this->author),
             'galleries'=>GalleryResource::collection($this->gallery),
+            'endorsements'=>EndorsementsResource::collection($this->endorsements),
         ];
     }
 }

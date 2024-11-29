@@ -297,6 +297,29 @@ class PostController extends BaseController
     		  		'post_id'=>$post->id,
     		  	]);  
         	}
+            if($request->users){
+                $endorseUsers = explode(',', $request->users);
+                $userIds   = PostEndorsement::where('post_id',$id)->pluck('user_id')->toArray();
+                $result    = array_diff($userIds,$endorseUsers);
+                $existingIds = [];
+                foreach($endorseUsers as $user_id){
+                    $endorse = PostEndorsement::where('post_id',$id)
+                                ->where('user_id',$user_id)
+                                ->first();
+                    if(!$endorse){
+                        PostEndorsement::create([
+                            'user_id'=>$user_id,
+                            'post_id'=>$post->id,
+                            'skill_id'=>$post->skill_id,
+                            'status'=>0,
+                       ]);
+                    }
+                    array_push($existingIds, $user_id);
+                }
+                if(count($existingIds)){
+                    PostEndorsement::where('post_id',$id)->whereNotIN('user_id',$existingIds)->delete();
+                }  
+            }
         	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
         }
     }
