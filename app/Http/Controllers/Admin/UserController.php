@@ -112,19 +112,13 @@ class UserController extends Controller
         $request->validate([
         'agency_name' => 'required',
         'address'=>'required',
-        'logo' => ['nullable'],
+        //'logo' => ['nullable'],
         'facebook_url'=>'nullable',
         'linkedin_url'=>'nullable',
         'twitter_url'=>'nullable',
     ]);
     $model->update($request->all());
-    if($request->hasfile('logo')){
-        $fileName = time().'.'.$request->logo->extension();
-        $request->logo->move(public_path('uploads/logo'), $fileName);
-        $request->request->remove('logo');
-        $model->logo = 'uploads/logo/'.$fileName;       
-        $model->save();
-    }
+   
     return redirect()
           ->route('profile')
           ->with('success','Agency Profile Detail has been updated successfully!');
@@ -251,6 +245,25 @@ class UserController extends Controller
 
         return response()->json([
             'name'          => 'uploads/profile/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+    }
+    public function storeLogoMedia(Request $request)
+    {
+        $path = public_path('uploads/logo');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/logo/'.$name,
             'original_name' => $file->getClientOriginalName(),
         ]);
     }
