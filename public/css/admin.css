@@ -3916,7 +3916,7 @@ ul.notification-list li div:first {
 	padding-top: 8px;
 }
 
-i.bold-upload {
+i.bold-upload,i.bold-upload-logo {
 	display: block;
 	font-weight: bold;
 	text-align: center;
@@ -5852,7 +5852,7 @@ a.jobtab {
 
 
 /******* For DropZone ***********/
-#upload-label {
+#upload-label ,#upload-label-logo{
     background: rgba(231, 97, 92, 0);
     color: #fff;
     position: absolute;
@@ -5867,7 +5867,7 @@ a.jobtab {
     cursor: pointer;
     z-index: 99;
 }
-#upload-label i {
+#upload-label i,#upload-label-logo i  {
     text-align: center;
     display: block;
     color: #cccccc;
@@ -5884,43 +5884,9 @@ a.jobtab {
     text-align: center;
     margin: 4em 0 !important;
 }
-#upload-label-logo {
-    background: rgba(231, 97, 92, 0);
-    color: #fff;
-    position: absolute;
-    height: 65px;
-    left: 0;
-    right: 0;
-    margin-right: auto;
-    margin-left: auto;
-    min-width: 15%;
-    text-align: center;
-    cursor: pointer;
-    z-index: 99;
-}
+
 #upload-label-logo i {
-    text-align: center;
-    display: block;
-    color: #cccccc;
-    height: 74px;
-    font-size: 40px;
-    position: absolute;
-    top: 10px;
-    left: 0;
-    right: 0;
-    margin-right: auto;
-    margin-left: auto;
-    cursor: pointer;
-}
-i.bold-upload-logo {
-    display: block;
-    font-weight: bold;
-    text-align: center;
-    justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 40px;
-    color: #d8d8d8;
+    top: -25px;
 }
 /******* home css amendements 28-10 ***********/
 .slider-section .container-fluid{
