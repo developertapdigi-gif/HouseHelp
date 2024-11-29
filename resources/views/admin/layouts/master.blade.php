@@ -102,14 +102,14 @@ $(document).ready(function(){
                         });
                         response.sub_users.forEach(sub_user => {
                             if(sub_user){
-                                if(trader.first_name.toLowerCase().includes(query.toLowerCase())){
+                                if(sub_user.first_name.toLowerCase().includes(query.toLowerCase())){
                                     resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} </a>in Sub Users</div>`;
-                                }else if(trader.last_name.toLowerCase().includes(query.toLowerCase())){
+                                }else if(sub_user.last_name.toLowerCase().includes(query.toLowerCase())){
                                     resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.last_name} </a>in Sub Users</div>`;
                                 }
-                                else if(trader.address.toLowerCase().includes(query.toLowerCase())){
+                                else if(sub_user.address.toLowerCase().includes(query.toLowerCase())){
                                     resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.address} </a>in Sub Users</div>`;
-                                }else if(trader.email.toLowerCase().includes(query.toLowerCase())){
+                                }else if(sub_user.email.toLowerCase().includes(query.toLowerCase())){
                                     resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.email} </a>in Sub Users</div>`;
                                 }
                             }
