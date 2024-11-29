@@ -92,40 +92,7 @@
                   @enderror
                 </div>
               </div>
-              <div class="row mt-3">
-                <div class="col-6">
-                  <label class="form-label">Agency<span class="text-danger">*</span></label>
-                  <div class="input-group">
-
-                      <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="Default select example" required>
-                          <option value="">Select Agency</option>
-                          @foreach ($agency as $agencyname)
-                              <option value="{{ $agencyname->id}}" {{ (old('agency_id'))?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
-                          @endforeach
-
-                        </select>
-                  </div>
-                  @error('agency_id')
-                      <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
-                </div>
-                <div class="col-6">
-                  <label class="form-label">Status<span class="text-danger"></span></label>
-                  <div class="input-group">
-
-                      <select name="status" class="form-control form-select" aria-label="Default select example">
-                          <!--option value="0">Select Status</option-->
-                          @foreach ($status as $key =>$statusname)
-                              <option value="{{ $key}}" {{ (old('status'))?'selected':''}}>{{ $statusname }}</option>
-                          @endforeach
-
-                        </select>
-                  </div>
-                  @error('status')
-                      <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
-                </div>
-            </div>
+              
             <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Skill Category<span class="text-danger">*</span></label>
@@ -159,6 +126,25 @@
                   <div class="alert alert-danger">{{ $message }}</div>
                   @enderror
               </div>
+            </div>
+            <div class="row mt-3">
+                
+                <div class="col-6">
+                  <label class="form-label">Status<span class="text-danger"></span></label>
+                  <div class="input-group">
+
+                      <select name="status" class="form-control form-select" aria-label="Default select example">
+                          <!--option value="0">Select Status</option-->
+                          @foreach ($status as $key =>$statusname)
+                              <option value="{{ $key}}" {{ (old('status'))?'selected':''}}>{{ $statusname }}</option>
+                          @endforeach
+
+                        </select>
+                  </div>
+                  @error('status')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
+                </div>
             </div>
             <div class="row">
               <div class="mt-5">

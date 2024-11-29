@@ -85,40 +85,7 @@
                 @enderror
               </div>
             </div>
-            <div class="row mt-3">
-              <div class="col-6">
-                <label class="form-label">Agency<span class="text-danger">*</span></label>
-                <div class="input-group">
-
-                    <select name="agency_id" class="form-control form-select" aria-label="Default select example">
-                        <option value="">Select Agency</option>
-                        @foreach ($agency as $agencyname)
-                            <option value="{{ $agencyname->id}}" {{ ($agencyname->id == $model->agency_id)?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
-                        @endforeach
-
-                      </select>
-                </div>
-                @error('agency_id')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-              <div class="col-6">
-                <label class="form-label">Status<span class="text-danger">*</span></label>
-                <div class="input-group">
-
-                    <select name="status" class="form-control form-select" aria-label="Default select example">
-                        <!--option value="0">Select Status</option-->
-                        @foreach ($status as $key=>$statusvalue)
-                            <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
-                        @endforeach
-
-                      </select>
-                </div>
-                @error('status')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-            </div>
+            
             <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Skill Category<span class="text-danger">*</span></label>
@@ -151,6 +118,25 @@
                   @error('badge_id')
                   <div class="alert alert-danger">{{ $message }}</div>
                   @enderror
+              </div>
+            </div>
+            <div class="row mt-3">
+              
+              <div class="col-6">
+                <label class="form-label">Status<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                    <select name="status" class="form-control form-select" aria-label="Default select example">
+                        <!--option value="0">Select Status</option-->
+                        @foreach ($status as $key=>$statusvalue)
+                            <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('status')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
               </div>
             </div>
             <div class="row">
