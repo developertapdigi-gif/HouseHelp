@@ -9,10 +9,7 @@
                     <h2 class="desktop-content"><i class="post-icon"></i>Post Over Wall Detail</h2>
 
                     <h2 class="mobile-content"><i class="post-icon"></i>Post Over Wall Detail</h2>
-                    <div class="right-title me-0">
-                    <button class="grey-border-btn primary-btn" onclick="changeStatus({{$model->id}},{{$model->status}})" {{($model->status==1)?'disabled':''}}><i class="bi bi-check"></i>Accept</button>
-                    <button class="grey-border-btn primary-btn" onclick="changeStatus({{$model->id}},{{$model->status}})" {{($model->status==2)?'disabled':''}}><i class="bi bi-ban bi-bold"></i>Reject</button>
-                    </div>
+                    
                 </div>
                 <div class="post-job">
                     <div class="row white-background">
@@ -74,49 +71,4 @@
                 </div>
                 
 
-@endsection
-@section('script')
-<script type="text/javascript">
-function changeStatus(id,status){
-    if(id){
-    if(status == 1 || status == 0){
-        popMessage = "Do you want to reject this account?";
-    }else{
-        popMessage = "Do you want to accept this account?";
-    }
-        Swal.fire({
-            text:  popMessage,
-            icon: "warning",
-            showCancelButton: !0,
-            buttonsStyling: !1,
-            confirmButtonText: "Yes, Change!",
-            cancelButtonText: "No, Cancel",
-            customClass: {
-                confirmButton: "btn fw-bold btn-danger",
-                cancelButton: "btn fw-bold btn-secondary",
-            },
-        }).then((result) => {
-            if (result.isConfirmed) {
-                var url = "{{ route('post-over-wall.changestatus', ':id') }}";
-                url = url.replace(':id', id);
-                $.ajax({
-                    url: url,
-                    success: function(response) {
-                        location.reload();
-                        if (response.data) {
-                            Swal.fire("Done!", "Changed Successfully.", "success");
-                        } else {
-                            Swal.fire("Error!", "This row cannot be chnaged",
-                                "error");
-                        }
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-                });
-            }
-        });
-    }
-}
-</script>
 @endsection
