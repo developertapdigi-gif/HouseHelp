@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
-use App\Models\{User,AgencySubscription};
+use App\Models\{User,AgencySubscription,Notification};
 use App\Models\Badge;
 use Carbon\Carbon;
 
@@ -490,8 +490,25 @@ class JobController extends Controller
         $model->status = 6;
         $model->update();
         $traders = JobApplication::where('task_id',$request->id)->get();
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $userID = $user->id;
+            $agency_name = $user->agency_name;
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $userID = '';
+            $agency_name = '';
+        }else{
+            $userID = $user->agency_id;
+            $agency_name = $user->agency->agency_name;
+        }
         if(count($traders)){
             foreach($traders as $_trader){
+                $input['sender_id'] = $userID;
+                $input['receiver_id'] = $_trader->bidder_id;
+                $input['reference_id'] = $request->id;
+                $input['message'] = 'Your job has been completed by '.$agency_name;
+                $input['type'] = 8; 
+                $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
                 Mail::to($trader_email)->send(new CompleteJob($name));
@@ -504,8 +521,25 @@ class JobController extends Controller
         $model->status = 3;
         $model->update();
         $traders = JobApplication::where('task_id',$request->id)->get();
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $userID = $user->id;
+            $agency_name = $user->agency_name;
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $userID = '';
+            $agency_name = '';
+        }else{
+            $userID = $user->agency_id;
+            $agency_name = $user->agency->agency_name;
+        }
         if(count($traders)){
             foreach($traders as $_trader){
+                $input['sender_id'] = $userID;
+                $input['receiver_id'] = $_trader->bidder_id;
+                $input['reference_id'] = $request->id;
+                $input['message'] = 'Your job has been cancelled by '.$agency_name;
+                $input['type'] = 9; 
+                $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
                 Mail::to($trader_email)->send(new CancelJob($name));
