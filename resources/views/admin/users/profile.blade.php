@@ -207,46 +207,6 @@
 </div>
 @endsection
 @section('script')
-<style>
-  #upload-label-logo {
-    background: rgba(231, 97, 92, 0);
-    color: #fff;
-    position: absolute;
-    height: 65px;
-    left: 0;
-    right: 0;
-    margin-right: auto;
-    margin-left: auto;
-    min-width: 15%;
-    text-align: center;
-    cursor: pointer;
-    z-index: 99;
-}
-#upload-label-logo i {
-    text-align: center;
-    display: block;
-    color: #cccccc;
-    height: 74px;
-    font-size: 40px;
-    position: absolute;
-    top: 10px;
-    left: 0;
-    right: 0;
-    margin-right: auto;
-    margin-left: auto;
-    cursor: pointer;
-}
-i.bold-upload-logo {
-    display: block;
-    font-weight: bold;
-    text-align: center;
-    justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 40px;
-    color: #d8d8d8;
-}
-</style>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
 {{-- ...Some more scripts... --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
