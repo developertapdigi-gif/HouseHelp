@@ -33,6 +33,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
     Route::post('user/media', [UserController::class, 'storeMedia'])->name('user.storeMedia');
+    Route::post('user/medialogo', [UserController::class, 'storeLogoMedia'])->name('user.storeLogoMedia');
     Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');
     Route::get('showprofile', [UserController::class, 'showProfile'])->name('showprofile');
     Route::get('profile', [UserController::class, 'getProfile'])->name('profile');

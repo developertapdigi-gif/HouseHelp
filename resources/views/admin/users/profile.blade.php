@@ -67,12 +67,7 @@
               @enderror
             </div>
           </div>
-          <!-- <div class="row mt-3">
-             <label for="profile_picture">Profile Picture</label>
-              <div class="form-group">
-                 <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
-              </div>
-          </div> -->
+          
             <div class="row">  
                   <div class="col-md-12">        
                             <label>Upload Profile Picture</label>                         
@@ -150,18 +145,11 @@
             <input type="url" name="twitter_url" id="twitter_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->twitter_url }}"/>
           </div>
         </div>
-        <!-- <div class="row">
-            <div class="col-8">
-                <label for="logo">Agency Logo</label>
-                 <div class="form-group">
-                    <input type="file" class="form-control @error('logo') is-invalid @enderror" name="logo" accept="image/*">
-                 </div>
-             </div>
-        </div> -->
+       
         <div class="row">  
                     <div class="col-md-12">        
                             <label>Agency Logo</label>                         
-                                    <div id="logozone"  class="dropzone dropzone_logo upload_dropZone_logo" style="height:auto;border:0">
+                                    <div id="logozone"  class="dropzone upload_dropZone dropzone_logo upload_dropZone_logo" style="height:auto;border:0">
                                         <div id="upload-label-logo">
                                 <i class="bi bi-upload bold-upload-logo" id="display-bold-logo" onclick="$('.dropzone_logo').get(0).dropzone.hiddenFileInput.click()"></i>
                             </div> </div>
@@ -175,9 +163,7 @@
                 <button class="btn btn-primary" type="submit">Update Agency Details</button>
               </div>
           </div>
-        <!-- <div class="submit-buttons">
-            <button type="submit" class="btn btn-primary">Update Agency Details</button>
-         </div> -->
+       
       </form>
     </div>
   </div>
@@ -243,7 +229,7 @@
     height: 74px;
     font-size: 40px;
     position: absolute;
-    top: -24px;
+    top: 10px;
     left: 0;
     right: 0;
     margin-right: auto;
@@ -303,7 +289,7 @@ $('.dz-remove').on('click',function(){
 
 Dropzone.autoDiscover = false;  
 var dropzonelogo = new Dropzone('div#logozone', {
-    url: "{{ route('user.storeMedia') }}",
+    url: "{{ route('user.storeLogoMedia') }}",
     headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
     addRemoveLinks:true,
     thumbnailWidth: 200,
@@ -314,9 +300,9 @@ var dropzonelogo = new Dropzone('div#logozone', {
     dictDefaultMessage: "Drag & Drop or click to upload logo",
     acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
     success: function(file, response) {
-        $('#filenames').val(response.name);            
-        if($('#filenames').val(response.name)){
-            $('#upload-label').css('visibility', 'hidden');
+        $('#filenames_logo').val(response.name);            
+        if($('#filenames_logo').val(response.name)){
+            $('#upload-label-logo').css('visibility', 'hidden');
         }
     },     
     init: function() {
@@ -326,6 +312,16 @@ var dropzonelogo = new Dropzone('div#logozone', {
             
       });
     }     
+});
+let mockFilelogo = { name: "{{$model->logo}}",size:100};
+if(mockFilelogo.name){
+  console.log(mockFilelogo);
+    $('#upload-label-logo').css('visibility', 'hidden');
+    dropzonelogo.displayExistingFile(mockFilelogo,"{{asset($model->logo)}}");  
+}
+$('.dz-remove').on('click',function(){
+    $('#upload-label-logo').css('visibility', 'visible');
+    $('#filenames_logo').val('');
 });
     var createform = $('#createform');
     createform.validate({
