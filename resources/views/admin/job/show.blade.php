@@ -21,7 +21,7 @@ use App\Models\User;
                         }else{
                             $style= "pointer-events: none;";
                         }
-                        if(Auth::user()->user_type == User::ROLE['agency']){
+                        if(Auth::user()->user_type == User::ROLE['agency'] || Auth::user()->user_type== User::ROLE['agency_sub_user']){
                         if($model->is_hired == 1 && $model->start_date > $today && $model->status != 3){   
                         @endphp
                         <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
