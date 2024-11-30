@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\{PostEndorsement,LikeEndorsement,PostComment};
+use App\Models\{PostEndorsement,LikeEndorsement,PostComment,Post};
 use Illuminate\Support\Facades\Auth;
 
 class EndrosementPostController extends Controller
@@ -40,7 +40,8 @@ class EndrosementPostController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $model = Post::find($id);
+        return view('admin.endrosement-post.show')->with(['model'=>$model]);
     }
 
     /**
