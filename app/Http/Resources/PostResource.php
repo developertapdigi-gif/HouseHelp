@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\PostLike;
+use App\Models\{PostLike,User};
 class PostResource extends JsonResource
 {
     /**
@@ -24,6 +24,12 @@ class PostResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
+        $endorsements = $this->endorsements;
+        $taggedUsers = null;
+        if($endorsements){
+            $userIDs      = $endorsements->pluck('user_id')->toArray();
+            $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
+        }
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
@@ -39,7 +45,7 @@ class PostResource extends JsonResource
             'user_like'=>new LikeResource($postLike),           
             'author'=>new UserResource($this->author),
             'galleries'=>GalleryResource::collection($this->gallery),
-            'endorsements'=>EndorsementsResource::collection($this->endorsements),
+            'users'=>$taggedUsers,
         ];
     }
 }
