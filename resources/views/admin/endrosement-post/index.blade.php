@@ -32,11 +32,7 @@
                                 @endif
                                 
                                 <a href="{{Route('comment',$_postendrose->post_id)}}"><button class="grey-border-btn primary-btn"><i class="bi  bi-chat-fill"></i>Comment </button></a>
-                                @if($_postendrose->status == 1)
-                                <button class="blue-border-btn primary-btn"><i class="bi bi-person-check-fill"></i>Endrosed</button>
-                                @else
-                                <button class="blue-border-btn primary-btn" onclick="endroseRecord({{$_postendrose->id}})" id="endrose"><i class="bi bi-person-check-fill"></i>Endorse</button>
-                                @endif
+                                
                             </div>   
                         </li>
                         @endforeach
