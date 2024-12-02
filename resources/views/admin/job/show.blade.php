@@ -22,7 +22,8 @@ use App\Models\User;
                             $style= "pointer-events: none;";
                         }
                         if(Auth::user()->user_type == User::ROLE['agency'] || Auth::user()->user_type== User::ROLE['agency_sub_user']){
-                        if($model->is_hired == 1 && $model->start_date > $today && $model->status != 3){   
+                        $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +24 hours'));
+                        if($model->is_hired == 1 && $model->start_date > $today && $model->status != 3 && $model->start_date > $added_hours){   
                         @endphp
                         <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
                         @php 
