@@ -346,6 +346,7 @@ class AuthController extends BaseController
         $settings = [
             'badges' => $badges,
             'skills' => $skills,
+            'job_withdraw_time_limit'=>48,
         ];
         return $this->responseApi($settings, true, 'Settings Fetched', 200);
     }
