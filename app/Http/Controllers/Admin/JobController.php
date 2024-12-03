@@ -522,14 +522,7 @@ class JobController extends Controller
         $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));
         $model->status = 3;
         $model->update();
-        if($model->start_date < $added_hours){
-            $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
-            $agency = User::find($user_id);
-            if($agency->over_all_rating){
-                $agency->over_all_rating = $agency->over_all_rating / 2;
-                $agency->update();
-            }
-        }
+        
         $traders = JobApplication::where('task_id',$request->id)->get();
         $user = Auth::user();
         if($user->user_type == User::ROLE['agency']){
@@ -543,6 +536,14 @@ class JobController extends Controller
             $agency_name = $user->agency->agency_name;
         }
         if(count($traders)){
+            if($model->start_date < $added_hours){
+                $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
+                $agency = User::find($user_id);
+                if($agency->over_all_rating){
+                    $agency->over_all_rating = $agency->over_all_rating / 2;
+                    $agency->update();
+                }
+            }
             foreach($traders as $_trader){
                 $input['sender_id'] = $userID;
                 $input['receiver_id'] = $_trader->bidder_id;

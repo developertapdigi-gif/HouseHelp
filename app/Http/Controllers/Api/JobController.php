@@ -169,6 +169,15 @@ class JobController extends BaseController
         $bid    = JobApplication::where('task_id',$job->id)
                 ->where('bidder_id',$bidder->id)
                 ->first();
+        $today  = date('Y-m-d 00:00:00');
+        $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));        
+        if($model->start_date < $added_hours){
+            $trader = User::find($bidder->id);
+            if($trader->over_all_rating){
+                $trader->over_all_rating = $trader->over_all_rating / 2;
+                $trader->update();
+            }
+        }
         if($bid){
             $bid->delete();
             return $this->responseApi([], true, 'Your application withdraw successfully', 200);
