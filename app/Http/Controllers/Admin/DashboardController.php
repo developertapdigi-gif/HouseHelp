@@ -40,6 +40,22 @@ class DashboardController extends Controller
             
         }
     } 
+
+    public function getEarningsData()
+    {
+        $earnings = AgencySubscription::selectRaw('SUM(amount) as total, MONTH(created_at) as month')
+                            ->groupBy('month')
+                            ->orderBy('month')
+                            ->get();
+
+        $labels = $earnings->pluck('month')->map(function ($month) {
+            return date('F', mktime(0, 0, 0, $month, 1));
+        });
+
+        $data = $earnings->pluck('total');
+
+        return response()->json(['labels' => $labels, 'data' => $data]);
+    }
     
     public function search(Request $request){
         $search = $request->input('query');

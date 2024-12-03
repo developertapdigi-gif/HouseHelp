@@ -192,67 +192,29 @@ Dashboard
 @endsection
 @section('script')
 <script src="{{ asset('js/apexcharts.min.js') }}"></script>  
-<script>
-var options = {
-          series: [{
-          name: 'Month',
-          data: [44, 55, 41, 67, 22, 43, 21, 49, 22, 43, 21, 49]
-        }, {
-          name: 'Earnings',
-          data: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
-        }],
-          chart: {
-          type: 'bar',
-          height: 350,
-          stacked: true,
-          stackType: '100%'
-        },
-        plotOptions: {
-          bar: {
-            columnWidth: '30%',
-          }
-        },
-        stroke: {
-    show: true,
-    curve: 'straight',
-    lineCap: 'butt',
-    colors: '#000' ,
-    width: 1,
-    dashArray: 0, 
-},
-        responsive: [{
-          breakpoint: 480,
-          options: {
-            legend: {
-              position: 'bottom',
-              offsetX: -10,
-              offsetY: 0
-            }
-          }
-        }],
-        xaxis: {
-          categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-            'Jul', 'Aug', 'Sep', 'Oct', 'Nov','Dec'
-          ],
-        },
-        fill: {
-          opacity: 1
-        },
-        dataLabels: {
-          enabled: false
-        },
-        colors: ['#004aad','#e2e5ec'],
-        legend: {
-          position: 'bottom',
-          offsetX: -10,
-          offsetY: 0
-        },
-        };
+<script>      
+        fetch('/earnings-data')
+        .then(response => response.json())
+        .then(({ labels, data }) => {
+            var options = {
+                chart: {
+                    type: 'bar',
+                    height: 350
+                },
+                series: [{
+                    name: 'Earnings',
+                    data: data
+                }],
+                xaxis: {
+                    categories: labels
+                },
+                
+                colors: ['#008FFB']
+            };
 
-        var chart = new ApexCharts(document.querySelector("#myChart"), options);
-        chart.render();
-      
-      
+            var chart = new ApexCharts(document.querySelector("#myChart"), options);
+            chart.render();
+        });
 
   
  
