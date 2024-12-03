@@ -276,13 +276,14 @@ class MessagesController extends Controller
     {
         $input = trim(filter_var($request['input']));
         $records = User::where('id','!=',Auth::user()->id)
-                    ->where('name', 'LIKE', "%{$input}%")
+                    ->where('first_name', 'LIKE', "%{$input}%")
+                    ->whereIn('user_type',[2,3])
                     ->paginate($request->per_page ?? $this->perPage);
 
-        foreach ($records->items() as $index => $record) {
+/*        foreach ($records->items() as $index => $record) {
             $records[$index] += Chatify::getUserWithAvatar($record);
         }
-
+*/
         return Response::json([
             'records' => $records->items(),
             'total' => $records->total(),
