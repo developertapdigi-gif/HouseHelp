@@ -350,7 +350,7 @@ $(document).ready(function() {
                 "comment": comment
             }
         }).done(function( response ) {
-            ajax_table.ajax.reload();
+            location.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Rating added Successfully.", "success");
                         }else {
