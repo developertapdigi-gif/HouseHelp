@@ -518,8 +518,11 @@ class JobController extends Controller
     }
     public function cancelJob(Request $request){
         $model = Job::find($request->id);
+        $today  = date('Y-m-d 00:00:00');
+        $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));
         $model->status = 3;
         $model->update();
+        
         $traders = JobApplication::where('task_id',$request->id)->get();
         $user = Auth::user();
         if($user->user_type == User::ROLE['agency']){
@@ -533,6 +536,14 @@ class JobController extends Controller
             $agency_name = $user->agency->agency_name;
         }
         if(count($traders)){
+            if($model->start_date < $added_hours){
+                $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
+                $agency = User::find($user_id);
+                if($agency->over_all_rating){
+                    $agency->over_all_rating = $agency->over_all_rating - 0.5;
+                    $agency->update();
+                }
+            }
             foreach($traders as $_trader){
                 $input['sender_id'] = $userID;
                 $input['receiver_id'] = $_trader->bidder_id;
@@ -545,6 +556,8 @@ class JobController extends Controller
                 Mail::to($trader_email)->send(new CancelJob($name));
                 return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
             }
+        }else{
+            return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
         }
     }
 }

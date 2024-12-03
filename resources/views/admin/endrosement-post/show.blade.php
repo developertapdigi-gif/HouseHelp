@@ -9,8 +9,8 @@ Endrosement Post Detail
 
                     <h2 class="mobile-content"><i class="post-icon"></i>Endrosement Post Detail</h2>
                     <div class="right-title me-0">
-                    <button class="grey-border-btn primary-btn" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-check bi-bold"></i>Accept</button>
-                    <button class="grey-border-btn primary-btn" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-ban bi-bold"></i>Reject</button>
+                    <button class="primary-btn blue-button" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-check bi-accept"></i>Accept</button>
+                    <button class="primary-btn black-button" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-ban bi-reject bi-bold"></i>Reject</button>
                     </div>
                 </div>
                 <div class="post-job">
@@ -64,7 +64,20 @@ Endrosement Post Detail
                             <div class="row">
                                 @foreach($model->gallery as $_gallery)
                                 <div class="col-md-6 col-sm-6">
+                                    @php 
+                                    if($_gallery->type == 2){
+                                    @endphp
+                                    <video width="640" height="360" controls>
+                                        <source src="{{asset($_gallery->path)}}" type="video/mp4">
+                                    </video>
+                                    @php 
+                                    }else{
+                                    @endphp
                                     <img style="width:100%; padding:40px;"src="{{asset($_gallery->path)}}" />
+                                    @php
+                                    }
+                                    @endphp
+                                    
                                 </div>
                                 @endforeach
                             </div>
