@@ -25,7 +25,8 @@ class DashboardController extends Controller
             $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
             $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
             $subscribers = AgencySubscription::whereRaw("end_date BETWEEN '$startOfMonth' and '$endOfMonth'")->orderby('id', 'desc')->paginate(4)->withQueryString();
-            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers'));
+            $totalEarnings = AgencySubscription::sum('amount');
+            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers','totalEarnings'));
         }else{
             $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $totaljobs = Job::whereRaw('agency_id ='.$user_id)->orderby('id', 'desc')->count();

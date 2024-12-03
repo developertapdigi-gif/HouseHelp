@@ -91,7 +91,7 @@ Dashboard
                         <td>{{$_agency->agency_name}}</td>
                         <td>{{mb_strimwidth(ucfirst($_agency->address),0,15,'...')}}</td>
                         <td class="text-center">{{$_agency->completed_jobs??0}}</td>
-                        <td>
+                        <td class="text-center">
                            <div id="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_agency->over_all_rating??0}}" type="range" value="{{$_agency->over_all_rating??0}}">
                            </div>
@@ -111,7 +111,7 @@ Dashboard
                   <div class="bar-chart">
                      <div class="table-title">
                         <b> Total Earnings</b>
-                        <span class="chart-total">$25,000</span>
+                        <span class="chart-total">${{$totalEarnings}}</span>
                      </div>
                      <div id="myChart" width="900" height="600"></div> 
                   </div>
@@ -145,7 +145,7 @@ Dashboard
                               <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
                               <td>{{$_trader->first_name}} {{$_trader->last_name}}</td>
                               <td>{{($_trader->SkillCategory)?$_trader->skillCategory->name:'NA'}}</td>
-                              <td>
+                              <td class="text-center">
                               <div class="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_trader->over_all_rating??0}}" type="range" value="{{$_trader->over_all_rating??0}}">
                                  </div>

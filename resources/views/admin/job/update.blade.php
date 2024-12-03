@@ -169,22 +169,28 @@
                       </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="payment" class="form-label">Payment Range<span class="text-danger">*</span></label>
+                        <label for="payment" class="col-form-label">Payment Range<span class="text-danger">*</span></label>
                         <div class="row">
                             <div class="col-md-5">
                                 <div class="input-group">
                                 <span class="input-group-text">$</span>
-                                    <input id="minimum_price" name="minimum_price" min="0" class="form-control @error('minimum_price') is-invalid @enderror" type="number" value="{{ $model->minimum_price }}">
-                                   
+                                <input id="minimum_price" name="minimum_price" min="0" class="form-control @error('minimum_price') is-invalid @enderror" type="number" value="{{ $model->minimum_price }}">
+                                    
                                 </div>
+                                @error('minimum_price')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="col-md-1 from-border">-</div>
                             <div class="col-md-6">
                                 <div class="input-group">
                                 <span class="input-group-text">$</span>
-                                    <input id="maximum_price" name="maximum_price" min="0" class="form-control @error('maximum_price') is-invalid @enderror" type="number" value="{{  $model->maximum_price }}">
+                                <input id="maximum_price" name="maximum_price" min="0" class="form-control @error('maximum_price') is-invalid @enderror" type="number" value="{{ $model->maximum_price }}">
                                    
                                 </div>
+                                @error('maximum_price')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
 
                         </div>
