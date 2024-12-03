@@ -94,11 +94,10 @@ class ConnectionController extends BaseController
         $user      = $request->user(); 
 		$pageSize  = $request->page_size ?? $request->page_size;     
         if($request->status == 1){
-            // my connection lists
-            $condition  = "connection_id={$user->id} and status=1";          
-            $connectionIds = UserConnection::whereRaw($condition)
-            ->pluck('user_id')
-            ->toArray();            
+            // my connection lists           
+            $connection = UserConnection::where('user_id',$user->id)->where('status',1)->pluck('connection_id')->toArray();
+            $connection2 = UserConnection::where('connection_id',$user->id)->where('status',1)->pluck('user_id')->toArray();   
+            $connectionIds = array_merge($connection, $connection2);
         }else{
             // I have to accept connection request
             $condition = "connection_id={$user->id} and status=0";
