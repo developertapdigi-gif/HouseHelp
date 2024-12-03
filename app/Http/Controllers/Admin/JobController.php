@@ -540,7 +540,7 @@ class JobController extends Controller
                 $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $agency = User::find($user_id);
                 if($agency->over_all_rating){
-                    $agency->over_all_rating = $agency->over_all_rating / 2;
+                    $agency->over_all_rating = $agency->over_all_rating - 0.5;
                     $agency->update();
                 }
             }

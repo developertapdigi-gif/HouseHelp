@@ -175,12 +175,16 @@ class JobController extends BaseController
         if($bid){
             if($model->start_date < $added_hours){
                 $trader = User::find($bidder->id);
-                if($trader->over_all_rating){
-                    $trader->over_all_rating = $trader->over_all_rating / 2;
-                    $trader->update();
+                if($trader->over_all_rating>1){
+                    $trader->over_all_rating = $trader->over_all_rating - 0.5 ;
+                }else{
+                    $trader->over_all_rating = 1;
                 }
+                $trader->update();
             }
-            $bid->delete();
+            $bid->withdraw_reason = $request->reason;
+            $bid->withdraw_date = $today;
+            $bid->update();
             return $this->responseApi([], true, 'Your application withdraw successfully', 200);
         }else{
             return $this->responseApi([], true, 'Your application alredy withdraw or does not exists', 400);
