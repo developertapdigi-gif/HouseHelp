@@ -64,7 +64,20 @@ Endrosement Post Detail
                             <div class="row">
                                 @foreach($model->gallery as $_gallery)
                                 <div class="col-md-6 col-sm-6">
+                                    @php 
+                                    if($_gallery->type == 2){
+                                    @endphp
+                                    <video width="640" height="360" controls>
+                                        <source src="{{asset($_gallery->path)}}" type="video/mp4">
+                                    </video>
+                                    @php 
+                                    }else{
+                                    @endphp
                                     <img style="width:100%; padding:40px;"src="{{asset($_gallery->path)}}" />
+                                    @php
+                                    }
+                                    @endphp
+                                    
                                 </div>
                                 @endforeach
                             </div>
