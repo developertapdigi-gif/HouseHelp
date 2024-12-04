@@ -312,11 +312,11 @@ class AuthController extends BaseController
         $validator = Validator::make(
             $request->all(),
             [
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
             ],
             [
                 'image.image' => 'The type of the uploaded file should be an image.',
-                'image.max' => 'Failed to upload an image. The image maximum size is 2 MB.',
+                'image.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
             ]
         );
         if ($validator->fails()) {
