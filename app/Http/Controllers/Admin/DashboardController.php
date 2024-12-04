@@ -25,7 +25,8 @@ class DashboardController extends Controller
             $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
             $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
             $subscribers = AgencySubscription::whereRaw("end_date BETWEEN '$startOfMonth' and '$endOfMonth'")->orderby('id', 'desc')->paginate(4)->withQueryString();
-            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers'));
+            $totalEarnings = AgencySubscription::sum('amount');
+            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers','totalEarnings'));
         }else{
             $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $totaljobs = Job::whereRaw('agency_id ='.$user_id)->orderby('id', 'desc')->count();
@@ -39,27 +40,43 @@ class DashboardController extends Controller
             
         }
     } 
+
+    public function getEarningsData()
+    {
+        $earnings = AgencySubscription::selectRaw('SUM(amount) as total, MONTH(created_at) as month')
+                            ->groupBy('month')
+                            ->orderBy('month')
+                            ->get();
+
+        $labels = $earnings->pluck('month')->map(function ($month) {
+            return date('F', mktime(0, 0, 0, $month, 1));
+        });
+
+        $data = $earnings->pluck('total');
+
+        return response()->json(['labels' => $labels, 'data' => $data]);
+    }
     
     public function search(Request $request){
         $search = $request->input('query');
         $agency_results=$trader_results=$sub_user_results=$job_result=$skill_result=$plans_result=0;
         if(!empty($search)){
-            //$job_result = Job::where('title', 'like', "%$search% or location like '%$search%'")->get();
-            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
             if(Auth::user()->hasRole('admin')){
                 $agency_results = User::whereRaw("(first_name like '%$search%' or email like '%$search%' or last_name like '%$search%' or agency_name like '%$search%' or address like '%$search%') and user_type = 2 and agency_name IS NOT NULL ")->get();
                 $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
                 $sub_user_results = [];
                 $skill_result = SkillCategory::where('name', 'like', "%$search%")->get();
                 $plans_result = SubscriptionPlans::where('name', 'like', "%$search%")->get();
+                $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
             }else{
                 $plans_result = $skill_result = $trader_results = $agency_results = [];
-                $sub_user_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 4 and first_name!=''")->get();
+                $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
+                $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%') and agency_id='$user_id'")->get();
+                $sub_user_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 4 and agency_id='$user_id' and first_name!=''")->get();
             }
         
         }
         $data = '';
-        //print_r(count($agency_results));die;
         if(count($agency_results) == 0 && count($trader_results) == 0 && count($sub_user_results) == 0 && count($job_result) == 0 && count($skill_result) == 0 && count($plans_result) == 0)
         $data = 'no';
         return response()->json([

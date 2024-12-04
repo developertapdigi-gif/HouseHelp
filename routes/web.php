@@ -30,6 +30,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     //Route::get('/search', [DashboardController::class,'search'])->name('dashboard.search');
     Route::get('/global-search', [DashboardController::class, 'search'])->name('global.search');
+    Route::get('/earnings-data', [DashboardController::class, 'getEarningsData']);
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
     Route::post('user/media', [UserController::class, 'storeMedia'])->name('user.storeMedia');
@@ -89,10 +90,10 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
         Route::get('subscribers', [SubscriptionPlanController::class, 'getSubscribers'])->name('subscriber.view');
         Route::get('subscriber/list', [SubscriptionPlanController::class, 'fetchSubscriber'])->name('subscriber.list');
+        Route::get('subscriber/recentlist', [UserController::class, 'fetchSubscriber'])->name('showprofile.subscriberlist');
         Route::resource('plans',SubscriptionPlanController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');
         Route::resource('badges',BadgesController::class);
-        Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');
         Route::resource('post-over-wall',PostOverWallController::class);
         Route::get('cms/list', [CmsController::class, 'fetchData'])->name('fetch.cms');
         Route::resource('cms',CmsController::class); 

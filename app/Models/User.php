@@ -83,7 +83,7 @@ class User extends Authenticatable
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 
             'post_count'=>$this->posts->count(), 
-            'connect_count'=>0, 
+            'connect_count'=>$this->connection_count, 
             'skill_id' => $user->skill_category_id ? new SkillResource($this->SkillCategory) : null,
             'badge_id' =>$user->badge ? new BadgeResource($user->badge) : null,
             'status' => $user->status,

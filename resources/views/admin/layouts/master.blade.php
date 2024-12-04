@@ -123,7 +123,7 @@ $(document).ready(function(){
                                 if(post.title.toLowerCase().includes(query.toLowerCase())){
                                     resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} </a>in Job Post</div>`;
                                 }else if(post.location.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agent/${post.id}"> ${post.location} </a>in Job Post</div>`;
+                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.location} </a>in Job Post</div>`;
                                 }
                             }
                         });

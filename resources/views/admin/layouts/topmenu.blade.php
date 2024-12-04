@@ -45,7 +45,12 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                     <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
                     
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
-                    <p>2 hrs. ago</p>
+                    <p>@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))
+                     {{round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60)}}
+                     min ago
+                     @else
+                        {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} days ago
+                     @endif</p>
                  </div>
               </li>
               <li>
