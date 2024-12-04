@@ -99,7 +99,8 @@ class EndrosementPostController extends Controller
     }
 
     public function endroseRecord(Request $request){
-        $model = PostEndorsement::find($request->id);
+        $userId = Auth::user()->id;
+        $model = PostEndorsement::where('user_id',$userId)->where('post_id',$request->id)->first();
         $model->update(['status'=>$request->status]);
         return response()->json(['status' => true]);
     }

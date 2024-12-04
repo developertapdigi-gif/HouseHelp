@@ -9,8 +9,16 @@ Endrosement Post Detail
 
                     <h2 class="mobile-content"><i class="post-icon"></i>Endrosement Post Detail</h2>
                     <div class="right-title me-0">
-                    <button class="primary-btn blue-button" onclick="endroseRecord({{$model->id}},1)"><i class="bi bi-check bi-accept"></i>Accept</button>
+                        @php 
+                        if($model->status == 1 || $model->status == 2){
+                       
+                        }else{
+                            @endphp
+                        <button class="primary-btn blue-button" onclick="endroseRecord({{$model->id}},1)"><i class="bi bi-check bi-accept"></i>Accept</button>
                     <button class="primary-btn black-button" onclick="endroseRecord({{$model->id}},2)"><i class="bi bi-ban bi-reject bi-bold"></i>Reject</button>
+                        @php 
+                        }
+                        @endphp
                     </div>
                 </div>
                 <div class="post-job">
