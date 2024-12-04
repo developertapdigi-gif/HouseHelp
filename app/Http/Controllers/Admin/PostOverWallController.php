@@ -70,15 +70,5 @@ class PostOverWallController extends Controller
     
         return response()->json(['data' => true]);
     }
-    public function changeStatus($id){
-        $model = Post::find($id);
-        if($model){
-            if($model->status == 1)
-                $model->status = 2;
-            else
-                $model->status = 1;
-        $model->save();
-        }
-        return response()->json(['data' => true,]);
-    }
+   
 }

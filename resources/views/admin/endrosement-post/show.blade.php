@@ -9,8 +9,8 @@ Endrosement Post Detail
 
                     <h2 class="mobile-content"><i class="post-icon"></i>Endrosement Post Detail</h2>
                     <div class="right-title me-0">
-                    <button class="primary-btn blue-button" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-check bi-accept"></i>Accept</button>
-                    <button class="primary-btn black-button" onclick="changeStatus({{$model->id}},{{$model->status}})"><i class="bi bi-ban bi-reject bi-bold"></i>Reject</button>
+                    <button class="primary-btn blue-button" onclick="endroseRecord({{$model->id}},1)"><i class="bi bi-check bi-accept"></i>Accept</button>
+                    <button class="primary-btn black-button" onclick="endroseRecord({{$model->id}},2)"><i class="bi bi-ban bi-reject bi-bold"></i>Reject</button>
                     </div>
                 </div>
                 <div class="post-job">
@@ -89,19 +89,19 @@ Endrosement Post Detail
 @endsection
 @section('script')
 <script type="text/javascript">
-function changeStatus(id,status){
-    if(id){
-    if(status == 1 || status == 0){
-        popMessage = "Do you want to reject this account?";
-    }else{
-        popMessage = "Do you want to accept this account?";
-    }
+    function endroseRecord(id,status) {
+        if(status == 1){
+            popMessage = "Do you want to accept this post?";
+        }else if(status == 2){
+            popMessage = "Do you want to reject this post?";
+        }
+    if (id) {
         Swal.fire({
-            text:  popMessage,
+            text: popMessage,
             icon: "warning",
             showCancelButton: !0,
             buttonsStyling: !1,
-            confirmButtonText: "Yes, Change!",
+            confirmButtonText: "Yes!",
             cancelButtonText: "No, Cancel",
             customClass: {
                 confirmButton: "btn fw-bold btn-danger",
@@ -109,16 +109,21 @@ function changeStatus(id,status){
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('post-over-wall.changestatus', ':id') }}";
-                url = url.replace(':id', id);
+                var url = "{{ route('endrosement-post.endrose') }}";
                 $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
                     url: url,
+                    type: "POST",
+                    data: {id:id,status:status},
                     success: function(response) {
                         location.reload();
-                        if (response.data) {
-                            Swal.fire("Done!", "Changed Successfully.", "success");
+                        if (response.status==true) {
+                            Swal.fire("Done!", "Endrosed Successfully.", "success");
+                           
                         } else {
-                            Swal.fire("Error!", "This row cannot be chnaged",
+                            Swal.fire("Error!", "This cannot be Endrosed",
                                 "error");
                         }
                     },
@@ -130,5 +135,6 @@ function changeStatus(id,status){
         });
     }
 }
+
 </script>
 @endsection
