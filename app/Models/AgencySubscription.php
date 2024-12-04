@@ -27,6 +27,14 @@ class AgencySubscription extends Model
     {
         return self::where('agency_id',Auth::user()->id)->first();
     }
+
+    public function getStatus($status){
+        if($status == 1){
+            return "<a class='skill-activate'>Paid</a>";
+        }else{
+            return "<a class='skill-red-warning'>Pending</a>";
+        }
+    } 
     public function isUpgradeAvailable(){
         $agencyId = Auth::user()->id;
         $activePlan = AgencySubscription::where('agency_id',$agencyId)

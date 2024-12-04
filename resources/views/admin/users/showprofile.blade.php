@@ -89,77 +89,19 @@
                                         <b> Recent Subscription</b>
                                         <a class = "ms-auto" href="{{route('plans.index') }}" ><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <table class="table mb-0">
+                                    <table class="table mb-0 skill-table-list"  id="ajax_table">
                                         <thead>
                                             <tr>
-                                                <th scope="col"></th>
+                                                <th scope="col">ID</th>
                                                 <th scope="col">Agency Name</th>
                                                 <th scope="col">Renewal Date</th>
                                                 <th scope="col">Location</th>
                                                 <th scope="col">Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
-                                            <tr>
-                                                <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
-                                                <td>Steelbird</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>800 Howard Ave, New Haven,..</td>
-                                                
-
-                                                <td><a class='skill-activate'>Activate</a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row"><img src="../images/icons/brand-logo2.png"></th>
-                                                <td>Brick &amp; Mortar</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>c1/210 Willoughby Rd, St Leonards...</td>
-
-                                                <td><a class='skill-activate'>Activate</a></td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row"><img src="../images/icons/brand-logo1.png"></th>
-                                                <td>Solid Solutions</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>Grand Commercial Tower, ...</td>
-
-                                                <td><a class='skill-grey-warninng'>Deactivate</a></td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row"><img src="../images/icons/brand-logo4.png"></th>
-                                                <td>Rock Solid Builders</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>03/251 Oxford St, Bondi Junction..</td>
-
-                                                <td><a class='skill-activate'>Activate</a></td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row"><img src="../images/icons/brand-logo3.png"></th>
-                                                <td>Larry the Bird</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-
-                                                <td><a class='skill-grey-warninng'>Deactivate</a></td>
-                                            </tr>
-
-                                        </tbody>
+                                        
                                     </table>
-                                    <div class="skill-table-pagintion d-flex">
-                                        <span> Showing 5 of 25 records</span>
-                                        <nav aria-label="Page navigation example float-right">
-                                            <ul class="pagination">
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-left"></i></a></li>
-                                                <li class="page-item"><a class="page-link active" href="#">1</a>
-                                                </li>
-                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-right"></i></a></li>
-                                            </ul>
-                                        </nav>
-                                    </div>
+                                    
 
 
                                 </div>
@@ -171,45 +113,24 @@
                                     <b>New Registered Agencies</b>
                                     <a class = "ms-auto" href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
                                     </div>
+                                    @foreach($agencies as $_agency)
+                                    @php 
+                                    if($_agency->logo && (File::exists(public_path($_agency->logo)))){
+                                        $thumbnail = asset($_agency->logo);
+                                    }else{
+                                        $thumbnail = url('/').'/images/icons/brand-logo3.png';
+                                    }
+                                    @endphp
                                     <div class="listing-item  clearfix">
-                                        <img src="../images/icons/brand-logo3.png" alt="">
+                                        <img src="{{ $thumbnail}}" alt="">
                                         <div>
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                            <h4><a href="#">{{$_agency->agency_name}}</a></h4>
+                                            <p>{{$_agency->address}}</p>
                                         </div>
                                         
                                     </div>
-                                    <div class="listing-item clearfix">
-                                        <img src="../images/icons/brand-logo3.png" alt="">
-                                        <div>
-                                            <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                        
-                                    </div>
-
-                                    <div class="listing-item clearfix ">
-                                        <img src="../images/icons/brand-logo3.png" alt="">
-                                        <div>
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-                                    <div class="listing-item clearfix">
-                                        <img src="../images/icons/brand-logo3.png" alt="">
-                                        <div>
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item last-item clearfix">
-                                        <img src="../images/icons/brand-logo3.png" alt="">
-                                        <div >
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
+                                    @endforeach
+                                    
 
 
                                 </div>
@@ -220,4 +141,41 @@
                 </div>
 
             </div>
+@endsection
+@section('script')
+<script type="text/javascript">
+     var ajax_table;
+    $(document).ready(function() {
+        ajax_table = $('#ajax_table').DataTable({
+            "bLengthChange" : false, //thought this line could hide the LengthMenu
+            searching: false,    
+             language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
+              processing: true,
+              serverSide: true,            
+              order: [[0, 'desc']],
+              ajax: {
+                url:"{{route('showprofile.subscriberlist')}}",
+              },
+              columns: [         
+            { data: 'id' },
+            { data: 'agency_id' },
+            { data: 'start_date' },
+            { data: 'address' },
+            { data: 'status'},   
+            ],
+            columnDefs: [          
+            { "orderable": false, "targets": [1,2,3,4] }
+        ],
+    }); 
+    ajax_table.column( 0 ).visible( false );
+      
+});
+
+
+</script>
 @endsection

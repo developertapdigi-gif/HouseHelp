@@ -19,9 +19,11 @@ use Illuminate\Support\Facades\DB;
 use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\AgencySubscription;
 use App\Models\Job;
 use App\Mail\PasswordReset;
 use App\Rules\AbnExists;
+use File;
 
 class UserController extends Controller
 {
@@ -222,7 +224,8 @@ class UserController extends Controller
     public function showProfile(){
         $model = User::findOrFail(Auth::id());
         if($model->user_type == User::ROLE['admin']){
-            return view('admin.users.showprofile',['model'=>$model]);
+            $agencies = User::where('user_type',User::ROLE['agency'])->orderby('id', 'desc')->paginate(5)->withQueryString();
+            return view('admin.users.showprofile',['model'=>$model,'agencies'=>$agencies]);
         }else{
             $userid = ($model->user_type == User::ROLE['agency'])?$model->id:$model->agency_id;
             $completedJobs = Job::whereRaw('agency_id ='.$userid.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
@@ -286,5 +289,62 @@ class UserController extends Controller
     return redirect()
           ->route('showprofile')
           ->with('success','Profile has been updated successfully!');
+    }
+
+    
+    public function fetchSubscriber(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); 
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; 
+        $columnName = $columnName_arr[$columnIndex]['data']; 
+        $columnSortOrder = $order_arr[0]['dir']; 
+        $searchValue = $search_arr['value'];        
+        
+        $now        = Carbon::now();   
+        $dateNow    = $now->format('Y-m-d 00:00:00');
+        $condition  = 'id>0';     
+        
+                  
+
+        $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
+        $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
+
+        $collection = AgencySubscription::orderBy($columnName,$columnSortOrder)
+            ->whereRaw($condition)
+            ->select('agency_subscriptions.*')
+            ->skip($start)
+            ->take($rowperpage)
+            ->get();
+        foreach ($collection as $key => $value) { 
+            $url = '';
+            if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
+                $url .= '<img src="'.asset($value->agency->logo).'" height="30px" class="profile-image">';
+            }else{
+                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px" class="profile-image">';
+            }          
+            $data_arr[] = array(
+                "id"=>$value->id,
+              "logo" => $url,
+              "agency_id" =>ucfirst($value->agency->agency_name),            
+              "start_date" =>Date(config('app.date_format'),strtotime($value->start_date)),
+              "address"=>mb_strimwidth($value->agency->address,0,30,'...'),
+              "status" =>$value->getStatus($value->payment_status)
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
     }
 }
