@@ -17,8 +17,8 @@ class CommentLikeResource extends JsonResource
         return [
             'id'=>$this->id,
             'user_id'=>$this->user_id,
-            'user'=>$user->first_name.' '.$user->last_name,
-            'profile_picture '=>$user->profile_picture  ? url($user->profile_picture ): '',
+            'user'=>$this->user->first_name.' '.$this->user->last_name,
+            'profile_picture'=>$this->user->profile_picture  ? url($this->user->profile_picture ): '',
             'type'=>$this->type,
         ];
     }
