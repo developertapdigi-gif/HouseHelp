@@ -93,6 +93,7 @@
                                         <thead>
                                             <tr>
                                                 <th scope="col">ID</th>
+                                                <th scope="col"></th>
                                                 <th scope="col">Agency Name</th>
                                                 <th scope="col">Renewal Date</th>
                                                 <th scope="col">Location</th>
@@ -163,13 +164,14 @@
               },
               columns: [         
             { data: 'id' },
+            { data: "logo" },
             { data: 'agency_id' },
             { data: 'start_date' },
             { data: 'address' },
             { data: 'status'},   
             ],
             columnDefs: [          
-            { "orderable": false, "targets": [1,2,3,4] }
+            { "orderable": false, "targets": [1,2,3,4,5] }
         ],
     }); 
     ajax_table.column( 0 ).visible( false );
