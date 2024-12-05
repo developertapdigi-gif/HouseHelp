@@ -17,8 +17,15 @@ use Illuminate\Support\Str;
 
 class MessagesController extends Controller
 {
-    protected $perPage = 30;
-
+    protected $perPage = 30;    
+    public function responseApi($data, $status, $message, $code)
+    {
+        return response()->json([
+            'data' => $data,
+            'message' => __($message),
+            'status' => $status
+        ], $code);
+    }
      /**
      * Authinticate the connection for pusher
      *
@@ -27,12 +34,20 @@ class MessagesController extends Controller
      */
     public function pusherAuth(Request $request)
     {
-        return Chatify::pusherAuth(
+        $response =  $response = json_decode(Chatify::pusherAuth(
             $request->user(),
             Auth::user(),
             $request['channel_name'],
             $request['socket_id']
-        );
+        ),true);
+        if(array_key_exists('auth', $response)){
+            return $this->responseApi([
+                'auth'=>$response['auth'],
+                'channel_data'=>json_decode($response['channel_data']),
+            ], true, 'Success', 200);
+        }else{
+            
+        }
     }
 
     /**
