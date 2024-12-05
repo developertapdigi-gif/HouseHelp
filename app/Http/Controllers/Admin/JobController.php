@@ -283,7 +283,7 @@ class JobController extends Controller
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        $data = ['agency' => Auth::user()->agencyname,'name' => $name,'job_name'=>$job->title,'start_date'=>$job->start_date];
         Mail::to($trader_email)->send(new ApproveJobPost($data));
         return response()->json(['status' => true]);
     }
