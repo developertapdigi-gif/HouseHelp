@@ -155,7 +155,19 @@ class JobController extends BaseController
         ]);
         return $this->responseApi([], true, 'Your application accepted successfully', 200);
 
-    }      
+    }   
+    public function markJobComplete($id){
+        $bidder = $request->user(); 
+        $job    = Job::find($request->job_id);
+        $bid    = JobApplication::where('task_id',$job->id)->where('bidder_id',$bidder->id)->first();
+        if($bid){
+            $bid->status =1;
+            $bid->save();
+            return $this->responseApi([], true, 'Job completed successfully', 200);
+        }else{
+            return $this->responseApi([], true, 'Your application alredy withdraw or does not exists', 400);
+        }
+    }   
     public function withdrawBid(Request $request){
         $validator = Validator::make($request->all(), [
             'job_id' => ['required','exists:tasks,id'],
