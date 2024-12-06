@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
-use App\Models\{User,AgencySubscription,Notification};
+use App\Models\{User,AgencySubscription,Notification,JobTradersComplaint};
 use App\Models\Badge;
 use Carbon\Carbon;
 
@@ -437,6 +437,7 @@ class JobController extends Controller
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked"></i>
                     </button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_complaint" data-bs-toggle="modal" data-bs-target="#complaintModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-flag"></i></button>';
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
@@ -481,6 +482,21 @@ class JobController extends Controller
             $job_application->end_date = $request->extension_date;
             $job_application->agency_id = Auth::user()->id;
             $job_application->save();
+            return response()->json(['status' => true]);
+        }
+    }
+
+    public function complaintEmployee(Request $request){
+        $job_application = JobApplication::find($request->application_id);
+        if($job_application){
+            //$input = $request->all();
+            $input['agency_id'] = Auth::user()->id;
+            $input['task_id'] = $job_application->task_id;
+            $input['trader_id'] = $job_application->bidder_id;
+            $input['description'] = $request->description;
+            $user = User::find($job_application->bidder_id);
+            $user->update(['has_complain'=>1]);
+            //JobTradersComplaint::create($input);
             return response()->json(['status' => true]);
         }
     }
