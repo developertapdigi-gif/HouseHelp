@@ -43,7 +43,7 @@ class JobController extends BaseController
                 ->where('status',1)
                 ->pluck('id')
                 ->toArray();         
-        /**** Find same with same skill *************/
+        /**** Find job with same skill *************/
         $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)
                         ->where('status',0)
                         ->pluck('task_id')
