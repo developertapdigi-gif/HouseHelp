@@ -231,17 +231,13 @@ class TraderController extends Controller
             }        
             $agency = 'N/A';
             $url = '';
-            if($value->agency){
-                $agency = $value->agency->first_name.' '.$value->agency->last_name;
-                
+               
                 if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
                     $url .= '<img src="'.asset($value->profile_picture).'" height="50px" class="profile-image">';
                 }else{
                     $url .= '<img src="'.url('/').'/images/company-name.png" height="50px" class="profile-image">';
                 }
-            }else{
-                $url = '<img src="'.url('/').'/images/company-name.png" height="50px">';
-            }
+           
             $rating_value = $value->over_all_rating ?? 0;
             $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';
             if($value->badge){

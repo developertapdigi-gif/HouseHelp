@@ -29,7 +29,7 @@
                                         </div> 
                                     </div>
                                     <div class="fallback">                            
-                                        <input type="hidden" name="profile_picture" id="filenames" value="{{old('filenames')}}" />
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
                                     </div>
                             </div>
                         </div>
@@ -221,6 +221,7 @@ if(mockFile.name){
 }
 $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
 });
     function initialize() {
             const input = document.getElementById('address');
