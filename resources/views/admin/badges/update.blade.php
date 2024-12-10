@@ -36,10 +36,16 @@
                 <div class="row">
                   <div class="col-6">
                   <input id="minimum_range" name="minimum_range" min="0" class="form-control @error('minimum_range') is-invalid @enderror" type="number" value="{{ old('minimum_range') ?? $model->minimum_range }}">
-                  </div>
+                  @error('minimum_range')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror  
+                </div>
                   <div class="col-6">                   
                   <input id="maximum_range" name="maximum_range" min="0" class="form-control @error('maximum_range') is-invalid @enderror" type="number" value="{{ old('maximum_range') ?? $model->maximum_range}}">
-                  </div> 
+                  @error('maximum_range')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror  
+                </div> 
                 </div>                
               </div>
 
@@ -54,8 +60,15 @@
                         @endforeach
 
                       </select>
+                      @php 
+                      if($model->JobBadge){
+                        @endphp
+                        <input type="hidden" name="status" value="{{$model->status}}" />
+                      @php   
+                      }
+                      @endphp
                 </div>
-                @error('company_id')
+                @error('status')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>

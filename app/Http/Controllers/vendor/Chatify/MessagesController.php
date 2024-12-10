@@ -6,7 +6,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Response;
-use App\Models\User;
+use App\Models\{User,UserConnection};
 use App\Models\ChMessage as Message;
 use App\Models\ChFavorite as Favorite;
 use Chatify\Facades\ChatifyMessenger as Chatify;
@@ -59,7 +59,14 @@ class MessagesController extends Controller
      */
     public function idFetchData(Request $request)
     {
-        $favorite = Chatify::inFavorite($request['id']);
+        $connection = UserConnection::where('user_id',$request['id'])->where('status',1)->pluck('connection_id')->toArray();
+        $connection2 = UserConnection::where('connection_id',$request['id'])->where('status',1)->pluck('user_id')->toArray();   
+        $connectionIds = array_merge($connection, $connection2);
+        $favorite   = User::query()
+                ->whereIn('id',$connectionIds)
+                ->orderBy('id','desc')
+                ->paginate($pageSize);
+        //$favorite = Chatify::inFavorite($request['id']);
         $fetch = User::where('id', $request['id'])->first();
         if($fetch){
             $userAvatar = Chatify::getUserWithAvatar($fetch)->avatar;
@@ -304,7 +311,12 @@ class MessagesController extends Controller
     public function getFavorites(Request $request)
     {
         $favoritesList = null;
-        $favorites = Favorite::where('user_id', Auth::user()->id);
+        //$favorites = Favorite::where('user_id', Auth::user()->id);
+        $connection = UserConnection::where('user_id',$request['id'])->where('status',1)->pluck('connection_id')->toArray();
+        $connection2 = UserConnection::where('connection_id',$request['id'])->where('status',1)->pluck('user_id')->toArray();   
+        $connectionIds = array_merge($connection, $connection2);
+        $favorites   = User::query()
+                ->whereIn('id',$connectionIds);
         foreach ($favorites->get() as $favorite) {
             // get user data
             $user = User::where('id', $favorite->favorite_id)->first();

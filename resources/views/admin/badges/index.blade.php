@@ -47,9 +47,9 @@
                     @foreach($badges as $_badge)
                     @php
                     $class = 'sk-junior';
-                    if($_badge->name == 'Experience' || $_badge->name == 'experience'){
+                    if($_badge->name == 'Experienced' || $_badge->name == 'experienced'){
                         $class = 'sk-experience';
-                    }elseif($_badge->name == 'Intermediate' || $_badge->name == 'intermediate'){
+                    }elseif($_badge->name == 'Mid Level' || $_badge->name == 'mid level'){
                         $class = 'sk-intermediate';
                     }elseif($_badge->name == 'Expert' || $_badge->name == 'expert'){
                         $class = 'sk-expert';

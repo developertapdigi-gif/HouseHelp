@@ -62,7 +62,7 @@
                 </div>
                 {{-- header buttons --}}
                 <nav class="m-header-right">
-                    <a href="#" class="add-to-favorite" style="display:none !important;"><i class="fas fa-star"></i></a>
+                    <a href="#" class="add-to-favorite"><i class="fas fa-star" style='display:none;'></i></a>
                     <a href="/"><i class="fas fa-home"></i></a>
                     <a href="#" class="show-infoSide"><i class="fas fa-info-circle"></i></a>
                 </nav>
