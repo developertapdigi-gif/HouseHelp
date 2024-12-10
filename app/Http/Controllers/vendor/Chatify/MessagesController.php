@@ -64,8 +64,7 @@ class MessagesController extends Controller
         $connectionIds = array_merge($connection, $connection2);
         $favorite   = User::query()
                 ->whereIn('id',$connectionIds)
-                ->orderBy('id','desc')
-                ->paginate($pageSize);
+                ;
         //$favorite = Chatify::inFavorite($request['id']);
         $fetch = User::where('id', $request['id'])->first();
         if($fetch){
@@ -237,7 +236,7 @@ class MessagesController extends Controller
             ->orWhere('ch_messages.to_id', Auth::user()->id);
         })
         ->where('users.id','!=',Auth::user()->id)
-        ->select('users.*',DB::raw('MAX(ch_messages.created_at) max_created_at'))
+        ->select('users.*',DB::raw('MAX(`apr_ch_messages`.`created_at`) max_created_at'))
         ->orderBy('max_created_at', 'desc')
         ->groupBy('users.id')
         ->paginate($request->per_page ?? $this->perPage);
