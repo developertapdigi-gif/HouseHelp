@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use App\Http\Resources\MessageResource;
+use App\Http\Resources\{MessageResource,MessageCollection};
 
 class MessagesController extends Controller
 {
@@ -176,10 +176,7 @@ class MessagesController extends Controller
                 ]);
             }
         }
-        $isAttachment = false;
-        if($attachment){
-            $isAttachment = true;
-        }
+
         $data = new MessageResource($message);
         return $this->responseApi($data, true, 'message sent', 200);       
     }
@@ -194,6 +191,10 @@ class MessagesController extends Controller
     {
         $query = Chatify::fetchMessagesQuery($request['id'])->latest();
         $messages = $query->paginate($request->per_page ?? $this->perPage);
+       
+        return new MessageCollection($messages->items()); 
+       
+       
         $totalMessages = $messages->total();
         $lastPage = $messages->lastPage();
         $response = [

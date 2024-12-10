@@ -157,8 +157,8 @@ class JobController extends BaseController
 
     }   
     public function markJobComplete($id){
-        $bidder = $request->user(); 
-        $job    = Job::find($request->job_id);
+        $bidder = request()->user(); 
+        $job    = Job::find(request()->id);
         $bid    = JobApplication::where('task_id',$job->id)->where('bidder_id',$bidder->id)->first();
         if($bid){
             $bid->status =1;

@@ -19,6 +19,7 @@ class MessageResource extends JsonResource
         $attachment = '';
         if($this->attachment){
             $isAttachment = true;
+            $attachment = json_decode($this->attachment);
         }
         return [           
             'from_id' =>$this->sender->id,
@@ -35,10 +36,10 @@ class MessageResource extends JsonResource
                 'name'=>$this->receiver->first_name,
                 'profile_picture'=>$this->receiver->profile_picture
             ], 
-            'timeAgo'=> now(),
+            'timeAgo'=> $this->updated_at,
             'body' => $this->body,
             'hasAttachment'=> $isAttachment,
-            'attachment' => ($attachment) ? url('storage/attachments/'.$attachment) : null,
+            'attachment' => ($this->attachment) ? url('storage/attachments/'.$attachment->new_name) : null,
         ];
     }
 }
