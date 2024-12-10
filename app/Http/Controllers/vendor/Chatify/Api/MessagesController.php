@@ -40,18 +40,18 @@ class MessagesController extends Controller
             $request['channel_name'],
             $request['socket_id']
         ),true);
-        if(array_key_exists('auth', $response)){
-           /* 
-            return $this->responseApi([
-                'auth'=>$response['auth'],
-                'channel_data'=>json_decode($response['channel_data']),
-            ], true, 'Success', 200);
-            */
-            return json_encode([
+        if(array_key_exists('auth', $response)){    
+            $channel_data = json_decode($response['channel_data'],true);               
+            return response()->json([
                 'auth'=>$response['auth'],
                 'shared_secret'=>null,
-                'channel_data'=>json_decode($response['channel_data']),
-            ]);
+                'channel_data'=>[
+                    'user_id'=>$channel_data['user_id'],
+                    'user_info'=>[
+                        'name'=>$channel_data['user_info']
+                    ],
+                ],
+            ],200);
         }else{
             
         }
@@ -176,7 +176,10 @@ class MessagesController extends Controller
                 ]);
             }
         }
-
+        $isAttachment = false;
+        if($attachment){
+            $isAttachment = true;
+        }
         // send the response
         return Response::json([
             'status' => '200',
@@ -184,6 +187,8 @@ class MessagesController extends Controller
             'message' =>[
                 'type' => $request['type'],
                 'from_id' => Auth::user()->id,
+                'isSender'=>true,
+                'isSeen'=>false,
                 'from_user' =>[
                     'id'=>Auth::user()->id,
                     'name'=>Auth::user()->first_name,
@@ -195,7 +200,9 @@ class MessagesController extends Controller
                     'name'=>$touser->first_name,
                     'profile_picture'=>$touser->profile_picture
                 ], 
+                'timeAgo'=> now(),
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
+                'hasAttachment'=> $isAttachment,
                 'attachment' => ($attachment) ? url('storage/attachments/'.$attachment) : null,
             ],
             'tempID' => $request['temporaryMsgId'],
