@@ -150,7 +150,7 @@ class MessagesController extends Controller
         }
 
         if (!$error->status) {
-            $requestUsers = Users::find($request['id']);
+            $requestUsers = User::find($request['id']);
             // send to database
             $message = Chatify::newMessage([
                 'type' => $request['type'],
@@ -177,8 +177,16 @@ class MessagesController extends Controller
             // send to user using pusher
             if (Auth::user()->id != $request['id']) {
                 Chatify::push("private-chatify.".$request['id'], 'messaging', [
-                    'from_id' => Auth::user()->id,
-                    'to_id' => $request['id'],
+                    'from' =>[
+                    'id'=>Auth::user()->id,
+                    'name'=>Auth::user()->first_name,
+                    'profile_picture'=>Auth::user()->profile_picture
+                ] ,
+                'to' => [
+                    'id'=>$requestUsers->id,
+                    'name'=>$requestUsers->first_name,
+                    'profile_picture'=>$requestUsers->profile_picture
+                ] ,
                     'message' => $messageData
                 ]);
             }
