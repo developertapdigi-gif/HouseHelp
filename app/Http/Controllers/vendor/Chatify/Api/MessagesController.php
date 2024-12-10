@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
+use App\Http\Resources\MessageResource;
 
 class MessagesController extends Controller
 {
@@ -180,33 +180,8 @@ class MessagesController extends Controller
         if($attachment){
             $isAttachment = true;
         }
-        // send the response
-        return Response::json([
-            'status' => '200',
-            'error' => $error,
-            'message' =>[
-                'type' => $request['type'],
-                'from_id' => Auth::user()->id,
-                'isSender'=>true,
-                'isSeen'=>false,
-                'from_user' =>[
-                    'id'=>Auth::user()->id,
-                    'name'=>Auth::user()->first_name,
-                    'profile_picture'=>Auth::user()->profile_picture
-                ] ,
-                'to_id' => $request['id'],
-                'to_user' => [
-                    'id'=>$touser->id,
-                    'name'=>$touser->first_name,
-                    'profile_picture'=>$touser->profile_picture
-                ], 
-                'timeAgo'=> now(),
-                'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
-                'hasAttachment'=> $isAttachment,
-                'attachment' => ($attachment) ? url('storage/attachments/'.$attachment) : null,
-            ],
-            'tempID' => $request['temporaryMsgId'],
-        ]);
+        $data = new MessageResource($message);
+        return $this->responseApi($data, true, 'message sent', 200);       
     }
 
     /**
