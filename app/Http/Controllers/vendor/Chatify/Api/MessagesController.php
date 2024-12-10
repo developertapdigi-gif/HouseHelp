@@ -191,11 +191,8 @@ class MessagesController extends Controller
     {
         $query = Chatify::fetchMessagesQuery($request['id'])->latest();
         $messages = $query->paginate($request->per_page ?? $this->perPage);
-       
         return new MessageCollection($messages->items()); 
-       
-       
-        $totalMessages = $messages->total();
+       /* $totalMessages = $messages->total();
         $lastPage = $messages->lastPage();
         $response = [
             'total' => $totalMessages,
@@ -203,7 +200,7 @@ class MessagesController extends Controller
             'last_message_id' => collect($messages->items())->last()->id ?? null,
             'messages' => $messages->items(),
         ];
-        return Response::json($response);
+        return Response::json($response); */
     }
 
     /**
