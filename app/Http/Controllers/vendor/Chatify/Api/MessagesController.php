@@ -176,7 +176,10 @@ class MessagesController extends Controller
                 ]);
             }
         }
-
+        $isAttachment = false;
+        if($attachment){
+            $isAttachment = true;
+        }
         $data = new MessageResource($message);
         return $this->responseApi($data, true, 'message sent', 200);       
     }
@@ -189,18 +192,13 @@ class MessagesController extends Controller
      */
     public function fetch(Request $request)
     {
-        $query = Chatify::fetchMessagesQuery($request['id'])->latest();
-        $messages = $query->paginate($request->per_page ?? $this->perPage);
-        return new MessageCollection($messages->items()); 
-       /* $totalMessages = $messages->total();
-        $lastPage = $messages->lastPage();
-        $response = [
-            'total' => $totalMessages,
-            'last_page' => $lastPage,
-            'last_message_id' => collect($messages->items())->last()->id ?? null,
-            'messages' => $messages->items(),
-        ];
-        return Response::json($response); */
+        $pageSize  = $request->page_size ?? $request->page_size;  
+        $recieverID = $request->id;
+        $messages = Message::where('from_id', Auth::user()->id)->where('to_id',$recieverID)
+            ->orWhere('from_id',$recieverID)
+            ->where('to_id',Auth::user()->id)
+            ->paginate($pageSize);
+        return new MessageCollection($messages);      
     }
 
     /**
