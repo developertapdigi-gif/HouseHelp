@@ -150,11 +150,20 @@ class MessagesController extends Controller
         }
 
         if (!$error->status) {
+            $requestUsers = Users::find($request['id']);
             // send to database
             $message = Chatify::newMessage([
                 'type' => $request['type'],
-                'from_id' => Auth::user()->id,
-                'to_id' => $request['id'],
+                'from' =>[
+                    'id'=>Auth::user()->id,
+                    'name'=>Auth::user()->first_name,
+                    'profile_picture'=>Auth::user()->profile_picture
+                ] ,
+                'to' => [
+                    'id'=>$requestUsers->id,
+                    'name'=>$requestUsers->first_name,
+                    'profile_picture'=>$requestUsers->profile_picture
+                ] ,
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
                 'attachment' => ($attachment) ? json_encode((object)[
                     'new_name' => $attachment,
