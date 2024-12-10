@@ -40,18 +40,18 @@ class MessagesController extends Controller
             $request['channel_name'],
             $request['socket_id']
         ),true);
-        if(array_key_exists('auth', $response)){    
-            $channel_data = json_decode($response['channel_data'],true);               
-            return response()->json([
+        if(array_key_exists('auth', $response)){
+           /* 
+            return $this->responseApi([
+                'auth'=>$response['auth'],
+                'channel_data'=>json_decode($response['channel_data']),
+            ], true, 'Success', 200);
+            */
+            return json_encode([
                 'auth'=>$response['auth'],
                 'shared_secret'=>null,
-                'channel_data'=>[
-                    'user_id'=>$channel_data['user_id'],
-                    'user_info'=>[
-                        'name'=>$channel_data['user_info']
-                    ],
-                ],
-            ],200);
+                'channel_data'=>json_decode($response['channel_data']),
+            ]);
         }else{
             
         }
@@ -150,23 +150,19 @@ class MessagesController extends Controller
         }
 
         if (!$error->status) {
-            $requestUsers = User::find($request['id']);
             // send to database
+            $touser = User::find($request['id']);
             $message = Chatify::newMessage([
                 'type' => $request['type'],
-                'from' =>[
-                    'id'=>Auth::user()->id,
-                    'name'=>Auth::user()->first_name,
-                    'profile_picture'=>Auth::user()->profile_picture
-                ] ,
-                'to' => [
-                    'id'=>$requestUsers->id,
-                    'name'=>$requestUsers->first_name,
-                    'profile_picture'=>$requestUsers->profile_picture
-                ] ,
+                'from_id' => Auth::user()->id,
+                'to_id' => $request['id'],
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
-                'attachment' => ($attachment) ? url('attachments/' .$attachment): null,
+                'attachment' => ($attachment) ? json_encode((object)[
+                    'new_name' => $attachment,
+                    'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
+                ]) : null,
             ]);
+           
 
             // fetch message to send it with the response
             $messageData = Chatify::parseMessage($message);
@@ -174,16 +170,8 @@ class MessagesController extends Controller
             // send to user using pusher
             if (Auth::user()->id != $request['id']) {
                 Chatify::push("private-chatify.".$request['id'], 'messaging', [
-                    'from' =>[
-                    'id'=>Auth::user()->id,
-                    'name'=>Auth::user()->first_name,
-                    'profile_picture'=>Auth::user()->profile_picture
-                ] ,
-                'to' => [
-                    'id'=>$requestUsers->id,
-                    'name'=>$requestUsers->first_name,
-                    'profile_picture'=>$requestUsers->profile_picture
-                ] ,
+                    'from_id' => Auth::user()->id,
+                    'to_id' => $request['id'],
                     'message' => $messageData
                 ]);
             }
@@ -193,7 +181,23 @@ class MessagesController extends Controller
         return Response::json([
             'status' => '200',
             'error' => $error,
-            'message' => $messageData ?? [],
+            'message' =>[
+                'type' => $request['type'],
+                'from_id' => Auth::user()->id,
+                'from_user' =>[
+                    'id'=>Auth::user()->id,
+                    'name'=>Auth::user()->first_name,
+                    'profile_picture'=>Auth::user()->profile_picture
+                ] ,
+                'to_id' => $request['id'],
+                'to_user' => [
+                    'id'=>$touser->id,
+                    'name'=>$touser->first_name,
+                    'profile_picture'=>$touser->profile_picture
+                ], 
+                'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
+                'attachment' => ($attachment) ? url('storage/attachments/'.$attachment) : null,
+            ],
             'tempID' => $request['temporaryMsgId'],
         ]);
     }
