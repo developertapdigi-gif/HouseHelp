@@ -40,18 +40,18 @@ class MessagesController extends Controller
             $request['channel_name'],
             $request['socket_id']
         ),true);
-        if(array_key_exists('auth', $response)){
-           /* 
-            return $this->responseApi([
-                'auth'=>$response['auth'],
-                'channel_data'=>json_decode($response['channel_data']),
-            ], true, 'Success', 200);
-            */
-            return json_encode([
+        if(array_key_exists('auth', $response)){    
+            $channel_data = json_decode($response['channel_data'],true);               
+            return response()->json([
                 'auth'=>$response['auth'],
                 'shared_secret'=>null,
-                'channel_data'=>json_decode($response['channel_data']),
-            ]);
+                'channel_data'=>[
+                    'user_id'=>$channel_data['user_id'],
+                    'user_info'=>[
+                        'name'=>$channel_data['user_info']
+                    ],
+                ],
+            ],200);
         }else{
             
         }
