@@ -165,10 +165,7 @@ class MessagesController extends Controller
                     'profile_picture'=>$requestUsers->profile_picture
                 ] ,
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
-                'attachment' => ($attachment) ? json_encode((object)[
-                    'new_name' => $attachment,
-                    'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
-                ]) : null,
+                'attachment' => ($attachment) ? url('attachments/' .$attachment): null,
             ]);
 
             // fetch message to send it with the response
