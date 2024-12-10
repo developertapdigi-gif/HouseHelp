@@ -223,8 +223,9 @@ class AgentController extends Controller
                 
             }
             $data_arr[] = array(
+                "id" => $value->id,
                 "logo"=> $url,
-              "id" => $value->id,
+              
               "first_name" => $value->first_name.' '.$value->last_name,
               "address" => ($value->agency)?$value->agency->address:'NA',
               "email" => $value->email,

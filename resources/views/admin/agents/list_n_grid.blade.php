@@ -30,8 +30,9 @@
         <table class="table skill-table-list" id="ajax_table">
             <thead>
                 <tr>
+                <th>SR no.</th>
                     <th></th>
-                    <th>SR no.</th>
+                    
                     <th>Name</th>
                     <th>Location</th>
                     <th>Email Address</th>
@@ -122,8 +123,8 @@ $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [6]},
-                {"targets": 6,"orderable": false},
-                {"className":"d-none", "targets": [1]},
+                {"targets": [1,6],"orderable": false},
+                //{"className":"d-none", "targets": [1]},
             ],
          language: {
                 'paginate': {
@@ -141,8 +142,9 @@ $(document).ready(function() {
             }
           },
           columns: [
-            { data: "logo" },
             { data: 'id' },
+            { data: "logo" },
+            
             { data: 'first_name' },
             { data: 'address' },
             { data: 'email' },     
@@ -150,6 +152,7 @@ $(document).ready(function() {
             { data: 'buttons' }
         ]
     });
+    ajax_table.column( 0 ).visible( false );
     $('#filter_skill').change(function(){
       ajax_table.draw();
     });

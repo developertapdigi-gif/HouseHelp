@@ -202,6 +202,7 @@ use App\Models\User;
 @section('script')
 <link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
 <script src="{{asset('js/flatpickr.js')}}"></script>
+
 <!-- Rating Modals -->
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -252,6 +253,7 @@ use App\Models\User;
     </div>
   </div>
 </div>
+
 <!-- Extension Modals -->
 <div class="modal fade" id="extensionModal" tabindex="-1" role="dialog" aria-labelledby="extensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -287,7 +289,41 @@ use App\Models\User;
     </div>
   </div>
 </div>
-
+<!-- Compliant Modals -->
+<div class="modal fade" id="complaintModal" tabindex="-1" role="dialog" aria-labelledby="complaintModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="complaint_form">   
+            @csrf
+            <div class="row">                   
+                <label for="payment" class="form-label">Description</label>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="input-group">
+                            <textarea class="form-control" id="description" name="description" rows="6\4" required>{{ old('description') }}</textarea>
+                            </div>
+                        </div>
+                <input type="hidden" id="jobapplicationId" />       
+            </div>
+            
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
 <script type="text/javascript">
 
 var ajax_table;
@@ -353,6 +389,7 @@ $(document).ready(function() {
             location.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Rating added Successfully.", "success");
+                            window.reload();
                         }else {
                             Swal.fire("Error!", "Rating cannot be added",
                                 "error");
@@ -409,6 +446,34 @@ $('#end_date').flatpickr({
     enableTime: false,
     dateFormat: "Y-m-d",
 });
+//complaint for trader
+$(document).on('click', '#for_complaint', function () {
+        var id = $(this).data('applicationid');
+        $('#applicationId').val(id);
+    });
+    $('#complaint_form').submit(function(e){
+        e.preventDefault();
+        var name = $('.complaint').prop('value');
+        var description = $('#description').val();
+        $.ajax({
+            type: "POST",
+            url: "{{route('job.complaint')}}",
+            data:{
+                "_token": "{{ csrf_token() }}",
+                "application_id": $('#applicationId').val(),
+                "description": description
+            }
+        }).done(function( response ) {
+            if (response.status==true) {
+                            Swal.fire("Done!", "Report added Successfully.", "success");
+                            window.location.reload();
+                        }else {
+                            Swal.fire("Error!", "Report cannot be added",
+                                "error");
+                        }
+                        
+        });
+    });
 function approveEmployee(id,status) {
     if (id) {
             message = 'Are you sure you want to approve ?';
