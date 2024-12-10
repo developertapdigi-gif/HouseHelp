@@ -180,10 +180,8 @@ class MessagesController extends Controller
         if($attachment){
             $isAttachment = true;
         }
-        // send the response
-        return Response::json([
-            'status' => '200',
-            'error' => $error,
+        $data = [            
+            'id'=>$message->id,
             'message' =>[
                 'type' => $request['type'],
                 'from_id' => Auth::user()->id,
@@ -204,9 +202,10 @@ class MessagesController extends Controller
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
                 'hasAttachment'=> $isAttachment,
                 'attachment' => ($attachment) ? url('storage/attachments/'.$attachment) : null,
-            ],
+            ],           
             'tempID' => $request['temporaryMsgId'],
-        ]);
+        ];
+        return $this->responseApi($data, true, 'message sent', 200);       
     }
 
     /**
