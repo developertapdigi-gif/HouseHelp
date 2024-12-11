@@ -17,10 +17,10 @@
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
-	            <img class="img-fluid" src="{{($notify->sender->profile_picture)?asset($notify->sender->profile_picture):asset('images/person1.png')}}"/>
+				  <img class="img-fluid" src="{{($notify->sender)?(($notify->sender->profile_picture)?asset($notify->sender->profile_picture):asset('images/person1.png')):asset('images/person1.png')}}"/>
 	            <div>
 					<a href="{{$route}}"><b>{{$notify->message}}</b></a>
-	                <p> {{$notify->sender->address}}</p>
+	                <p> {{($notify->sender)?$notify->sender->address:''}}</p>
 	            </div> 
 	            <div class="not-time">
 

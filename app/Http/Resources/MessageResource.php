@@ -26,10 +26,11 @@ class MessageResource extends JsonResource
         if(Auth::user()->id == $this->sender->id){
             $isSender = true;
         }
-        return [           
+        return [  
+            'id'=>$this->id,         
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
-            'isSeen'=>false,
+            'isSeen'=>($this->seen)?true:false,
             'from_user' =>[
                 'id'=>$this->sender->id,
                 'name'=>$this->sender->first_name,
@@ -41,7 +42,7 @@ class MessageResource extends JsonResource
                 'name'=>$this->receiver->first_name,
                 'profile_picture'=>$this->receiver->profile_picture
             ], 
-            'timeAgo'=> $this->updated_at,
+            'timeAgo'=> date('d-m-Y h:i:s a',strtotime($this->updated_at)),
             'body' => $this->body,
             'hasAttachment'=> $isAttachment,
             'attachment' => ($this->attachment) ? url('storage/attachments/'.$attachment->new_name) : null,

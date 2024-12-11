@@ -197,7 +197,7 @@ class MessagesController extends Controller
         $messages = Message::where('from_id', Auth::user()->id)->where('to_id',$recieverID)
             ->orWhere('from_id',$recieverID)
             ->where('to_id',Auth::user()->id)
-            ->orderBy('created_at', 'asc')
+            ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
         return new MessageCollection($messages);      
     }
@@ -236,10 +236,22 @@ class MessagesController extends Controller
             ->orWhere('ch_messages.to_id', Auth::user()->id);
         })
         ->where('users.id','!=',Auth::user()->id)
-        ->select('users.*',DB::raw('MAX(ch_messages.created_at) max_created_at'))
+        ->select('users.*',DB::raw('MAX(`apr_ch_messages`.`created_at`) max_created_at'))
         ->orderBy('max_created_at', 'desc')
         ->groupBy('users.id')
-        ->paginate($request->per_page ?? $this->perPage);
+        ->paginate($request->per_page ?? $this->perPage)
+        ;
+       /*  $userData = [];
+        foreach(){
+            $userData[] = [
+                ''
+                ''
+                ''
+                'messages'=>[
+                    
+                ]
+            ]
+        } */
 
         return response()->json([
             'contacts' => $users->items(),
