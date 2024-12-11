@@ -11,9 +11,10 @@
                     <ul class="notification-list">
                     @foreach($endrosementposts as $_postendrose)
                         <li id="delete-{{$_postendrose->id}}">
-                            <img class="" src="../images/person1.png"/>
+                            <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
-                                <b>{{$_postendrose->SkillCategory->name}} Position: {{$_postendrose->post->short_description}}</b>
+                                <!-- <b>{{$_postendrose->SkillCategory->name}} Position: {{$_postendrose->post->short_description}}</b> -->
+                                 <b>{{$_postendrose->post->author->first_name}}</b>
                                 <p> {{$_postendrose->post->location}}</p>
                             </div> 
                             <div class="not-time comment-buttons">

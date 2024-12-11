@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\SkillCategory;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 #[ObservedBy([\App\Observers\PostObserver::class])]
 class Post extends Model
@@ -47,6 +48,11 @@ class Post extends Model
     }
     public function endorsements(){
         return $this->hasMany(PostEndorsement::class,'post_id','id');
+    }
+
+    public function endorsementStatus()
+    {
+        return $this->hasOne(PostEndorsement::class, 'post_id', 'id')->where('user_id',Auth::user()->id);
     }
 
 

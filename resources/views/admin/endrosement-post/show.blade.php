@@ -10,7 +10,7 @@ Endrosement Post Detail
                     <h2 class="mobile-content"><i class="post-icon"></i>Endrosement Post Detail</h2>
                     <div class="right-title me-0">
                         @php 
-                        if($model->status == 1 || $model->status == 2){
+                        if($model->endorsementStatus->status == 1 || $model->endorsementStatus->status == 2){
                        
                         }else{
                             @endphp
