@@ -9,9 +9,11 @@ Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('cke
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/mobile/contactus', [HomeController::class, 'contactUs'])->name('contactus');
 Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitform');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
-
+Route::get('/mobile/aboutus', [HomeController::class, 'aboutUs'])->name('aboutus');
+Route::get('/mobile/terms', [HomeController::class, 'terms'])->name('terms');
 Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');

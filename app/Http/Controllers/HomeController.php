@@ -18,10 +18,18 @@ class HomeController  extends Controller
         return view('website.about');
     }
 
+    public function aboutUs(){
+        return view('website.aboutus');
+    }
+    public function terms(){
+        return view('website.terms');
+    }
     public function contact(){
         return view('website.contact');
     }
-
+     public function contactUs(){
+        return view('website.contactus');
+     }
     public function services(){    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
         return view('website.services',compact('plans'));
