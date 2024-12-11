@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 use App\Models\{User};
 class MessageResource extends JsonResource
 {
@@ -21,9 +22,13 @@ class MessageResource extends JsonResource
             $isAttachment = true;
             $attachment = json_decode($this->attachment);
         }
+        $isSender = false;
+        if(Auth::user()->id == $this->sender->id){
+            $isSender = true;
+        }
         return [           
             'from_id' =>$this->sender->id,
-            'isSender'=>true,
+            'isSender'=>$isSender,
             'isSeen'=>false,
             'from_user' =>[
                 'id'=>$this->sender->id,

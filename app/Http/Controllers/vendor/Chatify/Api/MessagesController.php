@@ -197,6 +197,7 @@ class MessagesController extends Controller
         $messages = Message::where('from_id', Auth::user()->id)->where('to_id',$recieverID)
             ->orWhere('from_id',$recieverID)
             ->where('to_id',Auth::user()->id)
+            ->orderBy('created_at', 'asc')
             ->paginate($pageSize);
         return new MessageCollection($messages);      
     }
