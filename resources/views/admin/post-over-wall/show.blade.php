@@ -57,10 +57,22 @@
                         </div>
                     </div>
                     <div class="row white-background">
-                        <div class="col-md-12">
-                            <div class="row">
-                                @foreach($model->gallery as $_gallery)
-                                <div class="col-md-6 col-sm-6">
+                        
+                  
+
+   <!-- Slides with indicators -->
+    <div class="row">
+        <div class="col-md-5"></div>
+        <div class="col-md-3">
+   <div id="carouselExampleIndicators" class="carousel slide wall-slider" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                            @foreach($model->gallery as $_gallery)
+                            <div class="carousel-item active">
                                 @php 
                                     if($_gallery->type == 2){
                                     @endphp
@@ -70,16 +82,53 @@
                                     @php 
                                     }else{
                                     @endphp
-                                    <img style="width:100%; padding:40px;"src="{{asset($_gallery->path)}}" />
+                                    <img style="width:100%;" src="{{asset($_gallery->path)}}"  class="d-block" alt="..."/>
                                     @php
                                     }
                                     @endphp
                                 </div>
                                 @endforeach
-                            </div>
-                        </div>
-                    </div>
+                  <!-- <div class="carousel-item active">
+                    <img src="../images/about-mobile.png" class="d-block" alt="...">
+                  </div>
+                  <div class="carousel-item">
+                    <img src="../images/about-mobile.png" class="d-block" alt="...">
+                  </div>
+                  <div class="carousel-item">
+                    <img src="../images/about-mobile.png" class="d-block" alt="...">
+                  </div> -->
+                </div>
+                @php 
+                    if(count($model->gallery)>1){
+                @endphp
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+                @php
+                    }
+                @endphp
+              </div><!-- End Slides with indicators -->
+
+
+
                 </div>
                 
+                                </div>
+                                
+                                <div class="col-md-4"></div>
+                                </div>
 
-@endsection
+                                </div>
+
+                @endsection
+
+                <style>
+                   .wall-slider{
+                    margin-bottom:40px;
+                   }
+                    </style>

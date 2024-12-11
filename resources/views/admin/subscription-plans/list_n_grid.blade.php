@@ -21,7 +21,7 @@
                         <div class="col-md-4 my-2" id="delete-{{$_plan->id}}">
                             <div class="plan-{{$_plan->class_name}}">
                                 <div class="plan-header">
-                                    <i class="bi bi-rocket-takeoff-fill {{$_plan->class_name}}-tag"></i>
+                                    <i class="fas {{$_plan->class_name}}-tag"></i>
                                     <b> {{$_plan->name}}</b>
                                     <div class="price">
                                     @if(request()->type == 'yearly')
@@ -43,7 +43,7 @@
                                     @php 
                                     if(!count($_plan->AgencySubscription)){
                                     @endphp
-                                    <button onclick="deleteRecord({{$_plan->id}})" ><i class="bi bi-trash float-end"></i></button>
+                                    <button class="deletebutton" onclick="deleteRecord({{$_plan->id}})" ><i class="bi bi-trash float-end"></i></button>
                                     @php 
                                     }
                                     @endphp
