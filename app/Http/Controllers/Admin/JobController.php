@@ -68,6 +68,8 @@ class JobController extends Controller
      */
     public function create()
     {
+        $subcription = AgencySubscription::where('agency_id',Auth::user()->id)->first();
+        if($subcription){
         $status = Job::STATUS;
         $categories =SkillCategory::getAllSkillCategory();
         $agencies = User::getAgencyList();
@@ -83,6 +85,9 @@ class JobController extends Controller
         }
         $experience_range = Badge::getAllBadges();
         return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
+        }else{
+            return redirect('subscription');
+        }
     }
 
     public function storeMedia(Request $request)

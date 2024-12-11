@@ -244,7 +244,6 @@ professionals.
                             <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
                             <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
                             <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
-                            <div> <i class="bi bi-check"></i>Banner ad slots: $30 per job</div>
                             </div>
 
                             <div class="package-bottom-detail brown-plan-desc">
