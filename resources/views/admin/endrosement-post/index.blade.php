@@ -14,7 +14,7 @@
                             <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
                                 <!-- <b>{{$_postendrose->SkillCategory->name}} Position: {{$_postendrose->post->short_description}}</b> -->
-                                 <b>{{$_postendrose->post->author->first_name}}</b>
+                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} : {{$_postendrose->SkillCategory->name}}</b>
                                 <p> {{$_postendrose->post->location}}</p>
                             </div> 
                             <div class="not-time comment-buttons">

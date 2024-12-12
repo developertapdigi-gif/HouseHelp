@@ -424,7 +424,7 @@ $(document).on('click', '#for_extension', function () {
             ajax_table.ajax.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Extension added Successfully.", "success");
-                            window.reload();
+                            window.location.reload();
                         }else {
                             Swal.fire("Error!", "Extension cannot be added",
                                 "error");
