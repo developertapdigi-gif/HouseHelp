@@ -351,12 +351,9 @@ class MessagesController extends Controller
     public function deleteConversation(Request $request)
     {
         // delete
-        $delete = Chatify::deleteConversation($request['id']);
+        $delete = Chatify::deleteConversation($request->user_id);
 
-        // send the response
-        return Response::json([
-            'deleted' => $delete ? 1 : 0,
-        ], 200);
+        return $this->responseApi([], true, 'Deleted conversation successfully', 200);
     }
 
     public function updateSettings(Request $request)
