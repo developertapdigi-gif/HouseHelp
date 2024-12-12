@@ -227,7 +227,33 @@ class MessagesController extends Controller
     public function getContacts(Request $request)
     {
         // get all users that received/sent message from/to [Auth user]
-        $users = DB::table('users as u')
+        $pageSize = $request->input('page_size', 10);
+        $messages = DB::table('users')
+        ->joinSub(
+            DB::table('ch_messages')
+                ->selectRaw('
+                    CASE
+                        WHEN from_id = ? THEN to_id
+                        ELSE from_id
+                    END AS user_id,
+                    MAX(created_at) AS recent_message_time,
+                    body
+                ', [Auth::user()->id]) // Pass the authenticated user's ID
+                ->where(function ($query) {
+                    // Filter messages where the authenticated user is either the sender or receiver
+                    $query->where('from_id', Auth::user()->id)
+                          ->orWhere('to_id', Auth::user()->id);
+                })
+                ->groupBy('user_id', 'body'),
+            'recent_messages',
+            'users.id',
+            'recent_messages.user_id'
+        )
+        ->select('users.id', 'users.first_name', 'users.profile_picture', 'recent_messages.body', 'recent_messages.recent_message_time')
+        ->orderBy('recent_messages.recent_message_time', 'desc')
+        ->paginate($pageSize);
+        echo'<pre>';print_r($messages);die;
+        /* $users = DB::table('users as u')
         ->join('ch_messages as m', function ($join) {
             $join->on('m.from_id', '=', 'u.id')
                  ->orOn('m.to_id', '=', 'u.id');
@@ -252,7 +278,7 @@ class MessagesController extends Controller
                         'created_at' => $_user->created_at,
                 ],
             ];           
-        }
+        } */
         return $this->responseApi($userData, true, 'message fetched', 200);  
     }
 
