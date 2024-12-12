@@ -227,34 +227,35 @@ class MessagesController extends Controller
     public function getContacts(Request $request)
     {
         // get all users that received/sent message from/to [Auth user]
-        $users = Message::join('users',  function ($join) {
-            $join->on('ch_messages.from_id', '=', 'users.id')
-                ->orOn('ch_messages.to_id', '=', 'users.id');
+        $users = DB::table('users as u')
+        ->join('ch_messages as m', function ($join) {
+            $join->on('m.from_id', '=', 'u.id')
+                 ->orOn('m.to_id', '=', 'u.id');
         })
-        ->where(function ($q) {
-            $q->where('ch_messages.from_id', Auth::user()->id)
-            ->orWhere('ch_messages.to_id', Auth::user()->id);
+        ->where(function ($query) {
+            $query->where('m.from_id', Auth::user()->id)
+                  ->orWhere('m.to_id', Auth::user()->id);
         })
-        ->where('users.id','!=',Auth::user()->id)
-        ->select('users.*',DB::raw('MAX(`apr_ch_messages`.`created_at`) max_created_at'))
-        ->orderBy('max_created_at', 'desc')
-        ->groupBy('users.id')
-        ->paginate($request->per_page ?? $this->perPage)
-        ;
-       /*  $userData = [];
-        foreach(){
-            $userData[] = [
-                ''
-                ''
-                ''
-                'messages'=>[
-                    
-                ]
-            ]
-        } */
+        ->where('u.id', '!=', Auth::user()->id)  // Exclude the authenticated user
+        ->select('u.id as user_id', 'u.first_name', 'u.profile_picture', 'm.body', 'm.created_at')
+        ->orderBy('created_at', 'desc')
+        ->paginate($request->per_page ?? $this->perPage);
+        $userData = [];
+        foreach($users as $_user){
+            $userData['user'] = [
+                'id' => $_user->user_id,
+                'name' => $_user->first_name,
+                'profile_picture' => $_user->profile_picture,
+            ];
+            $userData['messages'][] = [
+                'message' => $_user->body,
+                'created_at' => $_user->created_at,
+            ];
+        }
+        
 
         return response()->json([
-            'contacts' => $users->items(),
+            'contacts' => $userData,
             'total' => $users->total() ?? 0,
             'last_page' => $users->lastPage() ?? 1,
         ], 200);
