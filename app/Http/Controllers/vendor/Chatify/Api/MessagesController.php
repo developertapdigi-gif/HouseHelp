@@ -234,31 +234,26 @@ class MessagesController extends Controller
         })
         ->where(function ($query) {
             $query->where('m.from_id', Auth::user()->id)
-                  ->orWhere('m.to_id', Auth::user()->id);
+            ->orWhere('m.to_id', Auth::user()->id);
         })
         ->where('u.id', '!=', Auth::user()->id)  // Exclude the authenticated user
         ->select('u.id as user_id', 'u.first_name', 'u.profile_picture', 'm.body', 'm.created_at')
         ->orderBy('created_at', 'desc')
+        ->groupBy('user_id')
         ->paginate($request->per_page ?? $this->perPage);
         $userData = [];
         foreach($users as $_user){
-            $userData['user'] = [
-                'id' => $_user->user_id,
-                'name' => $_user->first_name,
-                'profile_picture' => $_user->profile_picture,
-            ];
-            $userData['messages'][] = [
-                'message' => $_user->body,
-                'created_at' => $_user->created_at,
-            ];
+            $userData[] = [
+                    'user_id' => $_user->user_id,
+                    'name' => $_user->first_name,
+                    'profile_picture' => $_user->profile_picture,
+                    'messages' =>[
+                        'message' => $_user->body,
+                        'created_at' => $_user->created_at,
+                ],
+            ];           
         }
-        
-
-        return response()->json([
-            'contacts' => $userData,
-            'total' => $users->total() ?? 0,
-            'last_page' => $users->lastPage() ?? 1,
-        ], 200);
+        return $this->responseApi($userData, true, 'message fetched', 200);  
     }
 
     /**
@@ -308,14 +303,9 @@ class MessagesController extends Controller
     {
         $input = trim(filter_var($request['input']));
         $records = User::where('id','!=',Auth::user()->id)
-                    ->where('first_name', 'LIKE', "%{$input}%")
-                    ->whereIn('user_type',[2,3])
-                    ->paginate($request->per_page ?? $this->perPage);
-
-/*        foreach ($records->items() as $index => $record) {
-            $records[$index] += Chatify::getUserWithAvatar($record);
-        }
-*/
+            ->where('first_name', 'LIKE', "%{$input}%")
+            ->whereIn('user_type',[2,3])
+            ->paginate($request->per_page ?? $this->perPage);
         return Response::json([
             'records' => $records->items(),
             'total' => $records->total(),
