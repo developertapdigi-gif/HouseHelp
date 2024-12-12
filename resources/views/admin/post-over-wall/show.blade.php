@@ -3,6 +3,7 @@
  Post Over Wall Detail
 @endsection
 @section('content')
+
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="post-icon"></i>Post Over Wall Detail</h2>
@@ -22,7 +23,7 @@
                                         $thumbnail = "";
                                     }                       
                                 @endphp
-                                    <img src="{{$thumbnail}}" />
+                                    <img class="m-auto" src="{{$thumbnail}}" />
                                     <h4>{{$model->author->first_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->author->address}}</p>
                                     
@@ -61,74 +62,51 @@
                   
 
    <!-- Slides with indicators -->
-    <div class="row">
-        <div class="col-md-5"></div>
-        <div class="col-md-3">
-   <div id="carouselExampleIndicators" class="carousel slide wall-slider" data-bs-ride="carousel">
-                <div class="carousel-indicators">
-                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                </div>
-                <div class="carousel-inner">
-                            @foreach($model->gallery as $_gallery)
-                            <div class="carousel-item active">
-                                @php 
-                                    if($_gallery->type == 2){
-                                    @endphp
-                                    <video width="640" height="360" controls>
-                                        <source src="{{asset($_gallery->path)}}" type="video/mp4">
-                                    </video>
-                                    @php 
-                                    }else{
-                                    @endphp
-                                    <img style="width:100%;" src="{{asset($_gallery->path)}}"  class="d-block" alt="..."/>
-                                    @php
-                                    }
-                                    @endphp
-                                </div>
-                                @endforeach
-                  <!-- <div class="carousel-item active">
-                    <img src="../images/about-mobile.png" class="d-block" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="../images/about-mobile.png" class="d-block" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="../images/about-mobile.png" class="d-block" alt="...">
-                  </div> -->
-                </div>
-                @php 
-                    if(count($model->gallery)>1){
-                @endphp
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Next</span>
-                </button>
-                @php
-                    }
-                @endphp
-              </div><!-- End Slides with indicators -->
+    <div class="row" style="margin-top:10px; border-top:1px #f2f3f8 solid; padding-top:20px;">
+       
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
 
 
 
-                </div>
-                
-                                </div>
+
+
+
+                    <div class="bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
+                        
+                            <div data-swg data-swg-page class="col-md-3 gap-4 m-auto">
+                                        @foreach($model->gallery as $_gallery)
+                                            <div data-swg-item data-swg-caption="Ocean waves">
+                                                @php 
+                                                if($_gallery->type == 2){
+                                                @endphp
+                                                <video width="640" height="360" controls>
+                                                    <source src="{{asset($_gallery->path)}}" type="video/mp4">
+                                                </video>
+                                                @php 
+                                                }else{
+                                                @endphp
+                                                <img  src="{{asset($_gallery->path)}}"  class="aspect-square object-cover w-full cursor-pointer" alt="..."/>
+                                                @php
+                                                }
+                                                @endphp
+                                            </div>
+                                            @endforeach
+                            
+                            </div>
+                        
+                </div><!-- End Slides with indicators -->
+
+
+
+        </div>
+        <div class="col-md-2"></div>        
+     </div>
                                 
-                                <div class="col-md-4"></div>
-                                </div>
+ 
 
                                 </div>
 
                 @endsection
 
-                <style>
-                   .wall-slider{
-                    margin-bottom:40px;
-                   }
-                    </style>
+                <script src="{{ asset('js/tailwind.js') }}"></script>

@@ -17,6 +17,7 @@ $model = Setting::setting();
     <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/swg.css') }}">
     @yield('css')
 </head>
 <body class="index-page">
@@ -35,6 +36,8 @@ $model = Setting::setting();
 </div>
 <script src="{{ asset('js/jquery.js') }}"></script>
 <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/swg.js') }}"></script>
+
 <script src="{{ asset('js/sweetalert.min.js') }}"></script>
 <script src="{{ asset('js/bootstrap-rating.min.js') }}"></script>
 <script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>
