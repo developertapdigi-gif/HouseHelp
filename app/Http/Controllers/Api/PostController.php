@@ -344,16 +344,20 @@ class PostController extends BaseController
     /*
     * Get all Videos
     */
-    public function getMedia(Request $request){
-        $user       = $request->user();
+    public function getMedia(Request $request){        
         $validator = Validator::make($request->all(), [           
             'type' =>['required', 'integer', 'between:1,2'],
+            'user_id'=>['nullable']
         ],[
             'type.between'=>'Type field must be 1 or 2'
         ]);
         if ($validator->messages()->first()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         }else{
+            $user       = $request->user();
+            if($request->user_id){
+                $user = User::find($request->user_id);
+            }
             $pageSize  = $request->page_size ?? $this->pageSize;  
             $videoes = PostGallery::where('type',$request->type)->whereHas("post", function ($q) use ($user) {
                     $q->where('author_id', $user->id);
