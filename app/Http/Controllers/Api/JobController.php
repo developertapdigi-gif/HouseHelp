@@ -30,7 +30,7 @@ class JobController extends BaseController
         $condition  = "skill_category=$skillId";
         $usersIdsInSameLocation = User::select( "users.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )  
-            ->whereRaw("user_type=3")        
+            ->whereRaw("user_type=3 and status=1")        
             ->having("distance",'<',50) 
             ->pluck('id')
             ->toArray();  
@@ -49,10 +49,9 @@ class JobController extends BaseController
                         ->pluck('task_id')
                         ->toArray();              
        
-        $condition  = "(DATE(end_date) >= '$today')";
         $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
-            ->whereRaw($condition)        
+            ->whereRaw("(DATE(end_date) >= '$today') and status!=0")        
             ->having("distance",'<',50)        
             ->pluck('id')
             ->toArray();
