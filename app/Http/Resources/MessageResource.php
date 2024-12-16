@@ -42,7 +42,7 @@ class MessageResource extends JsonResource
                 'name'=>$this->receiver->first_name,
                 'profile_picture'=>$this->receiver->profile_picture
             ], 
-            'timeAgo'=> date('d-m-Y h:i:s a',strtotime($this->updated_at)),
+            'timeAgo'=>$this->updated_at,
             'body' => $this->body,
             'hasAttachment'=> $isAttachment,
             'attachment' => ($this->attachment) ? url('storage/attachments/'.$attachment->new_name) : null,
