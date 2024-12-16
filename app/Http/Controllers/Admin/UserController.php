@@ -86,6 +86,11 @@ class UserController extends Controller
               ->withInput()
               ->withErrors(['email' => "Password and Email don't match." ]);
         }
+        if($checkUserRole->status!=1){
+             return redirect()->back()
+              ->withInput()
+              ->withErrors(['email' => "Your account has been temporarily blocked. Please contact our support team for assistance." ]);
+        }
         $data = [
             'email' =>$request->email,
             'password' =>$request->password,

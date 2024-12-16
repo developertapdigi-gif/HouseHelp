@@ -84,8 +84,8 @@ class AuthController extends BaseController
         [
             'abn_acn.required'=>"The ABN field is required",
             'abn_acn.unique'=>"This ABN already exists",            
-            'abn_acn.min'=>"Please enter 12 digit in the ABN field.",            
-            'abn_acn.max'=>"Please enter 12 digit in the ABN field.",      
+            'abn_acn.min'=>"Please enter 11 digit in the ABN field.",            
+            'abn_acn.max'=>"Please enter 11 digit in the ABN field.",      
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
