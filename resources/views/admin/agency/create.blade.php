@@ -153,7 +153,7 @@
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();

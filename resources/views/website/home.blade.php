@@ -6,7 +6,7 @@ Home
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">
       <div class="col-md-6 col-sm-12">
-        <h1>Connecting skilled trades of Australia with opportunity in construction</h1>
+        <h1>Connecting skilled trades of Australia with opportunities in construction</h1>
         <h3>Showcase your craft, find jobs and collaborate with Australia’s best tradesmen and companies in construction</h3>
         <div class="d-md-flex social-ads">
           <a href="#">
@@ -131,7 +131,7 @@ Home
     <div class="container">
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
-          <h3>Hire with confidence and track your jobs</h3>
+          <h3>Hire with confidence</h3>
           <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
         </div>
         <div class="col-xl-3 col-md-4">

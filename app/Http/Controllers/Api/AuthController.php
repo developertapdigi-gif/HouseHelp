@@ -79,7 +79,13 @@ class AuthController extends BaseController
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
-            'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AbnExists],
+            'abn_acn' => ['required','min:11','max:11','unique:users,abn_acn',new AbnExists],
+        ],
+        [
+            'abn_acn.required'=>"The ABN field is required",
+            'abn_acn.unique'=>"This ABN already exists",            
+            'abn_acn.min'=>"Please enter 12 digit in the ABN field.",            
+            'abn_acn.max'=>"Please enter 12 digit in the ABN field.",      
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
