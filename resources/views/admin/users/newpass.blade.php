@@ -43,7 +43,7 @@ $model = Setting::setting();
                                <input type="hidden" name="token" value="{{request()->route('token')}}">
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Password</label>
-                                  <input type="password" name="password" placeholder="" class="form-control @error('password') is-invalid @enderror">
+                                  <input type="password" name="password" placeholder="Minimum 6 characters long required" class="form-control @error('password') is-invalid @enderror">
                                    @error('password')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror

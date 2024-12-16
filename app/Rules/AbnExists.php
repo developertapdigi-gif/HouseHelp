@@ -21,21 +21,14 @@ class AbnExists implements Rule
         $this->apiKey = env('ABR_API_KEY') ?? '72b70995-6b75-42fb-bdd7-e3720b97c3b1';
     }
     public function passes($attribute, $value)
-    {        
-        return true;
+    {   
+        
         $value = str_replace(' ', '', $value);
         try {   
-            if(strlen($value)==11){         
-                $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
-                    'abn' => $value,
-                    'guid' => $this->apiKey,
-                ]); 
-            }else{
-                $response = Http::get("https://abr.business.gov.au/json/AcnDetails.aspx", [
-                    'acn' => $value,
-                    'guid' => $this->apiKey,
-                ]);    
-            }   
+            $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
+                'abn' => $value,
+                'guid' => $this->apiKey,
+            ]);  
             Log::info('ABN/ACN API response:', [
                 'status' => $response->status(),
                 'body' => $response->body(),
@@ -55,6 +48,6 @@ class AbnExists implements Rule
     }
     public function message()
     {
-        return 'The :attribute does not exist or is inactive.';
+        return 'The provided ABN is invalid or does not exist';
     }
 }

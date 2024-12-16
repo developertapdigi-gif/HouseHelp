@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Cookie;
-use App\Mail\Confirmation;
 use App\Notifications\EmailVerification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -21,8 +20,8 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\AgencySubscription;
 use App\Models\Job;
-use App\Mail\PasswordReset;
-use App\Rules\AbnExists;
+use App\Mail\{PasswordReset,AgencyRegister,Confirmation};
+use App\Rules\AcnExists;
 use File;
 
 class UserController extends Controller
@@ -37,7 +36,7 @@ class UserController extends Controller
             'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
             'mobile' =>'required|numeric|unique:users,mobile',
-            'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AbnExists],
+            'abn_acn' => ['required','min:9','min:9','unique:users,abn_acn',new AcnExists],
         ],[
             'email.required'=>"Please enter valid username",
             'first_name'=>"Please enter characters only",
@@ -45,7 +44,9 @@ class UserController extends Controller
             'abn_acn.required'=>"The ACN field is required",
             'email.unique'=>"This email address already exists",
             'mobile.unique'=>"This mobile number already exists",
-            'abn_acn.unique'=>"This ACN already exists",
+            'abn_acn.unique'=>"This ACN already exists",            
+            'abn_acn.min'=>"Please enter 9 digit in the ACN field.",            
+            'abn_acn.max'=>"Please enter 9 digit in the ACN field.",            
         ]);
         $input  = $request->all();
         $input['user_type'] = User::ROLE['agency'];
@@ -62,8 +63,8 @@ class UserController extends Controller
             'created_at' => Carbon::now()
         ]);
             $name = $user->first_name.' '.$user->last_name;
-            Mail::to($user->email)->send(new PasswordReset($name,$token)); 
-        return redirect('user/register')->with('success', 'Please check your email for password reset link.');
+            Mail::to($user->email)->send(new AgencyRegister($name,$token)); 
+        return redirect('user/register')->with('success', 'Please check your email to set password.');
     }
 
     public function login(){
@@ -84,6 +85,11 @@ class UserController extends Controller
             return redirect()->back()
               ->withInput()
               ->withErrors(['email' => "Password and Email don't match." ]);
+        }
+        if($checkUserRole->status!=1){
+             return redirect()->back()
+              ->withInput()
+              ->withErrors(['email' => "Your account has been temporarily blocked. Please contact our support team for assistance." ]);
         }
         $data = [
             'email' =>$request->email,
