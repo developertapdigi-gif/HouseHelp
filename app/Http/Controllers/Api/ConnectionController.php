@@ -66,7 +66,7 @@ class ConnectionController extends BaseController
 		$user = $request->user(); 
         $validator = Validator::make($request->all(), [          
             'id' => 'required',
-            'status' =>['required', 'integer', 'between:1,2'],
+            'status' =>['required', 'integer', 'between:1,3'],
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
@@ -76,7 +76,8 @@ class ConnectionController extends BaseController
         	$connection->save();
         	$typeText = [
                 1=>'accepted',
-                2=>'rejected'
+                2=>'rejected',
+                3=>'blocked'
             ]; 
             if($request->status==1){
                 $user->connection_count = $user->connection_count+1;
