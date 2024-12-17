@@ -41,7 +41,8 @@ class MessagesController extends Controller
             $request['socket_id']
         ),true);
         if(array_key_exists('auth', $response)){    
-            $channel_data = json_decode($response['channel_data'],true);               
+            $channel_data = json_decode($response['channel_data'],true);
+
             return response()->json([
                 'auth'=>$response['auth'],
                 'shared_secret'=>null,

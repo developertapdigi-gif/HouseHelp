@@ -174,8 +174,11 @@ class UserController extends Controller
             'email.email' => 'Email is not valid',
             'email.exists' => __("Email doesn't exists in our system"),
         ]);
-
-        $user = User::where('email',$request->email)->first();
+        $user = User::where('email',$request->email)->whereIn('user_type',[1,2,4])->first();
+        if(!$user){
+            return redirect('user/password/reset')
+            ->with('error',"Email doesn't exists in our system");
+        }
         $token =Str::random(40);
         $data_token = DB::table('password_reset_tokens')->where(['email'=>$request->email]);
         if($data_token)
@@ -205,7 +208,7 @@ class UserController extends Controller
     }
 
     public function setNewPass(Request $request){
-         $request->validate([
+        $request->validate([
             'token'=>'nullable',
             'password_confirmation' => 'required',
             'password' => 'required|confirmed|min:6',
@@ -213,7 +216,7 @@ class UserController extends Controller
        $token = DB::table('password_reset_tokens')
                 ->where('token','=',$request->token)
                 ->where('created_at','>',Carbon::now()->subHours(2))
-                 ->first();
+                ->first();
         if(empty($token->email)){
             return view('admin.users.newpass');
         }
@@ -222,6 +225,7 @@ class UserController extends Controller
             return view('admin.users.newpass');
         }
         $user->password = Hash::make($request->password);
+        $user->email_verified_at = date('Y-m-d H:i:s');
         $user->save();
        //Delete the token
         DB::table('password_reset_tokens')->where('email', $user->email)->delete();

@@ -167,7 +167,7 @@ class PostController extends BaseController
             'title'=>$post->title,
             'location'=>$post->location,
             'content'=>$post->content,
-            'skill_id'=>new SkillResource($post->SkillCategory),
+            'skill_id'=>$post->skill_id>0 ? new SkillResource($post->SkillCategory) : null,
             'post_type'=>$post->post_type,
             'status'=>$post->status,
             'created_at'=>$post->created_at,

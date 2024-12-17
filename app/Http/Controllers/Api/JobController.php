@@ -27,19 +27,22 @@ class JobController extends BaseController
             $user->save();
         }
         /* Find user posts with same location**/
-        $condition  = "skill_category=$skillId";
+       /* $condition  = "skill_category=$skillId";
         $usersIdsInSameLocation = User::select( "users.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )  
             ->whereRaw("user_type=3 and status=1")        
             ->having("distance",'<',50) 
             ->pluck('id')
-            ->toArray();  
-        $connectionIds = UserConnection::where('user_id',$user->id)
-                        ->where('status',1)
-                        ->pluck('id')
-                        ->toArray();
-        $allUserIds = array_merge($usersIdsInSameLocation, $connectionIds);        
-        $postIds = Post::whereIn('author_id',$allUserIds)
+            ->toArray();*/     
+        $friends = UserConnection::where('status',1)
+                ->where('user_id',$user->id)
+                ->orWhere('connection_id',$user->id)
+                ->selectRaw('CASE WHEN user_id = ? THEN connection_id ELSE user_id END AS user_id',[$user->id])                     
+                ->groupBy('user_id')
+                ->pluck('user_id')
+                ->toArray();        
+        $postIds = Post::whereIn('author_id',$friends)
+                ->orWhere('author_id',$user->id)
                 ->where('status',1)
                 ->pluck('id')
                 ->toArray();         
@@ -51,7 +54,7 @@ class JobController extends BaseController
        
         $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
-            ->whereRaw("(DATE(end_date) >= '$today') and status!=0")        
+            ->whereRaw("(DATE(end_date) >= '$today') and status in (1,2)")        
             ->having("distance",'<',50)        
             ->pluck('id')
             ->toArray();

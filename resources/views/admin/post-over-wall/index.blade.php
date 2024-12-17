@@ -13,7 +13,7 @@
                         <li id="delete-{{$_postwall->id}}">
                             <img class="" src="../images/person1.png"/>
                             <div>
-                                <b>{{$_postwall->SkillCategory->name}} Position: {{$_postwall->short_description}}</b>
+                                <b>{{$_postwall->skill_id>0 ? $_postwall->SkillCategory->name : ''}} Position: {{$_postwall->short_description}}</b>
                                 <p> {{$_postwall->location}}</p>
                             </div> 
                             <div class="not-time">

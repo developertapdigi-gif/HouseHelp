@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\SkillCategory;
 use App\Models\Badge;
-use App\Mail\PasswordReset;
+use App\Mail\AgencyRegister;
 use File;
 class AgentController extends Controller
 {
@@ -78,12 +78,10 @@ class AgentController extends Controller
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'address'=>'required',
-            //'profile_picture'=> ['nullable']
+            'address'=>'required',            
         ]); 
         $input              = $request->all();
-        $input['user_type'] = User::ROLE['agency_sub_user'];
-        //$input['status']    = 1;
+        $input['user_type'] = User::ROLE['agency_sub_user'];      
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
         
@@ -95,7 +93,9 @@ class AgentController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        if($model->status==1){
+           Mail::to($model->email)->send(new AgencyRegister($model->first_name,$token)); 
+        }        
         return redirect('agent')->with('success', 'Sub User has been created successfully!');
     }
 
@@ -137,12 +137,12 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
-        $input       = $request->all();
-        
+        $input       = $request->all();        
         $model->update($input);
-       
+        if($model->status!=1 && $request->status==1 && $model->email_verified_at<1){
+           Mail::to($model->email)->send(new AgencyRegister($model->first_name,$token)); 
+        }
         return redirect('agent')->with('success', 'Sub User has been updated successfully!');
     }
 
