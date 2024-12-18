@@ -42,7 +42,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
-                    <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
+                    <a href="{{$route}}"><h4>{{ $notify->sender ? $notify->sender->first_name : '' }}</h4></a>
                     
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))

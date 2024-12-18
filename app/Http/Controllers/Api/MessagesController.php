@@ -225,17 +225,24 @@ class MessagesController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\JsonResponse response
      */
+    // get all users that received/sent message from/to [Auth user]
     public function getContacts(Request $request)
     {
-        // get all users that received/sent message from/to [Auth user]
-        $pageSize = $request->input('page_size', 10);
-         $pageSize = $request->input('page_size', 10);
-        $messages = Message::where('from_id', Auth::user()->id)
-                ->orWhere('to_id',Auth::user()->id)
-                ->selectRaw('*,CASE WHEN from_id = ? THEN to_id ELSE from_id END AS user_id',[Auth::user()->id])
-                ->orderBy('created_at', 'desc')
-                ->groupBy('user_id')
-          ->paginate($pageSize);
+        
+        $pageSize  = $request->input('page_size', 10);
+        $pageSize  = $request->input('page_size', 10);
+        $condition = "id>0";
+        if($request->term){
+            $term = $request->term;
+            $condition = " body like '%$term%'";
+        }
+        $messages = Message::whereRaw($condition)
+            ->where('from_id', Auth::user()->id)
+            ->orWhere('to_id',Auth::user()->id)
+            ->selectRaw('*,CASE WHEN from_id = ? THEN to_id ELSE from_id END AS user_id',[Auth::user()->id])
+            ->orderBy('created_at', 'desc')
+            ->groupBy('user_id')
+            ->paginate($pageSize);
         return new MessageCollection($messages); 
     }
 
