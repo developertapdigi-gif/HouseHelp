@@ -69,13 +69,12 @@ class JobController extends BaseController
                     ->paginate($pageSize);
         return new HomeFeedCollection($posts);
     }
-    public function homeListing(Request $request)
+    public function mapListing(Request $request)
     { 
         $validator = Validator::make($request->all(), [
             'latitude' => 'required',
             'logitude' => 'required',
-            'address' => 'nullable',
-            'status' => 'nullable',
+            'address' => 'nullable',          
             'skill_id' => ['nullable','exists:skill_categories,id'],
         ]);
         if ($validator->fails()) {
@@ -88,43 +87,54 @@ class JobController extends BaseController
             $user->save();
         } 
         $lat        = $request->latitude;
-        $long       = $request->logitude;
-        $skillId    = $user->skill_category_id;        
+        $long       = $request->logitude;             
         $today      = date('Y-m-d 00:00:00');        
-        if($request->status)
-        {
-            // fetch users Job Only for work tab
-            $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)->where('status',0)->pluck('task_id')->toArray();
-            $acceptedApplicationsJobIds = JobApplication::where('bidder_id',$user->id)->where('status',1)->pluck('task_id')->toArray();
-            $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
-            $condition  = "status!=888";
-            if(strtolower($request->status)=='ongoing'){
-                $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today') and id in($acids)";
-            }else if(strtolower($request->status)=='upcoming'){
-                $condition .= " and ('$today' < DATE(start_date) ) and id in($acids)";
-            }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
-                $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
-               $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
-            }else{ // completed
-                $condition .= " and status=6 and id in($acids)";           
-            }
-            $jobsids = Job::whereRaw($condition)->pluck('id');
-        }else{
-            $condition  = "(DATE(end_date) >= '$today')";
-            if($request->skill_id){
-                $condition  .="  and skill_category in({$request->skill_id})";
-            }
-            if($request->address){
-                $condition  .="  and (title like '%{$request->address}%' or location like '%{$request->address}%')";
-            }
-            $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
-            )
-            ->whereRaw($condition)        
-            ->having("distance",'<',50)        
-            ->pluck('id');
+        $condition  = "(DATE(end_date) >= '$today')";
+        if($request->skill_id){
+            $condition  .="  and skill_category in({$request->skill_id})";
         }
+        if($request->address){
+            $condition  .="  and (title like '%{$request->address}%' or location like '%{$request->address}%')";
+        }
+        $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
+        )
+        ->whereRaw($condition)        
+        ->having("distance",'<',50)        
+        ->pluck('id');
         $pageSize  = $request->page_size ?? $request->page_size;        
         $jobs      = Job::query()
+                ->whereIn('id',$jobsids)
+                ->orderBy('id','desc')
+                ->paginate($pageSize);
+        return new JobCollection($jobs);
+    }
+    public function tradersJob(Request $request)
+    { 
+        $validator = Validator::make($request->all(), [           
+            'status' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }
+        $user       = $request->user();                          
+        $today      = date('Y-m-d 00:00:00');        
+        $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)->where('status',0)->pluck('task_id')->toArray();
+        $acceptedApplicationsJobIds = JobApplication::where('bidder_id',$user->id)->where('status',1)->pluck('task_id')->toArray();
+        $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
+        $condition  = "status!=888";
+        if(strtolower($request->status)=='ongoing'){
+            $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today') and id in($acids)";
+        }else if(strtolower($request->status)=='upcoming'){
+            $condition .= " and ('$today' < DATE(start_date) ) and id in($acids)";
+        }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
+            $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
+           $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
+        }else{ // completed
+            $condition .= " and status=6 and id in($acids)";           
+        }
+        $jobsids = Job::whereRaw($condition)->pluck('id');
+        $pageSize  = $request->page_size ?? $request->page_size;        
+        $jobs   = Job::query()
                 ->whereIn('id',$jobsids)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);

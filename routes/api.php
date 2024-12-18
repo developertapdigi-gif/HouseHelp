@@ -46,7 +46,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('job/completed/{id}', [JobController::class,'markJobComplete']);       
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
-        Route::get('trader/jobs', [JobController::class, 'homeListing']);
+        Route::get('job/listing', [JobController::class, 'mapListing']);
+        Route::get('trader/jobs', [JobController::class, 'tradersJob']);
 
         # General APIS
         Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
