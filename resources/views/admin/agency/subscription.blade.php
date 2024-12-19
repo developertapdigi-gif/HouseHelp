@@ -109,7 +109,7 @@
 
                     <b>${{$price}}</b>
 
-                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
+                    <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
