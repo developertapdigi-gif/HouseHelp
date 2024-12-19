@@ -27,7 +27,7 @@ class ApproveBlock extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Profile Updation',
+            subject: 'Unblock Profile',
         );
     }
 
