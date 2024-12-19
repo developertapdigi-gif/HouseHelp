@@ -226,6 +226,7 @@ class UserController extends Controller
         }
         $user->password = Hash::make($request->password);
         $user->email_verified_at = date('Y-m-d H:i:s');
+        $user->status = 1;
         $user->save();
        //Delete the token
         DB::table('password_reset_tokens')->where('email', $user->email)->delete();
