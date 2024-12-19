@@ -527,7 +527,7 @@ class JobController extends Controller
                 $input['sender_id'] = $userID;
                 $input['receiver_id'] = $_trader->bidder_id;
                 $input['reference_id'] = $request->id;
-                $input['message'] = 'Your job has been completed by '.$agency_name;
+                $input['message'] = $_trader->first_name. ' your job has been completed by '.$agency_name;
                 $input['type'] = 8; 
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
@@ -569,7 +569,7 @@ class JobController extends Controller
                 $input['sender_id'] = $userID;
                 $input['receiver_id'] = $_trader->bidder_id;
                 $input['reference_id'] = $request->id;
-                $input['message'] = 'Your job has been cancelled by '.$agency_name;
+                $input['message'] = $_trader->first_name.' your job has been cancelled by '.$agency_name;
                 $input['type'] = 9; 
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
