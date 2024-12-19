@@ -8,6 +8,30 @@
 	src: url("../fonts/Proxima Nova Reg.otf") format("opentype");
 }
 
+
+/* scrollbar */
+::-webkit-scrollbar {
+	width: 5px;
+	height: 5px;
+  }
+  
+  ::-webkit-scrollbar-track {
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.3);
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+  }
+  
+  ::-webkit-scrollbar-thumb:window-inactive {
+	background: rgba(255, 255, 255, 0.3);
+  }
+  
 body {
 	height: 100%;
 	/*background-color: #ecf1fa;*/
@@ -1025,9 +1049,12 @@ header {
 	justify-content: right;
 
 	display: flex;
-	margin-top:0px !important;
+	margin-top:5px !important;
 
 
+}
+.mt-5{
+    margin-top: 3rem !important;
 }
 
 .skill-sub-footer-icons p {
@@ -2053,6 +2080,38 @@ h2 {
 	width: 26px;
 	background: url('../../images/icons/Jobs-grey.svg') no-repeat;
 }
+.endorsment-grey {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/endorsments.png') no-repeat;
+}
+.subscription-grey {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/subscription.png') no-repeat;
+}
+.upcomingjob-grey {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/upcmingjobs.png') no-repeat;
+}
+.totaljob-grey {
+	height: 43px !important;
+	width: 58px !important;
+	background: url('../../images/icons/totaljobs.png') no-repeat;
+	margin-top: 10px;
+}
+.newjob-grey {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/newjob.png') no-repeat;
+}
+.ongoingjob-grey {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/ongoing-jobs.png') no-repeat;
+}
+
 
 .agency-black {
 
@@ -2348,7 +2407,7 @@ h2 {
 	
 }
 #sidebar>ul.components {
-	min-height: calc(100vh - 28vh);
+	min-height: calc(100vh - 25vh);
 }
 
 
@@ -2407,6 +2466,11 @@ h2 {
 	height: 38px;
 	width: 33px;
 	background: url('../images/icons/Agencies.svg') no-repeat;
+}
+.endorsments-icon {
+	height: 38px;
+	width: 33px;
+	background: url('../images/icons/endorsments-blue.png') no-repeat;
 }
 
 .post-icon {
@@ -2819,7 +2883,7 @@ a[data-toggle=collapse] {
 
 .dashboard-table {
 	background-color: #fff;
-	overflow: hidden;
+	overflow: scroll;
 	border-radius: 5px;
 	height: 100%;
 }
@@ -2827,6 +2891,7 @@ a[data-toggle=collapse] {
 .fix-height-table {
 	height: 412px;
 	margin-bottom: 35px;
+	overflow:auto;
 }
 
 .dashboard-table .table-title,
@@ -3249,6 +3314,9 @@ a[data-toggle=collapse] {
 	margin-left: auto;
 	font-family: proximaNova;
 }
+.comment-buttons a{
+	margin-left: unset !important;
+}
 
 .past-notifications h3 {
 	color: #131b2c;
@@ -3290,7 +3358,16 @@ ul.notification-list li img {
 	object-fit: scale-down;
 	width: 80px;
 }
-
+.apexcharts-toolbar{
+	display: none !important;
+}
+.dashboard-table .view-entry{
+	margin-left: 8px;
+	color:#034bad;
+}
+.dashboard-table .view-entry:hover{
+	color:#fff;
+}
 ul.notification-list li b {
 	color: #202124;
 	margin-bottom: 14px;
@@ -3960,13 +4037,18 @@ i.bold-upload,i.bold-upload-logo {
 
 .from-border {
 	font-size: 65px;
-	padding: 11px;
+	padding: 11px 1px;
 	line-height: 17px;
 	font-stretch: extra-expanded !important;
 	font-family: system-ui;
 	font-weight: 100;
 	color: #636363;
+	text-align: center;
 
+}
+#minimum_price{
+	padding-left: 6px !important;
+	padding-right: 6px !important;
 }
 
 .border-right {
@@ -4754,6 +4836,11 @@ select[name="class_name"] option[value="blue"] {
 .sub-plan-bottom{
     margin-top:60px;
     padding-left: 10px;
+}
+.sub-plan-bottom .deletebutton{
+	background: none;
+    border: none;
+    float: right;
 }
 .sub-plan-bottom .yellow-btn{
     background-color: #fcb942;
@@ -5918,7 +6005,7 @@ a.jobtab {
 	z-index: 999;
     width: 258px;
    background-color: #fff;
-    margin-top: -2px;
+    margin-top: 1px;
     margin-left: 19px;
     border-radius: 9px;
     border-color: #eee;
@@ -5927,4 +6014,19 @@ a.jobtab {
 .top-search-form i.bi-search {
 	right: 10px;
     position: absolute;
+}
+.bi-accept{
+	height: 20px !important;
+    font-size: 25px;
+	color: #fff;
+	width: 24px;
+	margin-right: 0px;
+}
+.bi-reject{
+	color: #fff;
+	height: 15px;
+}
+
+#filter_form label{
+	min-width: 55px;
 }

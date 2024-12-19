@@ -118,7 +118,15 @@
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==2)
                          <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
                     @endif
-                    
+                    @if(request()->type == 'yearly')
+                    @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
+                    @endif
+                    @endif
                     @if(!$activeSubscription && !$pendingSubscription)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
                     @elseif($upgradeAble && in_array($_plan->id,$upgradeAble))

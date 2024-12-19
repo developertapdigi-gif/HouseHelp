@@ -28,14 +28,7 @@ $model = Setting::setting();
                     <div class="contact-left-content">
                         <h4> Get In Touch</h4>
                         <p class="mt-1 regular-grey-txt">Looking to collaborate? Contact us on the details below and we will get in touch soon.</p>
-                       <div class="skill-tiles d-flex">
-                            <i class="bi bi-telephone-fill"></i>
-                            <div>
-                                <b class="black-tile-txt">Phone Number</b>
-                                <p>{{$model['phone_number']}}</p>
-
-                            </div>
-                        </div>
+                       
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-envelope-fill"></i>
@@ -46,15 +39,6 @@ $model = Setting::setting();
                             </div>
                         </div>
  
-                        <div class="skill-tiles d-flex">
-                            <i class="bi bi-geo-alt-fill"></i>
-                            <div>
-                                <b class="black-tile-txt">Address</b>
-                                <p>21 Rose Street. POWELLTOWN, Victoria(VIC), Bayview Road. PIMBAACLA, Australia(SA)
-                                </p>
-
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-sm-12">
