@@ -117,6 +117,9 @@
                     @if($_agency->status == 1)
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},0)"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    @elseif($_agency->status == 2)
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},2)"><i class="skill-table-action bi bi-x-lg"></i></button>
                     @else
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
                     <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},1)"><i class="skill-table-action bi bi-x-lg"></i></button>
@@ -190,12 +193,12 @@
 function activateRecord(id,status){
     if(id){
         if(status == 1){
-        popMessage = "Do you want to block this account?";
+        popMessage = "Are you sure you want to block this account?";
     }else{
-        popMessage = "Do you want to approve this account?";
+        popMessage = "Are you sure you want to approve this account?";
     }
         Swal.fire({
-            text: "{{ __('Are you sure you want to change the status ?') }}",
+            text: popMessage,
             icon: "warning",
             showCancelButton: !0,
             buttonsStyling: !1,
@@ -211,6 +214,7 @@ function activateRecord(id,status){
                 url = url.replace(':id', id);
                 $.ajax({
                     url: url,
+                    data: { oldstatus : status }, 
                     success: function(response) {
                         ajax_table.ajax.reload();
                         if (response.data) {

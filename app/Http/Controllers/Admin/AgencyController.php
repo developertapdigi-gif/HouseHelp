@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\{User,SkillCategory,AgencySubscription,Job};
-use App\Mail\PasswordReset;
+use App\Mail\{PasswordReset,ApproveBlock,BlockUser};
 use File;
 
 class AgencyController extends Controller
@@ -247,12 +247,22 @@ class AgencyController extends Controller
     }
 
     public function changeStatus($id){
+        $status = $_GET['oldstatus'];
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
-                $model->status = 0;
-            else
+            if($status == 1){
+                $model->status = 2;
+                $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'blocked'];
+                Mail::to($model->email)->send(new BlockUser($data));
+            }elseif($status == 2){
+                $model->status = 1;
+                $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'unblocked'];
+                Mail::to($model->email)->send(new ApproveBlock($data));
+            }else{
             $model->status = 1;
+            $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'approved'];
+                Mail::to($model->email)->send(new ApproveBlock($data));
+            }
         $model->save();
         }
         return response()->json(['data' => true]);
