@@ -118,7 +118,7 @@
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==2)
                          <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
                     @endif
-                    @if(request()->type == 'yearly')
+                    
                     @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
                     <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
                     @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
@@ -126,7 +126,7 @@
                     @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
                     <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
                     @endif
-                    @endif
+
                     @if(!$activeSubscription && !$pendingSubscription)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
                     @elseif($upgradeAble && in_array($_plan->id,$upgradeAble))
@@ -136,6 +136,21 @@
             </div>
         </div> 
     @endforeach
+    <div class="col-md-4">
+                <div class="sub-service agency-sub-service">
+                    <div class="title"><i class="fas brown-tag"></i>
+                        <h3>Pay-as-you-go</h3>
+                    </div>
+                    <div class="package-detail brown-plan-detail">
+                    <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
+                    <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
+                    <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
+                    </div>
+                    <div class="package-bottom-detail brown-plan-desc">                            
+                       <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+                    </div>
+                </div>
+            </div>
     </div>
 </div>                
 @endsection

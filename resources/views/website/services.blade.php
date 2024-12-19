@@ -130,8 +130,8 @@ Services
                     <div class="package-bottom-detail yellow-plan-desc">
                         <b class="monthly_price">$69</b>
                         <b class="d-none yearly_price">$799</b>
-                        <p class="monthly_price">Annually Save 15%</p>
-                        <p class="d-none yearly_price">Avail all the features of the starter plan for a year at a discounted rate.</p>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the starter plan for a year at a discounted rate.</p>
                        <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
                     </div>
                 </div>
@@ -154,8 +154,8 @@ Services
                     <div class="package-bottom-detail blue-plan-desc">
                         <b class="monthly_price">$119</b>
                         <b class="d-none yearly_price">$1,399</b>
-                        <p class="monthly_price">Annually Save 15%</p>
-                        <p class="d-none yearly_price">Avail all the features of the Growth plan for a year at a discounted rate.</p>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the Growth plan for a year at a discounted rate.</p>
                         <a href="/subscription"><button class="btn-primary">Choose Plan</button>
                         </a>
                     </div>
@@ -180,8 +180,8 @@ Services
                     <div class="package-bottom-detail green-plan-desc">
                         <b class="monthly_price">$279</b>
                         <b class="d-none yearly_price">$3,299</b>
-                        <p class="monthly_price">Annually Save 15%</p>
-                        <p class="d-none yearly_price">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
                         <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
                     </div>
                 </div>
