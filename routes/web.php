@@ -48,6 +48,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('job/media', [JobController::class, 'storeMedia'])->name('job.storeMedia');
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
+        Route::get('/get-rating/{id}', [JobController::class, 'getRating'])->name('get.rating');
         Route::post('job/rating', [JobController::class, 'ratingEmployee'])->name('job.rating');
         Route::post('job/complaint', [JobController::class, 'complaintEmployee'])->name('job.complaint');
         Route::post('job/extension', [JobController::class, 'extensionEmployee'])->name('job.extension');

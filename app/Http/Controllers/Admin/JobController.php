@@ -581,4 +581,16 @@ class JobController extends Controller
             return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
         }
     }
+
+    public function getRating($id){
+        $data = $job_application = JobApplication::find($id);
+        print_r($data);die;
+        if(empty($data)){
+            $data = '';
+        }
+            return response()->json([
+                'status' => 'success',
+                'data' => $data
+            ]);
+    }
 }
