@@ -370,6 +370,19 @@ $(document).ready(function() {
     $(document).on('click', '#for_rating', function () {
         var id = $(this).data('userid');
         $('#userId').val(id);
+        $.ajax({
+            method:'GET',
+            url: 'get-rating/'+id,
+            data: id,
+            success: function(response){
+                $('#comment').val(response.data.comment);
+                $('#rating').val(response.data.rating);
+                    $('#rating').attr('style','--value:'+response.data.rating);
+            },
+            error: function(xhr, status, error) {
+                console.log('Error fetching rating:', error);
+            }
+        });
     })
     // rating form
     $('#filter_form').submit(function(e){

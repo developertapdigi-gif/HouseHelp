@@ -583,8 +583,11 @@ class JobController extends Controller
     }
 
     public function getRating($id){
-        $data = $job_application = JobApplication::find($id);
-        print_r($data);die;
+        $job_application = JobApplication::find($id);
+        $data = [
+            'rating'=>$job_application->rating,
+            'comment'=> $job_application->comment,
+        ];
         if(empty($data)){
             $data = '';
         }

@@ -12,8 +12,7 @@ $model = Setting::setting();
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
-    <body>
-    @include('flash-message')   
+    <body>  
         <main role="main" class="container-fluid full-height">
             <div class="row full-height">
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
