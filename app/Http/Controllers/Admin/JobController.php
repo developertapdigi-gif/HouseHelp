@@ -574,7 +574,7 @@ class JobController extends Controller
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$model->title,'start_date'=>$model->start_date];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$model->title,'start_date'=>date('Y-m-d',strtotime($model->start_date))];
                 Mail::to($trader_email)->send(new CancelJob($data));
                 return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
             }
