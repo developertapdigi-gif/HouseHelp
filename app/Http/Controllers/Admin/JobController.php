@@ -507,7 +507,7 @@ class JobController extends Controller
     }
 
     public function completeJob(Request $request){
-        $model = Job::find($request->id);
+        $job = $model = Job::find($request->id);
         $model->status = 6;
         $model->update();
         $traders = JobApplication::where('task_id',$request->id)->get();
@@ -532,14 +532,14 @@ class JobController extends Controller
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$model->title,'start_date'=>date('Y-m-d',strtotime($model->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
                 Mail::to($trader_email)->send(new CompleteJob($data));
                 return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
             }
         }
     }
     public function cancelJob(Request $request){
-        $model = Job::find($request->id);
+        $job = $model = Job::find($request->id);
         $today  = date('Y-m-d 00:00:00');
         $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));
         $model->status = 3;
@@ -575,7 +575,7 @@ class JobController extends Controller
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$model->title,'start_date'=>date('Y-m-d',strtotime($model->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
                 Mail::to($trader_email)->send(new CancelJob($data));
                 return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
             }
