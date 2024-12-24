@@ -532,7 +532,8 @@ class JobController extends Controller
                 $model = Notification::create($input);
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                Mail::to($trader_email)->send(new CompleteJob($name));
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$model->title,'start_date'=>date('Y-m-d',strtotime($model->start_date))];
+                Mail::to($trader_email)->send(new CompleteJob($data));
                 return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
             }
         }
