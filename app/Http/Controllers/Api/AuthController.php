@@ -28,6 +28,8 @@ class AuthController extends BaseController
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required',
+            'os' => 'nullable',
+            'device_token' => 'nullable',
         ]);
         if ($validator->fails()) {
             return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
@@ -78,6 +80,8 @@ class AuthController extends BaseController
             'email' => 'required|email|unique:users,email',
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
+            'os' => 'nullable',
+            'device_token' => 'nullable',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
             'abn_acn' => ['required','min:11','max:11','unique:users,abn_acn',new AbnExists],
         ],
