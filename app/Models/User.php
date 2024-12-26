@@ -70,6 +70,15 @@ class User extends Authenticatable
     public function posts(){
         return $this->hasMany(Post::class,'author_id','id');
     }
+    public function jobs()
+    {
+        return $this->hasMany(Job::class,'agency_id','id');
+    }
+
+    public function subscription()
+    {
+        return $this->hasOne(AgencySubscription::class,'agency_id','id');
+    }
 
     public function getApiData($user){
         return [            
