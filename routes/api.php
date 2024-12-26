@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController,ConnectionController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -20,13 +20,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
-        Route::post('user/report', [AuthController::class, 'flagUser']);   
-        Route::get('search/traders', [AuthController::class, 'searchTraders']);      
-        # Connection APIS
-        Route::post('connection/add', [ConnectionController::class, 'addUser']);
-        Route::post('connection/remove', [ConnectionController::class, 'removeUser']);
-        Route::post('connection/action', [ConnectionController::class, 'statusUpdate']);
-        Route::get('connection/listing', [ConnectionController::class, 'listUser']);
+        Route::post('user/report', [AuthController::class, 'flagUser']);         
         # Post APIS
         Route::get('post/comments/{id}', [PostController::class,'getComments']);  
         Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);
@@ -41,13 +35,9 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/media/delete', [PostController::class,'deleteMedia']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
-        Route::post('job/review', [JobController::class,'jobReview']);       
-        Route::post('job/withdraw', [JobController::class,'withdrawBid']);       
-        Route::get('job/completed/{id}', [JobController::class,'markJobComplete']);       
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
-        Route::get('job/listing', [JobController::class, 'mapListing']);
-        Route::get('trader/jobs', [JobController::class, 'tradersJob']);
+        Route::get('trader/jobs', [JobController::class, 'homeListing']);
 
         # General APIS
         Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
