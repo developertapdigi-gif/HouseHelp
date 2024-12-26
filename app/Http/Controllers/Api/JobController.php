@@ -173,7 +173,7 @@ class JobController extends BaseController
         $job    = Job::find(request()->id);
         $bid    = JobApplication::where('task_id',$job->id)->where('bidder_id',$bidder->id)->first();
         if($bid){
-            $bid->status =1;
+            $bid->status =3;
             $bid->save();
             return $this->responseApi([], true, 'Job completed successfully', 200);
         }else{
