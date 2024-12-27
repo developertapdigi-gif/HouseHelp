@@ -65,7 +65,7 @@ class User extends Authenticatable
         return $this->hasOne(Badge::class,'id','badge_id');
     }
     public function JobApplication(){
-        return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
+        return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status',1);
     }
     public function posts(){
         return $this->hasMany(Post::class,'author_id','id');
@@ -77,7 +77,7 @@ class User extends Authenticatable
 
     public function subscription()
     {
-        return $this->hasOne(AgencySubscription::class,'agency_id','id');
+        return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
     }
 
     public function getApiData($user){

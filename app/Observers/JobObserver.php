@@ -14,7 +14,7 @@ class JobObserver
         $agency = User::find($job->agency_id);
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
-        $premium = 0;
+        $premium = NULL;
         if($agency->subscription->plan->name == 'Premium Plan' || $agency->subscription->plan->name == 'premium plan' || $agency->subscription->plan->name == 'Premium plan')
         $premium = 1;
         #add Job in feed

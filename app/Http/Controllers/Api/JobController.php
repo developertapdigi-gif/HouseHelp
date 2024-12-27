@@ -65,7 +65,7 @@ class JobController extends BaseController
         $pageSize   = $request->page_size ?? $request->page_size;  
         $posts   = HomeFeed::query()
                     ->whereRaw($condition)
-                    ->orderByRaw('created_at DESC, premium DESC')
+                    ->orderByRaw('premium desc,created_at desc')
                     ->paginate($pageSize);
         return new HomeFeedCollection($posts);
     }
