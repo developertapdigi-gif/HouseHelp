@@ -65,7 +65,7 @@ class JobController extends BaseController
         $pageSize   = $request->page_size ?? $request->page_size;  
         $posts   = HomeFeed::query()
                     ->whereRaw($condition)
-                    ->orderBy('created_at','desc')
+                    ->orderByRaw('premium desc,created_at desc')
                     ->paginate($pageSize);
         return new HomeFeedCollection($posts);
     }
@@ -173,7 +173,7 @@ class JobController extends BaseController
         $job    = Job::find(request()->id);
         $bid    = JobApplication::where('task_id',$job->id)->where('bidder_id',$bidder->id)->first();
         if($bid){
-            $bid->status =1;
+            $bid->status =3;
             $bid->save();
             return $this->responseApi([], true, 'Job completed successfully', 200);
         }else{

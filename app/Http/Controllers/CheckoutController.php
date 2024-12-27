@@ -60,7 +60,7 @@ class CheckoutController extends Controller
         }else{
             $customer = \Stripe\Customer::create(array(
                 'name' => $request->first_name.' '.$request->last_name,
-                'description' => $plan->description,
+                'description' => $plan->name,
                 'email' =>$user->email,
                 'source' => $request->stripeToken,
                 "address" => [

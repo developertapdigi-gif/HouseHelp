@@ -56,3 +56,4 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('notification/delete/{id}', [NotificationController::class, 'delete']);
     });
 });
+

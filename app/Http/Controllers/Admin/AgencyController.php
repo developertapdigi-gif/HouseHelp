@@ -121,10 +121,10 @@ class AgencyController extends Controller
     {
         $model  = User::find($id);
         $validator =  $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
+            'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users,email,'.$model->id,
-            'mobile' => 'required|unique:users,mobile,'.$model->id,
+            'mobile' => 'required|numeric|unique:users,mobile,'.$model->id,
             'address'=>'required',
             //'logo'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
@@ -227,6 +227,7 @@ class AgencyController extends Controller
             $rating_value = $value->over_all_rating ?? 0;
             $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';
             $data_arr[] = array(
+                "id"=>$value->id,
               "logo"=>$url,            
               "first_name" => $value->agency_name ?? 'NA',
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),

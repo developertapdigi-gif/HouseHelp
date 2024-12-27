@@ -66,6 +66,7 @@
         <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
             <thead>
                 <tr>
+                    <th>SR no.</th>
                     <th>Logo</th>                                
                     <th>Name</th>
                     <th>Location</th>
@@ -146,7 +147,7 @@
         ajax_table = $('#ajax_table').DataTable({
             "columnDefs": [
                 {"className": "text-center", "targets": [3,4,5,6]},
-                {"targets": 6,"orderable": false}
+                {"targets": [1,7],"orderable": false},
             ],
              language: {
                 'paginate': {
@@ -166,6 +167,7 @@
                 }
               },
               columns: [
+                { data: 'id' },
                 { data: 'logo' },                
                 { data: 'first_name' },
                 { data: 'address' },
@@ -175,6 +177,7 @@
                 { data: 'buttons' }
             ]
     }); 
+    ajax_table.column( 0 ).visible( false );
     $('#select_rating,#select_reports,#select_subscriber').change(function(){
       ajax_table.draw();
     }); 

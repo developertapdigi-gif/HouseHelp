@@ -92,7 +92,15 @@ $model = Setting::setting();
         <script src="{{ asset('js/jquery-3.7.1.slim.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{asset('js/jquery.validate.min.js')}}"></script>
-    
+    <style type="text/css">
+        .alert{z-index: 99; top: 60px;right:18px; min-width:30%; position: fixed;animation: slideflash 0.5s forwards;     }
+        @keyframes slideflash { 100% { top: 30px; }     }
+        .error {width: 100%;color: red !important;margin-top: 5px;    }
+        @media screen and (max-width: 668px)
+        {
+            .alert{ left: 10px;right: 10px; }
+        }
+    </style>
     <script type="text/javascript">
         $(document).ready(function() {
         $("#show_hide_password").on('click', function(event) {

@@ -21,28 +21,28 @@ Dashboard
           <div class="row">
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card blue-card">
-                   <i class="jobs-grey"></i>
+                   <i class="totaljob-grey"></i>
                    <div class="stat-card-text">Total Jobs</div>
                    <div class="stat-card-number">{{$totaljobs}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
-                   <i class="jobs-grey"></i>
+                   <i class="ongoingjob-grey"></i>
                    <div class="stat-card-text">Ongoing Jobs</div>
                    <div class="stat-card-number">{{$ongoingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card green-card">
-                   <i class="jobs-grey"></i>
+                   <i class="upcomingjob-grey"></i>
                    <div class="stat-card-text">Upcoming Jobs</div>
                    <div class="stat-card-number">{{$upcomingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
-                   <i class="jobs-grey"></i>
+                   <i class="newjob-grey"></i>
                    <div class="stat-card-text">Opened Jobs</div>
                    <div class="stat-card-number">{{$asignedJobs->total()}}</div>
                 </div>
@@ -56,7 +56,7 @@ Dashboard
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
-                   <i class="skill-tile"></i>
+                   <i class="endorsment-grey"></i>
                    <div class="stat-card-text">Endrosement Post</div>
                    <div class="stat-card-number">{{count($endrosementposts)}}</div>
                 </div>
