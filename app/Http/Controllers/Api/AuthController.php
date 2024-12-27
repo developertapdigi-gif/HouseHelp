@@ -50,6 +50,9 @@ class AuthController extends BaseController
                 if($user->status==0){    
                    $this->sendOtp($user);
                 }
+                $user->os = $request->os;
+                $user->device_token = $request->device_token;
+                $user->save();
                 $userData = $user->getApiData($user);                                
                 $userData['token_type'] = 'Bearer';                
                 $userData['expires_at'] = Carbon::parse($tokenResult->token->expires_at)->toDateTimeString();
