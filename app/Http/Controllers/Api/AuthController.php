@@ -52,6 +52,7 @@ class AuthController extends BaseController
                 }
                 $user->os = $request->os;
                 $user->device_token = $request->device_token;
+                $user->is_logged_in = 1;
                 $user->save();
                 $userData = $user->getApiData($user);                                
                 $userData['token_type'] = 'Bearer';                
@@ -210,6 +211,8 @@ class AuthController extends BaseController
      *       
     */
     public function logout(Request $request){
+        $model = User::find($request->user()->id);
+        $model->update(['is_logged_in'=>0]);
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
     }

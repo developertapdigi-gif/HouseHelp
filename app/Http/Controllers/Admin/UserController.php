@@ -108,7 +108,8 @@ class UserController extends Controller
             }else{
                 Cookie::queue('login_email','', -1);
                 Cookie::queue('login_password','', -1);
-            }            
+            }   
+            $checkUserRole->update(['is_logged_in'=>1]);         
             return redirect()->route('dashboard')->with('success','Login successfully');
         }   
         return redirect()->back()
@@ -146,6 +147,8 @@ class UserController extends Controller
         return redirect(route('user.login'))->with('success', 'Page has been verified successfully!');
     }
     public function logout(Request $request){
+        $model = User::find(Auth::user()->id);
+        $model->update(['is_logged_in'=>0]);
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
