@@ -110,6 +110,13 @@
                     <b>${{$price}}</b>
 
                     <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
+                    @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
+                    @endif
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
@@ -119,13 +126,6 @@
                          <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
                     @endif
                     
-                    @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
-                    @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
-                    @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
-                    @endif
 
                     @if(!$activeSubscription && !$pendingSubscription)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
