@@ -174,7 +174,9 @@ professionals.
 
                             <div class="package-bottom-detail yellow-plan-desc">
                                 <b>$69</b>
-                                <p>Annually Save 15%</p>
+                                <b class="d-none yearly_price">$799</b>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the starter plan for a year at a discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -200,7 +202,9 @@ professionals.
 
                             <div class="package-bottom-detail blue-plan-desc">
                             <b>$119</b>
-                            <p>Annually Save 15%</p>
+                            <b class="d-none yearly_price">$1,399</b>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the Growth plan for a year at a discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -227,7 +231,9 @@ professionals.
 
                             <div class="package-bottom-detail green-plan-desc">
                             <b>$279</b>
-                            <p>Annually Save 15%</p>
+                            <b class="d-none yearly_price">$3,299</b>
+                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
+                        <p class="yearly_price">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -285,8 +291,8 @@ $(document).ready(function() {
     $('#monthly').click(function(){
         $('#monthly').removeClass('white-btn').addClass('blue-button');
         $('#yearly').removeClass('blue-button').addClass('white-btn');
-        $('.package-bottom-detail #yearly-price').addClass('d-none');
-        $('.package-bottom-detail #monthly-price').removeClass('d-none');
+        $('.package-bottom-detail .yearly_price').addClass('d-none');
+        $('.package-bottom-detail .monthly_price').removeClass('d-none');
     });
     $('#yearly').click(function(){
         $('#yearly').removeClass('white-btn').addClass('blue-button');
