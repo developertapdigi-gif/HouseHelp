@@ -176,7 +176,7 @@ professionals.
                                 <b>$69</b>
                                 <b class="d-none yearly_price">$799</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
-                        <p class="yearly_price">Avail all the features of the starter plan for a year at a discounted rate.</p>
+                        <p class="">Avail all the features of the starter plan for a year at a discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -204,7 +204,7 @@ professionals.
                             <b>$119</b>
                             <b class="d-none yearly_price">$1,399</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
-                        <p class="yearly_price">Avail all the features of the Growth plan for a year at a discounted rate.</p>
+                        <p class="">Avail all the features of the Growth plan for a year at a discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
@@ -233,7 +233,7 @@ professionals.
                             <b>$279</b>
                             <b class="d-none yearly_price">$3,299</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
-                        <p class="yearly_price">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
+                        <p class="">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
