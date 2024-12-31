@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table) {
             $table->tinyText('device_token')->nullable()->after('remember_token');
             $table->string('os',20)->nullable()->after('remember_token');            
-            $table->tinyInteger('is_logged_in')->nullable()->after('is_online');            
+            $table->tinyInteger('is_logged_in')->nullable()->after('has_complain');            
         });
     }
 
