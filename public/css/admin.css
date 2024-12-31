@@ -3811,7 +3811,6 @@ ul.notification-list li div:first {
 	font-size: 30px;
 
 	padding: 0px 3px;
-    margin-top: -9px;
 }
 
 .agency-action-icons i {
@@ -4237,7 +4236,7 @@ a[title]:hover::after {
 .sub-service .title {
 	align-items: center;
 	display: flex;
-	justify-content: center;
+	justify-content: left;
 	padding-bottom: 41px;
 }
 
@@ -4363,6 +4362,7 @@ a[title]:hover::after {
 	display: flex;
 	margin-bottom: 32px;
 	text-align: left;
+	align-items: center;
 }
 
 .package-detail i::before {
