@@ -14,7 +14,7 @@ class JobController extends BaseController
             'logitude' => 'required',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
         }
         $user      = $request->user();  
         $skillId   = $user->skill_category_id;   
@@ -78,7 +78,7 @@ class JobController extends BaseController
             'skill_id' => ['nullable','exists:skill_categories,id'],
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
         }
         $user       = $request->user();      
         if($request->logitude){
@@ -114,7 +114,7 @@ class JobController extends BaseController
             'status' => 'required',
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
+            return $this->responseApi([], false,$validator->messages()->first(),400);
         }
         $user       = $request->user();                          
         $today      = date('Y-m-d 00:00:00');        
@@ -177,7 +177,7 @@ class JobController extends BaseController
             $bid->save();
             return $this->responseApi([], true, 'Job completed successfully', 200);
         }else{
-            return $this->responseApi([], true, 'Your application alredy withdraw or does not exists', 400);
+            return $this->responseApi([], false, 'Your application alredy withdraw or does not exists', 400);
         }
     }   
     public function withdrawBid(Request $request){
@@ -211,7 +211,7 @@ class JobController extends BaseController
             $bid->update();
             return $this->responseApi([], true, 'Your application withdraw successfully', 200);
         }else{
-            return $this->responseApi([], true, 'Your application alredy withdraw or does not exists', 400);
+            return $this->responseApi([], false, 'Your application alredy withdraw or does not exists', 400);
         }
     }
     public function jobReview(Request $request){
@@ -256,7 +256,7 @@ class JobController extends BaseController
             'type.between'=>'Type field must be 1 or 2'
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);
+            return $this->responseApi([], false,$validator->messages()->first(),400);
         } else {
             $user       = $request->user();  
             $isExists   = JobLike::where('user_id',$user->id)                      
@@ -277,5 +277,17 @@ class JobController extends BaseController
             return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
             
         }
+    }
+
+    public function viewJobDetail($id)
+    {
+        $job    = Job::find(request()->id);
+        if($job){
+            $data = new JobResource($job);
+            return $this->responseApi($data, true,'Job fetched Successfully', 200);   
+        }else{
+            return $this->responseApi([],false,'Job not found',400);   
+        }
+        
     }
 }

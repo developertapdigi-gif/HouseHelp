@@ -44,6 +44,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('job/review', [JobController::class,'jobReview']);       
         Route::post('job/withdraw', [JobController::class,'withdrawBid']);       
         Route::get('job/completed/{id}', [JobController::class,'markJobComplete']);       
+        Route::get('job/view/{id}', [JobController::class,'viewJobDetail']);       
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
         Route::get('job/listing', [JobController::class, 'mapListing']);

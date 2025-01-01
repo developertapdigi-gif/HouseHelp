@@ -167,21 +167,16 @@ class MessagesController extends Controller
 
             // fetch message to send it with the response
             $messageData = Chatify::parseMessage($message);
-
+            $data = new MessageResource($message);
             // send to user using pusher
             if (Auth::user()->id != $request['id']) {
-                Chatify::push("private-chatify.".$request['id'], 'messaging', [
-                    'from_id' => Auth::user()->id,
-                    'to_id' => $request['id'],
-                    'message' => $messageData
-                ]);
+                Chatify::push("tapdigi-tradehook.".$request['id'],'messaging',$data);
             }
         }
         $isAttachment = false;
         if($attachment){
             $isAttachment = true;
-        }
-        $data = new MessageResource($message);
+        }        
         return $this->responseApi($data, true, 'message sent', 200);       
     }
 
