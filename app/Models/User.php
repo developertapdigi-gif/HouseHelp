@@ -88,6 +88,7 @@ class User extends Authenticatable
             'email' => $user->email,
             "mobile" => $user->mobile,
             "abn_acn" => $user->abn_acn,
+            "active_status" => $user->active_status,
             "address" => $user->address,
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 

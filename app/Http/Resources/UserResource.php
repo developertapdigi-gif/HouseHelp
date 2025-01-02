@@ -24,6 +24,7 @@ class UserResource extends JsonResource
             'mobile'=>$this->mobile,
             'address'=>$this->address,
             'abn_acn'=>$this->abn_acn,     
+            'active_status'=>$this->active_status,     
             'notification_status'=>$this->notification,  
             'post_count'=>$this->posts->count(), 
             'connect_count'=>$this->connection_count, 

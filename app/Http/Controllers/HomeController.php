@@ -7,10 +7,15 @@ use Illuminate\Http\Request;
 use App\Models\Setting;
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
+use App\Services\FirebaseNotificationService;
 class HomeController  extends Controller
 {
-	public function index()
-    {
+	public function index(FirebaseNotificationService $firebase)
+    {   
+       /* $to="fCWk_vj_qUYgghSLxiBQyz:APA91bGNd0XZ7kQ2Z3mjBuLqKYyJD6kQaJB10_J4V32oA_lzvOXwf_Ta7x4Tyz0rxBKjKXh3HcHqEOj6zsvU8AAqUQUovAggCSkO_L-akKuh1Y6o7qKbBHA";
+        $title = "Welcome";
+        $body = "Hello How are you";
+       dd($firebase->sendPushNotificationSync($to, $title, $body));*/
        return view('website.home');
     }
 
