@@ -95,7 +95,7 @@ $model = Setting::setting();
     </li>
     <li class = "{{ Str::contains(url()->current(), 'endrosement-post') ? 'active' : '' }}">
         <a href="{{route('endrosement-post.index')}}">
-            <i class="agencies-icon"></i>
+            <i class="endorsments-icon"></i>
              Endrosement Posts
         </a>
     </li>
