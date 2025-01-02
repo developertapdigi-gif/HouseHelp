@@ -173,7 +173,7 @@ professionals.
                             </div>
 
                             <div class="package-bottom-detail yellow-plan-desc">
-                                <b>$69</b>
+                                <b class="monthly_price">$69</b>
                                 <b class="d-none yearly_price">$799</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
                         <p class="">Avail all the features of the starter plan for a year at a discounted rate.</p>
@@ -201,7 +201,7 @@ professionals.
                             </div>
 
                             <div class="package-bottom-detail blue-plan-desc">
-                            <b>$119</b>
+                            <b class="monthly_price">$119</b>
                             <b class="d-none yearly_price">$1,399</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
                         <p class="">Avail all the features of the Growth plan for a year at a discounted rate.</p>
@@ -230,7 +230,7 @@ professionals.
                             </div>
 
                             <div class="package-bottom-detail green-plan-desc">
-                            <b>$279</b>
+                            <b class="monthly_price">$279</b>
                             <b class="d-none yearly_price">$3,299</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
                         <p class="">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
@@ -297,8 +297,8 @@ $(document).ready(function() {
     $('#yearly').click(function(){
         $('#yearly').removeClass('white-btn').addClass('blue-button');
         $('#monthly').removeClass('blue-button').addClass('white-btn');
-        $('.package-bottom-detail #yearly-price').removeClass('d-none');
-        $('.package-bottom-detail #monthly-price').addClass('d-none');
+        $('.package-bottom-detail .yearly-price').removeClass('d-none');
+        $('.package-bottom-detail .monthly-price').addClass('d-none');
     });
 });
 </script>

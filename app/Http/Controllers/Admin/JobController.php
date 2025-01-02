@@ -343,7 +343,7 @@ class JobController extends Controller
        
         # Job Tab filter starts from here        
         if($request->job_status==$text[3]){ //ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6 and status!=3";
         }else if($request->job_status==$text[2]){ //upcoming
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
