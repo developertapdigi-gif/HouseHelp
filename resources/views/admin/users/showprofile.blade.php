@@ -123,7 +123,7 @@
                                     }
                                     @endphp
                                     <div class="listing-item  clearfix">
-                                        <img src="{{ $thumbnail}}" alt="">
+                                        <img src="{{ $thumbnail}}" alt="" class="profile-image">
                                         <div>
                                             <h4><a href="#">{{$_agency->agency_name}}</a></h4>
                                             <p>{{$_agency->address}}</p>

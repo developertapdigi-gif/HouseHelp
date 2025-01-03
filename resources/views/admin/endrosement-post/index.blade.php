@@ -3,7 +3,7 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="mobile-hide"><i class="bi bi-copy"></i>Endrosement Post</h2>
+                    <h2 class="mobile-hide"><i class="endorsments-icon"></i>Endrosement Post</h2>
                     
                 </div>
                 <div class="current-notifications">
@@ -13,8 +13,8 @@
                         <li id="delete-{{$_postendrose->id}}">
                             <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
-                                <!-- <b>{{$_postendrose->SkillCategory->name}} Position: {{$_postendrose->post->short_description}}</b> -->
-                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} : {{$_postendrose->SkillCategory->name}}</b>
+                                
+                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} like you to endorse his last job {{($_postendrose->SkillCategory)?$_postendrose->SkillCategory->name." skill":''}} post. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postendrose->post->location}}</p>
                             </div> 
                             <div class="not-time comment-buttons">

@@ -169,7 +169,7 @@ Dashboard
                      @endphp
                         @foreach($subscribers as $_subscribe)
                         <div class="listing-item clearfix">
-                        <img src="{{($_subscribe->agency->logo)?asset($_subscribe->agency->logo):'../../images/icons/brand-logo3.png'}}" alt="">
+                        <img src="{{($_subscribe->agency->logo)?asset($_subscribe->agency->logo):'../../images/icons/brand-logo3.png'}}" alt="" class="profile-image">
                         <div style="width:80%">
                            <h4><a href="#">{{$_subscribe->agency->agency_name}}</a></h4>
                            <p>{{date('d M',strtotime($_subscribe->start_date))}}</p>

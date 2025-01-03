@@ -13,7 +13,7 @@
                         <li id="delete-{{$_postwall->id}}">
                             <img class="" src="../images/person1.png"/>
                             <div>
-                                <b>{{$_postwall->skill_id>0 ? $_postwall->SkillCategory->name : ''}} Position: {{$_postwall->short_description}}</b>
+                                <b>{{$_postwall->author->first_name}} {{$_postwall->author->last_name}} like you to endorse his last job {{$_postwall->skill_id>0 ? $_postwall->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->location}}</p>
                             </div> 
                             <div class="not-time">
