@@ -53,6 +53,14 @@ class Job extends Model
     {
         return $this->hasOne(User::class, 'id', 'agency_id');
     }
+    public function badge()
+    {
+        return $this->hasOne(Badge::class, 'id', 'experiance_range');
+    }
+    public function SkillCategory()
+    {
+        return $this->hasOne(SkillCategory::class, 'id', 'skill_category');
+    }
     public function likes(){
         return $this->hasMany(JobLike::class,'task_id','id');
     }

@@ -10,14 +10,16 @@
                     <h3>   <a href=""><button class="primary-btn blue-button"><i class="bi bi-arrow-clockwise"></i>Refresh</button></h3></a>
                     <ul class="notification-list">
                     @foreach($postwalls as $_postwall)
+                        @if($_postwall->type == 1)
+                       
                         <li id="delete-{{$_postwall->id}}">
-                            <img class="" src="../images/person1.png"/>
+                            <img class="" src="{{($_postwall->job->image)?asset($_postwall->job->image):($_postwall->job->agency->logo?asset($_postwall->job->agency->logo):asset('/images/person1.png'))}}"/>
                             <div>
-                                <b>{{$_postwall->author->first_name}} {{$_postwall->author->last_name}} like you to endorse his last job {{$_postwall->skill_id>0 ? $_postwall->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
-                                <p> {{$_postwall->location}}</p>
+                                <b>{{ucfirst($_postwall->job->agency->agency_name)}} Agency posted a job opening for {{$_postwall->job->number_of_employees}} {{$_postwall->job->skill_category>0 ? $_postwall->job->SkillCategory->name : ''}} with experience range from {{$_postwall->job->badge->minimum_range}} to {{$_postwall->job->badge->maximum_range}} years.</b>
+                                <p> {{$_postwall->job->location}}</p>
                             </div> 
                             <div class="not-time">
-                            <a href="{{route('post-over-wall.show',$_postwall->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
+                            <a href="{{route('job.show',$_postwall->job_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                                 @if($_postwall->status == 2)
                                 <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->id}},{{$_postwall->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
                                 @else
@@ -27,12 +29,36 @@
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>   
                         </li>
+                    @else
+                    <li id="delete-{{$_postwall->id}}">
+                            <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
+                            <div>
+                                <b>{{$_postwall->post->author->first_name}} {{$_postwall->post->author->last_name}} like you to endorse his last job {{$_postwall->post->skill_id>0 ? $_postwall->post->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
+                                <p> {{$_postwall->post->location}}</p>
+                            </div> 
+                            <div class="not-time">
+                            <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
+                                @if($_postwall->post->status == 2)
+                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
+                                @else
+                                
+                                @endif
+                                
+                                <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
+                            </div>   
+                        </li>
+                    @endif
+                        
                         @endforeach
                        
                     </ul>  
                 </div>
                 
-                                 
+                <div class="row">
+            <div class="skill-table-pagintion grid-pagintion  d-flex">
+                {{ $postwalls->links() }}
+            </div>         
+    </div>               
           
                 </div> 
 @endsection

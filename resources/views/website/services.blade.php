@@ -297,8 +297,14 @@ $(document).ready(function() {
     $('#yearly').click(function(){
         $('#yearly').removeClass('white-btn').addClass('blue-button');
         $('#monthly').removeClass('blue-button').addClass('white-btn');
-        $('#yearly_price').removeClass('d-none');
-        $('#monthly_price').addClass('d-none');
+        const elements = document.querySelectorAll('#yearly_price');
+        const elements1 = document.querySelectorAll('#monthly_price');
+        elements.forEach(element => {
+                element.classList.remove('d-none');  // Remove the old class
+                elements1.forEach(element1 =>{
+                    element1.classList.add('d-none');     // Add the new class
+                });
+            });
     });
 });
 </script>

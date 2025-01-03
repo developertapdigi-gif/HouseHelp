@@ -72,8 +72,12 @@ class ConnectionController extends BaseController
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
         	$connection = UserConnection::where('user_id',$request->id)->where('connection_id',$user->id)->first();
-        	$connection->status = $request->status;
-        	$connection->save();
+            if($request->status == 2){
+                $connection->delete();
+            }else{
+                $connection->status = $request->status;
+                $connection->save();
+            }
         	$typeText = [
                 1=>'accepted',
                 2=>'rejected',

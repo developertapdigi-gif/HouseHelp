@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Post;
-use App\Models\User;
+use App\Models\{User,Job,HomeFeed};
 use Illuminate\Support\Facades\Auth;
 
 class PostOverWallController extends Controller
@@ -15,7 +15,20 @@ class PostOverWallController extends Controller
      */
     public function index()
     {
-        $postwalls = Post::orderby('created_at', 'desc')->paginate(10);       
+        $postwalls = Post::orderby('created_at', 'desc')->paginate(10); 
+        $postIds = Post::where('status',1)
+                ->pluck('id')
+                ->toArray();
+        $jobsids = Job::select( "tasks.id")
+            ->whereRaw("status in (1,2)")     
+            ->pluck('id')
+            ->toArray(); 
+        $postIds    = $postIds ? implode(',', $postIds):  0;  
+        $jobIds     = $jobsids ? implode(',', $jobsids):  0;  
+        $condition  = "(job_id in($jobIds) and type=1) or ( post_id in($postIds) and type=2 )";
+        $postwalls    = HomeFeed::whereRaw($condition)
+                    ->orderByRaw('created_at desc')
+                    ->paginate(10)->withQueryString();   
         return view('admin.post-over-wall.index',compact('postwalls'));
     }
 
@@ -66,7 +79,7 @@ class PostOverWallController extends Controller
     public function destroy(string $id)
     {
         if(Auth::user()->user_type == User::ROLE['admin'])
-        $model = Post::find($id)->delete();
+        $model = HomeFeed::find($id)->delete();
     
         return response()->json(['data' => true]);
     }
