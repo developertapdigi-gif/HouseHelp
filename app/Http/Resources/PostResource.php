@@ -14,9 +14,17 @@ class PostResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $user       = $request->user();  
-        $postLike   = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
-        $isEndorse  = PostEndorsement::where('post_id',$request->post_id)->Where('status',1)->where('user_id',$user->id)->exists(); 
+        $user        = $request->user();  
+        $postLike    = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
+        $hasEndorse  = PostEndorsement::where('post_id',$this->id)
+                        ->where('user_id',$user->id)->first(); 
+        $isTagged = $isEndorse = false; 
+        if($hasEndorse && $hasEndorse->status==1){
+            $isEndorse = true;
+        }
+        if($hasEndorse){
+            $isTagged = true;
+        }
         $comments   = $this->comments;
         $likes      = $this->likes;
         $isOwner    = false;
@@ -33,6 +41,7 @@ class PostResource extends JsonResource
             'id'=>$this->id,
             'is_owner'=>$isOwner,
             'is_endorsement'=>$isEndorse,
+            'is_tagged'=>$isTagged,
             'title'=>$this->title,
             'location'=>$this->location,           
             'content'=>$this->content,

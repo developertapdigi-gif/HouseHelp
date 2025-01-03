@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use App\Models\UserConnection;
 class UserResource extends JsonResource
 {
     /**
@@ -14,6 +14,10 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user       = $request->user();  
+        $isFRqSent  = UserConnection::where('status',0)
+                    ->where('user_id',$user->id)->where('connection_id', $this->id)
+                    ->orWhere('user_id',$this->id)->where('connection_id',$user->id)->exists(); 
         return [
             'id'=>$this->id,
             'first_name'=>$this->first_name,
@@ -33,6 +37,7 @@ class UserResource extends JsonResource
             'skill_id' => $this->skill_category_id ? new SkillResource($this->SkillCategory) : null,
             'badge_id' =>$this->badge ? new BadgeResource($this->badge) : null,
             'profile_picture'=>$this->profile_picture  ? url($this->profile_picture ): '',
+            'is_request_sent'=>$isFRqSent
         ];
     }
 }
