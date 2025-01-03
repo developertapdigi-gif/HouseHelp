@@ -377,13 +377,18 @@ class PostController extends BaseController
         }else{
             $user  = $request->user();
             $model = PostEndorsement::where('post_id',$request->post_id)->where('user_id',$user->id)->first();
-            $model->status = $request->staus
-            $model->save();
-            $typeText = [
-                1=>'Accepted',
-                2=>'Rejected'
-            ];
-            return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
+            if($model){
+                $model->status = $request->status;
+                $model->save();
+                $typeText = [
+                    1=>'Accepted',
+                    2=>'Rejected'
+                ];
+                return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
+            }else{
+                return $this->responseApi([], false,'Invalid endorsement', 400);
+            }
+            
         }
     }
 }
