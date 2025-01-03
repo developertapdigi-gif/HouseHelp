@@ -365,4 +365,25 @@ class PostController extends BaseController
             return new GalleryCollection($videoes);
         }
     }
+    public  function endorsementStatus(Request $request){
+        $validator = Validator::make($request->all(), [           
+            'status' =>['required', 'integer', 'between:1,2'],
+            'post_id' => 'required|integer|exists:posts,id',
+        ],[
+            'type.between'=>'Type field must be 1 or 2'
+        ]);
+        if ($validator->messages()->first()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            $user  = $request->user();
+            $model = PostEndorsement::where('post_id',$request->post_id)->where('user_id',$user->id)->first();
+            $model->status = $request->staus
+            $model->save();
+            $typeText = [
+                1=>'Accepted',
+                2=>'Rejected'
+            ];
+            return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
+        }
+    }
 }
