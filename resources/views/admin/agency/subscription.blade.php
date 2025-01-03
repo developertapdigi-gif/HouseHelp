@@ -142,12 +142,23 @@
                         <h3>Pay-as-you-go</h3>
                     </div>
                     <div class="package-detail brown-plan-detail">
-                    <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
-                    <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
-                    <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
+                    <form id="checkout-form" action="{{ route('stripe.checkout') }}" method="POST">
+                    @csrf
+                    <div> <label>
+                            <input type="checkbox" name="amount" value="5"> Job posting: $5 per job
+                        </label>
+                    </div>
+                    <div> <label>
+                            <input type="checkbox" name="amount" value="20"> Talent matching: $20 per talent
+                        </label>
+                    </div>
+                    <div><label>
+                            <input type="checkbox" name="amount" value="10"> Optimisation of banner ads: $10 per job
+                        </label>
+                    </div>
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            
-                       <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+                       <button class="btn-primary" type="submit">Choose Plan</button>
                     </div>
                 </div>
             </div>
