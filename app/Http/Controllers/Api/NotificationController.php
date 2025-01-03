@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{User,Notification};
 use App\Http\Resources\{NotificationCollection,NotificationResource};
+use App\Services\FirebaseNotificationService;
 class NotificationController extends BaseController
 {
 	public function setting(Request $request)
@@ -33,5 +34,22 @@ class NotificationController extends BaseController
 		$user = $request->user(); 
 		Notification::find($request->id)->delete();
 		return $this->responseApi([], true,'Notification deleted', 200);
+	}
+
+	public function notificationTest(Request $request,FirebaseNotificationService $firebase){
+		$message = [
+	        'message' => [
+	            'token' => $request->device_token,
+	            'notification' => [
+	                'title' => $request->title,
+	                'body'  => $request->body
+	            ],
+	            'data'=>[
+	                'type'=>$request->type,
+	                'id'=>(string)$request->id
+	            ]
+	        ]
+	    ];
+		$firebase->sendPushNotificationSync($message);
 	}
 }

@@ -39,6 +39,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/get-media', [PostController::class,'getMedia']);  
         Route::post('post/delete', [PostController::class,'deletePost']);  
         Route::post('post/media/delete', [PostController::class,'deleteMedia']);  
+        Route::post('post/endorsement/status', [PostController::class,'endorsementStatus']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
         Route::post('job/review', [JobController::class,'jobReview']);       
@@ -55,6 +56,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('notification/setting', [NotificationController::class, 'setting']);
         Route::get('notification/listing', [NotificationController::class, 'getListing']);
         Route::get('notification/delete/{id}', [NotificationController::class, 'delete']);
+        Route::get('notification/test', [NotificationController::class, 'notificationTest']);
     });
 });
 

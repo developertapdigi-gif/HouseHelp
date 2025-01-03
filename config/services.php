@@ -12,8 +12,7 @@ return [
     | location for this type of information, allowing packages to have
     | a conventional file to locate the various service credentials.
     |
-    */
-    'fcm_endpoint' => 'https://fcm.googleapis.com/v1/projects/tradehook-d3670/messages:send',
+    */  
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
