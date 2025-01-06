@@ -390,10 +390,12 @@ class AuthController extends BaseController
     public function searchTraders(Request $request){
         $user      = $request->user();  
         $pageSize  = $request->page_size ?? $request->page_size;  
-        $sentFriedIds = UserConnection::where('user_id',$user->id)          
+        $sentFriedIds = UserConnection::where('user_id',$user->id)  
+            ->where('status',1)        
             ->pluck('connection_id')
             ->toArray();
-        $recievedFriedIds = UserConnection::where('connection_id',$user->id)          
+        $recievedFriedIds = UserConnection::where('connection_id',$user->id)        
+            ->where('status',1)     
             ->pluck('user_id')
             ->toArray();
         $allUserIds = array_merge($sentFriedIds, $recievedFriedIds);

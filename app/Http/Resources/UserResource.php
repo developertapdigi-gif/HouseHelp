@@ -17,7 +17,9 @@ class UserResource extends JsonResource
         $user       = $request->user();  
         $isFRqSent  = UserConnection::where('status',0)
                     ->where('user_id',$user->id)->where('connection_id', $this->id)
-                    ->orWhere('user_id',$this->id)->where('connection_id',$user->id)->exists(); 
+                    ->orWhere('user_id',$this->id)
+                    ->where('connection_id',$user->id)
+                    ->exists(); 
         return [
             'id'=>$this->id,
             'first_name'=>$this->first_name,
