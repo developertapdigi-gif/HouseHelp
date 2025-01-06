@@ -52,6 +52,7 @@ $model = Setting::setting();
         </a>
         <ul class="dropdown-menu leftnav-deepmenu">
             <li><a href="{{ route('plans.index') }}">Plans</a></li>
+            <li><a href="{{ route('addon-plans.index') }}">Addon Plans</a></li>
             <li><a href="{{ route('subscriber.view') }}">Subscribers</a></li>
           </ul>
         </li>
