@@ -14,8 +14,9 @@
         </div>
     </div>
     <div class="skill-reg-form">
-        <form id="createform" class="regular-form" action="{{ route('addon-plans.update',$model->id) }}" method="POST" enctype="multipart/form-data">
+        <form id="createform" class="regular-form" action="{{ route('addon-plans.update',$model->id) }}" method="POST"  enctype="multipart/form-data">
           @csrf
+          @method('PUT')
             <div class="row">
                 <div class="col-md-6">
                     <label class="form-label">Plan Name<span class="text-danger">*</span></label>
