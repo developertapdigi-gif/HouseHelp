@@ -33,15 +33,16 @@
                     <li id="delete-{{$_postwall->id}}">
                             <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
-                                <b>{{$_postwall->post->author->first_name}} {{$_postwall->post->author->last_name}} like you to endorse his last job {{$_postwall->post->skill_id>0 ? $_postwall->post->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
+                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} like you to endorse his last job {{$_postwall->post->skill_id>0 ? $_postwall->post->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->post->location}}</p>
                             </div> 
                             <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
+                            
                                 @if($_postwall->post->status == 2)
                                 <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
                                 @else
-                                
+                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Block</button>
                                 @endif
                                 
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
@@ -109,5 +110,47 @@ function deleteRecord(id) {
     }
 }
 
+
+function changeStatus(id,status){
+    if(id){
+    if(status == 1 || status == 0){
+        popMessage = "Do you want to block this account?";
+    }else{
+        popMessage = "Do you want to unblock this account?";
+    }
+        Swal.fire({
+            text:  popMessage,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, Change!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "{{ route('post-over-wall.changestatus', ':id') }}";
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    success: function(response) {
+                        location.reload();
+                        if (response.data) {
+                            Swal.fire("Done!", "Changed Successfully.", "success");
+                        } else {
+                            Swal.fire("Error!", "This row cannot be changed",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
 </script>
 @endsection
