@@ -279,11 +279,14 @@ class TraderController extends Controller
     public function changeStatus($id){
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
+            if($model->status == 1){
                 $model->status = 0;
-            else
-            $model->status = 1;
-        $model->save();
+                $model->is_logged_in=0;
+                DB::table('oauth_access_tokens')->where('user_id',$model->id)->delete();
+            }else{
+                $model->status = 1;
+            }
+            $model->save();
         }
         return response()->json(['data' => true,]);
     }

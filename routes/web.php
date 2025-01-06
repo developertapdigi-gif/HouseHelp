@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\{HomeController,CkeditorController,CheckoutController};
-use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController,PreviewPostJobController};
+use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController,PreviewPostJobController,AddonPlansController};
 /* Common Routes*/
 Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('ckeditor.image-upload');
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -95,7 +95,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('subscribers', [SubscriptionPlanController::class, 'getSubscribers'])->name('subscriber.view');
         Route::get('subscriber/list', [SubscriptionPlanController::class, 'fetchSubscriber'])->name('subscriber.list');
         Route::get('subscriber/recentlist', [UserController::class, 'fetchSubscriber'])->name('showprofile.subscriberlist');
-        Route::resource('plans',SubscriptionPlanController::class); 
+        Route::resource('plans',SubscriptionPlanController::class);
+        Route::resource('addon-plans',AddonPlansController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');
         Route::resource('badges',BadgesController::class);
         Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->decimal('price',10,2)->nullable();
+            $table->tinyInteger('status')->default(0)->comment('0 Disable, 1 Enable');
             $table->timestamps();
         });
     }
