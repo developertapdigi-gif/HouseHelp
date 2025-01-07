@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{User,UserConnection};
-use App\Http\Resources\{ConnectionCollection,UserCollection};
+use App\Http\Resources\{ConnectionCollection,UserCollection,Notification};
 class ConnectionController extends BaseController
 {
 	public function addUser(Request $request)
@@ -89,7 +89,24 @@ class ConnectionController extends BaseController
                 $secondUser = User::find($request->id);
                 $secondUser->connection_count = $secondUser->connection_count+1;
                 $secondUser->save();
+                if($secondUser->device_token){
+                    $notification = new Notification();
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$secondUser->device_token,
+                            'notification' => [
+                                'title' =>'Connection accepted',
+                                'body'  =>'Your connection has been accepted by '.$user->first_name
+                            ],
+                            'data'=>[
+                                'type'=>'accept_friend_request',
+                                'id'=>$user->id
+                            ]
+                        ]
+                    ]);
+                }
             }   
+
         	return $this->responseApi([], true, 'Connection '.$typeText[$request->status].' successfully', 200);  	
         }
 	}

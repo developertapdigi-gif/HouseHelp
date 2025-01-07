@@ -280,15 +280,36 @@ class JobController extends Controller
     //Approve Hired Employee
     public function approveEmployee(Request $request){
         $model = JobApplication::find($request->id);
-            $model->status = 1; // Accepted
-            $model->agency_id = Auth::user()->id;
+        $model->status = 1; // Accepted
+        $model->agency_id = Auth::user()->id;
         $model->save();
         $job = Job::find($model->task_id);
         $job->update(['is_hired'=>1]);
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        $data = ['agency' => Auth::user()->agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+        $data = [
+            'agency' => Auth::user()->agency_name,
+            'name' => $name,
+            'job_name'=>$job->title,
+            'start_date'=>date('Y-m-d',strtotime($job->start_date))
+        ];
+        if($model->trader->device_token){
+            $notification = new Notification();
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Accepted',
+                        'body'  =>'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'type'=>'agency_job_accept',
+                        'id'=>$job->id
+                    ]
+                ]
+            ]);
+        }
         Mail::to($trader_email)->send(new ApproveJobPost($data));
         return response()->json(['status' => true]);
     }
@@ -307,7 +328,26 @@ class JobController extends Controller
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        $data = [
+            'agency' => Auth::user()->agency_name,
+            'name' => $name
+        ];
+        if($model->trader->device_token){
+            $notification = new Notification();
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Rejected',
+                        'body'  =>'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'type'=>'agency_job_accept',
+                        'id'=>$job->id
+                    ]
+                ]
+            ]);
+        }
         Mail::to($trader_email)->send(new RejectJobPost($data));
         return response()->json(['status' => true]);
     }

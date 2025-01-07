@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
-
+use App\Services\FirebaseNotificationService;
 class Notification extends Model
 {
     use HasFactory;
@@ -55,5 +55,13 @@ class Notification extends Model
 
     public function Receiver(){
         return $this->belongsTo(User::class, 'receiver_id');
+    }
+
+    public function sendNotification($message){       
+        $firebaseService = new FirebaseNotificationService();
+        $firebaseService->sendPushNotificationSync($message);  
+    }
+    public function saveNotification($data){     
+        self::create($data);
     }
 }
