@@ -170,10 +170,9 @@
                 var id = $('input[name="amount"]:checked').map(function() {
                     return this.getAttribute('data-planid');
                 }).get();
+                console.log(amount);
                 console.log(id); 
-                $.ajax({
-                    
-                });
+                window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
       });  
     });
 var token = "{{ csrf_token() }}";

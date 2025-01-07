@@ -16,18 +16,23 @@ class CheckoutController extends Controller
      */
     public function index(Request $request)
     {
-        if(!$request->id){
-            return redirect('subscription')->with('error', 'Please choose plan');
-        }
-        $plan = Plan::find($request->id);
-        if(!$plan){
-            return redirect('subscription')->with('error', 'Please choose valid plan');
-        }
-        if($request->type==1){   
-            $amount     = $plan->monthly_price;
-        }else{           
-            $amount     = $plan->yearly_price;
-        }
+        /* if($request->addon == 1){
+           $plan = $request->id;
+           $amount = $request->type; 
+        }else{ */
+            if(!$request->id){
+                return redirect('subscription')->with('error', 'Please choose plan');
+            }
+            $plan = Plan::find($request->id);
+            if(!$plan){
+                return redirect('subscription')->with('error', 'Please choose valid plan');
+            }
+            if($request->type==1){   
+                $amount     = $plan->monthly_price;
+            }else{           
+                $amount     = $plan->yearly_price;
+            }
+        //}
         $user  = Auth::user();
         return view('checkout.index',['plan'=>$plan,'amount'=>$amount,'user'=>$user]);
     }
