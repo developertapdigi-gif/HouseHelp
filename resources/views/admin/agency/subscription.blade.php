@@ -142,20 +142,9 @@
                         <h3>Pay-as-you-go</h3>
                     </div>
                     <div class="package-detail brown-plan-detail">
-                    <form id="checkout-form" action="{{ route('stripe.checkout') }}" method="POST">
-                    @csrf
-                    <div> <label>
-                            <input type="checkbox" name="amount" value="5"> Job posting: $5 per job
-                        </label>
-                    </div>
-                    <div> <label>
-                            <input type="checkbox" name="amount" value="20"> Talent matching: $20 per talent
-                        </label>
-                    </div>
-                    <div><label>
-                            <input type="checkbox" name="amount" value="10"> Optimisation of banner ads: $10 per job
-                        </label>
-                    </div>
+                    @foreach($addonplans as $_aplans)
+                        <div> <i class="bi bi-check"></i>{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                    @endforeach                    
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            
                        <button class="btn-primary" type="submit">Choose Plan</button>

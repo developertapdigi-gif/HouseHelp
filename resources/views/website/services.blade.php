@@ -247,9 +247,10 @@ professionals.
                                 <h3>Pay-as-you-go</h3>
                             </div>
                             <div class="package-detail brown-plan-detail">
-                            <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
-                            <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
-                            <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
+                                @foreach($addonplans as $_aplans)
+                                <div> <i class="bi bi-check"></i>{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                                @endforeach
+                            
                             </div>
 
                             <div class="package-bottom-detail brown-plan-desc">
