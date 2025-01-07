@@ -19,7 +19,8 @@ class Notification extends Model
         6=>'Comment received',
         7=>'Endorsement received',
         8=>'Completed Job',
-        9=>'Cancel Job'
+        9=>'Cancel Job',
+        10=>'Complaint Trader'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
@@ -59,9 +60,9 @@ class Notification extends Model
 
     public function sendNotification($message){       
         $firebaseService = new FirebaseNotificationService();
-        $firebaseService->sendPushNotificationSync($message);  
+        $firebaseService->sendPushNotificationSync($message); 
     }
-    public function saveNotification($data){     
+    public function saveNotification($data){    
         self::create($data);
     }
 }

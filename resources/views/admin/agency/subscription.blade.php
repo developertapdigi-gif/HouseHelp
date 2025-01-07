@@ -141,14 +141,18 @@
                     <div class="title"><i class="fas brown-tag"></i>
                         <h3>Pay-as-you-go</h3>
                     </div>
+                    <form id="pay-as-you-form">
+                    @csrf
                     <div class="package-detail brown-plan-detail">
+                    
                     @foreach($addonplans as $_aplans)
-                        <div> <i class="bi bi-check"></i>{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                        <div> <input type="checkbox" name="amount" data-planid="{{$_aplans->id}}" value="{{$_aplans->price}}">{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
                     @endforeach                    
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            
                        <button class="btn-primary" type="submit">Choose Plan</button>
                     </div>
+                    </form>
                 </div>
             </div>
     </div>
@@ -156,6 +160,22 @@
 @endsection
 @section('script')
 <script type="text/javascript">
+    $(document).ready(function() {
+      $('#pay-as-you-form').submit(function(e){
+        e.preventDefault();
+
+        var amount = $('input[name="amount"]:checked').map(function() {
+                    return this.value;
+                }).get();
+                var id = $('input[name="amount"]:checked').map(function() {
+                    return this.getAttribute('data-planid');
+                }).get();
+                console.log(id); 
+                $.ajax({
+                    
+                });
+      });  
+    });
 var token = "{{ csrf_token() }}";
 function SubscribeNow(id) {
     if (id) {
