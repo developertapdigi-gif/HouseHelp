@@ -319,6 +319,8 @@ class PostController extends BaseController
                 if(count($existingIds)){
                     PostEndorsement::where('post_id',$id)->whereNotIN('user_id',$existingIds)->delete();
                 }  
+            }else{
+                PostEndorsement::where('post_id',$id)->delete();
             }
         	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
         }
@@ -391,5 +393,4 @@ class PostController extends BaseController
             
         }
     }
-
 }
