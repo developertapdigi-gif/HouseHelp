@@ -170,9 +170,14 @@
                 var id = $('input[name="amount"]:checked').map(function() {
                     return this.getAttribute('data-planid');
                 }).get();
-                console.log(amount);
+                console.log(amount.length);
                 console.log(id); 
-                window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
+                if(amount.length == 0){
+                    Swal.fire("Error!", "Please select atleast one option.",
+                                "error");
+                }else{
+                    window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
+                }
       });  
     });
 var token = "{{ csrf_token() }}";

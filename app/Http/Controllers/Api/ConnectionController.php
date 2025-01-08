@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{User,UserConnection};
-use App\Http\Resources\{ConnectionCollection,UserCollection,Notification};
+use App\Http\Resources\{ConnectionCollection,UserCollection,Notification,NotificationResource};
 class ConnectionController extends BaseController
 {
 	public function addUser(Request $request)
@@ -103,6 +103,13 @@ class ConnectionController extends BaseController
                                 'id'=>$user->id
                             ]
                         ]
+                    ]);
+                    $notification->saveNotification([
+                        'type' => 12,
+                        'type_text'=>'accept_friend_request',
+                        'sender_id'=>$user->id,
+                        'receiver_id'=>$secondUser->id,
+                        'message'=> 'Your connection has been accepted by '.$user->first_name.'.'
                     ]);
                 }
             }   

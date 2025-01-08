@@ -20,7 +20,8 @@ class Notification extends Model
         7=>'Endorsement received',
         8=>'Completed Job',
         9=>'Cancel Job',
-        10=>'Complaint Trader'
+        10=>'Complaint Trader',
+        12=>'Accept Friend Request'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);

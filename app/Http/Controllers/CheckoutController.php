@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\{AgencySubscription,SubscriptionTransaction};
+use App\Models\{AgencySubscription,SubscriptionTransaction,PlansAddon};
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Stripe\Stripe;
@@ -16,10 +16,16 @@ class CheckoutController extends Controller
      */
     public function index(Request $request)
     {
-        /* if($request->addon == 1){
-           $plan = $request->id;
+         if($request->addon == 1){
+           $addon_id = $request->id;
            $amount = $request->type; 
-        }else{ */
+           $amount = 0;
+           foreach(explode(",",$addon_id) as $id){
+            $addon_plan = PlansAddon::find($id);
+            $amount += $addon_plan->price;
+            $plan = '';
+           }
+        }else{ 
             if(!$request->id){
                 return redirect('subscription')->with('error', 'Please choose plan');
             }
@@ -32,9 +38,16 @@ class CheckoutController extends Controller
             }else{           
                 $amount     = $plan->yearly_price;
             }
-        //}
+        }
         $user  = Auth::user();
-        return view('checkout.index',['plan'=>$plan,'amount'=>$amount,'user'=>$user]);
+        return view('checkout.index',
+        [
+            'plan'=>$plan,
+            'amount'=>$amount,
+            'user'=>$user,
+            'addon'=>$request->addon,
+            'addon_id'=>$addon_id
+    ]);
     }
 
     /**
@@ -54,12 +67,16 @@ class CheckoutController extends Controller
         ]);
         $plan  = Plan::find($request->plan_id);
         $user  = Auth::user();
-        if($request->type==1){   
-            $amount   = $plan->monthly_price;
-        }else{           
-            $amount   = $plan->yearly_price;
+        if($request->addon_id){
+            $amount = $request->amount;
+            $plan_name = "Pay as you go";
+        }else{
+            if($request->type==1){   
+                $amount   = $plan->monthly_price;
+            }else{           
+                $amount   = $plan->yearly_price;
+            }
         }
-
         if($user->payment_cust_id){
             $stripeId = $user->payment_cust_id;
         }else{

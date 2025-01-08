@@ -311,6 +311,7 @@ class JobController extends Controller
             ]);
             $notification->saveNotification([
                 'type' => 3,
+                'type_text'=>'agency_job_accept',
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
@@ -349,13 +350,14 @@ class JobController extends Controller
                         'body'  =>'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name
                     ],
                     'data'=>[
-                        'type'=>'agency_job_accept',
+                        'type'=>'agency_job_cancel',
                         'id'=>$job->id
                     ]
                 ]
             ]);
             $notification->saveNotification([
                 'type' => 4,
+                'type_text'=>'agency_job_cancel',
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
@@ -573,6 +575,7 @@ class JobController extends Controller
                 ]);
                 $notification->saveNotification([
                     'type' => 10,
+                    'type_text'=>'agency_report_trader',
                     'sender_id'=>Auth::user()->id,
                     'receiver_id'=>$job_application->bidder_id,
                     'reference_id'=>$job_application->task_id,
@@ -618,6 +621,7 @@ class JobController extends Controller
                     ]);
                     $notification->saveNotification([
                         'type' => 8,
+                        'type_text'=>'agency_job_complete',
                         'sender_id'=>$userID,
                         'receiver_id'=>$_trader->bidder_id,
                         'reference_id'=>$request->id,
@@ -680,6 +684,7 @@ class JobController extends Controller
                     ]);
                     $notification->saveNotification([
                         'type' => 9,
+                        'type_text'=>'agency_job_withdraw_cancel',
                         'sender_id'=>$userID,
                         'receiver_id'=>$_trader->bidder_id,
                         'reference_id'=>$request->id,
