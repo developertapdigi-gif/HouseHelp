@@ -19,20 +19,23 @@ class PostResource extends JsonResource
         $isEndorse  = PostEndorsement::where('post_id',$request->post_id)->Where('status',1)->where('user_id',$user->id)->exists(); 
         $comments   = $this->comments;
         $likes      = $this->likes;
-        $isOwner    = false;
+        $isEditable = $isOwner    = false;
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
         $endorsements = $this->endorsements;
-        $taggedUsers = null;
+        $taggedUsers = false;
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
-        }
+            $isEditable   = $endorsements->where('status',1)->exists();
+
+        }        
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
             'is_endorsement'=>$isEndorse,
+            'is_editable'=>$isEditable,
             'title'=>$this->title,
             'location'=>$this->location,           
             'content'=>$this->content,
