@@ -23,12 +23,12 @@ class PostResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
-        $endorsements = $this->endorsements;
+        $endorsements2 = $endorsements = $this->endorsements;
         $taggedUsers = false;
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
-            $isEditable   = $endorsements->where('status',1)->exists();
+            $isEditable   = $endorsements2->where('status',1)->first() ? true : false;
 
         }        
         return [
