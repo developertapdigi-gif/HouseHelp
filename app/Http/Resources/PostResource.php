@@ -14,27 +14,35 @@ class PostResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $user       = $request->user();  
-        $postLike   = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
-        $isEndorse  = PostEndorsement::where('post_id',$request->post_id)->Where('status',1)->where('user_id',$user->id)->exists(); 
+        $user        = $request->user();  
+        $postLike    = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
+        $hasEndorse  = PostEndorsement::where('post_id',$this->id)
+                        ->where('user_id',$user->id)->first(); 
+        $isEditable   = $isTagged = $isEndorse = false; 
+        if($hasEndorse && $hasEndorse->status==1){
+            $isEndorse = true;
+        }
+        if($hasEndorse){
+            $isTagged = true;
+        }
         $comments   = $this->comments;
         $likes      = $this->likes;
-        $isEditable = $isOwner    = false;
+        $isOwner    = false;
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
-        $endorsements2 = $endorsements = $this->endorsements;
-        $taggedUsers = false;
+        $endorsements = $this->endorsements;
+        $taggedUsers = null;
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
             $isEditable   = $endorsements2->where('status',1)->first() ? true : false;
-
-        }        
+        }       
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
             'is_endorsement'=>$isEndorse,
+            'is_tagged'=>$isTagged,
             'is_editable'=>$isEditable,
             'title'=>$this->title,
             'location'=>$this->location,           
