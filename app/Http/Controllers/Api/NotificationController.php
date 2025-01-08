@@ -25,7 +25,7 @@ class NotificationController extends BaseController
 	public function getListing(Request $request){
 		$user 		= $request->user(); 
 		$pageSize 	= $request->page_size ?? $this->pageSize;     
-		$notifications = Notification::orderBy('id','desc')
+		$notifications = Notification::whereNotNull('type_text')->orderBy('id','desc')
                     	->paginate($pageSize);  
         return new NotificationCollection($notifications); 
 	}

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Setting;
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
+use App\Models\PlansAddon;
 
 class HomeController  extends Controller
 {
@@ -33,7 +34,8 @@ class HomeController  extends Controller
      }
     public function services(){    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
-        return view('website.services',compact('plans'));
+        $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
+        return view('website.services',compact('plans','addonplans'));
     }
     public function submitForm(Request $request){     
        $request->validate([

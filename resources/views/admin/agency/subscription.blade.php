@@ -141,14 +141,18 @@
                     <div class="title"><i class="fas brown-tag"></i>
                         <h3>Pay-as-you-go</h3>
                     </div>
+                    <form id="pay-as-you-form">
+                    @csrf
                     <div class="package-detail brown-plan-detail">
-                    <div> <i class="bi bi-check"></i>Job posting: $5 per job</div>
-                    <div> <i class="bi bi-check"></i>Talent matching: $20 per talent</div>
-                    <div> <i class="bi bi-check"></i>Optimisation of banner ads: $10 per job</div>
+                    
+                    @foreach($addonplans as $_aplans)
+                        <div> <input type="checkbox" name="amount" data-planid="{{$_aplans->id}}" value="{{$_aplans->price}}">{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                    @endforeach                    
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            
-                       <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
+                       <button class="btn-primary" type="submit">Choose Plan</button>
                     </div>
+                    </form>
                 </div>
             </div>
     </div>
@@ -156,6 +160,26 @@
 @endsection
 @section('script')
 <script type="text/javascript">
+    $(document).ready(function() {
+      $('#pay-as-you-form').submit(function(e){
+        e.preventDefault();
+
+        var amount = $('input[name="amount"]:checked').map(function() {
+                    return this.value;
+                }).get();
+                var id = $('input[name="amount"]:checked').map(function() {
+                    return this.getAttribute('data-planid');
+                }).get();
+                console.log(amount.length);
+                console.log(id); 
+                if(amount.length == 0){
+                    Swal.fire("Error!", "Please select atleast one option.",
+                                "error");
+                }else{
+                    window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
+                }
+      });  
+    });
 var token = "{{ csrf_token() }}";
 function SubscribeNow(id) {
     if (id) {

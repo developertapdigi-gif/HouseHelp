@@ -6,7 +6,7 @@ use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\Models\AgencySubscription;
+use App\Models\{AgencySubscription,PlansAddon};
 use Carbon\Carbon;
 class AgencySubscriptionController extends Controller
 {
@@ -28,7 +28,8 @@ class AgencySubscriptionController extends Controller
             ->whereNull('start_date')           
             ->first();    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
-        return view('admin.agency.subscription',compact('plans','activeSubscription','expiredSubscription','pendingSubscription'));
+        $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
+        return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription'));
     }
 
     /**

@@ -1,6 +1,17 @@
 @extends('admin.layouts.master')
 @section('title','Checkout')
 @section('content')
+@php 
+if($addon){
+  $name = "addon_id";
+  $value = $addon_id;
+  $type = 3;
+}else{
+  $name = "plan_id";
+  $value = $plan->id;
+  $type = request()->type;
+}
+@endphp
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
         <h2><i class="subscription-black"></i>Checkout</h2>
@@ -14,8 +25,8 @@
                             @csrf             
                             <input type='hidden' name="stripeToken" id="stripe-token-id">                              
                             <input type='hidden' name="amount" value="{{$amount}}">
-                            <input type='hidden' name="plan_id" value="{{$plan->id}}">
-                            <input type='hidden' name="type" value="{{request()->type}}">
+                            <input type='hidden' name={{$name}} value="{{$value}}">
+                            <input type='hidden' name="type" value="{{$type}}">
                             <h3 class="mb-3">Please enter billing address:</h3>
                             <div class="row mb-3">
                                 <div class="col-6">

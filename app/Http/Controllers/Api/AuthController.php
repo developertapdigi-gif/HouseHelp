@@ -39,7 +39,11 @@ class AuthController extends BaseController
             if ($user && $user->hasRole('trader')) {
                 if (!Auth::attempt($credentials)) {
                     return $this->responseApi([], false, __('Invalid email or password'), 400);
-                }              
+                }   
+                if($user->status == 0){ // user block
+                    return $this->responseApi([], false, __('Your account has been blocked by Tradehook. Please contact us.'), 400);
+                }  
+                DB::table('oauth_access_tokens')->where('user_id',$user->id)->delete();         
                 $tokenResult = $user->createToken('authToken');
                 $token = $tokenResult->token;
                 if ($request->remember_me){
@@ -390,10 +394,12 @@ class AuthController extends BaseController
     public function searchTraders(Request $request){
         $user      = $request->user();  
         $pageSize  = $request->page_size ?? $request->page_size;  
-        $sentFriedIds = UserConnection::where('user_id',$user->id)          
+        $sentFriedIds = UserConnection::where('user_id',$user->id)  
+            ->where('status',1)        
             ->pluck('connection_id')
             ->toArray();
-        $recievedFriedIds = UserConnection::where('connection_id',$user->id)          
+        $recievedFriedIds = UserConnection::where('connection_id',$user->id)        
+            ->where('status',1)     
             ->pluck('user_id')
             ->toArray();
         $allUserIds = array_merge($sentFriedIds, $recievedFriedIds);
