@@ -225,15 +225,13 @@ class MessagesController extends Controller
     {
         
         $pageSize  = $request->input('page_size', 10);
-        $pageSize  = $request->input('page_size', 10);
-        $condition = "id>0";
+        $userId    = Auth::user()->id;
+        $condition = "(from_id = $userId or to_id=$userId)";
         if($request->term){
             $term = $request->term;
-            $condition = " body like '%$term%'";
+            $condition .= " and body like '%$term%'";
         }
-        $messages = Message::whereRaw($condition)
-            ->where('from_id', Auth::user()->id)
-            ->orWhere('to_id',Auth::user()->id)
+        $messages = Message::whereRaw($condition)            
             ->selectRaw('*,CASE WHEN from_id = ? THEN to_id ELSE from_id END AS user_id',[Auth::user()->id])
             ->orderBy('created_at', 'desc')
             ->groupBy('user_id')

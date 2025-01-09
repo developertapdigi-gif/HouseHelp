@@ -18,7 +18,7 @@ class PostResource extends JsonResource
         $postLike    = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
         $hasEndorse  = PostEndorsement::where('post_id',$this->id)
                         ->where('user_id',$user->id)->first(); 
-        $isEditable   = $isTagged = $isEndorse = false; 
+        $isTagged = $isEndorse = false; 
         if($hasEndorse && $hasEndorse->status==1){
             $isEndorse = true;
         }
@@ -33,10 +33,14 @@ class PostResource extends JsonResource
         }
         $endorsements = $this->endorsements;
         $taggedUsers = null;
+        $isEditable = true;
+        $acceptedUsers = [];
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
-            $isEditable   = $endorsements2->where('status',1)->first() ? true : false;
+            $acceptedIDs  = $endorsements->where('status',1)->pluck('user_id')->toArray();            
+            $acceptedUsers= UserResource::collection(User::whereIn('id',$acceptedIDs)->get());
+            $isEditable   = $endorsements->where('status',1)->first() ? false : true;
         }       
         return [
             'id'=>$this->id,
@@ -57,6 +61,7 @@ class PostResource extends JsonResource
             'author'=>new UserResource($this->author),
             'galleries'=>GalleryResource::collection($this->gallery),
             'users'=>$taggedUsers,
+            'accepted_users'=>$acceptedUsers,
         ];
     }
 }
