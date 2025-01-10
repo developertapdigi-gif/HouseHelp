@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
 use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -241,6 +241,32 @@ class PostController extends BaseController
                         'skill_id'=>$post->skill_id,
                         'status'=>0,
                    ]); 
+                   $agency = User::find($user_id);
+                        if($agency->device_token){
+                            $notification = new Notification();
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            $notification->saveNotification([
+                                'type' => 7,
+                                'type_text'=>'agency_endorsement_post',
+                                'is_sent'=>1,
+                                'sender_id'=>$user->id,
+                                'receiver_id'=>$agency->id,
+                                'reference_id'=>$post->id,
+                                'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                            ]);
+                        }
                 }
             }
         	return $this->responseApi(PostResource::make($post), true, 'Post added Successfully', 200);
@@ -312,7 +338,33 @@ class PostController extends BaseController
                             'post_id'=>$post->id,
                             'skill_id'=>$post->skill_id,
                             'status'=>0,
-                       ]);
+                        ]);
+                        $agency = User::find($user_id);
+                        if($agency->device_token){
+                            $notification = new Notification();
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            $notification->saveNotification([
+                                'type' => 7,
+                                'type_text'=>'agency_endorsement_post',
+                                'is_sent'=>1,
+                                'sender_id'=>$user->id,
+                                'receiver_id'=>$agency->id,
+                                'reference_id'=>$post->id,
+                                'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                            ]);
+                        }
                     }
                     array_push($existingIds, $user_id);
                 }
