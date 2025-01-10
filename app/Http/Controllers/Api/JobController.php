@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews};
+use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews,PostEndorsement};
 use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
 class JobController extends BaseController
 {
@@ -33,19 +33,25 @@ class JobController extends BaseController
             ->whereRaw("user_type=3 and status=1")        
             ->having("distance",'<',50) 
             ->pluck('id')
-            ->toArray();*/     
+            ->toArray();*/    
+            
         $friends = UserConnection::where('status',1)
                 ->where('user_id',$user->id)
                 ->orWhere('connection_id',$user->id)
                 ->selectRaw('CASE WHEN user_id = ? THEN connection_id ELSE user_id END AS user_id',[$user->id])                     
                 ->groupBy('user_id')
                 ->pluck('user_id')
-                ->toArray();        
+                ->toArray();
+        $endorsementIds = PostEndorsement::where('user_id',$user->id)->pluck('post_id')
+        ->toArray();
         $postIds = Post::whereIn('author_id',$friends)
+                ->orWhereIn('id',[implode(',',$endorsementIds)])
                 ->orWhere('author_id',$user->id)
                 ->where('status',1)
                 ->pluck('id')
-                ->toArray();         
+                ->toArray();
+                
+        
         /**** Find job with same skill *************/
         $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)
                         ->where('status',0)

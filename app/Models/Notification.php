@@ -21,6 +21,7 @@ class Notification extends Model
         8=>'Completed Job',
         9=>'Cancel Job',
         10=>'Complaint Trader',
+        11=>'Friend Request Sent',
         12=>'Accept Friend Request'
     ];
     public static function getNotificationsByRecieverId($userid){
@@ -61,9 +62,26 @@ class Notification extends Model
 
     public function sendNotification($message){       
         $firebaseService = new FirebaseNotificationService();
-        $firebaseService->sendPushNotificationSync($message); 
+       return $firebaseService->sendPushNotificationSync($message); 
     }
     public function saveNotification($data){    
         self::create($data);
+    }
+    public static function getTypename($typeid){
+        $type = [
+            1=>'New job published',
+            2=>'New application received',
+            3=>'Application accepted',
+            4=>'Application rejected',
+            5=>'Review received',
+            6=>'Comment received',
+            7=>'Endorsement received',
+            8=>'Completed Job',
+            9=>'Cancel Job',
+            10=>'Complaint Trader',
+            11=>'Friend Request Sent',
+            12=>'Accept Friend Request'
+        ];
+        return $type[$typeid];
     }
 }

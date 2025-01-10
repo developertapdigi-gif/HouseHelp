@@ -173,7 +173,7 @@
                 console.log(amount.length);
                 console.log(id); 
                 if(amount.length == 0){
-                    Swal.fire("Error!", "Please select atleast one option.",
+                    Swal.fire("Warning!", "Please select atleast one option.",
                                 "error");
                 }else{
                     window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';

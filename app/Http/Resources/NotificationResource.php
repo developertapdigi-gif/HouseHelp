@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use App\Models\Notification;
 class NotificationResource extends JsonResource
 {
     /**
@@ -21,8 +21,12 @@ class NotificationResource extends JsonResource
         return [
            'id'=>$this->id,
            'message'=>$this->message,
-           'type'=>$type,
-           'reference_id'=>$this->reference_id,
+           'title'=>Notification::getTypename($this->type),
+           'time'=>$this->created_at,
+           'data'=>[
+            'type'=>$this->type_text,
+            'id'=>$this->reference_id,
+           ]
         ];
     }
 }

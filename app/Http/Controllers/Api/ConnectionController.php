@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\{User,UserConnection};
+use App\Models\{User,UserConnection,Notification};
 use App\Http\Resources\{ConnectionCollection,UserCollection,NotificationCollection,NotificationResource};
 class ConnectionController extends BaseController
 {
@@ -25,11 +25,35 @@ class ConnectionController extends BaseController
         	if($isExists){
         		return $this->responseApi(false, false,"This user is already in your connection", 400);
         	}
-        	UserConnection::create([
+        	 UserConnection::create([
 				'connection_id' => $request->connection_id,
 				'user_id' => $user->id,
 				'status' => 0,
-        	]);
+        	]);  
+            $connectionUser = User::find($request->connection_id);
+             if($connectionUser->device_token){
+                $notification = new Notification();
+               $result_notify = $notification->sendNotification([
+                    'message' => [
+                        'token' =>$connectionUser->device_token,
+                        'notification' => [
+                            'title' =>'Friend Request Sent',
+                            'body'  =>$user->first_name.' sent a friend request.'
+                        ],
+                        'data'=>[
+                            'type'=>'send_friend_request',
+                            'id'=>(string)$user->id
+                        ]
+                    ]
+                ]);
+            } 
+            $notification->saveNotification([
+                'type' => 11,
+                'type_text'=>'send_friend_request',
+                'sender_id'=>$user->id,
+                'receiver_id'=>$connectionUser->id,
+                'message'=> 'Friend Request has been sent by '.$user->first_name.'.'
+            ]);
         	return $this->responseApi([], true, 'Connection request sent successfully', 200);
         }
 	}

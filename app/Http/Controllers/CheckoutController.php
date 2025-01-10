@@ -65,12 +65,13 @@ class CheckoutController extends Controller
             'pincode'=>'required',
             'country'=>'required',
         ]);
-        $plan  = Plan::find($request->plan_id);
         $user  = Auth::user();
         if($request->addon_id){
             $amount = $request->amount;
             $plan_name = "Pay as you go";
-        }else{
+        }else{   
+        $plan  = Plan::find($request->plan_id);
+        $plan_name = $plan->name;
             if($request->type==1){   
                 $amount   = $plan->monthly_price;
             }else{           
@@ -82,7 +83,7 @@ class CheckoutController extends Controller
         }else{
             $customer = \Stripe\Customer::create(array(
                 'name' => $request->first_name.' '.$request->last_name,
-                'description' => $plan->name,
+                'description' => $plan_name,
                 'email' =>$user->email,
                 'source' => $request->stripeToken,
                 "address" => [
@@ -100,13 +101,15 @@ class CheckoutController extends Controller
             'customer' => $stripeId, 
             'amount'   =>$amount*100, 
             'currency' => 'inr', 
-            'description' =>'Subscribed plan: '.$plan->name, 
+            'description' =>'Subscribed plan: '.$plan_name, 
         ));
         if($charge->id && $charge->amount_captured){                         
             $start_date = date('Y-m-d H:i:s');  
             if($request->type==1){           
                 $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
                 $amount     = $plan->monthly_price;
+            }elseif($request->addon_id){
+                $amount = $request->amount;
             }else{
                 $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
                 $amount     = $plan->yearly_price;
@@ -115,6 +118,7 @@ class CheckoutController extends Controller
                 ->where('payment_status',1)
                 ->whereDate('end_date','>=',Carbon::today()) 
                 ->first();
+                echo'<pre>';print_r($activeSub);die;
             if($activeSub){
                 $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
                 $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
