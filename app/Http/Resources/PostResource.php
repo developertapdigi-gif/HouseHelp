@@ -36,7 +36,7 @@ class PostResource extends JsonResource
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
-            $isEditable   = $endorsements2->where('status',1)->first() ? true : false;
+            $isEditable   = $endorsements->where('status',1)->first() ? true : false;
         }       
         return [
             'id'=>$this->id,
