@@ -118,12 +118,20 @@ class CheckoutController extends Controller
                 ->where('payment_status',1)
                 ->whereDate('end_date','>=',Carbon::today()) 
                 ->first();
-                echo'<pre>';print_r($activeSub);die;
+                //echo'<pre>';print_r($activeSub);die;
             if($activeSub){
-                $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
-                $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
-                $activeSub->subscription_type   = $request->type;
-
+                if($request->addon_id){
+                    foreach(explode(" ",$request->addon_id) as $addon_id){
+                        $checkAddonPlan =PlansAddon::find($addon_id);
+                        echo'<pre>';print_r($checkAddonPlan);die; 
+                    }
+                    $activeSub->addon_id     = $request->addon_id;
+                }else{
+                    $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
+                    $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
+                    $activeSub->subscription_type   = $request->type;
+                    $activeSub->plan_id     = $plan->id;
+                }
                 $start_date         = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));      
                 if($request->type==1){           
                    $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 1 months")); 
@@ -131,7 +139,7 @@ class CheckoutController extends Controller
                    $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
                 }
                 $activeSub->end_date    = $end_date;
-                $activeSub->plan_id     = $plan->id;
+                
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
                 SubscriptionTransaction::create([
