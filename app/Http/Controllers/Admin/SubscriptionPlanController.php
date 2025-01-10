@@ -180,7 +180,7 @@ class SubscriptionPlanController extends Controller
         exit;
     }
     public function getSubscribers(){
-        $agencies = User::where('user_type',User::ROLE['agency'])->where('status',1)->get();
+        $agencies = User::where('user_type',User::ROLE['agency'])->where('status',1)->whereNotNull('agency_name')->get();
         $plans    = Plan::where('status',1)->get();
         return view('admin.subscription-plans.subscribers',compact('agencies','plans'));
     }
