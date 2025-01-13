@@ -5,9 +5,9 @@ Endrosement Post Detail
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="endorsments-icon"></i>Endrosement Post Detail</h2>
+                    <h2 class="desktop-content"><i class="endorsments-black"></i>Endrosement Post Detail</h2>
 
-                    <h2 class="mobile-content"><i class="endorsments-icon"></i>Endrosement Post Detail</h2>
+                    <h2 class="mobile-content"><i class="endorsments-black"></i>Endrosement Post Detail</h2>
                     <div class="right-title me-0">
                         @php 
                         if($model->endorsementStatus->status == 1 || $model->endorsementStatus->status == 2){

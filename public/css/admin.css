@@ -2069,7 +2069,11 @@ h2 {
 	width: 24px;
 	background: url('../images/icons/home-black.png') no-repeat;
 }
-
+.endorsments-black {
+	height: 29px;
+	width: 26px;
+	background: url('../../images/icons/endorsments-black.png') no-repeat;
+}
 .jobs-black {
 	height: 29px;
 	width: 26px;
@@ -6029,4 +6033,7 @@ a.jobtab {
 
 #filter_form label{
 	min-width: 55px;
+}
+.bi-flag-fill::before{
+    color:#e95d4f !important;
 }

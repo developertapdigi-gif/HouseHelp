@@ -123,7 +123,9 @@ class CheckoutController extends Controller
                 if($request->addon_id){
                     foreach(explode(" ",$request->addon_id) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
-                        echo'<pre>';print_r($checkAddonPlan);die; 
+                        //echo'<pre>';print_r($checkAddonPlan);die; 
+                        if($checkAddonPlan->name == "Job posting")
+                        $activeSub->job_limit = $activeSub->job_limit+1;
                     }
                     $activeSub->addon_id     = $request->addon_id;
                 }else{
@@ -142,35 +144,75 @@ class CheckoutController extends Controller
                 
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
-                SubscriptionTransaction::create([
-                    'agency_id'=>$user->id,
-                    'plan_id'=>$plan->id,
-                    'subscription_id'=>$activeSub->id,
-                    'transaction_id'=>$charge->id,
-                    'additional_information'=>json_encode($charge),
-                ]);
-            
-            }else {    
-                $activeSub = AgencySubscription::create([            
-                    'agency_id'=>$user->id,
-                    'plan_id'=>$plan->id,
-                    'payment_status'=>1,          
-                    'tradesman_limit'=>$plan->tradesman_limit,
-                    'job_limit'=>$plan->job_limit,
-                    'subscription_type'=>$request->type,
-                    'amount'=>$amount,
-                    'used_job_qty'=>0,
-                    'used_tradesman_qty'=>0,
-                    'start_date'=>$start_date,
-                    'end_date'=>$end_date,
-                ]);
-                SubscriptionTransaction::create([
-                    'agency_id'=>$user->id,
-                    'plan_id'=>$plan->id,
-                    'subscription_id'=>$activeSub->id,
-                    'transaction_id'=>$charge->id,
-                    'additional_information'=>json_encode($charge),
-                ]);
+                if($request->addon_id){
+                    SubscriptionTransaction::create([
+                        'agency_id'=>$user->id,
+                        'subscription_id'=>$activeSub->id,
+                        'transaction_id'=>$charge->id,
+                        'additional_information'=>json_encode($charge),
+                    ]);
+                }else{
+                    SubscriptionTransaction::create([
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$plan->id,
+                        'subscription_id'=>$activeSub->id,
+                        'transaction_id'=>$charge->id,
+                        'additional_information'=>json_encode($charge),
+                    ]);
+                }
+            }else {  
+                if($request->addon_id){
+                    $job_limit = 0;
+                    if($request->addon_id){
+                        foreach(explode(" ",$request->addon_id) as $addon_id){
+                            $checkAddonPlan =PlansAddon::find($addon_id);
+                            if($checkAddonPlan->name == "Job posting")
+                            $job_limit = 1;
+                        }
+                        $activeSub->addon_id     = $request->addon_id;
+                    }
+                    $activeSub = AgencySubscription::create([            
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$plan->id,
+                        'payment_status'=>1,          
+                        'job_limit'=>$job_limit,
+                        'subscription_type'=>$request->type,
+                        'amount'=>$amount,
+                        'used_job_qty'=>0,
+                        'used_tradesman_qty'=>0,
+                        'start_date'=>$start_date,
+                        'end_date'=>$end_date,
+                    ]);
+                    SubscriptionTransaction::create([
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$plan->id,
+                        'subscription_id'=>$activeSub->id,
+                        'transaction_id'=>$charge->id,
+                        'additional_information'=>json_encode($charge),
+                    ]);
+                }else{
+                    $activeSub = AgencySubscription::create([            
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$plan->id,
+                        'payment_status'=>1,          
+                        'tradesman_limit'=>$plan->tradesman_limit,
+                        'job_limit'=>$plan->job_limit,
+                        'subscription_type'=>$request->type,
+                        'amount'=>$amount,
+                        'used_job_qty'=>0,
+                        'used_tradesman_qty'=>0,
+                        'start_date'=>$start_date,
+                        'end_date'=>$end_date,
+                    ]);
+                    SubscriptionTransaction::create([
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$plan->id,
+                        'subscription_id'=>$activeSub->id,
+                        'transaction_id'=>$charge->id,
+                        'additional_information'=>json_encode($charge),
+                    ]);
+                }  
+                
             }
             $user->street = $request->street;
             $user->city = $request->city;

@@ -3,7 +3,7 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="mobile-hide"><i class="endorsments-icon"></i>Endrosement Post</h2>
+                    <h2 class="mobile-hide"><i class="endorsments-black"></i>Endrosement Post</h2>
                     
                 </div>
                 <div class="current-notifications">
