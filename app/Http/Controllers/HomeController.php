@@ -32,6 +32,9 @@ class HomeController  extends Controller
      public function contactUs(){
         return view('website.contactus');
      }
+     public function privacy(){
+        return view('website.privacy');
+     }
     public function services(){    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
         $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);

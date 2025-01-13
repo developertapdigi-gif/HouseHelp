@@ -118,7 +118,6 @@ class CheckoutController extends Controller
                 ->where('payment_status',1)
                 ->whereDate('end_date','>=',Carbon::today()) 
                 ->first();
-                //echo'<pre>';print_r($activeSub);die;
             if($activeSub){
                 if($request->addon_id){
                     $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();

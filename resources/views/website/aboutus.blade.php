@@ -50,7 +50,7 @@ $model = Setting::setting();
                     <div class="contact-left-content about-mobile-background">
                      <div class="about-left-banner pe-0">
                         <img class="img-fluid desktop-image" src="../images/about-mobile-background.png" />
-                        <img class="overlap-image img-fluid" src="../images/about-mobile.png" />
+                        <img class="overlap-image img-fluid" src="../images/about-mobile-1.png" />
                      </div>
                     </div>
                 </div>
