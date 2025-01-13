@@ -72,13 +72,15 @@ class FirebaseNotificationService
                 'Content-Type' => 'application/json',
             ])->post($fcmEndpoint, $message); 
             // Log the result of the notification
-            if ($response->status() == 200) {
-                Log::info('Notification sent successfully: ' . $response->body());
+            if ($response->status() == 200) {                
+                Log::info('Notification sent successfully: ' . $response->body());                
             } else {
                 Log::error('Error sending FCM notification: ' . $response->body());
             }
+            return $response->body();
         } catch (\Exception $e) {
             Log::error('Error sending FCM notification: ' . $e->getMessage());
+            return $e->getMessage();
         }
     }
 }

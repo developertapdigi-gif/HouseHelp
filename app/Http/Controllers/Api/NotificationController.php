@@ -50,6 +50,7 @@ class NotificationController extends BaseController
 	            ]
 	        ]
 	    ];
-		$firebase->sendPushNotificationSync($message);
+		$response =  $firebase->sendPushNotificationSync($message);
+		print_r($response); die;
 	}
 }
