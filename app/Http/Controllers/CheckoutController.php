@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\{AgencySubscription,SubscriptionTransaction,PlansAddon};
+use App\Models\{AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans};
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Stripe\Stripe;
@@ -121,9 +121,11 @@ class CheckoutController extends Controller
                 //echo'<pre>';print_r($activeSub);die;
             if($activeSub){
                 if($request->addon_id){
+                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
                     foreach(explode(" ",$request->addon_id) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
-                        //echo'<pre>';print_r($checkAddonPlan);die; 
+                        if($pay_plan)
+                        $activeSub->plan_id     = $pay_plan->id;
                         if($checkAddonPlan->name == "Job posting")
                         $activeSub->job_limit = $activeSub->job_limit+1;
                     }
@@ -145,8 +147,10 @@ class CheckoutController extends Controller
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
                 if($request->addon_id){
+                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
+                        'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
                         'transaction_id'=>$charge->id,
                         'additional_information'=>json_encode($charge),
@@ -169,11 +173,13 @@ class CheckoutController extends Controller
                             if($checkAddonPlan->name == "Job posting")
                             $job_limit = 1;
                         }
-                        $activeSub->addon_id     = $request->addon_id;
                     }
+                    $addon_id = $request->addon_id;
+                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
                     $activeSub = AgencySubscription::create([            
                         'agency_id'=>$user->id,
-                        'plan_id'=>$plan->id,
+                        'plan_id'=>$pay_plan->id,
+                        'addon_id'=>$addon_id,
                         'payment_status'=>1,          
                         'job_limit'=>$job_limit,
                         'subscription_type'=>$request->type,
@@ -181,11 +187,11 @@ class CheckoutController extends Controller
                         'used_job_qty'=>0,
                         'used_tradesman_qty'=>0,
                         'start_date'=>$start_date,
-                        'end_date'=>$end_date,
+                        //'end_date'=>$end_date,
                     ]);
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
-                        'plan_id'=>$plan->id,
+                        'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
                         'transaction_id'=>$charge->id,
                         'additional_information'=>json_encode($charge),
