@@ -331,8 +331,8 @@ class JobController extends Controller
             $model->agency_id = Auth::user()->id;
         $model->save();
         $jobapp = JobApplication::where('task_id',$model->task_id)->get();
+        $job = Job::find($model->task_id);
         if(count($jobapp)<=1){
-            $job = Job::find($model->task_id);
             $job->update(['is_hired'=>0]);
         }
         /* Send email to Trader*/
