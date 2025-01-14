@@ -69,23 +69,28 @@ class JobController extends Controller
     public function create()
     {
         $subcription = AgencySubscription::where('agency_id',Auth::user()->id)->first();
+        //echo'<pre>';print_r($subcription);die;
         if($subcription){
-        $status = Job::STATUS;
-        $categories =SkillCategory::getAllSkillCategory();
-        $agencies = User::getAgencyList();
-        $company_address = '';
-        if(Auth::user()->user_type == User::ROLE['agency']){
-            $company_address = Auth::user()->address;
-            $company_latitude = Auth::user()->latitude;
-            $company_longitude = Auth::user()->longitude;
-        }elseif(Auth::user()->user_type == User::ROLE['agency_sub_user']){
-            $company_address = Auth::user()->agency->address;
-            $company_latitude = Auth::user()->agency->latitude;
-            $company_longitude = Auth::user()->agency->longitude;
-        }
-        $experience_range = Badge::getAllBadges();
-        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
-        }else{
+            if($subcription->job_limit > $subcription->used_job_qty){
+                $status = Job::STATUS;
+                $categories =SkillCategory::getAllSkillCategory();
+                $agencies = User::getAgencyList();
+                $company_address = '';
+                if(Auth::user()->user_type == User::ROLE['agency']){
+                    $company_address = Auth::user()->address;
+                    $company_latitude = Auth::user()->latitude;
+                    $company_longitude = Auth::user()->longitude;
+                }elseif(Auth::user()->user_type == User::ROLE['agency_sub_user']){
+                    $company_address = Auth::user()->agency->address;
+                    $company_latitude = Auth::user()->agency->latitude;
+                    $company_longitude = Auth::user()->agency->longitude;
+                }
+                $experience_range = Badge::getAllBadges();
+                return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
+            }else{
+                return redirect('subscription');
+            }
+    }else{
             return redirect('subscription');
         }
     }
