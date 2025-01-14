@@ -120,11 +120,11 @@ class CheckoutController extends Controller
                 ->first();
             if($activeSub){
                 if($request->addon_id){
-                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
+                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->first();
                     foreach(explode(" ",$request->addon_id) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
                         if($pay_plan)
-                        $activeSub->plan_id     = $pay_plan->id;
+                        $activeSub->plan_id     = $activeSub->plan_id;
                         if($checkAddonPlan->name == "Job posting")
                         $activeSub->job_limit = $activeSub->job_limit+1;
                     }
@@ -146,7 +146,7 @@ class CheckoutController extends Controller
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
                 if($request->addon_id){
-                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
+                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->first();
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
