@@ -296,19 +296,6 @@ class JobController extends Controller
         ];
         if($model->trader->device_token){
             $notification = new Notification();
-            $notification->sendNotification([
-                'message' => [
-                    'token' =>$model->trader->device_token,
-                    'notification' => [
-                        'title' =>'Bid Accepted',
-                        'body'  =>'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name
-                    ],
-                    'data'=>[
-                        'type'=>'agency_job_accept',
-                        'id'=>$job->id
-                    ]
-                ]
-            ]);
             $notification->saveNotification([
                 'type' => 3,
                 'type_text'=>'agency_job_accept',
@@ -317,6 +304,21 @@ class JobController extends Controller
                 'reference_id'=>$job->id,
                 'message'=> 'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name.'.'
             ]);
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Accepted',
+                        'body'  =>'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'notification_id'=> $notification->id,
+                        'type'=>'agency_job_accept',
+                        'id'=>$job->id
+                    ]
+                ]
+            ]);
+           
         }
         Mail::to($trader_email)->send(new ApproveJobPost($data));
         return response()->json(['status' => true]);
@@ -342,19 +344,6 @@ class JobController extends Controller
         ];
         if($model->trader->device_token){
             $notification = new Notification();
-            $notification->sendNotification([
-                'message' => [
-                    'token' =>$model->trader->device_token,
-                    'notification' => [
-                        'title' =>'Bid Rejected',
-                        'body'  =>'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name
-                    ],
-                    'data'=>[
-                        'type'=>'agency_job_cancel',
-                        'id'=>$job->id
-                    ]
-                ]
-            ]);
             $notification->saveNotification([
                 'type' => 4,
                 'type_text'=>'agency_job_cancel',
@@ -363,6 +352,21 @@ class JobController extends Controller
                 'reference_id'=>$job->id,
                 'message'=> 'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name.'.'
             ]);
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Rejected',
+                        'body'  =>'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'notification_id'=>$notification->id,
+                        'type'=>'agency_job_cancel',
+                        'id'=>$job->id
+                    ]
+                ]
+            ]);
+            
         }
         Mail::to($trader_email)->send(new RejectJobPost($data));
         return response()->json(['status' => true]);
@@ -560,19 +564,6 @@ class JobController extends Controller
             JobTradersComplaint::create($input);
             if($job_application->trader->device_token){
                 $notification = new Notification();
-                $notification->sendNotification([
-                    'message' => [
-                        'token' =>$job_application->trader->device_token,
-                        'notification' => [
-                            'title' =>'Job Completed',
-                            'body'  =>Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
-                        ],
-                        'data'=>[
-                            'type'=>'agency_report_trader',
-                            'id'=>$job_application->task_id
-                        ]
-                    ]
-                ]);
                 $notification->saveNotification([
                     'type' => 10,
                     'type_text'=>'agency_report_trader',
@@ -581,6 +572,21 @@ class JobController extends Controller
                     'reference_id'=>$job_application->task_id,
                     'message'=> Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
                 ]);
+                $notification->sendNotification([
+                    'message' => [
+                        'token' =>$job_application->trader->device_token,
+                        'notification' => [
+                            'title' =>'Job Completed',
+                            'body'  =>Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
+                        ],
+                        'data'=>[
+                            'notification_id'=>$notification->id,
+                            'type'=>'agency_report_trader',
+                            'id'=>$job_application->task_id
+                        ]
+                    ]
+                ]);
+                
             }
             return response()->json(['status' => true]);
         }
@@ -606,6 +612,14 @@ class JobController extends Controller
             foreach($traders as $_trader){ 
                 if($_trader->device_token){
                     $notification = new Notification();
+                    $notification->saveNotification([
+                        'type' => 8,
+                        'type_text'=>'agency_job_complete',
+                        'sender_id'=>$userID,
+                        'receiver_id'=>$_trader->bidder_id,
+                        'reference_id'=>$request->id,
+                        'message'=> 'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
+                    ]);
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$_trader->device_token,
@@ -614,18 +628,11 @@ class JobController extends Controller
                                 'body'  =>'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
                             ],
                             'data'=>[
+                                'notification_id'=>$notification->id,
                                 'type'=>'agency_job_complete',
                                 'id'=>$job->id
                             ]
                         ]
-                    ]);
-                    $notification->saveNotification([
-                        'type' => 8,
-                        'type_text'=>'agency_job_complete',
-                        'sender_id'=>$userID,
-                        'receiver_id'=>$_trader->bidder_id,
-                        'reference_id'=>$request->id,
-                        'message'=> 'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
                     ]);
                 }
                 $name = $_trader->trader->first_name;
@@ -669,6 +676,14 @@ class JobController extends Controller
                 $input['receiver_id'] = $_trader->bidder_id;
                 $input['reference_id'] = $request->id;
                 $notification = new Notification();
+                $notification->saveNotification([
+                    'type' => 9,
+                    'type_text'=>'agency_job_withdraw_cancel',
+                    'sender_id'=>$userID,
+                    'receiver_id'=>$_trader->bidder_id,
+                    'reference_id'=>$request->id,
+                    'message'=> 'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
+                ]);
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$_trader->device_token,
@@ -677,19 +692,13 @@ class JobController extends Controller
                                 'body'  =>'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
                             ],
                             'data'=>[
+                                'notification_id'=>$notification->id,
                                 'type'=>'agency_job_withdraw_cancel',
                                 'id'=>$job->id
                             ]
                         ]
                     ]);
-                    $notification->saveNotification([
-                        'type' => 9,
-                        'type_text'=>'agency_job_withdraw_cancel',
-                        'sender_id'=>$userID,
-                        'receiver_id'=>$_trader->bidder_id,
-                        'reference_id'=>$request->id,
-                        'message'=> 'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
-                    ]);
+                    
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
                 $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
