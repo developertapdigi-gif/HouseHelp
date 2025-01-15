@@ -68,7 +68,13 @@ class JobController extends Controller
      */
     public function create()
     {
-        $subcription = AgencySubscription::where('agency_id',Auth::user()->id)->first();
+        $user = Auth::user(); 
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        $subcription = AgencySubscription::where('agency_id',$agency_id)->first();
         //echo'<pre>';print_r($subcription);die;
         if($subcription){
             if($subcription->job_limit > $subcription->used_job_qty){

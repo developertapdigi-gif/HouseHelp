@@ -38,7 +38,7 @@ $model = Setting::setting();
             </a>
         </li>
         
-    <li class="{{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
+    <li class="pb-0 {{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
         <a href="{{ route('post-over-wall.index') }}">
             <i class="post-icon"></i>
              Post Over Wall
