@@ -38,14 +38,18 @@ class NotificationController extends BaseController
 	public function markRead(Request $request){
 		$user = $request->user(); 
 		$model = Notification::find($request->id);
-		$model->is_viewed =1;
-		$model->save();
-		return $this->responseApi([], true,'Notification readed', 200);
+		if($model){
+			$model->is_viewed =1;
+			$model->save();
+			return $this->responseApi([], true,'Notification readed', 200);
+		}else{
+			return $this->responseApi([], false,'Notification id is invalid', 400);
+		}
 	}
 
 	public function unreadCount(Request $request){
 		$user = $request->user(); 
-		$count = Notification::find($request->id)->where('status',0)->count();
+		$count = Notification::where('receiver_id',$user->id)->where('is_viewed',0)->count();
 		return $this->responseApi(['count'=>$count], true,'Notification fetched', 200);
 	}
 
