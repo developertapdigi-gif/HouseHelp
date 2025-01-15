@@ -3974,7 +3974,7 @@ ul.notification-list li div:first {
 
 .regular-form .form-control {
 	font-size: 17px;
-	padding: .75rem 1.35rem;
+	padding: .75rem 1.35rem !important;
 }
 
 .grey-button {
@@ -6052,5 +6052,8 @@ a.jobtab {
 }
 .rust-icon{
 	color: #e95d4f !important;
-    background: #e95d4f47 !important;
+    background:#f9d3cf !important
+}
+.rust-icon:before {
+	color: #e95d4f !important;
 }

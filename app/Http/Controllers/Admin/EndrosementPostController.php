@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\{PostEndorsement,LikeEndorsement,PostComment,Post};
+use App\Models\{PostEndorsement,LikeEndorsement,PostComment,Post,User};
 use Illuminate\Support\Facades\Auth;
 
 class EndrosementPostController extends Controller
@@ -14,7 +14,14 @@ class EndrosementPostController extends Controller
      */
     public function index()
     {
-        $condition = 'user_id='.Auth::user()->id;
+        $user = Auth::user(); 
+        $sub_user = 0;
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        $condition = 'user_id='.$agency_id;
         $endrosementposts = PostEndorsement::whereRaw($condition)->orderby('created_at', 'desc')->paginate(10);       
         return view('admin.endrosement-post.index',compact('endrosementposts'));
     }

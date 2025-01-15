@@ -131,12 +131,7 @@ $model = Setting::setting();
              jobs
         </a>
     </li>
-    <li class = "{{ Str::contains(url()->current(), 'endrosement-post') ? 'active' : '' }}">
-        <a href="{{route('endrosement-post.index')}}">
-            <i class="endorsments-icon"></i>
-             Endrosement Posts
-        </a>
-    </li>
+    
     @endif
     @endhasrole
     
