@@ -35,7 +35,7 @@ class NotificationController extends BaseController
 		return $this->responseApi([], true,'Notification deleted', 200);
 	}
 
-	public function unreadCount(Request $request){
+	public function markRead(Request $request){
 		$user = $request->user(); 
 		$model = Notification::find($request->id);
 		$model->is_viewed =1;
