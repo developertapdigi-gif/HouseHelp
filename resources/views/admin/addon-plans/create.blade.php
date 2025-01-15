@@ -1,15 +1,15 @@
 @extends('admin.layouts.master')
 @section('title')
-  Add New Addon Plan
+  Add New Add-on
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
-        <h2 class="desktop-content"><i class="subscription-black"></i>Add Addon Plan</h2>    
-        <h2 class="mobile-content"><i class="subscription-black"></i>Add Addon Plan</h2>
+        <h2 class="desktop-content"><i class="subscription-black"></i>Add Add-on</h2>    
+        <h2 class="mobile-content"><i class="subscription-black"></i>Add Add-on</h2>
         <div class="right-title">             
             <a href="{{ route('addon-plans.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Addon Plan</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Add-on</button>
             </a>
         </div>
     </div>
