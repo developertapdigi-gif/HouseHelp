@@ -244,19 +244,6 @@ class PostController extends BaseController
                    $agency = User::find($user_id);
                         if($agency->device_token){
                             $notification = new Notification();
-                            $notification->sendNotification([
-                                'message' => [
-                                    'token' =>$agency->device_token,
-                                    'notification' => [
-                                        'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
-                                    ],
-                                    'data'=>[
-                                        'type'=>'agency_endorsement_post',
-                                        'id'=>$post->id
-                                    ]
-                                ]
-                            ]);
                             $notification->saveNotification([
                                 'type' => 7,
                                 'type_text'=>'agency_endorsement_post',
@@ -266,6 +253,21 @@ class PostController extends BaseController
                                 'reference_id'=>$post->id,
                                 'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
                             ]);
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'notification_id'=>$notification->id,
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            
                         }
                 }
             }
@@ -342,19 +344,6 @@ class PostController extends BaseController
                         $agency = User::find($user_id);
                         if($agency->device_token){
                             $notification = new Notification();
-                            $notification->sendNotification([
-                                'message' => [
-                                    'token' =>$agency->device_token,
-                                    'notification' => [
-                                        'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
-                                    ],
-                                    'data'=>[
-                                        'type'=>'agency_endorsement_post',
-                                        'id'=>$post->id
-                                    ]
-                                ]
-                            ]);
                             $notification->saveNotification([
                                 'type' => 7,
                                 'type_text'=>'agency_endorsement_post',
@@ -364,6 +353,21 @@ class PostController extends BaseController
                                 'reference_id'=>$post->id,
                                 'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
                             ]);
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'notification_id'=>$notification->id,
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            
                         }
                     }
                     array_push($existingIds, $user_id);

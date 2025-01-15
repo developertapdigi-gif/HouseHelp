@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Response;
 use App\Models\ChMessage as Message;
 use App\Models\ChFavorite as Favorite;
 use Chatify\Facades\ChatifyMessenger as Chatify;
-use App\Models\User;
+use App\Models\{User,Notification};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -153,6 +153,7 @@ class MessagesController extends Controller
         if (!$error->status) {
             // send to database
             $touser = User::find($request['id']);
+            
             $message = Chatify::newMessage([
                 'type' => $request['type'],
                 'from_id' => Auth::user()->id,
@@ -163,7 +164,22 @@ class MessagesController extends Controller
                     'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
                 ]) : null,
             ]);
-           
+            if($touser->device_token && $touser->active_status == 1){
+                $notification = new Notification();
+                $notification->sendNotification([
+                    'message' => [
+                        'token' =>$touser->device_token,
+                        'notification' => [
+                            'title' =>'Message',
+                            'body'  =>$request['message']
+                        ],
+                        'data'=>[
+                            'type'=>'friend_message_sent',
+                            
+                        ]
+                    ]
+                ]);
+            }
 
             // fetch message to send it with the response
             $messageData = Chatify::parseMessage($message);

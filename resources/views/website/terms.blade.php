@@ -26,19 +26,16 @@ $model = Setting::setting();
 
 <body class="index-page">
  
-
-
-
 <div class="top-content">
         <div class="row skill-title text-center">
             <h1>
-                Terms & Conditions
+                Terms & Conditions Of Use
             </h1>
             
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
                 <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
-                <li>Terms & Conditions</li>
+                <li>Terms & Conditions Of Use</li>
             </ul>
         </div>
     </div>
@@ -46,63 +43,165 @@ $model = Setting::setting();
     <div class="container">
         <div class="mid-content skill-about-content no-side-padding">
             <div class="row">
-                <div class="col-lg-6 col-sm-12 col-md-12">
-                    <div class="contact-left-content about-mobile-background">
-                     <div class="about-left-banner pe-0">
-                        <img class="img-fluid desktop-image" src="../images/about-mobile-background.png" />
-                        <img class="overlap-image img-fluid" src="../images/about-mobile.png" />
-                     </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-12 col-sm-12">
-                    <h4>Welcome to Tradehook</h4>
-
+                <div class="col-md-12">
+                <div class="col-md-12">
+                    <p>The service may offer subscriptions that automatically renew. Please 
+                        read these Terms and Conditions of Use carefully before starting a trial  
+                        of 14 days or completing a purchase for auto-renewing subscription 
+                        service. To avoid being charged you must affirmatively cancel a 
+                        subscription or a trial at least 24 hours before the end of the trial or the 
+                        current subscription period. </p>
+                    
                     <div class="about-detail">
-                        <h5>Your Gateway to Quality Tradesmen Services and Job Opportunities!</h5>
-                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
-                            homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
-                         professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>
-
-                        <br>
-                         <h5>Our Mission</h5>
-                        <p>Our mission is simple yet profound: to create a seamless, reliable, and efficient platform where tradesmen can find meaningful work and companies can hire the best talent for their projects. 
-                            We aim to bridge the gap between demand and supply in the trades industry, fostering a community of trust, excellence, and mutual benefit.</p>
-
-                            <br>
-                         <h5>Our Story</h5>
-                        <p>Tradehook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
-                             saw a need for a centralised platform that could not only help tradesmen showcase their skills but also streamline the job-finding process. </p>
-
+                    <h4>1. Definitions </h4>
+                        <h5>• "Platform": </h5>
+                        <p>Refers to the Tradehook website, mobile application, 
+                        and all associated services. </p>
+                         <h5>• "User": </h5>
+                        <p>Refers to anyone using the platform, including 
+                        tradespeople, construction companies, and job seekers. </p>
+                         <h5>• "Services": </h5>
+                        <p>Includes job posting, job searching, matching, and 
+                        communication features offered by Tradehook. </p>
+                         <h5>• "Content": </h5>
+                        <p>Refers to text, images, and other materials uploaded or 
+                        shared on the platform. </p>
                     </div>
-
+                    <p>IF YOU DO NOT AGREE WITH ANY PART OF THESE TERMS, OR IF 
+                    YOU ARE NOT ELIGIBLE OR AUTHORISED TO BE BOUND BY 
+                    THESE TERMS, THEN DO NOT ACCESS OR USE THE WEBSITE 
+                    AND THE SERVICE.</p> 
+                    
+                    <div class="about-detail">
+                    <h4>2. Acceptance of Terms </h4>
+                        <p>By registering on Tradehook, you confirm that: </p>
+                        <p>2.1 You are at least 18 years old. </p>
+                        <p>2.2 You will provide accurate and truthful information. </p>
+                        <p>2.3 You will comply with these terms and all applicable laws. </p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>3. User Responsibilities </h4>
+                        <p>Users agree to: </p>
+                        <p>3.1&nbsp Provide accurate and complete registration information.</p>
+                        <p>3.2&nbsp Maintain the confidentiality of their account credentials.</p>
+                        <p>3.3&nbsp Use the platform responsibly and not for illegal purposes. </p>
+                        <p>3.4&nbsp Prohibited actions include, but are not limited to:</p>
+                        <p>&nbsp&nbsp&nbsp&nbsp • Posting false or misleading job information. </p>
+                        <p>&nbsp&nbsp&nbsp&nbsp • Harassing or discriminating against other users. </p>
+                        <p>&nbsp&nbsp&nbsp&nbsp • Attempting to hack or disrupt the platform. </p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>4. Service</h4>
+                        <p>4.1. When you use the Service, you represent and warrant to the 
+                        Company that: (i) all required information you submit is truthful and 
+                        accurate; (ii) your use of the Service does not violate any applicable law 
+                        or regulation or these Terms. </p>
+                        <p>4.2. The Company reserves the right to suspend or terminate your use 
+                        of Service, or your access to the Service, in the event that you breach 
+                        these Terms.</p>
+                        <p>4.3. The Service may be modified, updated, interrupted or suspended at 
+                        any time without notice to you or our liability.  
+                        </p>
+                        <p>4.4. You are solely responsible for obtaining the equipment and 
+                        telecommunication services necessary to access the Service, and all 
+                        fees associated therewith (such as computing devices and Internet 
+                        service provider and airtime charges).  
+                        </p>
+                        <p>4.5. We retain the right to implement any changes to the Service 
+                        (whether to free or paid features) at any time, with or without notice. You 
+                        acknowledge that a variety of Company’s actions may impair or prevent 
+                        you from accessing the Service at certain times and/or in the same way, 
+                        for limited periods or permanently, and agree that the Company has no 
+                        responsibility or liability as a result of any such actions or results, 
+                        including, without limitation, for the deletion of, or failure to make 
+                        available to you, any content or services.  
+                        </p>
+                        <p>4.6. Your access to and use of the Service is at your own risk. To the 
+                        extent permitted by law, the Company will have no responsibility for any 
+                        harm to your computing system, loss of data, or other harm to you or 
+                        any third party, including, without limitation, any bodily harm, that results 
+                        from your access to or use of the Service, or reliance on any information 
+                        or advice.  
+                        </p>
+                        <p>4.7. The Company has no obligation to provide you with customer 
+                        support of any kind. However, the Company may provide you with 
+                        customer support from time to time, at the Company’s sole discretion.  
+                        </p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>5. Intellectual, Property, User Content</h4>
+                        <p>• Employers (construction companies) are responsible for the 
+                        accuracy and legality of their job postings. </p>
+                        <p>• Tradespeople are responsible for ensuring their qualifications and 
+                        licenses are valid for the job.</p>
+                        <p>• Tradehook is not liable for disputes arising between users 
+                        regarding job postings, applications, or work performance.  
+                        </p>
+                        <p>The information you submit to us and any data, text and other material 
+                        that you may submit to the Service (“User Content”) remain your 
+                        intellectual property, and the Company does not claim any ownership of 
+                        the copyright or other proprietary rights in such registration information 
+                        and the User Content. Notwithstanding the foregoing, you agree that the 
+                        Company may retain copies of the User Content and use it as 
+                        reasonably necessary for or incidental to its operation of the Service and 
+                        as described in these Terms and the Privacy Policy.</p>
+                        <p>You grant the Company the non-exclusive, worldwide, transferable, 
+                        perpetual, irrevocable right to publish, distribute, publicly display and 
+                        perform the User Content in connection with the Service.</p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>6. Subscription Plans and Payments</h4>
+                        <p>• <b>Construction Companies:</b> Access to advanced features requires 
+                        a subscription. </p>
+                        <p>• Payment is processed via third-party gateways, and users agree to 
+                        the terms of the payment provider.</p>
+                        <p>To the maximum extent permitted by applicable laws, we may change 
+                        the Purchase fee at any time. We will give you reasonable notice of any 
+                        such pricing changes by posting the new prices on or through the 
+                        Service and/or by sending you an email notification.</p>
+                        <p>To the maximum extent permitted by applicable laws, we may change 
+                        the Purchase fee at any time. We will give you reasonable notice of any 
+                        such pricing changes by posting the new prices on or through the 
+                        Service and/or by sending you an email notification.</p>
+                        <p>Our Service may offer subscriptions that automatically renew. Unless 
+                        you cancel your subscription before the end of the subscription period, 
+                        you authorise us to charge you for the renewal term. The terms of auto 
+                        renewal and cancellation procedure will be disclosed to you on the 
+                        Service.</p>
+                        <p>Refunds: To the extent permitted by applicable law, Purchases made via 
+                        our website are non-refundable and/or non-exchangeable, unless 
+                        otherwise is stated herein or is required by applicable law.</p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>7. Ratings and Reviews</h4>
+                        <p>7.1 Users can leave reviews and ratings based on their experiences. </p>
+                        <p>7.2 Tradehook moderates reviews but is not responsible for their 
+                        accuracy or the consequences of relying on them.</p>
+                        <p>7.3 Users agree not to post defamatory, false, or inappropriate reviews.  
+                        </p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>8. Privacy </h4>
+                        <p>Your use of the platform is subject to our Privacy Policy, which explains 
+                        how we collect, use, and protect your data.</p>
+                    </div>
+                    <div class="about-detail">
+                    <h4>9. Contact</h4>
+                        <p>If you want to send any notice under these Terms or have any 
+                        questions regarding the Service, you may contact us at: 
+                        support@tradehook.com.au </p>
+                    </div>
+                    <div class="about-detail">
+                        <p>I HAVE READ THESE TERMS AND AGREE TO ALL OF THE 
+                        PROVISIONS CONTAINED ABOVE.</p>
+                    </div>
                 </div>
+
             </div>
 
           
-                <div class="clients-ads">
-                <div class="col-md-12 text-center">
-                    <div class="sub-heading-logo">
-                        Trusted by many trades around Australia ….
-                    </div>  
-                </div>
-                <div class="client-logo-section mb-5">
-                <div class="row">
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(3).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(4).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(5).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(6).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(7).png" class="img-fluid"/></div></div>
+              
                 
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(8).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(9).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(10).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(11).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(12).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
-               
-                </div>
-            </div>
             </div>
         </div>
     </div>

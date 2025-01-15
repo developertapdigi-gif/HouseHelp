@@ -72,28 +72,31 @@
 
 
 
-                    <div class="bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
+                    <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
                         
-                            <div data-swg data-swg-page class="col-md-3 gap-4 m-auto">
+                           
                                         @foreach($model->gallery as $_gallery)
-                                            <div data-swg-item data-swg-caption="Ocean waves">
+                                             <div data-swg data-swg-page class="col-md-3 gap-4 m-auto mt-2">
                                                 @php 
                                                 if($_gallery->type == 2){
                                                 @endphp
                                                 <video width="640" height="360" controls>
-                                                    <source src="{{asset($_gallery->path)}}" type="video/mp4">
+                                                    <source src="{{asset($_gallery->path)}}"  type="video/mp4">
                                                 </video>
                                                 @php 
                                                 }else{
                                                 @endphp
+                                                <div data-swg-item >
                                                 <img  src="{{asset($_gallery->path)}}"  class="aspect-square object-cover w-full cursor-pointer" alt="..."/>
+                                                </div>
+                                               
                                                 @php
                                                 }
-                                                @endphp
-                                            </div>
+                                                @endphp 
+                                                </div>
                                             @endforeach
                             
-                            </div>
+                           
                         
                 </div><!-- End Slides with indicators -->
 
