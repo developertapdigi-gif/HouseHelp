@@ -4753,8 +4753,13 @@ select.no-border :focus,select.no-border :active{
 }
 select.no-border{
 	width: auto !important;
-    padding: 8px 11px 8px 25px !important;
+	padding: 8px 28px 8px 25px !important;
 	color: #7f8183 !important;
+	appearance: none;
+	background-image: url(../images/down-arrow_1.png); /* Standard syntax; must be last */
+	background-position: right 5% bottom 42%;
+	background-repeat: no-repeat;
+
 }
 .sort-btns .white-grey-btn{
 	 border: 2px solid #dee2e6 !important;
