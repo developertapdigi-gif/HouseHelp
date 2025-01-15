@@ -65,7 +65,7 @@ class Notification extends Model
        return $firebaseService->sendPushNotificationSync($message); 
     }
     public function saveNotification($data){    
-        self::create($data);
+        return self::create($data);
     }
     public static function getTypename($typeid){
         $type = [

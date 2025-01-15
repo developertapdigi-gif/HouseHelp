@@ -16,6 +16,7 @@ class CheckoutController extends Controller
      */
     public function index(Request $request)
     {
+        $addon_id =0;
          if($request->addon == 1){
            $addon_id = $request->id;
            $amount = $request->type; 
