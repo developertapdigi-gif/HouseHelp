@@ -36,6 +36,20 @@ class NotificationController extends BaseController
 		return $this->responseApi([], true,'Notification deleted', 200);
 	}
 
+	public function unreadCount(Request $request){
+		$user = $request->user(); 
+		$model = Notification::find($request->id);
+		$model->is_viewed =1;
+		$model->save();
+		return $this->responseApi([], true,'Notification readed', 200);
+	}
+
+	public function unreadCount(Request $request){
+		$user = $request->user(); 
+		$count = Notification::find($request->id)->where('status',0)->count();
+		return $this->responseApi(['count'=>$count], true,'Notification fetched', 200);
+	}
+
 	public function notificationTest(Request $request,FirebaseNotificationService $firebase){
 		$message = [
 	        'message' => [

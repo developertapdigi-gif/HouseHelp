@@ -56,6 +56,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('notification/setting', [NotificationController::class, 'setting']);
         Route::get('notification/listing', [NotificationController::class, 'getListing']);
         Route::get('notification/delete/{id}', [NotificationController::class, 'delete']);
+        Route::get('notification/read/{id}', [NotificationController::class, 'markRead']);
+        Route::get('notification/unreads', [NotificationController::class, 'unreadCount']);
         Route::post('notification/test', [NotificationController::class, 'notificationTest']);
     });
 });

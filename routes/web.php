@@ -14,6 +14,7 @@ Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitf
 Route::get('/services', [HomeController::class, 'services'])->name('services');
 Route::get('/mobile/aboutus', [HomeController::class, 'aboutUs'])->name('aboutus');
 Route::get('/mobile/terms', [HomeController::class, 'terms'])->name('terms');
+Route::get('/mobile/privacy', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');

@@ -22,6 +22,7 @@ class NotificationResource extends JsonResource
            'id'=>$this->id,
            'message'=>$this->message,
            'title'=>Notification::getTypename($this->type),
+           'is_viewed'=>(boolean)$this->is_viewed,
            'time'=>$this->created_at,
            'data'=>[
             'type'=>$this->type_text,
