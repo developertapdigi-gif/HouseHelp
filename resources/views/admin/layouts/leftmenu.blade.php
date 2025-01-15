@@ -38,7 +38,7 @@ $model = Setting::setting();
             </a>
         </li>
         
-    <li class="{{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
+    <li class="pb-0 {{Str::contains(url()->current(), 'post-over-wall') ? 'active' : '' }}">
         <a href="{{ route('post-over-wall.index') }}">
             <i class="post-icon"></i>
              Post Over Wall
@@ -52,7 +52,7 @@ $model = Setting::setting();
         </a>
         <ul class="dropdown-menu leftnav-deepmenu">
             <li><a href="{{ route('plans.index') }}">Plans</a></li>
-            <li><a href="{{ route('addon-plans.index') }}">Addon Plans</a></li>
+            <li><a href="{{ route('addon-plans.index') }}">Add-on Plans</a></li>
             <li><a href="{{ route('subscriber.view') }}">Subscribers</a></li>
           </ul>
         </li>
@@ -129,6 +129,12 @@ $model = Setting::setting();
         <a href="{{ route('job.index') }}">
             <i class="jobs-icon"></i>
              jobs
+        </a>
+    </li>
+    <li class = "{{ Str::contains(url()->current(), 'endrosement-post') ? 'active' : '' }}">
+        <a href="{{route('endrosement-post.index')}}">
+            <i class="endorsments-icon"></i>
+             Endrosement Posts
         </a>
     </li>
     @endif

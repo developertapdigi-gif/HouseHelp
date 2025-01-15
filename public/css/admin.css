@@ -1712,6 +1712,14 @@ scale:1.2
 	bottom: -30px;
 
 }
+.about-mobile-background .about-left-banner .overlap-image{
+	left:91px;
+}
+@media (max-width: 1399px) {
+	.about-mobile-background .about-left-banner .overlap-image{
+		left:65px;
+	}
+}
 
 /********About Page***************/
 
@@ -1835,9 +1843,7 @@ scale:1.2
 	}
 
 }
-
-@media (max-width: 1132px) {
-
+	@media (max-width: 1200px) {
 	.overlap-image {
 
 		position: absolute;
@@ -1849,6 +1855,9 @@ scale:1.2
 		scale: 0.8;
 
 	}
+	.about-mobile-background .about-left-banner .overlap-image {
+        left: 28px;
+    }
 
 }
 
@@ -3022,6 +3031,8 @@ a[data-toggle=collapse] {
 	margin-right: 5px;
 
 	vertical-align: middle;
+
+	margin-bottom:5px;
 
 }
 
@@ -4744,8 +4755,13 @@ select.no-border :focus,select.no-border :active{
 }
 select.no-border{
 	width: auto !important;
-    padding: 8px 11px 8px 25px !important;
+	padding: 8px 28px 8px 25px !important;
 	color: #7f8183 !important;
+	appearance: none;
+	background-image: url(../images/down-arrow_1.png); /* Standard syntax; must be last */
+	background-position: right 5% bottom 42%;
+	background-repeat: no-repeat;
+
 }
 .sort-btns .white-grey-btn{
 	 border: 2px solid #dee2e6 !important;
@@ -6034,6 +6050,7 @@ a.jobtab {
 #filter_form label{
 	min-width: 55px;
 }
-.bi-flag-fill::before{
-    color:#e95d4f !important;
+.rust-icon{
+	color: #e95d4f !important;
+    background: #e95d4f47 !important;
 }

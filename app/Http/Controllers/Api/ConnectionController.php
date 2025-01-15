@@ -49,7 +49,7 @@ class ConnectionController extends BaseController
                             'body'  =>$user->first_name.' sent a friend request.'
                         ],
                         'data'=>[
-                            'notification_id'=> $savedNotification->id,
+                            'notification_id'=> (string)$savedNotification->id,
                             'type'=>'send_friend_request',
                             'id'=>(string)$user->id
                         ]
@@ -117,7 +117,7 @@ class ConnectionController extends BaseController
                 $secondUser->save();
                 if($secondUser->device_token){
                     $notification = new Notification();
-                    $notification->saveNotification([
+                    $savedNotification =$notification->saveNotification([
                         'type' => 12,
                         'type_text'=>'accept_friend_request',
                         'sender_id'=>$user->id,
@@ -132,7 +132,7 @@ class ConnectionController extends BaseController
                                 'body'  =>'Your connection has been accepted by '.$user->first_name
                             ],
                             'data'=>[
-                                'notification_id'=> $notification->id,
+                                'notification_id'=> (string)$savedNotification->id,
                                 'type'=>'accept_friend_request',
                                 'id'=>$user->id
                             ]

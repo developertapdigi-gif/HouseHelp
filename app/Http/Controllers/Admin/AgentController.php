@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\SkillCategory;
 use App\Models\Badge;
-use App\Mail\AgencyRegister;
+use App\Mail\AgentRegister;
 use File;
 class AgentController extends Controller
 {
@@ -94,7 +94,9 @@ class AgentController extends Controller
             'created_at' => Carbon::now()
         ]);
         if($model->status==1){
-           Mail::to($model->email)->send(new AgencyRegister($model->first_name,$token)); 
+            $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
+            $data = ['agency' => $agency_name,'name' => $model->first_name];
+            Mail::to($model->email)->send(new AgentRegister($data,$token)); 
         }        
         return redirect('agent')->with('success', 'Sub User has been created successfully!');
     }
@@ -140,9 +142,7 @@ class AgentController extends Controller
         ]);
         $input       = $request->all();        
         $model->update($input);
-        if($model->status!=1 && $request->status==1 && $model->email_verified_at<1){
-           Mail::to($model->email)->send(new AgencyRegister($model->first_name,$token)); 
-        }
+        
         return redirect('agent')->with('success', 'Sub User has been updated successfully!');
     }
 
@@ -250,8 +250,25 @@ class AgentController extends Controller
         if($model){
             if($model->status == 1)
                 $model->status = 2;
-            else
-            $model->status = 1;
+            else{
+                if($model->email_verified_at){}else{
+                    $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
+                    if($password_token){
+                        $token = $password_token->token;
+                    }else{
+                        $token =Str::random(40);
+                        DB::table('password_reset_tokens')->insert([
+                            'email' => $model->email,
+                            'token' => $token,
+                            'created_at' => Carbon::now()
+                        ]);
+                    }
+                    $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
+                    $data = ['agency' => $agency_name,'name' => $model->first_name];
+                    Mail::to($model->email)->send(new AgentRegister($data,$token));
+                }
+                $model->status = 1;
+            }
         $model->save();
         }
         return response()->json(['data' => true,]);

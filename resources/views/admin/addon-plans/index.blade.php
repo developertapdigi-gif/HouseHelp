@@ -3,14 +3,14 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title mobile-page-title">
-                    <h2 class="desktop-content"><i class="subscription-black"></i>Addon Plans</h2>
-                    <h2 class="mobile-content"><i class="subscription-black"></i>Addon Plans</h2>
+                    <h2 class="desktop-content"><i class="subscription-black"></i>Add-on</h2>
+                    <h2 class="mobile-content"><i class="subscription-black"></i>Add-on</h2>
                     <div class="middle-title job-middle-title">
                    
                        
                     </div>                    
                     <div class="right-filter job-right-filter">
-                        <a href="{{ route('addon-plans.create') }}" class="text-white"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Addon Plan</button></a>                        
+                        <a href="{{ route('addon-plans.create') }}" class="text-white"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Add-on</button></a>                        
                     </div>
                 </div>           
                 <div class="skill-sub-plan">                

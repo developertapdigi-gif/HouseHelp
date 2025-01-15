@@ -162,7 +162,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="#">
+                 <a class="dropdown-item d-flex align-items-center" href="mailto:support@tradehook.com.au">
                  <i class="bi bi-question-circle"></i>
                  <span>Need Help?</span>
                  </a>

@@ -62,6 +62,7 @@ class NotificationController extends BaseController
 	                'body'  => $request->body
 	            ],
 	            'data'=>[
+	            	'notification_id'=>'1',
 	                'type'=>$request->type,
 	                'id'=>$request->id
 	            ]

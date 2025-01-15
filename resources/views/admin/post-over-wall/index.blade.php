@@ -33,8 +33,14 @@
                     <li id="delete-{{$_postwall->id}}">
                             <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
+                                @if(count($_postwall->post->endorsements))
                                 <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} like you to endorse his last job {{$_postwall->post->skill_id>0 ? $_postwall->post->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->post->location}}</p>
+                                @else
+                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} added showcasing his skills on his post wall. Please take a look!</b>
+                                <p> {{$_postwall->post->location}}</p>
+                                @endif
+                                
                             </div> 
                             <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>

@@ -76,15 +76,15 @@ $(document).ready(function(){
                         response.agencies.forEach(agency => {
                             if(agency){
                                 if (agency.agency_name.toLowerCase().includes(query.toLowerCase())) {
-                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.agency_name} </a> in Agency</div>`;
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.agency_name} in Agency</a></div>`;
                                 }else if(agency.first_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.first_name} </a> in Agency</div>`;
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.first_name} in Agency</a></div>`;
                                 }else if(agency.last_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.last_name} </a> in Agency</div>`;
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.last_name} in Agency</a></div>`;
                                 }else if(agency.address.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.address} </a> in Agency</div>`;
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.address} in Agency</a></div>`;
                                 }else if(agency.email.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.email} </a> in Agency</div>`;
+                                    resultsHtml += `<div><a href="/agency/${agency.id}"> ${agency.email} in Agency</a></div>`;
                                 }
 
                             }
@@ -92,47 +92,47 @@ $(document).ready(function(){
                         response.traders.forEach(trader => {
                             if(trader){
                                 if(trader.first_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} in Trader</a></div>`;
                                 }else if(trader.last_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} in Trader</a></div>`;
                                 }
                                 else if(trader.address.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} </a> in Trader</div>`;
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.first_name} in Trader</a></div>`;
                                 }else if(trader.email.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.email} </a> in Trader</div>`;
+                                    resultsHtml += `<div><a href="/trader/${trader.id}"> ${trader.email} in Trader</a></div>`;
                                 }
                             }
                         });
                         response.sub_users.forEach(sub_user => {
                             if(sub_user){
                                 if(sub_user.first_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} </a>in Sub Users</div>`;
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.first_name} in Sub Users</a></div>`;
                                 }else if(sub_user.last_name.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.last_name} </a>in Sub Users</div>`;
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.last_name} in Sub Users</a></div>`;
                                 }
                                 else if(sub_user.address.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.address} </a>in Sub Users</div>`;
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.address} in Sub Users</a></div>`;
                                 }else if(sub_user.email.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.email} </a>in Sub Users</div>`;
+                                    resultsHtml += `<div><a href="/agent/${sub_user.id}"> ${sub_user.email} in Sub Users</a></div>`;
                                 }
                             }
                         });
                         response.skills.forEach(skill => {
                             if(skill)
-                            resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.name} </a>in skill category</div>`;
+                            resultsHtml += `<div><a href="/skill-categories/${skill.id}"> ${skill.name} in skill category</a></div>`;
                         });
                         response.posts.forEach(post => {
                             if(post){
                                 if(post.title.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} </a>in Job Post</div>`;
+                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.title} in Job Post</a></div>`;
                                 }else if(post.location.toLowerCase().includes(query.toLowerCase())){
-                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.location} </a>in Job Post</div>`;
+                                    resultsHtml += `<div><a href="/job/${post.id}"> ${post.location} in Job Post</a></div>`;
                                 }
                             }
                         });
                         response.subscription_plan.forEach(plan => {
                             if(plan)
-                            resultsHtml += `<div><a href="/plans"> ${plan.name} </a>in Plan</div>`;
+                            resultsHtml += `<div><a href="/plans"> ${plan.name} in Plan</a></div>`;
                         });
                         $('#search-results').show();
                        

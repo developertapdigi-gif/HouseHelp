@@ -48,8 +48,8 @@
 <div class="subscription-detail">
     <div class="row">
         <div class="col-12">
-            <h2 class="text-danger">Your Agency don't have a active subscription</h2>
-            <p class="d-inline-block mt-2 fw-bold">Please subscribe one of below plan as per your need and get your exclusive benefits today.</p>
+            <h2 class="text-danger">Your agency doesn’t have an active subscription.</h2>
+            <p class="d-inline-block mt-2 fw-bold">Please subscribe to get your exclusive benefits today.</p>
         </div>
     </div>
 </div>
