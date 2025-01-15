@@ -33,6 +33,13 @@ class ConnectionController extends BaseController
             $connectionUser = User::find($request->connection_id);
              if($connectionUser->device_token){
                 $notification = new Notification();
+                $notification->saveNotification([
+                    'type' => 11,
+                    'type_text'=>'send_friend_request',
+                    'sender_id'=>$user->id,
+                    'receiver_id'=>$connectionUser->id,
+                    'message'=> 'Friend Request has been sent by '.$user->first_name.'.'
+                ]);
                $result_notify = $notification->sendNotification([
                     'message' => [
                         'token' =>$connectionUser->device_token,
@@ -41,19 +48,14 @@ class ConnectionController extends BaseController
                             'body'  =>$user->first_name.' sent a friend request.'
                         ],
                         'data'=>[
+                            'notification_id'=> $notification->id,
                             'type'=>'send_friend_request',
                             'id'=>(string)$user->id
                         ]
                     ]
                 ]);
             } 
-            $notification->saveNotification([
-                'type' => 11,
-                'type_text'=>'send_friend_request',
-                'sender_id'=>$user->id,
-                'receiver_id'=>$connectionUser->id,
-                'message'=> 'Friend Request has been sent by '.$user->first_name.'.'
-            ]);
+            
         	return $this->responseApi([], true, 'Connection request sent successfully', 200);
         }
 	}
