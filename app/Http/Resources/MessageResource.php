@@ -26,10 +26,14 @@ class MessageResource extends JsonResource
         if(Auth::user()->id == $this->sender->id){
             $isSender = true;
         }
+        $isonline = false;
+        if(Auth::user()->is_logged_in == 1){
+            $isonline = true;
+        }
         return [  
             'id'=>$this->id,    
             'unread_count'=>1,     
-            'is_online'=>true,     
+            'is_online'=>$isonline,     
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
             'isSeen'=>($this->seen)?true:false,

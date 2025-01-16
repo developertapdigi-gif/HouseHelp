@@ -247,12 +247,8 @@ class MessagesController extends Controller
             $term = $request->term;
             $condition .= " and body like '%$term%'";
         }
-        $messages = Message::whereRaw($condition)            
-            ->selectRaw('*,CASE WHEN from_id = ? THEN to_id ELSE from_id END AS user_id',[Auth::user()->id])
-            ->orderBy('created_at', 'desc')
-            ->groupBy('user_id')
-            ->paginate($pageSize);
-        return new MessageCollection($messages); 
+        $messages = Message::latestConversations($userId)->paginate($pageSize);
+        return new MessageCollection($messages);  
     }
 
     /**
