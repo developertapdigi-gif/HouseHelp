@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "au.com.tradehook.tradehookapp",
+    "sha256_cert_fingerprints": [
+      "9F86D081884C7D659A2FEAA0DC55AD01AFFEA39B2DAA0123456789ABCDEF0123",
+      "ABCDEF1234567890ABCDEF1234567890ABCDEF1234567890ABCDEF12345678"
+    ]
+  }
+}]
