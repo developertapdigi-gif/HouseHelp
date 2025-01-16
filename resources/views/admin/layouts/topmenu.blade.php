@@ -1,5 +1,5 @@
 @php
-use App\Models\Notification;
+use App\Models\{Notification,ChMessage};
 
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
 @endphp
@@ -80,6 +80,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               <li>
                  <hr class="dropdown-divider">
               </li>
+              
               <li class="message-item">
                  <a href="#">
                     <img src="../../images/messages-1.jpg" alt="" class="rounded-circle">
