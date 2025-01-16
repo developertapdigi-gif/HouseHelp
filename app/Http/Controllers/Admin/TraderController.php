@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\{Badge,SkillCategory,User,JobApplication};
-use App\Mail\PasswordReset;
+use App\Mail\{PasswordReset,UnBlock};
 use File;
 class TraderController extends Controller
 {
@@ -280,10 +280,14 @@ class TraderController extends Controller
         $model = User::find($id);
         if($model){
             if($model->status == 1){
-                $model->status = 0;
+                $model->status = 2;
                 $model->is_logged_in=0;
                 DB::table('oauth_access_tokens')->where('user_id',$model->id)->delete();
             }else{
+                if($model->status == 2){
+                    $data = ['name'=>$model->first_name,'email' => $model->email];
+                    Mail::to($model->email)->send(new UnBlock($data));
+                }
                 $model->status = 1;
             }
             $model->save();
