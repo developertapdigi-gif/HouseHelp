@@ -27,7 +27,7 @@ class ApproveBlock extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Unblock Profile',
+            subject: 'Your Tradehook Account Has Been Unblocked',
         );
     }
 

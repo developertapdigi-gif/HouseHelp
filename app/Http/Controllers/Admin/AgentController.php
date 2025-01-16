@@ -251,21 +251,26 @@ class AgentController extends Controller
             if($model->status == 1)
                 $model->status = 2;
             else{
-                if($model->email_verified_at){}else{
-                    $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
-                    if($password_token){
-                        $token = $password_token->token;
-                    }else{
-                        $token =Str::random(40);
-                        DB::table('password_reset_tokens')->insert([
-                            'email' => $model->email,
-                            'token' => $token,
-                            'created_at' => Carbon::now()
-                        ]);
+                if($model->status == 2){
+                    $data = ['name'=>$model->first_name,'agency' => $model->last_name,'text' => 'unblocked'];
+                Mail::to($model->email)->send(new ApproveBlock($data));
+                }else{
+                    if($model->email_verified_at){}else{
+                        $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
+                        if($password_token){
+                            $token = $password_token->token;
+                        }else{
+                            $token =Str::random(40);
+                            DB::table('password_reset_tokens')->insert([
+                                'email' => $model->email,
+                                'token' => $token,
+                                'created_at' => Carbon::now()
+                            ]);
+                        }
+                        $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
+                        $data = ['agency' => $agency_name,'name' => $model->first_name];
+                        Mail::to($model->email)->send(new AgentRegister($data,$token));
                     }
-                    $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
-                    $data = ['agency' => $agency_name,'name' => $model->first_name];
-                    Mail::to($model->email)->send(new AgentRegister($data,$token));
                 }
                 $model->status = 1;
             }
