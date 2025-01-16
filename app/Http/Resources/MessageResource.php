@@ -27,7 +27,9 @@ class MessageResource extends JsonResource
             $isSender = true;
         }
         return [  
-            'id'=>$this->id,         
+            'id'=>$this->id,    
+            'unread_count'=>1,     
+            'is_online '=>1,     
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
             'isSeen'=>($this->seen)?true:false,
