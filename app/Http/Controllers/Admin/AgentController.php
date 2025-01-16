@@ -252,7 +252,7 @@ class AgentController extends Controller
                 $model->status = 2;
             else{
                 if($model->status == 2){
-                    $data = ['name'=>$model->first_name,'email' => $model->email,'text' => 'unblocked'];
+                    $data = ['name'=>$model->first_name,'email' => $model->email];
                 Mail::to($model->email)->send(new UnBlock($data));
                 }else{
                     if($model->email_verified_at){}else{
