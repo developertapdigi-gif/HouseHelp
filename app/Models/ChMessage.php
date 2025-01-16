@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class ChMessage extends Model
 {
     use UUID;
-    
+    protected $table = 'ch_messages';
     public function sender()
     {
         return $this->hasOne(User::class, 'id', 'from_id');
