@@ -35,7 +35,7 @@
                                 <li id="delete-{{$_postwall->id}}">
                                 <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                                 <div>
-                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_endorsement->agency->agency_name?$_endorsement->agency->agency_name:($_endorsement->agency->first_name??'')}} {{$_endorsement->agency->last_name??''}}. Please review and consider his request. Thank you!</b>
+                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_endorsement->agency->agency_name?$_endorsement->agency->agency_name:($_endorsement->agency->first_name??'')}}. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->post->location}}</p>
                                 </div>
                                 <div class="not-time">
