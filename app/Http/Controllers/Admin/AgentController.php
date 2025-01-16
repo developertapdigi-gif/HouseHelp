@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\SkillCategory;
 use App\Models\Badge;
-use App\Mail\AgentRegister;
+use App\Mail\{AgentRegister,UnBlock};
 use File;
 class AgentController extends Controller
 {
@@ -252,8 +252,8 @@ class AgentController extends Controller
                 $model->status = 2;
             else{
                 if($model->status == 2){
-                    $data = ['name'=>$model->first_name,'agency' => $model->last_name,'text' => 'unblocked'];
-                Mail::to($model->email)->send(new ApproveBlock($data));
+                    $data = ['name'=>$model->first_name,'email' => $model->email,'text' => 'unblocked'];
+                Mail::to($model->email)->send(new UnBlock($data));
                 }else{
                     if($model->email_verified_at){}else{
                         $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
