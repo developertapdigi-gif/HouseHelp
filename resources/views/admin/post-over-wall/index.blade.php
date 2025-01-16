@@ -30,16 +30,36 @@
                             </div>   
                         </li>
                     @else
-                    <li id="delete-{{$_postwall->id}}">
+                    @if(count($_postwall->post->endorsements))
+                                @foreach($_postwall->post->endorsements as $_endorsement)
+                                <li id="delete-{{$_postwall->id}}">
+                                <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
+                                <div>
+                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_endorsement->agency->agency_name?$_endorsement->agency->agency_name:($_endorsement->agency->first_name??'')}} {{$_endorsement->agency->last_name??''}}. Please review and consider his request. Thank you!</b>
+                                <p> {{$_postwall->post->location}}</p>
+                                </div>
+                                <div class="not-time">
+                            <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
+                            
+                                @if($_postwall->post->status == 2)
+                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
+                                @else
+                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Block</button>
+                                @endif
+                                
+                                <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
+                            </div>
+                                @endforeach
+                    
+                                
+                                
+                                @else
+                                <li id="delete-{{$_postwall->id}}">
                             <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
-                                @if(count($_postwall->post->endorsements))
-                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} likes you to endorse his last job {{$_postwall->post->skill_id>0 ? $_postwall->post->SkillCategory->name." skill" : ''}} post. Please review and consider his request. Thank you!</b>
-                                <p> {{$_postwall->post->location}}</p>
-                                @else
                                 <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} added showcasing his skills on his post wall. Please take a look!</b>
                                 <p> {{$_postwall->post->location}}</p>
-                                @endif
+                                
                                 
                             </div> 
                             <div class="not-time">
@@ -54,6 +74,7 @@
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>   
                         </li>
+                        @endif
                     @endif
                         
                         @endforeach
