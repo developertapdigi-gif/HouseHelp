@@ -35,6 +35,7 @@ class UserResource extends JsonResource
             'address'=>$this->address,
             'abn_acn'=>$this->abn_acn,     
             "is_online" => $isonline,     
+            "is_logged_in" =>(boolean)$this->is_logged_in,     
             'notification_status'=>$this->notification,  
             'post_count'=>$this->posts->count(), 
             'connect_count'=>$this->connection_count, 

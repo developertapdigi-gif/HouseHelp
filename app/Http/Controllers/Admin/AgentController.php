@@ -250,10 +250,11 @@ class AgentController extends Controller
         if($model){
             if($model->status == 1)
                 $model->status = 2;
+                $model->active_status=2;
             else{
                 if($model->status == 2){
                     $data = ['name'=>$model->first_name,'email' => $model->email];
-                Mail::to($model->email)->send(new UnBlock($data));
+                    Mail::to($model->email)->send(new UnBlock($data));
                 }else{
                     if($model->email_verified_at){}else{
                         $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();

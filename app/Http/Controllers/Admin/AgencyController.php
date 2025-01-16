@@ -253,6 +253,7 @@ class AgencyController extends Controller
         if($model){
             if($status == 1){
                 $model->status = 2;
+                $model->active_status=2;
                 $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'blocked'];
                 Mail::to($model->email)->send(new BlockUser($data));
             }elseif($status == 2){

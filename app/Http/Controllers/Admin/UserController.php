@@ -90,8 +90,7 @@ class UserController extends Controller
              return redirect()->back()
               ->withInput()
               ->withErrors(['email' => "Your account has been temporarily blocked. Please contact our support team for assistance." ]);
-        }
-        
+        }        
         $data = [
             'email' =>$request->email,
             'password' =>$request->password,
@@ -148,7 +147,10 @@ class UserController extends Controller
     }
     public function logout(Request $request){
         $model = User::find(Auth::user()->id);
-        $model->update(['is_logged_in'=>0]);
+        $model->update([
+            'is_logged_in'=>0,
+            'active_status'=>2,
+        ]);
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -198,8 +200,7 @@ class UserController extends Controller
         return redirect('user/password/reset')
               ->with('success',__("Please check your email for password reset link."));
     }
-    public function showNewPassForm(Request $request, $token){
-       
+    public function showNewPassForm(Request $request, $token){       
        $checktoken = DB::table('password_reset_tokens')
                 ->where('token','=',$token)
                 ->where('created_at','>',Carbon::now()->subHours(2))

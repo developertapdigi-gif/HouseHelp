@@ -102,6 +102,7 @@ class User extends Authenticatable
             "mobile" => $user->mobile,
             "abn_acn" => $user->abn_acn,
             "is_online" => $isonline,
+            "is_logged_in" =>(boolean)$user->is_logged_in,     
             "address" => $user->address,
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 

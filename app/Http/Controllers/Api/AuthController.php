@@ -216,7 +216,10 @@ class AuthController extends BaseController
     */
     public function logout(Request $request){
         $model = User::find($request->user()->id);
-        $model->update(['is_logged_in'=>0]);
+        $model->update([
+            'is_logged_in'=>0,
+            'active_status'=>2,
+        ]);
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
     }
@@ -447,4 +450,10 @@ class AuthController extends BaseController
         $user->token()->revoke();
         return $this->responseApi([], true, 'Account deactivate successfully', 200);
     }   
+    public function setOnlineStatus(Request $request){
+        $user           = $request->user();
+        $activeStatus   = $request->is_logged_in == 1 ? 1 : 0;
+        $user->update(['is_logged_in' => $activeStatus]);       
+        return $this->responseApi([], true, 'Status changed successfully', 200);
+    }
 }
