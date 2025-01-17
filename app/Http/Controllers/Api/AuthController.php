@@ -465,7 +465,7 @@ class AuthController extends BaseController
             Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_online',[]);
         }  
         #send event to my friends        
-        $connections = UserConnection::where('status', 1)
+        $connectionIds = UserConnection::where('status', 1)
             ->where(function($query) use ($user) {
                 $query->where('user_id', $user->id)
                       ->orWhere('connection_id', $user->id);

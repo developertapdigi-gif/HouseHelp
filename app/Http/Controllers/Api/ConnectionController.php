@@ -152,9 +152,17 @@ class ConnectionController extends BaseController
 		$pageSize  = $request->page_size ?? $request->page_size;     
         if($request->status == 1){
             // my connection lists           
-            $connection = UserConnection::where('user_id',$user->id)->where('status',1)->pluck('connection_id')->toArray();
-            $connection2 = UserConnection::where('connection_id',$user->id)->where('status',1)->pluck('user_id')->toArray();   
-            $connectionIds = array_merge($connection, $connection2);
+            $connectionIds = UserConnection::where('status', 1)
+            ->where(function($query) use ($user) {
+                $query->where('user_id', $user->id)
+                      ->orWhere('connection_id', $user->id);
+            })
+            ->selectRaw('CASE 
+                WHEN user_id = ? THEN connection_id 
+                WHEN connection_id = ? THEN user_id 
+            END as connected_id', [$user->id, $user->id])
+            ->pluck('connected_id')
+            ->toArray(); 
         }else{
             // I have to accept connection request
             $condition = "connection_id={$user->id} and status=0";
