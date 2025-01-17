@@ -476,7 +476,7 @@ class AuthController extends BaseController
             END as connected_id', [$user->id, $user->id])
             ->pluck('connected_id')
             ->toArray();    
-        $users   = User::where('is_logged_in',1)->whereIn('id',$connectionIds)->get();        
+        $users   = User::where('is_logged_in',1)->whereIn('id',$connectionIds)->get();            
         foreach($users as $_friend){
             Chatify::push('tapdigi-tradehook.'.$_friend->id,'new_contact_update',[]);    
         }
