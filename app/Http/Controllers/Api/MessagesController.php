@@ -153,7 +153,7 @@ class MessagesController extends Controller
         if (!$error->status) {
             // send to database
             $touser = User::find($request['id']);
-            
+            DB::table('ch_messages')->where('from_id',$request['id'])->where('to_id', Auth::user()->id)->update(['seen'=>1]);
             $message = Chatify::newMessage([
                 'type' => $request['type'],
                 'from_id' => Auth::user()->id,
@@ -164,6 +164,9 @@ class MessagesController extends Controller
                     'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
                 ]) : null,
             ]);
+            if($touser->active_status == 1){
+                DB::table('ch_messages')->where('id',$message->id)->update(['seen'=>1]);
+            }
             if($touser->device_token && $touser->active_status == 1){
                 $notification = new Notification();
                 $notification->sendNotification([

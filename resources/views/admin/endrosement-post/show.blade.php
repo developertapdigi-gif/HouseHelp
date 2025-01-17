@@ -33,7 +33,7 @@ Endrosement Post Detail
                                         $thumbnail = "";
                                     }                       
                                 @endphp
-                                    <img src="{{$thumbnail}}" />
+                                    <img class ="m-auto" src="{{$thumbnail}}" />
                                     <h4>{{$model->author->first_name}}</h4>
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->author->address}}</p>
                                     
