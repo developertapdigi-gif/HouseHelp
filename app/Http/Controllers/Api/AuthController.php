@@ -464,19 +464,18 @@ class AuthController extends BaseController
         }else{
             Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_online',[]);
         }  
-        #send event to my friends 
-        $connections = UserConnection::where(function($query) use ($user) {
-            $query->where('user_id', $user->id)
-                  ->where('status', 1)
-                  ->select('connection_id as id');
-        })
-        ->union(
-            UserConnection::where('connection_id', $user->id)
-                ->where('status', 1)
-                ->select('user_id as id')
-        )
-        ->pluck('id')
-        ->toArray();        
+        #send event to my friends        
+        $connections = UserConnection::where('status', 1)
+            ->where(function($query) use ($user) {
+                $query->where('user_id', $user->id)
+                      ->orWhere('connection_id', $user->id);
+            })
+            ->selectRaw('CASE 
+                WHEN user_id = ? THEN connection_id 
+                WHEN connection_id = ? THEN user_id 
+            END as connected_id', [$user->id, $user->id])
+            ->pluck('connected_id')
+            ->toArray();    
         $users   = User::where('is_logged_in',1)->whereIn('id',$connectionIds)->get();        
         foreach($users as $_friend){
             Chatify::push('tapdigi-tradehook.'.$_friend->id,'new_contact_update',[]);    
