@@ -31,7 +31,11 @@ class MessageResource extends JsonResource
             $isonline = true;
         }
         $count = 0;
+<<<<<<< HEAD
         $is_logged_in = $isSeen = false;
+=======
+        $isSeen = false;
+>>>>>>> 1de66f3639bb935da143b7289cb0e8fd02f3eef8
         if($this->receiver->active_status == 1){
             $isSeen = true;
         }
