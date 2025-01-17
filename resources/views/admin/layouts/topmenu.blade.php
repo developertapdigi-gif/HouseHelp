@@ -2,6 +2,7 @@
 use App\Models\{Notification,ChMessage};
 
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
+#echo'<pre>';print_r(ChMessage::latestConversations(Auth::user()->id)->paginate(3));die;
 @endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>

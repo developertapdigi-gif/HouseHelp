@@ -248,10 +248,10 @@ class AgentController extends Controller
     public function changeStatus($id){
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
+            if($model->status == 1){
                 $model->status = 2;
                 $model->active_status=2;
-            else{
+            }else{
                 if($model->status == 2){
                     $data = ['name'=>$model->first_name,'email' => $model->email];
                     Mail::to($model->email)->send(new UnBlock($data));
