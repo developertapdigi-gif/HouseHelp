@@ -20,6 +20,10 @@ class UserResource extends JsonResource
                     ->orWhere('user_id',$this->id)
                     ->where('connection_id',$user->id)
                     ->exists(); 
+        $isonline = false;
+        if($this->active_status == 1){
+            $isonline = true;
+        }
         return [
             'id'=>$this->id,
             'first_name'=>$this->first_name,
@@ -30,7 +34,8 @@ class UserResource extends JsonResource
             'mobile'=>$this->mobile,
             'address'=>$this->address,
             'abn_acn'=>$this->abn_acn,     
-            'active_status'=>$this->active_status,     
+            "is_online" => $isonline,     
+            "is_logged_in" =>(boolean)$this->is_logged_in,     
             'notification_status'=>$this->notification,  
             'post_count'=>$this->posts->count(), 
             'connect_count'=>$this->connection_count, 

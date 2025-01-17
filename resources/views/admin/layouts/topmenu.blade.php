@@ -1,7 +1,8 @@
 @php
-use App\Models\Notification;
+use App\Models\{Notification,ChMessage};
 
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
+#echo'<pre>';print_r(ChMessage::latestConversations(Auth::user()->id)->paginate(3));die;
 @endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
@@ -80,6 +81,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               <li>
                  <hr class="dropdown-divider">
               </li>
+              
               <li class="message-item">
                  <a href="#">
                     <img src="../../images/messages-1.jpg" alt="" class="rounded-circle">

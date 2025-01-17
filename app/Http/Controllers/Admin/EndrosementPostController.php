@@ -72,13 +72,25 @@ class EndrosementPostController extends Controller
      */
     public function destroy($id){
         $endorse = PostEndorsement::find($id);
-        $model = LikeEndorsement::where(['user_id'=>Auth::user()->id,'endorsement_id'=>$id])->delete();
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        $model = LikeEndorsement::where(['user_id'=>$agency_id,'endorsement_id'=>$id])->delete();
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Dislike successfully!');
     }
 
     public function likeEndorse($id){
         $endorse = PostEndorsement::find($id);
-        $model = LikeEndorsement::create(['user_id'=>Auth::user()->id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        $model = LikeEndorsement::create(['user_id'=>$agency_id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
     }
 
@@ -100,13 +112,24 @@ class EndrosementPostController extends Controller
     public function storeComment(Request $request){
         $request->validate(['comment'=>'required']);
         $input = $request->all();
-        $input['user_id'] = Auth::user()->id;
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        $input['user_id'] = $agency_id;
         $model = PostComment::create($input);
         return redirect('endrosement-post')->with('success', 'Comment has been added successfully!');
     }
 
     public function endroseRecord(Request $request){
-        $userId = Auth::user()->id;
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $userId = $user->id;
+        }else{
+            $userId = $user->agency_id;
+        }
         $model = PostEndorsement::where('user_id',$userId)->where('post_id',$request->id)->first();
         $model->update(['status'=>$request->status]);
         return response()->json(['status' => true]);

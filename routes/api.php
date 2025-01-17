@@ -22,6 +22,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
         Route::post('user/report', [AuthController::class, 'flagUser']);   
         Route::get('search/traders', [AuthController::class, 'searchTraders']);      
+        Route::post('user/online-status', [AuthController::class, 'setOnlineStatus']);      
         # Connection APIS
         Route::post('connection/add', [ConnectionController::class, 'addUser']);
         Route::post('connection/remove', [ConnectionController::class, 'removeUser']);

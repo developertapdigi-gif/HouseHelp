@@ -31,16 +31,16 @@ class ChMessage extends Model
     {
         return $query->select('t1.*')
             ->from("{$this->table} as t1")
-            ->joinSub(
-                $this->select([
-                    \DB::raw('LEAST(from_id, to_id) as user1'),
-                    \DB::raw('GREATEST(from_id, to_id) as user2'),
-                    \DB::raw('MAX(created_at) as created_at')
-                ])
-                ->groupBy('user1', 'user2')
-                ->having('user1', '=', $userId)
-                ->toBase(),
-                't3',
+                ->join(DB::raw(
+                    "(
+                        SELECT LEAST(from_id, to_id) AS user1, 
+                            GREATEST(from_id, to_id) AS user2, 
+                            MAX(created_at) AS created_at 
+                        FROM apr_ch_messages 
+                        GROUP BY user1, user2 
+                        HAVING user1 = $userId OR user2 = $userId
+                    ) AS t3"
+                ),
                 function ($join) {
                     $join->whereIn('t1.from_id', [\DB::raw('t3.user1'), \DB::raw('t3.user2')])
                         ->whereIn('t1.to_id', [\DB::raw('t3.user1'), \DB::raw('t3.user2')])

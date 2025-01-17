@@ -52,7 +52,13 @@ class Post extends Model
 
     public function endorsementStatus()
     {
-        return $this->hasOne(PostEndorsement::class, 'post_id', 'id')->where('user_id',Auth::user()->id);
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        return $this->hasOne(PostEndorsement::class, 'post_id', 'id')->where('user_id',$agency_id);
     }
 
 

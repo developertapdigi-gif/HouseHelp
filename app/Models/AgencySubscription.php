@@ -11,7 +11,7 @@ class AgencySubscription extends Model
 {
     use HasFactory;    
     protected $guarded = [];
-    CONST TYPE = [1=>'Monthly',2=>'Yearly'];    
+    CONST TYPE = [1=>'Monthly',2=>'Yearly',3=>'Add-on'];    
 
     public function plan(){
         return $this->hasOne(SubscriptionPlans::class,'id','plan_id');

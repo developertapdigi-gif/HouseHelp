@@ -282,6 +282,7 @@ class TraderController extends Controller
             if($model->status == 1){
                 $model->status = 2;
                 $model->is_logged_in=0;
+                $model->active_status=2;
                 DB::table('oauth_access_tokens')->where('user_id',$model->id)->delete();
             }else{
                 if($model->status == 2){

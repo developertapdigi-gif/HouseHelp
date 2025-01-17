@@ -145,6 +145,8 @@ class AgencyController extends Controller
             DB::table('tasks')->where('agency_id',$model->id)->delete();
             DB::table('task_applications')->where('agency_id',$model->id)->delete();
             DB::table('agency_subscriptions')->where('agency_id',$model->id)->delete();
+            DB::table('users')->where('agency_id',$model->id)->delete();
+            DB::table('ch_messages')->whereRaw("from_id=$model->id or to_id=$model->id")->delete();
             $model->delete();
         }
         return response()->json(['data' => true]);
@@ -253,6 +255,7 @@ class AgencyController extends Controller
         if($model){
             if($status == 1){
                 $model->status = 2;
+                $model->active_status=2;
                 $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'blocked'];
                 Mail::to($model->email)->send(new BlockUser($data));
             }elseif($status == 2){

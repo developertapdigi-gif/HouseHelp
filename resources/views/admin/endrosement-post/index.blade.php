@@ -14,7 +14,7 @@
                             <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
                                 
-                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} like you to endorse his last job {{($_postendrose->SkillCategory)?$_postendrose->SkillCategory->name." skill":''}} post. Please review and consider his request. Thank you!</b>
+                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} likes you to endorse his last job {{($_postendrose->SkillCategory)?$_postendrose->SkillCategory->name." skill":''}} post. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postendrose->post->location}}</p>
                             </div> 
                             <div class="not-time comment-buttons">
