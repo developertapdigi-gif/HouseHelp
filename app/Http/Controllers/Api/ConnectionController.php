@@ -162,7 +162,7 @@ class ConnectionController extends BaseController
                 WHEN connection_id = ? THEN user_id 
             END as connected_id', [$user->id, $user->id])
             ->pluck('connected_id')
-            ->toArray(); 
+            ->toArray();            
         }else{
             // I have to accept connection request
             $condition = "connection_id={$user->id} and status=0";
@@ -172,6 +172,7 @@ class ConnectionController extends BaseController
         }        
         $users   = User::query()
                 ->whereIn('id',$connectionIds)
+                ->where('id','!=',$user->id)
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
         return new UserCollection($users);    
