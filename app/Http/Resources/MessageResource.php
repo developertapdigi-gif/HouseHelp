@@ -31,21 +31,23 @@ class MessageResource extends JsonResource
             $isonline = true;
         }
         $count = 0;
-        $isSeen = false;
+        $is_logged_in = $isSeen = false;
         if($this->receiver->active_status == 1){
             $isSeen = true;
         }
         if(Auth::user()->id == $this->sender->id){
-            $count =  $this->sender->getUnreadSender($this->sender->id,$this->receiver->id);
-        }elseif(Auth::user()->id == $this->receiver->id){
             $count = $this->sender->getUnreadSender($this->receiver->id,$this->sender->id);
+            $is_logged_in = (boolean)$this->receiver->is_logged_in;
+        }elseif(Auth::user()->id == $this->receiver->id){
+            $count =  $this->sender->getUnreadSender($this->sender->id,$this->receiver->id);
+            $is_logged_in = (boolean)$this->sender->is_logged_in;
         }
         return [  
             'id'=>$this->id,    
             'auth_id'=>Auth::user()->id,    
             'unread_count'=>$count,
             'is_online'=>$isonline,     
-            'is_logged_in'=>(boolean)$this->receiver->is_logged_in,     
+            'is_logged_in'=>$is_logged_in,     
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
             'isSeen'=>$isSeen,

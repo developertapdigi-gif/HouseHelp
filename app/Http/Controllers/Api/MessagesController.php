@@ -412,7 +412,15 @@ class MessagesController extends Controller
     {
         $userID = Auth::user()->id;
         $activeStatus = $request['status'] ?? 2;       
-        User::where('id',$userID)->update(['active_status' => $activeStatus]);       
+        User::where('id',$userID)->update(['active_status' => $activeStatus]);
+        $recieverID = $request['user_id'];  
+        if($recieverID){ 
+            DB::table('ch_messages')
+                ->where('active_status',1)
+                ->where('from_id',$recieverID)
+                ->where('to_id', Auth::user()->id)
+                ->update(['seen'=>1]);  
+        }       
         return $this->responseApi([], true, 'Status changed successfully', 200);
     }
 }

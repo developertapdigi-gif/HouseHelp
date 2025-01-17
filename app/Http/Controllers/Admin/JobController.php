@@ -550,11 +550,24 @@ class JobController extends Controller
           'rating.required'=>'Please enter rating',
           'comment.required'=>'Please enter comment',
       ]); 
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
         $model = JobApplication::findOrFail($request->task_id);
         $model->rating = $request->rating;
         $model->comment = $request->comment;
-        $model->agency_id = Auth::user()->id;
+        $model->agency_id = $agency_id;
         $model->save();
+        $bidderUser = User::find($model->bidder_id);
+        if($bidderUser->over_all_rating == 0){
+            $bidderUser->over_all_rating = $request->rating;
+        }else{
+            $bidderUser->over_all_rating = ($bidderUser->over_all_rating + $request->rating)/2;
+        }
+        $bidderUser->save();
         return response()->json(['status' => true]);
     }
 
