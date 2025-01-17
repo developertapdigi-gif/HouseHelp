@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Chatify\Facades\ChatifyMessenger as Chatify;
 use App\Rules\{MatchOldPassword,AbnExists};
 use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection};
 use App\Http\Resources\{UserResource,UserCollection};
@@ -216,7 +217,10 @@ class AuthController extends BaseController
     */
     public function logout(Request $request){
         $model = User::find($request->user()->id);
-        $model->update(['is_logged_in'=>0]);
+        $model->update([
+            'is_logged_in'=>0,
+            'active_status'=>2,
+        ]);
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
     }
@@ -443,8 +447,41 @@ class AuthController extends BaseController
     public function accountDeactivate(Request $request){
         $user = $request->user(); 
         $user->status = 2;
+        $user->is_logged_in = 0;
+        $user->active_status = 0;
         $user->save();
         $user->token()->revoke();
+        Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_offline',[]);
         return $this->responseApi([], true, 'Account deactivate successfully', 200);
     }   
+    public function setOnlineStatus(Request $request){
+        $user                   = $request->user();
+        $activeStatus           = $request->is_logged_in == 1 ? 1 : 0; 
+        $user->is_logged_in     = $activeStatus;
+        $user->save();    
+        if($request->is_logged_in!=1){
+            Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_offline',[]);
+        }else{
+            Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_online',[]);
+        }  
+        #send event to my friends 
+        $connections = UserConnection::where(function($query) use ($user) {
+            $query->where('user_id', $user->id)
+                  ->where('status', 1)
+                  ->select('connection_id as id');
+        })
+        ->union(
+            UserConnection::where('connection_id', $user->id)
+                ->where('status', 1)
+                ->select('user_id as id')
+        )
+        ->pluck('id')
+        ->toArray();        
+        $users   = User::where('is_logged_in',1)->whereIn('id',$connectionIds)->get();        
+        foreach($users as $_friend){
+            Chatify::push('tapdigi-tradehook.'.$_friend->id,'new_contact_update',[]);    
+        }
+        #$userData = $user->getApiData($user);
+        return $this->responseApi([], true, 'Status changed successfully', 200);
+    }
 }

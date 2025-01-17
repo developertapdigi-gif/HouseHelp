@@ -75,12 +75,25 @@ class User extends Authenticatable
         return $this->hasMany(Job::class,'agency_id','id');
     }
 
+    public function getUnReadCountSender(){
+        return $this->hasMany(ChMessage::class,'from_id','id')->where('seen',0);
+    }
+    public function getUnReadCountReceiver(){
+        return $this->hasMany(ChMessage::class,'to_id','id')->where('seen',0);
+    }
+    public function getUnreadSender($from_id,$to_id){
+        return ChMessage::where('from_id',$from_id)->where('to_id',$to_id)->where('seen',0)->count();
+    }
     public function subscription()
     {
         return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
     }
 
     public function getApiData($user){
+        $isonline = false;
+        if($user->active_status == 1){
+            $isonline = true;
+        }
         return [            
             'id' => $user->id,
             'first_name' => $user->first_name,
@@ -88,7 +101,8 @@ class User extends Authenticatable
             'email' => $user->email,
             "mobile" => $user->mobile,
             "abn_acn" => $user->abn_acn,
-            "active_status" => $user->active_status,
+            "is_online" => $isonline,
+            "is_logged_in" =>(boolean)$user->is_logged_in,     
             "address" => $user->address,
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 

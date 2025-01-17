@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
-use App\Models\{User};
+use App\Models\User;
 class MessageResource extends JsonResource
 {
     /**
@@ -26,17 +26,29 @@ class MessageResource extends JsonResource
         if(Auth::user()->id == $this->sender->id){
             $isSender = true;
         }
+        $isonline = false;
+        if($this->sender->active_status == 1){
+            $isonline = true;
+        }
+        $count = 0;
+        if(Auth::user()->id == $this->sender->id){
+            $count =  $this->sender->getUnreadSender($this->sender->id,$this->receiver->id);
+        }elseif(Auth::user()->id == $this->receiver->id){
+            $count = $this->sender->getUnreadSender($this->receiver->id,$this->sender->id);
+        }
         return [  
             'id'=>$this->id,    
-            'unread_count'=>1,     
-            'is_online'=>true,     
+            'auth_id'=>Auth::user()->id,    
+            'unread_count'=>$count,
+            'is_online'=>$isonline,     
+            'is_logged_in'=>(boolean)$this->receiver->is_logged_in,     
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
             'isSeen'=>($this->seen)?true:false,
             'from_user' =>[
                 'id'=>$this->sender->id,
                 'name'=>$this->sender->first_name,
-                'profile_picture'=>$this->sender->profile_picture
+                'profile_picture'=>$this->sender->profile_picture                
             ] ,
             'to_id' =>$this->receiver->id,
             'to_user' => [

@@ -187,6 +187,7 @@ class MessagesController extends Controller
             // send to user using pusher
             if (Auth::user()->id != $request['id']) {
                 Chatify::push("tapdigi-tradehook.".$request['id'],'messaging',$data);
+                Chatify::push('tapdigi-tradehook.'.$request['id'],'new_contact_update',[]);
             }
         }
         $isAttachment = false;
@@ -411,7 +412,7 @@ class MessagesController extends Controller
     public function setActiveStatus(Request $request)
     {
         $userID = Auth::user()->id;
-        $activeStatus = $request['status'] ?? 2;
+        $activeStatus = $request['status'] ?? 2;       
         User::where('id',$userID)->update(['active_status' => $activeStatus]);       
         return $this->responseApi([], true, 'Status changed successfully', 200);
     }
