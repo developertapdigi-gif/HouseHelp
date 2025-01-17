@@ -28,9 +28,9 @@ class Notification extends Model
         $user = User::find($userid);
         $data = [];
         if($user->user_type == User::ROLE['agency']){
-           $data = Notification::whereRaw('receiver_id = '.$userid.' and is_viewed =0')->paginate(4);
+           $data = Notification::whereRaw('receiver_id = '.$userid.' and is_viewed =0')->orderby('id', 'desc')->paginate(4);
         }elseif($user->user_type == User::ROLE['agency_sub_user']){
-            $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->paginate(4);
+            $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->orderby('id', 'desc')->paginate(4);
         }
         else{
            $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);
