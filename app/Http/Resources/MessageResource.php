@@ -31,6 +31,10 @@ class MessageResource extends JsonResource
             $isonline = true;
         }
         $count = 0;
+        $isSeen = false;
+        if($this->receiver->active_status == 1){
+            $isSeen = true;
+        }
         if(Auth::user()->id == $this->sender->id){
             $count =  $this->sender->getUnreadSender($this->sender->id,$this->receiver->id);
         }elseif(Auth::user()->id == $this->receiver->id){
@@ -44,7 +48,7 @@ class MessageResource extends JsonResource
             'is_logged_in'=>(boolean)$this->receiver->is_logged_in,     
             'from_id' =>$this->sender->id,
             'isSender'=>$isSender,
-            'isSeen'=>($this->seen)?true:false,
+            'isSeen'=>$isSeen,
             'from_user' =>[
                 'id'=>$this->sender->id,
                 'name'=>$this->sender->first_name,
