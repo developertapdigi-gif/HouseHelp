@@ -67,11 +67,12 @@ Endrosement Post Detail
                             <p>{{$model->content}}</p>
                         </div>
                     </div>
-                    <div class="row white-background">
-                        <div class="col-md-12">
-                            <div class="row">
+                    <div class="row white-background" style="margin-top:10px; border-top:1px #f2f3f8 solid; padding-top:20px;">
+                    <div class="col-md-2"></div>
+                        <div class="col-md-8">
+                            <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
                                 @foreach($model->gallery as $_gallery)
-                                <div class="col-md-6 col-sm-6">
+                                <div data-swg data-swg-page class="col-md-3 gap-4 m-auto mt-2">
                                     @php 
                                     if($_gallery->type == 2){
                                     @endphp
@@ -95,7 +96,9 @@ Endrosement Post Detail
                 
 
 @endsection
+<script src="{{ asset('js/tailwind.js') }}"></script>
 @section('script')
+
 <script type="text/javascript">
     function endroseRecord(id,status) {
         if(status == 1){
