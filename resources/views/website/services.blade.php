@@ -75,7 +75,7 @@ professionals.
 
             <div class="row  service-section-margin ">
                 <div class="col-lg-6 col-xl-5 col-sm-12 col-md-12">
-                    <h4 class="me-5">Heading: Effortless Hiring, Exceptional Talent within minutes.</h4>
+                    <h4 class="me-5">Effortless Hiring, Exceptional Talent within minutes.</h4>
 
                     <div class="about-detail me-5">
                         <p class="mb-3"> Finding the right tradespeople for your projects has never been easier. Tradehook provides construction businesses with access to a skilled workforce, job management tools and streamlined hiring processes.</p>
