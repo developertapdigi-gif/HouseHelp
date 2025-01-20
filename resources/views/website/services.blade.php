@@ -34,12 +34,7 @@ professionals.
                     skilled tradesperson.</h4>
 
                     <div class="about-detail">
-                        <p class="mb-3">At Tradehook, we believe in the power of skilled tradesmen and the
-                        difference they make in our daily lives. From crafting beautiful homes to fixing
-                        essential utilities, tradesmen are the backbone of our communities. We are
-                        dedicated to connecting these talented professionals with the opportunities
-                        they deserve and providing clients with access to the best tradesmen for their
-                        needs.</p>
+                        <p class="mb-3">Tradehook empowers skilled tradespeople by providing a platform to showcase their expertise and connect with job opportunities that align with their skills. Be it any skilled trade professional, The application equips you with the right tools to grow your career and expand your professional network.</p>
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-link-45deg"></i>
@@ -66,8 +61,7 @@ professionals.
                             <i class="bi bi-phone-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Mobile- Friendly </b>
-                                <p>Access TradeHook on-the-go with our mobile app, ensuring you never miss a job
-                                    opportunity.
+                                <p>Access Tradehook on-the-go with our mobile app, ensuring you never miss a job opportunity.
                                 </p>
 
                             </div>
@@ -81,15 +75,10 @@ professionals.
 
             <div class="row  service-section-margin ">
                 <div class="col-lg-6 col-xl-5 col-sm-12 col-md-12">
-                    <h4 class="me-5">Empowering the community with the tools to thrive in today's Competition</h4>
+                    <h4 class="me-5">Heading: Effortless Hiring, Exceptional Talent within minutes.</h4>
 
                     <div class="about-detail me-5">
-                        <p class="mb-3">At Tradehook, we believe in the power of skilled tradesmen and the difference they make in
-                            our daily lives. From crafting beautiful
-                            homes to fixing essential utilities, tradesmen are the backbone of our communities. We are
-                            dedicated to connecting these talented
-                            professionals with the opportunities they deserve and providing clients with access to the
-                            best tradesmen for their needs.</p>
+                        <p class="mb-3"> Finding the right tradespeople for your projects has never been easier. Tradehook provides construction businesses with access to a skilled workforce, job management tools and streamlined hiring processes.</p>
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-list-check"></i>
@@ -142,17 +131,26 @@ professionals.
 
         
     </div>
+    <section class="blue-footer mt-0">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-xl-9 col-md-8 ">
+            <h3>Start your 14-days free trial today and get access </h3>
+            <p>to all the features at no cost!</p>
+        </div>
+        <div class="col-xl-3 col-md-4">
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now </text><p class="blue-circle"><img
+                src="../images/icons/start-now.png" /></p></button></a>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
     <div class="mid-content grey-background service-plans">
             <section class="skill-subscriptions"> 
                 <h4>Find Skilled Tradespeople Faster. Manage Jobs Smarter. </h4>
                 <p>Get access to top-rated tradespeople, streamline job management and grow your business with ease.</p>
-                <!-- @if(request()->type == 'yearly')
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="subscription-btn white-btn">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="subscription-btn blue-button">Yearly</button></a>
-                @else
-                    <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="subscription-btn blue-button">Monthly</button></a>
-                    <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="subscription-btn white-btn">Yearly</button></a>
-                @endif -->
                 <button class="subscription-btn blue-button" id="monthly">Monthly</button>
                 <button class="subscription-btn white-btn" id="yearly">Yearly</button>
                 <div class="row equal-height-row  
@@ -195,7 +193,7 @@ professionals.
                             <div> <i class="bi bi-check"></i>In-app messaging with trades</div>
                             <div> <i class="bi bi-check"></i>Get a total of 5 best talents matched from the tradehook hiring team.</div>
                             <div> <i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations. </div>
-                            <div> <i class="bi bi-check"></i>1 banner ad slot for company branding.</div>
+                            <div> <i class="bi bi-check"></i>1 optimized banner ad slot for company branding.</div>
                             <div> <i class="bi bi-check"></i>Standard customer support.</div>
                             <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
                             </div>
@@ -223,7 +221,7 @@ professionals.
                             <div><i class="bi bi-check"></i>In-app messaging with trades</div>
                             <div><i class="bi bi-check"></i>Get a total of 10 best talents matched from the tradehook hiring team.</div>
                             <div><i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations.</div>
-                            <div><i class="bi bi-check"></i>Optimisation of 5 banner ad slots for company branding.</div>
+                            <div><i class="bi bi-check"></i>5 optimized banner ad slots for company branding.</div>
                             <div><i class="bi bi-check"></i>Free optimization on extra purchase of banner ad slots.</div>
                             <div><i class="bi bi-check"></i>Priority customer support from tradehook.</div>
                             <div><i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
@@ -268,22 +266,7 @@ professionals.
 
 
 
-  <section class="blue-footer mt-0">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 ">
-            <h3>Start your 7-days free trial today and get access  </h3>
-            <p>to all the features at no cost!</p>
-        </div>
-        <div class="col-xl-3 col-md-4">
-         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now </text><p class="blue-circle"><img
-                src="../images/icons/start-now.png" /></p></button></a>
-
-        </div>
-      </div>
-    </div>
-
-  </section>
+ 
 
 @endsection
 @section('script')
