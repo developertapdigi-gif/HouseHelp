@@ -45,7 +45,7 @@ class HomeController  extends Controller
               'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'email' => 'required|email:rfc,dns',        
-              'phone' => ['required','numeric','min:10'],           
+              'phone' => 'nullable',           
               'subject' => 'required',        
               'message' => 'required',        
           ],[
@@ -58,7 +58,7 @@ class HomeController  extends Controller
         $model = Setting::orderBy('id', 'DESC')->get();
         $email_array = preg_split ("/\,/", $model[0]->emails);
         foreach($email_array as $email){
-            Mail::to(trim($emai))->send(new ContactForm($request));
+            Mail::to(trim($email))->send(new ContactForm($request));
        }
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']);       
     }
