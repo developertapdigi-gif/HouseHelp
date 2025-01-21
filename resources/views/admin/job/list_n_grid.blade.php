@@ -6,18 +6,20 @@
         <h2 class="desktop-content"><i class="jobs-black"></i>Jobs</h2>
         <div class="middle-title job-middle-title">
             @if(request()->mode=='grid')
-                <a href="{{request()->fullUrlWithQuery(['type' => $text[1]])}}" class="jobtab primary-btn @if(request()->type==$text[1] || !request()->type) blue-button @else white-button @endif">{{$text[1]}}</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[5]])}}" class="jobtab primary-btn @if(request()->type==$text[5] || !request()->type) blue-button @else white-button @endif">{{$text[5]}}</a>
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[1]])}}" class="jobtab primary-btn @if(request()->type==$text[1]) blue-button @else white-button @endif ">{{$text[1]}}</a>
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[2]])}}" class="jobtab primary-btn @if(request()->type==$text[2]) blue-button @else white-button @endif ">{{$text[2]}}</a> 
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[3]])}}" class="jobtab primary-btn @if(request()->type==$text[3]) blue-button  @else white-button @endif">{{$text[3]}}</a>                           
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="jobtab primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
                
          
             @else
-                <a href="#" class="jobtab primary-btn blue-button {{$text[1]}}" data-status="{{$text[1]}}">{{$text[1]}}</a>
+                <a href="#" class="jobtab primary-btn blue-button {{$text[5]}}" data-status="{{$text[5]}}">{{$text[5]}}</a>
+                <a href="#" class="jobtab primary-btn white-button {{$text[1]}}" data-status="{{$text[1]}}">{{$text[1]}}</a>
                 <a href="#" class="jobtab primary-btn white-button {{$text[2]}}" data-status="{{$text[2]}}">{{$text[2]}}</a>
                 <a href="#" class="jobtab primary-btn white-button {{$text[3]}}" data-status="{{$text[3]}}">{{$text[3]}}</a>
                 <a href="#" class="jobtab primary-btn white-button {{$text[4]}}" data-status="{{$text[4]}}">{{$text[4]}}</a>
-            <input type="hidden" name="job_status" id="job_status" value="$text[1]d">  
+            <input type="hidden" name="job_status" id="job_status" value="$text[5]d">  
             @endif          
         </div>
         <h2 class="mobile-content">
@@ -56,7 +58,7 @@
     @endif
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-3 d-flex" id="acc_button">              
-        <span>{{$text[1]}}</span>
+        <span>{{$text[5]}}</span>
         <div class="filteroptions">
             <div class="sort-btns ms-auto">
                 <button class="primary-btn white-grey-btn"> 
