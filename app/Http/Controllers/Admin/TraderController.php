@@ -185,7 +185,7 @@ class TraderController extends Controller
         $userType = User::ROLE['trader'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%' or address like '%$searchValue%')";
         }
         if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category_id={$request->filter_skill}";
