@@ -257,6 +257,16 @@ $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
 });
 function initialize() {
+        const companyinput = document.getElementById('company_address');
+            const companyautocomplete = new google.maps.places.Autocomplete(companyinput);
+            companyautocomplete.setComponentRestrictions({
+            country: ["au","in"],
+        });
+        companyautocomplete.addListener('place_changed', function() {
+        const companyplace = companyautocomplete.getPlace();
+        $('#company_latitude').val(companyplace.geometry.location.lat());
+        $('#company_longitude').val(companyplace.geometry.location.lng());
+    });
         const input = document.getElementById('location');
         const autocomplete = new google.maps.places.Autocomplete(input);
         autocomplete.setComponentRestrictions({
