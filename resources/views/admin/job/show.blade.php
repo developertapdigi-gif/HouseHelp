@@ -103,9 +103,13 @@ use App\Models\User;
                                     </div>
                                 </div>
                                 <div class="row mt-3">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <b>Address</b>
                                         <p>{{$model->location}}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <b>Skill Category</b>
+                                        <p>{{$model->SkillCategory?$model->SkillCategory->name:'NA'}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3 no-border">

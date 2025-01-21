@@ -81,6 +81,7 @@
                     <th>End Date</th>
                     <th>Location</th>
                     <th class="text-center">No of Employees</th>
+                    <th class="text-center">Skill Category</th>
                     <th class="text-center">Payment</th>
                     <th class="text-center">Actions</th>
                 </tr>
@@ -182,12 +183,13 @@ $(document).ready(function() {
             { data: 'end_date' },
             { data: 'location' },
             { data: 'number_of_employees' },
+            { data: 'skill_category'},         
             { data: 'minimum_price'},         
             { data: 'buttons' }
         ],
         columnDefs: [          
         { className: 'text-center', targets: [5,6,7] },
-        {"targets": 7,"orderable": false}
+        {"targets": 8,"orderable": false}
         ],
     });  
     ajax_table.column( 0 ).visible( false );  

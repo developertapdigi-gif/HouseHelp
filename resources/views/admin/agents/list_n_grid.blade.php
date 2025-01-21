@@ -18,9 +18,7 @@
         <div class="d-flex justify-content-end pb-2">
         <div class="page-view">
           
-            <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
-            <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-        </div> &nbsp; | &nbsp; Showing {{$agents->total()}} Sub Users Results
+        </div> Showing {{$agents->total()}} Sub Users Results
             
         </div>
    
