@@ -1707,13 +1707,15 @@ scale:1.2
 
 	position: absolute;
 
-	left: 70px;
+	/* left: 70px;
 
-	bottom: -30px;
+	bottom: -30px; */
 
 }
-.about-mobile-background .about-left-banner .overlap-image{
-	left:91px;
+.about-mobile-background .about-left-banner .overlap-image {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }
 @media (max-width: 1399px) {
 	.about-mobile-background .about-left-banner .overlap-image{
