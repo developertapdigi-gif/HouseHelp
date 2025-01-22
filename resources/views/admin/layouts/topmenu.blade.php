@@ -75,7 +75,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
               <li class="dropdown-header">
                  You have 3 new messages
-                 <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 <a href="/messages"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
@@ -128,7 +128,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <hr class="dropdown-divider">
               </li>
               <li class="dropdown-footer">
-                 <a href="#">Show all messages</a>
+                 <a href="/messages">Show all messages</a>
               </li>
            </ul>
         </li>

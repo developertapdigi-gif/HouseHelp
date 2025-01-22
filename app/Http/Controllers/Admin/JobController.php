@@ -50,8 +50,10 @@ class JobController extends Controller
         
         }else if($request->type==$text[4]){ // complete
             $condition .= " and status = 6";
-        }else{
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+        }else if($request->type==$text[1]){ // open
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status>0";
+        }else{ // draft
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status=0";
         }    
         if($request->skill_id && $request->skill_id!='-1'){
             $condition .= " and skill_category={$request->skill_id}";
@@ -427,8 +429,10 @@ class JobController extends Controller
         
         }else if($request->job_status==$text[4]){ //completed
             $condition .= " and status = 6";
+        }else if($request->job_status==$text[1]){ //completed
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status>0";
         }else{
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }
         if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category={$request->filter_skill}";
@@ -460,6 +464,7 @@ class JobController extends Controller
               "end_date" => date('Y-m-d',strtotime($value->end_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
+              "skill_category"=> $value->SkillCategory?$value->SkillCategory->name:'NA',
               'minimum_price'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
               "buttons"=>$buttons
             );

@@ -17,7 +17,7 @@ class DashboardController extends Controller
         if(Auth::user()->hasRole('admin')){ 
             $agencies = User::where(['user_type'=>User::ROLE['agency']])->orderby('id', 'desc')->paginate(5)->withQueryString();
             $traders = User::where(['user_type'=>User::ROLE['trader']])->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $totaljobs = Job::whereIn('status',[1,2,4,5,6])->count();   
+            $totaljobs = Job::count();   
             $skill_category = SkillCategory::where(['status'=>1])->count();
             $badges = Badge::where(['status'=>1])->count();
             $plans = SubscriptionPlans::where(['status'=>1])->count();
@@ -28,15 +28,13 @@ class DashboardController extends Controller
             $totalEarnings = AgencySubscription::sum('amount');
             return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers','totalEarnings'));
         }else{
-                $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
-                $totaljobs = Job::whereRaw('agency_id ='.$user_id)->whereIn('status',[1,2,4,5,6])->orderby('id', 'desc')->count();
+            $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $upcomingJobs = Job::whereRaw(" agency_id ='$user_id' and DATE(start_date) > '$today' and is_hired=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
-                $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
+                $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1 and status>0")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6")->paginate(5)->withQueryString();
                 $endrosementposts = PostEndorsement::whereRaw('user_id='.$user_id)->orderby('created_at', 'desc')->get();
-                
-               # $totaljobs = (($upcomingJobs ?? 0)+ ($asignedJobs ?? 0)+($completedJobs ?? 0)+($ongoingJobs ?? 0));
+                $totaljobs = $upcomingJobs->total() + $asignedJobs->total() + $completedJobs->total() + $ongoingJobs->total();
                 return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts'));
             
         }

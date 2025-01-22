@@ -187,7 +187,7 @@ class AgencyController extends Controller
             }
         }
         if($searchValue){
-            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";
+            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%' or address like '%$searchValue%')";
         } 
      
         $totalRecords = User::select('count(*) as allcount')

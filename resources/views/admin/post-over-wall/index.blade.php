@@ -41,11 +41,7 @@
                                 <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                             
-                                @if($_postwall->post->status == 2)
-                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
-                                @else
-                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Block</button>
-                                @endif
+                                
                                 
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>
@@ -65,11 +61,6 @@
                             <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                             
-                                @if($_postwall->post->status == 2)
-                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Blocked</button>
-                                @else
-                                <button class="grey-border-btn primary-btn" onclick="changeStatus({{$_postwall->post->id}},{{$_postwall->post->status}})"><i class="bi bi-ban bi-bold"></i>Block</button>
-                                @endif
                                 
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>   

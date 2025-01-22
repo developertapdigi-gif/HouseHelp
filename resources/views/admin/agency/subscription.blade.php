@@ -12,8 +12,8 @@
                 <div class="border-sub-block">
                     <b>Current Plan</b>
                     <p class="mt-2">{{$activeSubscription->plan->name}}</p>
-                    <p>Pending Subscription Limits - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
-                    <p class="blue-font"><b>Used Subscription Limits - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
+                    <p>Unused Job Posting - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
+                    <p class="blue-font"><b>Used Job Posting - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
                 </div>
             </div>
             <div class="col-xl-4 col-lg-5 col-md-12">
