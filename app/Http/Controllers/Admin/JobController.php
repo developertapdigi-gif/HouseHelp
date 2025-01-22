@@ -257,6 +257,10 @@ class JobController extends Controller
         ]);      
         $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
+        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription) && $request->status != 0){
+                $subscription->increment('used_job_qty', 1);
+            }
         $model->update($input);
         if($request->ajax()){
             return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
