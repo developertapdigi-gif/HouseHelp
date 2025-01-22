@@ -17,6 +17,7 @@
                             <div>
                                 <b>{{ucfirst($_postwall->job->agency->agency_name)}} Agency posted a job opening for {{$_postwall->job->number_of_employees}} {{$_postwall->job->skill_category>0 ? $_postwall->job->SkillCategory->name : ''}} with experience range from {{$_postwall->job->badge->minimum_range}} to {{$_postwall->job->badge->maximum_range}} years.</b>
                                 <p> {{$_postwall->job->location}}</p>
+                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
                             </div> 
                             <div class="not-time">
                             <a href="{{route('job.show',$_postwall->job_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
@@ -31,31 +32,34 @@
                         </li>
                     @else
                     @if(count($_postwall->post->endorsements))
-                                @foreach($_postwall->post->endorsements as $_endorsement)
+                        @php 
+                        if(count($_postwall->post->endorsements)>1){
+                            $count = count($_postwall->post->endorsements) - 1;
+                        }else{
+                            $count = 0;
+                        }
+                        @endphp
+                                
                                 <li id="delete-{{$_postwall->id}}">
                                 <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                                 <div>
-                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_endorsement->agency->agency_name?$_endorsement->agency->agency_name:($_endorsement->agency->first_name??'')}}. Please review and consider his request. Thank you!</b>
+                                <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_postwall->post->endorsements[0]->agency->agency_name?$_postwall->post->endorsements[0]->agency->agency_name:($_postwall->post->endorsements[0]->agency->first_name??'')}} {{$count?'and '. $count.' others':''}}. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->post->location}}</p>
+                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
                                 </div>
                                 <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                             
-                                
-                                
                                 <button class="blue-border-btn primary-btn" onclick="deleteRecord({{$_postwall->id}})"><i class="bi-trash3-fill"></i>Delete</button>
                             </div>
-                                @endforeach
-                    
-                                
-                                
+                               
                                 @else
                                 <li id="delete-{{$_postwall->id}}">
                             <img class="" src="{{($_postwall->post->author->profile_picture)?asset($_postwall->post->author->profile_picture):asset('/images/person1.png')}}"/>
                             <div>
                                 <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} added showcasing his skills on his post wall. Please take a look!</b>
                                 <p> {{$_postwall->post->location}}</p>
-                                
+                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
                                 
                             </div> 
                             <div class="not-time">

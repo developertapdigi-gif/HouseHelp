@@ -128,7 +128,9 @@
                                             <h4><a href="#">{{$_agency->agency_name}}</a></h4>
                                             <p>{{$_agency->address}}</p>
                                         </div>
-                                        
+                                        <div>
+                                            {{date('d-M',strtotime($_agency->created_at))}}
+                                        </div>
                                     </div>
                                     @endforeach
                                     

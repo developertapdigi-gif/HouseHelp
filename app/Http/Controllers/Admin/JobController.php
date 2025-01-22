@@ -158,7 +158,7 @@ class JobController extends Controller
         $input['created_by'] =Auth::user()->id;
         $input['updated_by'] =Auth::user()->id;        
        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
-            if(!empty($subscription)){
+            if(!empty($subscription) && $request->status != 0){
                 $subscription->increment('used_job_qty', 1);
             }
         $model = Job::create($input);
@@ -320,7 +320,7 @@ class JobController extends Controller
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
-                'message'=> 'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name.'.'
+                'message'=> 'Your bid on '.$job->title.' has been accepted by '.Auth::user()->agency_name.'.'
             ]);
         if($model->trader->device_token){
             $notification->sendNotification([
