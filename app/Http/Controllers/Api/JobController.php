@@ -296,4 +296,18 @@ class JobController extends BaseController
         }
         
     }
+    public function needToComplete(Request $request){
+        $trader = $request->user();
+        $jobsIds  = JobApplication::where('bidder_id',$user->id)
+                        ->where('status',1)
+                        ->pluck('task_id')
+                        ->toArray();   
+        if($jobsIds){
+            $job = Job::whereIn('id',$jobsIds)->where('status',6)->first();
+            $data = new JobResource($job);
+            return $this->responseApi($data, true,'Job fetched Successfully', 200); 
+        }else{
+            return $this->responseApi([],false,'Job not found',400);   
+        }
+    }
 }

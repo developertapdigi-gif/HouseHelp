@@ -113,7 +113,7 @@ $model = Setting::setting();
                required: true,
            },
            phone: {
-               required: true,
+               required: false,
            },
            subject: {
                required: true,

@@ -58,7 +58,7 @@ $model = Setting::setting();
                     <h4>Welcome to Tradehook</h4>
 
                     <div class="about-detail">
-                        <h5>Your Gateway to Quality Tradesmen Services and Job Opportunities!</h5>
+                        <h5>Your gateway to quality tradesmen services and job opportunities!</h5>
                         <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
                          professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>

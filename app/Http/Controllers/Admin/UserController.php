@@ -36,7 +36,7 @@ class UserController extends Controller
             'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
             'mobile' =>'required|numeric|unique:users,mobile',
-            'abn_acn' => ['required','min:9','min:9','unique:users,abn_acn',new AcnExists],
+            'abn_acn' => ['required','min:11','min:11','unique:users,abn_acn',new AcnExists],
         ],[
             'email.required'=>"Please enter valid username",
             'first_name'=>"Please enter characters only",
@@ -45,8 +45,8 @@ class UserController extends Controller
             'email.unique'=>"This email address already exists",
             'mobile.unique'=>"This mobile number already exists",
             'abn_acn.unique'=>"This ACN already exists",            
-            'abn_acn.min'=>"Please enter 9 digit in the ACN field.",            
-            'abn_acn.max'=>"Please enter 9 digit in the ACN field.",            
+            'abn_acn.min'=>"Please enter 11 digit in the ACN field.",            
+            'abn_acn.max'=>"Please enter 11 digit in the ACN field.",            
         ]);
         $input  = $request->all();
         $input['user_type'] = User::ROLE['agency'];

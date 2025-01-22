@@ -45,7 +45,7 @@ class HomeController  extends Controller
               'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'email' => 'required|email:rfc,dns',        
-              'phone' => ['required','numeric','min:10'],           
+              'phone' => 'nullable',           
               'subject' => 'required',        
               'message' => 'required',        
           ],[

@@ -132,7 +132,7 @@ Home
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
           <h3>Hire with confidence</h3>
-          <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
+          <p>Explore the platform to connect with tradesmen far or near you and manage the jobs easily.</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
