@@ -297,7 +297,7 @@ class JobController extends BaseController
         
     }
     public function needToComplete(Request $request){
-        $trader = $request->user();
+        $user     = $request->user();
         $jobsIds  = JobApplication::where('bidder_id',$user->id)
                         ->where('status',1)
                         ->pluck('task_id')
