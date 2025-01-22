@@ -26,15 +26,7 @@ class JobController extends BaseController
             $user->latitude = $lat;
             $user->save();
         }
-        /* Find user posts with same location**/
-       /* $condition  = "skill_category=$skillId";
-        $usersIdsInSameLocation = User::select( "users.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
-            )  
-            ->whereRaw("user_type=3 and status=1")        
-            ->having("distance",'<',50) 
-            ->pluck('id')
-            ->toArray();*/    
-            
+        /* Find user posts with same location**/            
         $friends = UserConnection::where('status',1)
                 ->where('user_id',$user->id)
                 ->orWhere('connection_id',$user->id)
@@ -110,6 +102,7 @@ class JobController extends BaseController
         $pageSize  = $request->page_size ?? $request->page_size;        
         $jobs      = Job::query()
                 ->whereIn('id',$jobsids)
+                ->whereIn('status',[1,2])
                 ->orderBy('id','desc')
                 ->paginate($pageSize);
         return new JobCollection($jobs);
