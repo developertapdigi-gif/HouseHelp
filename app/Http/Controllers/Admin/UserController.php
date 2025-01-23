@@ -17,9 +17,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
-use App\Models\User;
-use App\Models\AgencySubscription;
-use App\Models\Job;
+use App\Models\{Job,User,AgencySubscription,Plan};
 use App\Mail\{PasswordReset,AgencyRegister,Confirmation};
 use App\Rules\AcnExists;
 use File;
@@ -55,15 +53,31 @@ class UserController extends Controller
 
         $user = User::create($input);
         $user->assignRole('agency');
-
         $token =    Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $request->email,
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-            $name = $user->first_name.' '.$user->last_name;
-            Mail::to($user->email)->send(new AgencyRegister($name,$token)); 
+        # add trail plan
+        $plan       = Plan::find(4);
+        $start_date = date('Y-m-d H:i:s');
+        $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
+        AgencySubscription::create([            
+            'agency_id'=>$user->id,
+            'plan_id'=>$plan->id,
+            'payment_status'=>1,          
+            'tradesman_limit'=>$plan->tradesman_limit,
+            'job_limit'=>$plan->job_limit,
+            'subscription_type'=>1,
+            'amount'=>0,
+            'used_job_qty'=>0,
+            'used_tradesman_qty'=>0,
+            'start_date'=>$start_date,
+            'end_date'=>$end_date,
+        ]);
+        $name = $user->first_name.' '.$user->last_name;
+        Mail::to($user->email)->send(new AgencyRegister($name,$token)); 
         return redirect('user/register')->with('success', 'Please check your email to set password.');
     }
 
