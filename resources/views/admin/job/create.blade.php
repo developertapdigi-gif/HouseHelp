@@ -290,6 +290,34 @@ $('#post-job').click(function(){
     $('#createform').trigger("submit");
 });
 /********* Validation start from here ***********/
+$.validator.addMethod("payment_range", 
+    function(value, element) {
+    	var min = $('#minimum_price').val();	
+    	var max = $('#maximum_price').val();	
+    	if(max > min){
+    		return true;
+    	}else{
+        	return false;
+        }
+    }, 
+    "Max range must be greater than minimum range."
+);
+
+
+$.validator.addMethod("greaterThan", function(value, element, params) {
+var startDate = $(params).val();
+if (!value || !startDate) {
+    return true;
+}
+try {
+    var endDateObj = new Date(value);
+    var startDateObj = new Date(startDate);
+    return endDateObj > startDateObj;
+} catch (e) {    
+    return false;
+}
+}, "End date must be greater than start date."); 
+
  var createform = $('#createform');
     createform.validate({
         ignore: [],
@@ -320,10 +348,11 @@ $('#post-job').click(function(){
                 required: true
             },
             start_date:{
-                required: true
+                required: true,
             },
             end_date:{
-                required: true
+                required: true,
+                greaterThan: "#start_date"
             },
             experiance_range:{
                 required: true
@@ -335,7 +364,8 @@ $('#post-job').click(function(){
                 required:true
             },
             maximum_price:{
-                required:true
+                required:true,
+                payment_range : true
             }
         },
         submitHandler: function(form) {

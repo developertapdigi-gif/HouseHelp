@@ -215,6 +215,8 @@ class SubscriptionPlanController extends Controller
             $condition .= " and end_date BETWEEN '$startOfMonth' and '$endOfMonth'";  
         }else if($request->expiring==4){ // Expired
             $condition .= " and end_date<'$dateNow'";       
+        }else if($request->expiring==5){ // subscribers this month
+            $condition .= " and plan_id!=4 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'";       
         } 
         if($request->plan_id!='-1' && $request->plan_id!=''){
             $condition .= " and plan_id=".$request->plan_id; 
