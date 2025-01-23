@@ -233,6 +233,7 @@ class AgencyController extends Controller
               "logo"=>$url,            
               "first_name" => $value->agency_name ?? 'NA',
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
+              "created_at" => date('d M Y',strtotime($value->created_at)),
               "hiring_count" => $value->hiring_count,
               "completed_jobs" => $value->completed_jobs ?? 0,
               'over_all_rating' => $rating,        

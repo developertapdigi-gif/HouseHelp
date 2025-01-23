@@ -286,8 +286,7 @@ class SubscriptionPlanController extends Controller
         $dateNow    = $now->format('Y-m-d 00:00:00');
         $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
         $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
-        //print_r($startOfMonth);die;
-        $condition  = "id>0 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'";     
+        $condition  = "id>0 and plan_id!=4 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'";     
         
         if($request->expiring==1){ // All
             $condition .= " and plan_id >0";          
@@ -316,7 +315,7 @@ class SubscriptionPlanController extends Controller
             $condition .= " and DATE(end_date) <= '{$request->to}'";  
         }         
 
-        $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
+        $totalRecords = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
         $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
 
         $collection = AgencySubscription::orderBy($columnName,$columnSortOrder)

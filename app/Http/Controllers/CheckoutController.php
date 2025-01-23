@@ -69,7 +69,8 @@ class CheckoutController extends Controller
         $user  = Auth::user();
         if($request->addon_id){
             $amount = $request->amount;
-            $plan_name = "Pay as you go";
+            $plan  = Plan::find(6);
+            $plan_name = $plan->name;
         }else{   
         $plan  = Plan::find($request->plan_id);
         $plan_name = $plan->name;
@@ -110,6 +111,7 @@ class CheckoutController extends Controller
                 $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
                 $amount     = $plan->monthly_price;
             }elseif($request->addon_id){
+                $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day"));
                 $amount = $request->amount;
             }else{
                 $end_date   = date('Y-m-d H:i:s',strtotime("+ 12 months"));
@@ -121,7 +123,7 @@ class CheckoutController extends Controller
                 ->first();
             if($activeSub){
                 if($request->addon_id){
-                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->first();
+                    $pay_plan = SubscriptionPlans::find(6);
                     foreach(explode(" ",$request->addon_id) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
                         if($pay_plan)
@@ -147,7 +149,7 @@ class CheckoutController extends Controller
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
                 if($request->addon_id){
-                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->first();
+                    $pay_plan = SubscriptionPlans::find(6);
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
@@ -175,7 +177,7 @@ class CheckoutController extends Controller
                         }
                     }
                     $addon_id = $request->addon_id;
-                    $pay_plan = SubscriptionPlans::where('name', 'like', '%pay%')->where('status',1)->first();
+                    $pay_plan = SubscriptionPlans::find(6);
                     $activeSub = AgencySubscription::create([            
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
