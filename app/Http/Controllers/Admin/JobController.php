@@ -51,7 +51,7 @@ class JobController extends Controller
         }else if($request->type==$text[4]){ // complete
             $condition .= " and status = 6";
         }else if($request->type==$text[1]){ // open
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status>0";
+            $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{ // draft
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status=0";
         }    
@@ -257,6 +257,10 @@ class JobController extends Controller
         ]);      
         $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
+        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription) && $request->status != 0){
+                $subscription->increment('used_job_qty', 1);
+            }
         $model->update($input);
         if($request->ajax()){
             return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
@@ -272,6 +276,7 @@ class JobController extends Controller
     {
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model = Job::find($id);
+            DB::table('task_applications')->where('task_id',$model->id)->delete();
             $model->delete();
         }
         return response()->json(['data' => true]);
@@ -430,7 +435,7 @@ class JobController extends Controller
         }else if($request->job_status==$text[4]){ //completed
             $condition .= " and status = 6";
         }else if($request->job_status==$text[1]){ //completed
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status>0";
+            $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }
