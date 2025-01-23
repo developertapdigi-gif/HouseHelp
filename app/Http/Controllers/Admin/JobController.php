@@ -260,6 +260,8 @@ class JobController extends Controller
         $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
             if(!empty($subscription) && $request->status != 0){
                 $subscription->increment('used_job_qty', 1);
+            }else if($request->status == 0){
+                $subscription->decrement('used_job_qty', 1);
             }
         $model->update($input);
         if($request->ajax()){
