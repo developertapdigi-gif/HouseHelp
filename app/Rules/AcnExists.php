@@ -24,30 +24,45 @@ class AcnExists implements Rule
     {   
         
         $value = str_replace(' ', '', $value);
-        try {   
+        try {              
             $response = Http::get("https://abr.business.gov.au/json/AcnDetails.aspx", [
                 'acn' => $value,
                 'guid' => $this->apiKey,
-            ]);     
-            Log::info('ACN API response:', [
-                'status' => $response->status(),
-                'body' => $response->body(),
-            ]);        
-            if ($response->failed()) {
-                return false;
-            }
-            $body = $response->body();
+            ]); 
+
+            $body = $response->body();            
             if(str_contains($body,'Active') && str_contains($body,$value)){
                 return true;
+            }else{   
+                Log::info('ACN API response:', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                ]);  
+                /* second validate if it is a ABN*/  
+                $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
+                    'abn' => $value,
+                    'guid' => $this->apiKey,
+                ]);  
+                Log::info('ABN/ACN API response:', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                ]);  
+                if ($response->failed()) {
+                    return false;
+                }
+                $body = $response->body();
+                if(str_contains($body,'Active') && str_contains($body,$value)){
+                    return true;
+                } 
             }
 
         } catch (\Exception $e) {           
-            Log::error("Error during ACN validation: " . $e->getMessage());
+            Log::error("Error during ACN/ABN validation: " . $e->getMessage());
             return false;
         }
     }
     public function message()
     {
-        return 'The provided ACN is invalid or does not exist';
+        return 'The provided ACN/ABN is invalid or does not exist';
     }
 }
