@@ -276,6 +276,7 @@ class JobController extends Controller
     {
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model = Job::find($id);
+            DB::table('task_applications')->where('task_id',$model->id)->delete();
             $model->delete();
         }
         return response()->json(['data' => true]);
