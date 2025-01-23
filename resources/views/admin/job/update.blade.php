@@ -164,7 +164,7 @@
                     <div class="col-md-4">
                          <label for="date" class="col-form-label">End Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="end_date_div">
-                        <input type="date" class="form-control" id="end_date" name="end_date" value="{{ Carbon\Carbon::parse($model->end_date)->format('Y-m-d') }}" />
+                        <input type="date" class="form-control" id="end_date" name="end_date" value="{{ Carbon\Carbon::parse($model->end_date)->format('Y-m-d') }}" min="{{date('Y-m-d')}}"/>
 
                       </div>
                     </div>
