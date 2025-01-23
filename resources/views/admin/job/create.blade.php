@@ -160,7 +160,7 @@
                 <div class="col-md-4">
                     <label for="date" class="col-form-label">Start Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="start_date_div">
-                        <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''value="{{ old('start_date') }}" />
+                        <input type="date" class="form-control " id="start_date" name="start_date" placeholder=''value="{{ old('start_date') }}" min="{{date('Y-m-d')}}"/>
 
                       </div>
                       @error('start_date')
@@ -170,7 +170,7 @@
                     <div class="col-md-4">
                          <label for="date" class="col-form-label">End Date<span class="text-danger">*</span></label>
                       <div class="input-group date" id="end_date_div">
-                        <input type="date" class="form-control" id="end_date" name="end_date" value="{{ old('end_date') }}" />
+                        <input type="date" class="form-control" id="end_date" name="end_date" value="{{ old('end_date') }}" min="{{date('Y-m-d')}}"/>
 
                       </div>
                       @error('end_date')
