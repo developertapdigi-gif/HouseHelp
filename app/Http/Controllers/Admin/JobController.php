@@ -530,7 +530,7 @@ class JobController extends Controller
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked me-0"></i>
                     </button>';
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" data-bs-toggle="modal" data-bs-target="#complaintModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-flag"></i></button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark complaintModalbtn" data-bs-toggle="modal" data-bs-target="#complaintModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-flag"></i></button>';
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
