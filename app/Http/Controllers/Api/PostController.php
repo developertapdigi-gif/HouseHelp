@@ -342,8 +342,7 @@ class PostController extends BaseController
                             'status'=>0,
                         ]);
                         $agency = User::find($user_id);
-                        if($agency->device_token){
-                            $notification = new Notification();
+                        $notification = new Notification();
                             $notification->saveNotification([
                                 'type' => 7,
                                 'type_text'=>'agency_endorsement_post',
@@ -353,6 +352,8 @@ class PostController extends BaseController
                                 'reference_id'=>$post->id,
                                 'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
                             ]);
+                        if($agency->device_token){
+                            
                             $notification->sendNotification([
                                 'message' => [
                                     'token' =>$agency->device_token,
