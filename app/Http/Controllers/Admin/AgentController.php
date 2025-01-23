@@ -227,7 +227,7 @@ class AgentController extends Controller
                 "logo"=> $url,
               
               "first_name" => $value->first_name.' '.$value->last_name,
-              "address" => ($value->agency)?$value->agency->address:'NA',
+              "address" => $value->address,
               "email" => $value->email,
               //"mobile"=> $value->mobile,
               "agency_id" => $agency,
