@@ -8,7 +8,7 @@ use App\Models\User;
 @endphp
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-<input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
+                <input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
 
@@ -201,7 +201,7 @@ use App\Models\User;
                     </div>
                 </div>
                 
-
+</div>
 @endsection
 @section('script')
 <link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
@@ -274,14 +274,14 @@ use App\Models\User;
             <div class="row">                   
                 <label for="payment" class="form-label">Extension Date</label>
                     <div class="row">
-                        <div class="col-12">
-                            <div class="input-group">
-                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
-                            </div>
-                        </div>
-                <input type="hidden" id="applicationId" />       
+                                <div class="col-12">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
+                                    </div>
+                                </div>
+                        <input type="hidden" id="applicationId" />       
+                    </div>
             </div>
-            
             <div class="row mt-4">    
                 <div class="col-12 text-center">
                     <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
@@ -464,33 +464,33 @@ $('#end_date').flatpickr({
     dateFormat: "Y-m-d",
 });
 //complaint for trader
-$(document).on('click', '#for_complaint', function () {
-        var id = $(this).data('applicationid');
-        $('#applicationId').val(id);
+$(document).on('click', '.complaintModalbtn', function () {
+    var id = $(this).attr('data-applicationid');
+    $('#applicationId').val(id);
+});
+$('#complaint_form').submit(function(e){
+    e.preventDefault();
+    var name = $('.complaint').prop('value');
+    var description = $('#description').val();
+    $.ajax({
+        type: "POST",
+        url: "{{route('job.complaint')}}",
+        data:{
+            "_token": "{{ csrf_token() }}",
+            "application_id": $('#applicationId').val(),
+            "description": description
+        }
+    }).done(function( response ) {
+        if (response.status==true) {
+                        Swal.fire("Done!", "Report added Successfully.", "success");
+                        window.location.reload();
+                    }else {
+                        Swal.fire("Error!", "Report cannot be added",
+                            "error");
+                    }
+                    
     });
-    $('#complaint_form').submit(function(e){
-        e.preventDefault();
-        var name = $('.complaint').prop('value');
-        var description = $('#description').val();
-        $.ajax({
-            type: "POST",
-            url: "{{route('job.complaint')}}",
-            data:{
-                "_token": "{{ csrf_token() }}",
-                "application_id": $('#applicationId').val(),
-                "description": description
-            }
-        }).done(function( response ) {
-            if (response.status==true) {
-                            Swal.fire("Done!", "Report added Successfully.", "success");
-                            window.location.reload();
-                        }else {
-                            Swal.fire("Error!", "Report cannot be added",
-                                "error");
-                        }
-                        
-        });
-    });
+});
 function approveEmployee(id,status) {
     if (id) {
             message = 'Are you sure you want to approve ?';

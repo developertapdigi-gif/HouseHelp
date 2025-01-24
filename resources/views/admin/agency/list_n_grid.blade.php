@@ -70,6 +70,7 @@
                     <th>Logo</th>                                
                     <th>Name</th>
                     <th>Location</th>
+                    <th>Created On</th>
                     <th>Hired Employees</th>
                     <th>No of Jobs</th>
                     <th>Rating</th>                              
@@ -147,7 +148,7 @@
         ajax_table = $('#ajax_table').DataTable({
             "columnDefs": [
                 {"className": "text-center", "targets": [3,4,5,6]},
-                {"targets": [1,7],"orderable": false},
+                {"targets": [1,8],"orderable": false},
             ],
              language: {
                 'paginate': {
@@ -171,6 +172,7 @@
                 { data: 'logo' },                
                 { data: 'first_name' },
                 { data: 'address' },
+                { data: 'created_at' },
                 { data: 'hiring_count' },
                 { data: 'completed_jobs' },
                 { data: 'over_all_rating'},        

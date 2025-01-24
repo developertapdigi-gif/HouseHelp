@@ -43,8 +43,7 @@ class AgencySubscription extends Model
             ->first();
         $status = false;
         if($activePlan){
-            $getHeigherPlans = Plan::where('monthly_price','>',$activePlan->plan->monthly_price)
-                ->where('job_limit','>',$activePlan->plan->job_limit)
+            $getHeigherPlans = Plan::where('status',1)
                 ->pluck('id')
                 ->toArray();
             if($getHeigherPlans){
