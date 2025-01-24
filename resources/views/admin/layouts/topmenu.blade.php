@@ -89,13 +89,17 @@ $unread = ChMessage::LatestConversations(Auth::user()->id)->count();
               <li class="message-item">
                @php 
                if($_message->from_id==Auth::user()->id){
-                  if($_message->receiver->profile_picture && (File::exists(public_path($_message->receiver->profile_picture)))){
+                  if($_message->receiver->logo && (File::exists(public_path($_message->receiver->logo)))){
+                     $url = asset($_message->receiver->logo);
+                  }else if($_message->receiver->profile_picture && (File::exists(public_path($_message->receiver->profile_picture)))){
                      $url = asset($_message->receiver->profile_picture);
                   }else{
                   $url = url('/').'/images/icons/Profile.svg';
                   }
                }else{
-                  if($_message->sender->profile_picture && (File::exists(public_path($_message->sender->profile_picture)))){
+                  if($_message->sender->logo && (File::exists(public_path($_message->sender->logo)))){
+                     $url = asset($_message->sender->logo);
+                  }else if($_message->sender->profile_picture && (File::exists(public_path($_message->sender->profile_picture)))){
                         $url = asset($_message->receiver->profile_picture);
                   }else{
                      $url = url('/').'/images/icons/Profile.svg';}
