@@ -1,8 +1,10 @@
 @php
 use App\Models\{Notification,ChMessage};
-
+use App\Http\Resources\MessageCollection;
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
-#echo'<pre>';print_r(ChMessage::latestConversations(Auth::user()->id)->paginate(3));die;
+$query = ChMessage::LatestConversations(Auth::user()->id)->paginate(3);
+$messages = new MessageCollection($query);
+#echo'<pre>';print_r($messages);die;
 @endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
@@ -81,52 +83,48 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               <li>
                  <hr class="dropdown-divider">
               </li>
+              @if($messages)
+              @foreach($messages as $_message)
+              <li class="message-item">
+               @php 
+               if($_message->from_id==Auth::user()->id){
+                  if($_message->receiver->profile_picture && (File::exists(public_path($_message->receiver->profile_picture)))){
+                     $url = asset($_message->receiver->profile_picture);
+                  }else{
+                  $url = url('/').'/images/icons/Profile.svg';
+                  }
+               }else{
+                  if($_message->sender->profile_picture && (File::exists(public_path($_message->sender->profile_picture)))){
+                        $url = asset($_message->receiver->profile_picture);
+                  }else{
+                     $url = url('/').'/images/icons/Profile.svg';}
+               }
+               @endphp
               
-              <li class="message-item">
                  <a href="#">
-                    <img src="../../images/messages-1.jpg" alt="" class="rounded-circle">
+                    <img src="{{ $url }}" alt="" class="rounded-circle profile-image">
                     <div>
-                       <h4>Maria Hudson</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
+                       <h4>{{$_message->from_id==Auth::user()->id?$_message->receiver->first_name:$_message->sender->first_name}}</h4>
+                       <p>{{$_message->body}}
                        </p>
-                       <p>4 hrs. ago</p>
+                       <p>@if(date('Y-m-d') == Carbon\Carbon::parse($_message->created_at)->format('Y-m-d'))
+                           {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60)}}
+                           min ago
+                        @else
+                           {{$days = round(floor(floor((strtotime(now())-strtotime($_message->created_at)) / 60) / 60) / 24)}} days ago
+                        @endif
+                       </p>
                     </div>
                  </a>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
-              <li class="message-item">
-                 <a href="#">
-                    <img src="../../images/messages-2.jpg" alt="" class="rounded-circle">
-                    <div>
-                       <h4>Anna Nelson</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
-                       </p>
-                       <p>6 hrs. ago</p>
-                    </div>
-                 </a>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
-              <li class="message-item">
-                 <a href="#">
-                    <img src="../../images/messages-3.jpg" alt="" class="rounded-circle">
-                    <div>
-                       <h4>David Muldon</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
-                       </p>
-                       <p>8 hrs. ago</p>
-                    </div>
-                 </a>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
+              
+              @endforeach
+              @endif
+              
+              
               <li class="dropdown-footer">
                  <a href="/messages">Show all messages</a>
               </li>

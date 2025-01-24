@@ -63,7 +63,7 @@ class UserController extends Controller
         # add trail plan
         $plan       = Plan::find(4);
         $start_date = date('Y-m-d H:i:s');
-        $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 months"));
+        $end_date   = date('Y-m-d H:i:s',strtotime("+ 14 days"));
         AgencySubscription::create([            
             'agency_id'=>$user->id,
             'plan_id'=>$plan->id,
