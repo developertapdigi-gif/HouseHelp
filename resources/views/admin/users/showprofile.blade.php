@@ -87,7 +87,7 @@
 
                                     <div class="table-title">
                                         <b> Recent Subscription</b>
-                                        <a class = "ms-auto" href="{{route('plans.index') }}" ><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{ route('subscriber.view',['status'=>'5']) }}" ><button class="transparent-button">View All</button></a>
                                     </div>
                                     <table class="table mb-0 skill-table-list"  id="ajax_table">
                                         <thead>

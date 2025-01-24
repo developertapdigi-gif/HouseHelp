@@ -96,8 +96,6 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('subscribers', [SubscriptionPlanController::class, 'getSubscribers'])->name('subscriber.view');
         Route::get('subscriber/list', [SubscriptionPlanController::class, 'fetchSubscriber'])->name('subscriber.list');
         Route::get('subscriber/recentlist', [UserController::class, 'fetchSubscriber'])->name('showprofile.subscriberlist');
-        Route::get('subscribers/months', [SubscriptionPlanController::class, 'getSubscribersMonth'])->name('subscriber.month');
-        Route::get('subscriber/monthlist', [SubscriptionPlanController::class, 'fetchSubscriberMonth'])->name('subscriber.month.list');
         Route::resource('plans',SubscriptionPlanController::class);
         Route::resource('addon-plans',AddonPlansController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');

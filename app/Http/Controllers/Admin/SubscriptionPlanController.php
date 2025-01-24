@@ -216,6 +216,8 @@ class SubscriptionPlanController extends Controller
         }else if($request->expiring==4){ // Expired
             $condition .= " and end_date<'$dateNow'";       
         }else if($request->expiring==5){ // subscribers this month
+            $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
+            $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
             $condition .= " and plan_id!=4 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'";       
         } 
         if($request->plan_id!='-1' && $request->plan_id!=''){
@@ -263,88 +265,4 @@ class SubscriptionPlanController extends Controller
         exit;
     }
 
-    public function getSubscribersMonth(){
-        $agencies = User::where('user_type',User::ROLE['agency'])->where('status',1)->whereNotNull('agency_name')->get();
-        $plans    = Plan::where('status',1)->get();
-        return view('admin.subscription-plans.month',compact('agencies','plans'));
-    }
-
-    public function fetchSubscriberMonth(Request $request){
-        $user = Auth::user();
-        $data_arr = array();
-        $draw = $request->get('draw');
-        $start = $request->get("start");
-        $rowperpage = $request->get("length"); 
-        $columnIndex_arr = $request->get('order');
-        $columnName_arr = $request->get('columns');
-        $order_arr = $request->get('order');
-        $search_arr = $request->get('search');
-        $columnIndex = $columnIndex_arr[0]['column']; 
-        $columnName = $columnName_arr[$columnIndex]['data']; 
-        $columnSortOrder = $order_arr[0]['dir']; 
-        $searchValue = $search_arr['value'];        
-        
-        $now        = Carbon::now();   
-        $dateNow    = $now->format('Y-m-d 00:00:00');
-        $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
-        $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
-        $condition  = "id>0 and plan_id!=4 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'";     
-        
-        if($request->expiring==1){ // All
-            $condition .= " and plan_id >0";          
-        }else if($request->expiring==2){ // Expiring this week
-            $startOfWeek   = $now->startOfWeek()->format('Y-m-d 00:00:00');
-            $endOfWeek     = $now->endOfWeek()->format('Y-m-d 23:59:59');
-            $condition .= " and (end_date >='$startOfWeek' and end_date <= '$endOfWeek')";          
-        }else if($request->expiring==3){ //Expiring this Month
-            $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
-            $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
-            $condition .= " and end_date BETWEEN '$startOfMonth' and '$endOfMonth'";  
-        }else if($request->expiring==4){ // Expired
-            $condition .= " and end_date<'$dateNow'";       
-        } 
-        if($request->plan_id!='-1' && $request->plan_id!=''){
-            $condition .= " and plan_id=".$request->plan_id; 
-        }  
-        if($request->agency_id!='-1' && $request->agency_id!=''){
-            $condition .= " and agency_id=".$request->agency_id; 
-        }
-        if($request->to && $request->from){          
-            $condition .= " and DATE(start_date)>='{$request->from}' and DATE(end_date) <= '{$request->to}'";
-        }else if( $request->from && empty($request->to) ){            
-            $condition .= " and DATE(start_date) >= '{$request->from}'";
-        }else if($request->to && empty($request->from)){            
-            $condition .= " and DATE(end_date) <= '{$request->to}'";  
-        }         
-
-        $totalRecords = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
-        $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
-
-        $collection = AgencySubscription::orderBy($columnName,$columnSortOrder)
-            ->whereRaw($condition)
-            ->select('agency_subscriptions.*')
-            ->skip($start)
-            ->take($rowperpage)
-            ->get();
-        foreach ($collection as $key => $value) {           
-            $data_arr[] = array(
-              "id" => $value->id,
-              "plan_id" => $value->plan->name,
-              "subscription_type" =>AgencySubscription::TYPE[$value->subscription_type],
-              "agency_id" =>ucfirst($value->agency->agency_name),
-              "tradesman_limit" => $value->tradesman_limit,            
-              "job_limit" => $value->job_limit,            
-              "start_date" =>Date(config('app.date_format'),strtotime($value->start_date)),
-              "end_date" =>Date(config('app.date_format'),strtotime($value->end_date))
-            );
-        }
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordswithFilter,
-            "aaData" => $data_arr
-        );
-        echo json_encode($response);
-        exit;
-    }
 }

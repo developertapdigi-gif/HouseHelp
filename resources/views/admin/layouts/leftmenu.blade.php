@@ -54,7 +54,6 @@ $model = Setting::setting();
             <li><a href="{{ route('plans.index') }}">Plans</a></li>
             <li><a href="{{ route('addon-plans.index') }}">Add-on Plans</a></li>
             <li><a href="{{ route('subscriber.view') }}">Subscribers</a></li>
-            <li><a href="{{ route('subscriber.month') }}">Subscribers In Month</a></li>
           </ul>
         </li>
     </div>

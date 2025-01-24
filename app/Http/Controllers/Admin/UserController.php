@@ -341,9 +341,9 @@ class UserController extends Controller
         $now        = Carbon::now();   
         $dateNow    = $now->format('Y-m-d 00:00:00');
         $condition  = 'id>0';     
-        
-                  
-
+        $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
+        $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
+        $condition .= " and plan_id!=4 and start_date BETWEEN '$startOfMonth' and '$endOfMonth'"; 
         $totalRecords = AgencySubscription::select('count(*) as allcount')->count();
         $totalRecordswithFilter = AgencySubscription::select('count(*) as allcount')->whereRaw($condition)->count();
 
