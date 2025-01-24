@@ -4,7 +4,8 @@ use App\Http\Resources\MessageCollection;
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
 $query = ChMessage::LatestConversations(Auth::user()->id)->paginate(3);
 $messages = new MessageCollection($query);
-#echo'<pre>';print_r($messages);die;
+$unread = ChMessage::LatestConversations(Auth::user()->id)->count();
+//echo'<pre>';print_r($unread);die;
 @endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
@@ -72,11 +73,11 @@ $messages = new MessageCollection($query);
         <li class="nav-item dropdown">
            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
            <i class="bi bi-chat-left-text"></i>
-           <span class="badge bg-success badge-number">3</span>
+           <span class="badge bg-success badge-number">{{$unread}}</span>
            </a><!-- End Messages Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
               <li class="dropdown-header">
-                 You have 3 new messages
+                 You have {{$unread}} new messages
                  <a href="/messages" target="_blank"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
