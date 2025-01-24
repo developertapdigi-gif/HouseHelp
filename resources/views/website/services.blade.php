@@ -155,90 +155,29 @@ professionals.
                 <button class="subscription-btn white-btn" id="yearly">Yearly</button>
                 <div class="row equal-height-row  
                 d-flex flex-wrap">
-                
+                @foreach($plans as $_plan)
                     <div class="col-md-4">
                         <div class="sub-service">
-                            <div class="title"><i class="fas yellow-tag"></i>
-                                <h3>Starter Plan</h3>
+                            <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
+                                <h3>{{$_plan->name}}</h3>
                             </div>
-                            <div class="package-detail yellow-plan-detail">
-                            <div> <i class="bi bi-check"></i>Upto 5 job postings</div>
-                            <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
-                            <div> <i class="bi bi-check"></i>In-app messaging with trades </div>
-                            <div> <i class="bi bi-check"></i>Get a total of 5 best talents matched from the tradehook hiring team.</div>
-                            <div> <i class="bi bi-check"></i>Standard customer support.</div>
-                            <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
+                            <div class="package-detail {{$_plan->class_name}}-plan-detail">
+                            {!! $_plan->description !!}
                             </div>
 
-                            <div class="package-bottom-detail yellow-plan-desc">
-                                <b id="monthly_price" class="">$69</b>
-                                <b id="yearly_price" class="d-none">$799</b>
+                            <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
+                                <b id="monthly_price" class="">${{$_plan->monthly_price}}</b>
+                                <b id="yearly_price" class="d-none">${{$_plan->yearly_price}}</b>
                         <!-- <p class="monthly_price">Annually Save 15%</p> -->
                         <p class="">Avail all the features of the starter plan for a year at a discounted rate.</p>
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 
                             </div>
 
-
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="sub-service">
-                            <div class="title"><i class="fas blue-tag"></i>
-                                <h3>Growth Plan</h3>
-                            </div>
-                            <div class="package-detail blue-plan-detail">
-                            <div> <i class="bi bi-check"></i>Upto 10 job postings</div>
-                            <div> <i class="bi bi-check"></i>Gain real-time insights on dashboard </div>
-                            <div> <i class="bi bi-check"></i>In-app messaging with trades</div>
-                            <div> <i class="bi bi-check"></i>Get a total of 5 best talents matched from the tradehook hiring team.</div>
-                            <div> <i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations. </div>
-                            <div> <i class="bi bi-check"></i>1 optimized banner ad slot for company branding.</div>
-                            <div> <i class="bi bi-check"></i>Standard customer support.</div>
-                            <div> <i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
-                            </div>
-
-                            <div class="package-bottom-detail blue-plan-desc">
-                            <b id="monthly_price" class="">$119</b>
-                            <b id="yearly_price" class="d-none">$1,399</b>
-                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
-                        <p class="">Avail all the features of the Growth plan for a year at a discounted rate.</p>
-                               <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
-
-                            </div>
-
-
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="sub-service">
-                            <div class="title"><i class="fas green-tag"></i>
-                                <h3>Premium Plan</h3>
-                            </div>
-                            <div class="package-detail green-plan-detail">
-                            <div> <i class="bi bi-check"></i>Unlimited job postings</div>
-                            <div><i class="bi bi-check"></i>Gain real-time insights on dashboard</div>
-                            <div><i class="bi bi-check"></i>In-app messaging with trades</div>
-                            <div><i class="bi bi-check"></i>Get a total of 10 best talents matched from the tradehook hiring team.</div>
-                            <div><i class="bi bi-check"></i>Let Tradehook manage the hire flow of your jobs(from start to completion) at different locations.</div>
-                            <div><i class="bi bi-check"></i>5 optimized banner ad slots for company branding.</div>
-                            <div><i class="bi bi-check"></i>Free optimization on extra purchase of banner ad slots.</div>
-                            <div><i class="bi bi-check"></i>Priority customer support from tradehook.</div>
-                            <div><i class="bi bi-check"></i>Pay-as-you-go for extras.</div>
-                            </div>
-
-                            <div class="package-bottom-detail green-plan-desc">
-                            <b id="monthly_price" class="">$279</b>
-                            <b id="yearly_price" class="d-none">$3,299</b>
-                        <!-- <p class="monthly_price">Annually Save 15%</p> -->
-                        <p class="">Avail all the features of the premium plan for a year at our biggest discounted rate.</p>
-                               <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
-
-                            </div>
-
-
-                        </div>
-                    </div>
+                    @endforeach
+                    
                     <div class="col-md-4">
                         <div class="sub-service">
                             <div class="title"><i class="fas brown-tag"></i>

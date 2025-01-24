@@ -6,7 +6,7 @@ use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\Models\{AgencySubscription,PlansAddon};
+use App\Models\{AgencySubscription,PlansAddon,User};
 use Carbon\Carbon;
 class AgencySubscriptionController extends Controller
 {
@@ -16,20 +16,28 @@ class AgencySubscriptionController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $activeSubscription = AgencySubscription::where('agency_id',$user->id)
-            ->where('payment_status',1)
-            ->whereDate('end_date','>=',Carbon::today()) 
-            ->first();
-        $expiredSubscription = AgencySubscription::where('agency_id',$user->id)
-            ->where('payment_status',1)
-            ->whereDate('end_date','<',Carbon::today()) 
-            ->first();
-        $pendingSubscription = AgencySubscription::where('agency_id',$user->id)
-            ->whereNull('start_date')           
-            ->first();    
-        $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
-        $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
-        return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription'));
+        if($user->user_type == User::ROLE['agency']){
+            $activeSubscription = AgencySubscription::where('agency_id',$user->id)
+                ->where('payment_status',1)
+                ->whereDate('end_date','>=',Carbon::today()) 
+                ->first();
+            $expiredSubscription = AgencySubscription::where('agency_id',$user->id)
+                ->where('payment_status',1)
+                ->whereDate('end_date','<',Carbon::today()) 
+                ->first();
+            $pendingSubscription = AgencySubscription::where('agency_id',$user->id)
+                ->whereNull('start_date')           
+                ->first();    
+            $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
+            $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
+            return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription'));
+        }elseif($user->user_type == User::ROLE['admin']){     
+            return redirect('plans');
+        }elseif($user->user_type == User::ROLE['agency_sub_user']){     
+            return redirect('dashboard');
+        }else{
+            return redirect('user.login');
+        }
     }
 
     /**
