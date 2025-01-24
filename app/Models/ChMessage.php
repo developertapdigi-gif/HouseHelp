@@ -49,4 +49,28 @@ class ChMessage extends Model
             )
             ->orderByDesc('t1.created_at');
     }
+
+    public function scopeUnReadConversations(Builder $query, int $userId): Builder
+    {
+        return $query->select('t1.*')
+            ->from("{$this->table} as t1")
+            ->where('status',0)
+                ->join(DB::raw(
+                    "(
+                        SELECT LEAST(from_id, to_id) AS user1, 
+                            GREATEST(from_id, to_id) AS user2, 
+                            MAX(created_at) AS created_at 
+                        FROM apr_ch_messages 
+                        GROUP BY user1, user2 
+                        HAVING user1 = $userId OR user2 = $userId
+                    ) AS t3"
+                ),
+                function ($join) {
+                    $join->whereIn('t1.from_id', [\DB::raw('t3.user1'), \DB::raw('t3.user2')])
+                        ->whereIn('t1.to_id', [\DB::raw('t3.user1'), \DB::raw('t3.user2')])
+                        ->where('t1.created_at', '=', \DB::raw('t3.created_at'));
+                }
+            )
+            ->orderByDesc('t1.created_at');
+    }
 }
