@@ -4838,9 +4838,25 @@ select[name="class_name"] option[value="blue"] {
   select[name="class_name"] option[value="mustard"] {
 	background:#cda776;
   }
-
-
-
+  select[name="class_name"] option[value="sk-junior1"] {
+	background: #6c4b13;
+  }select[name="class_name"] option[value="sk-intermediate"] {
+	background: #044aac;
+  }select[name="class_name"] option[value="sk-intermediate1"] {
+	background: #7daff5;
+  }select[name="class_name"] option[value="sk-experience"] {
+	background: #0ab49a;
+  }select[name="class_name"] option[value="sk-expert"] {
+	background: #ef6548;
+  }select[name="class_name"] option[value="sk-junior"] {
+	background: #f6b84b;
+  }
+.sk-junior1{
+	background-color:#6c4b13;
+}
+.sk-intermediate1{
+	background-color:#7daff5;
+}
 .price{
     font-size: 35px;
     line-height: 35px;
