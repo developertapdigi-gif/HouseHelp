@@ -77,7 +77,7 @@ $messages = new MessageCollection($query);
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
               <li class="dropdown-header">
                  You have 3 new messages
-                 <a href="/messages"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 <a href="/messages" target="_blank"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
@@ -101,7 +101,7 @@ $messages = new MessageCollection($query);
                }
                @endphp
               
-                 <a href="#">
+                 <a href="messages/{{$_message->from_id==Auth::user()->id?$_message->receiver->id:$_message->sender->id}}" target="_blank">
                     <img src="{{ $url }}" alt="" class="rounded-circle profile-image">
                     <div>
                        <h4>{{$_message->from_id==Auth::user()->id?$_message->receiver->first_name:$_message->sender->first_name}}</h4>
@@ -126,7 +126,7 @@ $messages = new MessageCollection($query);
               
               
               <li class="dropdown-footer">
-                 <a href="/messages">Show all messages</a>
+                 <a href="/messages" target="_blank">Show all messages</a>
               </li>
            </ul>
         </li>
