@@ -436,7 +436,7 @@ class JobController extends Controller
         
         }else if($request->job_status==$text[4]){ //completed
             $condition .= " and status = 6";
-        }else if($request->job_status==$text[1]){ //completed
+        }else if($request->job_status==$text[1]){ //open
             $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";

@@ -162,7 +162,7 @@ $messages = new MessageCollection($query);
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="mailto:support@tradehook.com.au" target="_blank">
+                 <a class="dropdown-item d-flex align-items-center" href="/contact" target="_blank">
                  <i class="bi bi-question-circle"></i>
                  <span>Need Help?</span>
                  </a>

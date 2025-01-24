@@ -17,11 +17,11 @@ class DashboardController extends Controller
         if(Auth::user()->hasRole('admin')){ 
             $agencies = User::where(['user_type'=>User::ROLE['agency']])->orderby('id', 'desc')->paginate(5)->withQueryString();
             $traders = User::where(['user_type'=>User::ROLE['trader']])->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $upcomingJobs = Job::whereRaw(" DATE(start_date) > '$today' and is_hired=1")->orderby('id', 'desc')->count();
-            $asignedJobs = Job::whereRaw("DATE(end_date) > '$today' and is_hired!=1 and status>0")->orderby('id', 'desc')->count();
+            $upcomingJobs = Job::whereRaw(" DATE(start_date) > '$today' and is_hired=1")->count();
+            $asignedJobs = Job::whereRaw("DATE(end_date) >= '$today' and is_hired!=1 and status>0")->count();
             $completedJobs = Job::whereRaw('status = 6')->orderby('id', 'desc')->count();
             $ongoingJobs = Job::whereRaw("DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6")->count();
-            $totaljobs = $upcomingJobs+$asignedJobs+$completedJobs+$ongoingJobs;
+            $totaljobs = $upcomingJobs + $asignedJobs + $completedJobs + $ongoingJobs;
             $skill_category = SkillCategory::where(['status'=>1])->count();
             $badges = Badge::where(['status'=>1])->count();
             $plans = SubscriptionPlans::where(['status'=>1])->count();
