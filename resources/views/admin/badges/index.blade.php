@@ -45,24 +45,12 @@
                 </div>
                 <div class="row">
                     @foreach($badges as $_badge)
-                    @php
-                    $class = 'sk-junior';
-                    if($_badge->name == 'Experienced' || $_badge->name == 'experienced'){
-                        $class = 'sk-experience';
-                    }elseif($_badge->name == 'Mid Level' || $_badge->name == 'mid level'){
-                        $class = 'sk-intermediate';
-                    }elseif($_badge->name == 'Expert' || $_badge->name == 'expert'){
-                        $class = 'sk-expert';
-                    }else{
-                        $class = 'sk-junior';
-                    }
-                    @endphp
                     <div class="col-md-6 col-lg-4 col-xl-3" id="delete-{{$_badge->id}}">
                         <div class="job-listing">
                             <div class="d-flex justify-content-between align-items-start">
 
                                 <div class="sub-list">
-                                    <h3><i class="sk-icon {{$class}}"></i>{{ucfirst($_badge->name)}}</h3>
+                                    <h3><i class="sk-icon {{$_badge->class_name}}"></i>{{ucfirst($_badge->name)}}</h3>
                                     <p>Experience Range - <b>{{$_badge->minimum_range}} to {{$_badge->maximum_range}} Years</b></p>
                                 </div>
                                 <a  href="{{route('badges.edit',$_badge->id)}}"><i class="bi bi-pencil-square bi-bold"></i></a>

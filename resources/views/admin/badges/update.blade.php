@@ -74,6 +74,22 @@
               </div>
             </div>
             <div class="row">
+            <div class="col-md-6">
+                    <label class="form-label">Class Name<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="class_name" class="form-select form-select-lg @error('class_name') is-invalid @enderror">
+                            <option value="">Select Class Name</option>
+                            @foreach ($classnames as $key =>$classname)
+                                <option value="{{ $key}}" @if($key==$model->class_name || $key==old('class_name')) selected @endif>{{ $classname }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('class_name')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+            <div class="row">
               <div class="mt-5">
               <button class="btn btn-primary" type="submit">Update Badge</button>
                 <a href="{{ route('badges.index') }}" class="btn btn-primary black-button">Cancel</a>

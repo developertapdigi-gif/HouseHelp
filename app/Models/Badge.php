@@ -9,12 +9,14 @@ class Badge extends Model
 {
     use HasFactory;
     protected $table = 'badges';
+    CONST CLASSNAME = ['sk-junior'=>'Entry Level','sk-junior1'=>'Junior Level','sk-intermediate'=>'Mid Level','sk-intermediate1'=>'Intermediate Level','sk-experience'=>'Experienced','sk-expert'=>'Expert'];
     CONST STATUS = [0=>'Deactivate',1=>'Activate'];
     protected $fillable = [
         'name',
         'status',
         'minimum_range',
-        'maximum_range'
+        'maximum_range',
+        'class_name'
     ];
 
     public static function getAllBadges(){
