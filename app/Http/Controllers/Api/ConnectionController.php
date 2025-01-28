@@ -134,7 +134,7 @@ class ConnectionController extends BaseController
                             'data'=>[
                                 'notification_id'=> (string)$savedNotification->id,
                                 'type'=>'accept_friend_request',
-                                'id'=>$user->id
+                                'id'=>(string)$user->id
                             ]
                         ]
                     ]);

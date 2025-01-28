@@ -81,7 +81,8 @@ class Notification extends Model
             9=>'Cancel Job',
             10=>'Complaint Trader',
             11=>'Friend Request Sent',
-            12=>'Accept Friend Request'
+            12=>'Accept Friend Request',
+            13=>'Extended Job Date'
         ];
         return $type[$typeid];
     }
