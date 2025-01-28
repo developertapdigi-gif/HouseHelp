@@ -169,13 +169,13 @@ use App\Models\User;
                                 </div>
                                 @php 
                                 $text = '';
-                                if(count($model->notification)){
+                                if(count($model->notificationAgency)){
                                 @endphp 
-                                @foreach($model->notification as $key=>$notify) 
+                                @foreach($model->notificationAgency as $key=>$notify) 
                                 @php 
                                     if($key == 0)
                                     $class = 'first-listing blue';
-                                    elseif($key == (count($model->notification)-1))
+                                    elseif($key == (count($model->notificationAgency)-1))
                                     $class = 'last-item';
                                     else
                                     $class = '';

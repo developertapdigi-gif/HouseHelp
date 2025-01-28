@@ -77,6 +77,9 @@ class Job extends Model
     } 
 
     public function notification(){
-        return $this->hasMany(Notification::class,'reference_id','id')->where('notifications.type','!=',1)->orderBy('id','desc');
+        return $this->hasMany(Notification::class,'reference_id','id')->whereNotIn('notifications.type',[1,13])->orderBy('id','desc');
+    }
+    public function notificationAgency(){
+        return $this->hasMany(Notification::class,'reference_id','id')->whereIn('notifications.type',[2,8])->orderBy('id','desc');
     }
  }
