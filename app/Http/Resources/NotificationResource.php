@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Notification;
 class NotificationResource extends JsonResource
 {
@@ -18,6 +19,14 @@ class NotificationResource extends JsonResource
         if(in_array($this->type,[6,7])){
             $type = 'post';
         }
+        $id = $this->reference_id;
+        if(!$this->reference_id){
+            if(Auth::user()->id == $this->receiver_id){
+              $id = $this->sender_id;  
+            }else{
+                $id = $this->receiver_id;  
+            }
+        }
         return [
            'id'=>$this->id,
            'message'=>$this->message,
@@ -26,7 +35,7 @@ class NotificationResource extends JsonResource
            'time'=>$this->created_at,
            'data'=>[
             'type'=>$this->type_text,
-            'id'=>$this->reference_id,
+            'id'=>$id,
            ]
         ];
     }
