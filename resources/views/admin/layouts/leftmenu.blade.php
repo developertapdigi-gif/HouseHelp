@@ -45,7 +45,7 @@ $model = Setting::setting();
         </a>
     </li>
     <div class="leftnav navmenu">
-        <li class="dropdown" class="{{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
+        <li class="dropdown" class="pb-0 {{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
         <a href="#">
             <i class="subsription-icon"></i>
              Subscription
@@ -57,7 +57,7 @@ $model = Setting::setting();
           </ul>
         </li>
     </div>
-    <li class="{{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
+    <li class="pb-0 {{Str::contains(url()->current(), 'skill-categories') ? 'active' : '' }}">
         <a href="{{ route('skill-categories.index') }}">
             <i class="skill-icon"></i>
              Skill Categories
