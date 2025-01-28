@@ -110,7 +110,7 @@ Dashboard
                <div class="col-lg-4 col-sm-12">
                   <div class="bar-chart">
                      <div class="table-title">
-                        <b> Total Earnings</b>
+                        <b> Subscription This Month</b>
                         <span class="chart-total">${{$totalEarnings}}</span>
                      </div>
                      <div id="myChart" width="900" height="600"></div> 
