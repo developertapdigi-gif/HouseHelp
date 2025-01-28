@@ -41,11 +41,6 @@ class BadgesController extends Controller
         ]);
         $request->except(['_token', '_method']);
         $input = $request->all();
-        if($request->class_name == 'sk-junior1'){
-            $input['class_name'] = 'sk-junior';
-        }else if($request->class_name == 'sk-intermediate1'){
-            $input['class_name'] = 'sk-intermediate';
-        }
         $model = Badge::create($input);
         return redirect('badges')->with('success', 'Badges has been created successfully!');
     }
@@ -85,11 +80,6 @@ class BadgesController extends Controller
             'maximum_range'=>'required|gt:minimum_range'
         ]);
         $input       = $request->all();
-        if($request->class_name == 'sk-junior1'){
-            $input['class_name'] = 'sk-junior';
-        }else if($request->class_name == 'sk-intermediate1'){
-            $input['class_name'] = 'sk-intermediate';
-        }
         $model->update($input);
         return redirect('badges')->with('success', 'Badge has been updated successfully!');
     }
