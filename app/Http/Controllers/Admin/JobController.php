@@ -590,6 +590,33 @@ class JobController extends Controller
             $job_application->end_date = $request->extension_date;
             $job_application->agency_id = Auth::user()->id;
             $job_application->save();
+            $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 13,
+                    'type_text'=>'agency_extend_date',
+                    'sender_id'=>Auth::user()->id,
+                    'receiver_id'=>$job_application->bidder_id,
+                    'reference_id'=>$job_application->task_id,
+                    'message'=> Auth::user()->agency_name.' has been extended '.$request->extension_date.' your job '.$job_application->job->title.'.'
+                ]);
+                if($job_application->trader->device_token){
+                
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$job_application->trader->device_token,
+                            'notification' => [
+                                'title' =>'Job Completed',
+                                'body'  =>Auth::user()->agency_name.' has been extended '.$request->extension_date.' your job '.$job_application->job->title.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'agency_report_trader',
+                                'id'=>$job_application->task_id
+                            ]
+                        ]
+                    ]);
+                    
+                }
             return response()->json(['status' => true]);
         }
     }
