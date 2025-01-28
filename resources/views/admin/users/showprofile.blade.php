@@ -39,7 +39,7 @@
                                     <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
                                 <div class="mt-5">
-                                 <a class="primary-btn blue-button mt-5 text-white" href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                 <a class="primary-btn blue-button mt-5 ms-auto me-auto text-white" href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             
                                     <i class="bi bi-box-arrow-left"></i>Logout</a>
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">

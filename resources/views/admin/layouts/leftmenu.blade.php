@@ -46,7 +46,7 @@ $model = Setting::setting();
     </li>
     <div class="leftnav navmenu">
         <li class="dropdown" class="pb-0 {{Str::contains(url()->current(), 'plans') ? 'active' : '' }}">
-        <a href="#">
+        <a class="mt-0 mb-0"  href="#">
             <i class="subsription-icon"></i>
              Subscription
         </a>

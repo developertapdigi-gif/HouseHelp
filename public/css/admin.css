@@ -4839,17 +4839,17 @@ select[name="class_name"] option[value="blue"] {
 	background:#cda776;
   }
   select[name="class_name"] option[value="sk-junior1"] {
-	background: #6c4b13;
+	background: #6c4b13 !important;
   }select[name="class_name"] option[value="sk-intermediate"] {
-	background: #044aac;
+	background: #044aac !important;
   }select[name="class_name"] option[value="sk-intermediate1"] {
-	background: #7daff5;
+	background: #7daff5 !important;
   }select[name="class_name"] option[value="sk-experience"] {
-	background: #0ab49a;
+	background: #0ab49a !important;
   }select[name="class_name"] option[value="sk-expert"] {
-	background: #ef6548;
+	background: #ef6548 !important;
   }select[name="class_name"] option[value="sk-junior"] {
-	background: #f6b84b;
+	background: #f6b84b !important;
   }
 .sk-junior1{
 	background-color:#6c4b13;
