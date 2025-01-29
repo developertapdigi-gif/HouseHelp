@@ -194,6 +194,34 @@ class PostController extends BaseController
                 $inputs['user_id']  = $user->id;
                 $inputs['post_id']  = $comment->post_id;
                 $likes    = PostCommentLike::create($inputs);  
+                $post = Post::find($comment->post_id);
+                if($comment->user_id != $user->id){
+                    $notification = new Notification();
+                    $savedNotification = $notification->saveNotification([
+                        'type' => 17,
+                        'type_text'=>'Post Comment Like',
+                        'sender_id'=>$user->id,
+                        'receiver_id'=>$comment->user_id,
+                        'reference_id'=>$post->id,
+                        'message'=> 'Your comment liked by '.$user->first_name.'.'
+                    ]);
+                    if($comment->user->device_token){
+                        $notification->sendNotification([
+                            'message' => [
+                                'token' =>$comment->user->device_token,
+                                'notification' => [
+                                    'title' =>'Post Like',
+                                    'body'  =>'Your comment liked by '.$user->first_name.'.'
+                                ],
+                                'data'=>[
+                                    'notification_id'=>(string)$savedNotification->id,
+                                    'type'=>'post_like',
+                                    'id'=>(string)$post->id
+                                ]
+                            ]
+                        ]);
+                    }
+                }
             }            
             return $this->responseApi($likes, true,$message, 200);
             
