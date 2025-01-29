@@ -128,7 +128,35 @@ class PostController extends BaseController
                 $inputs['user_id']  = $user->id;
                 $inputs['type']     = 1;
                 $message    = 'Like added Successfully';
-                $likes      = PostLike::create($inputs);    
+                $likes      = PostLike::create($inputs);  
+                $post = Post::find($request->post_id);
+            if($post->author_id != $user->id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 17,
+                    'type_text'=>'Post Like',
+                    'sender_id'=>$user->id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Your post liked by '.$user->first_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Post Like',
+                                'body'  =>'Your post liked by '.$user->first_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'post_like',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }    
             }              
             return $this->responseApi($likes, true,$message, 200);
             
