@@ -369,7 +369,7 @@ class JobController extends Controller
             'name' => $name
         ];
         $notification = new Notification();
-            $$savedNotification = $notification->saveNotification([
+            $savedNotification = $notification->saveNotification([
                 'type' => 4,
                 'type_text'=>'agency_job_cancel',
                 'sender_id'=>$model->agency_id,

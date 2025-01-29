@@ -23,7 +23,10 @@ class Notification extends Model
         10=>'Complaint Trader',
         11=>'Friend Request Sent',
         12=>'Accept Friend Request',
-        13=>'Extended Job Date'
+        13=>'Extended Job Date',
+        14=>'Endrosement Like',
+        15=>'Endrosement Accepted',
+        16=>'Endrosement Rejected'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
@@ -82,7 +85,10 @@ class Notification extends Model
             10=>'Complaint Trader',
             11=>'Friend Request Sent',
             12=>'Accept Friend Request',
-            13=>'Extended Job Date'
+            13=>'Extended Job Date',
+            14=>'Endrosement Like',
+            15=>'Endrosement Accepted',
+            16=>'Endrosement Rejected'
         ];
         return $type[$typeid];
     }

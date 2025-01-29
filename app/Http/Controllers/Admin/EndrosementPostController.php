@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\{PostEndorsement,LikeEndorsement,PostComment,Post,User};
+use App\Models\{PostEndorsement,LikeEndorsement,PostComment,Post,User,Notification};
 use Illuminate\Support\Facades\Auth;
 
 class EndrosementPostController extends Controller
@@ -91,6 +91,36 @@ class EndrosementPostController extends Controller
             $agency_id = $user->agency_id;
         }
         $model = LikeEndorsement::create(['user_id'=>$agency_id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
+        $post = Post::find($endorse->post_id);
+        if($post){
+            if($post->author_id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 14,
+                    'type_text'=>'Endrosement Post Like',
+                    'sender_id'=>$agency_id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Your post has been liked by '.$endorse->agency->agency_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Endrosement Post Like',
+                                'body'  =>'Your post has been liked by '.$endorse->agency->agency_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'endrosement_post_like',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }
+        }
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
     }
 
@@ -127,11 +157,53 @@ class EndrosementPostController extends Controller
         $user = Auth::user();
         if($user->user_type == User::ROLE['agency']){
             $userId = $user->id;
+            $agency_name = $user->first_name . ' ' . $user->last_name;
         }else{
             $userId = $user->agency_id;
+            $agency_name = $user->first_name . ' ' . $user->last_name;
         }
         $model = PostEndorsement::where('user_id',$userId)->where('post_id',$request->id)->first();
         $model->update(['status'=>$request->status]);
+        if($request->status == 1){
+            $type = 15;
+            $title_text = "Endrosement Accepted";
+            $notify_type_text = "endrosement_accepted";
+            $body = 'Your endrosement post has been accepeted by '.$agency_name.'.';
+        }elseif($request->status == 2){
+            $type = 16;
+            $title_text = "Endrosement Rejected";
+            $notify_type_text = "endrosement_rejected";
+            $body = 'Your endrosement post has been rejected by '.$agency_name.'.';
+        }
+        $post = Post::find($request->id);
+        if($post){
+            $notification = new Notification();
+            $savedNotification = $notification->saveNotification([
+                'type' => $type,
+                'type_text'=>$title_text,
+                'sender_id'=>$userId,
+                'receiver_id'=>$post->author->id,
+                'reference_id'=>$post->id,
+                'message'=> $body
+            ]);
+            if($post->author->device_token){
+                $notification->sendNotification([
+                    'message' => [
+                        'token' =>$post->author->device_token,
+                        'notification' => [
+                            'title' =>$title_text,
+                            'body'  =>$body
+                        ],
+                        'data'=>[
+                            'notification_id'=>(string)$savedNotification->id,
+                            'type'=>$notify_type_text,
+                            'id'=>(string)$post->id
+                        ]
+                    ]
+                ]);
+            }
+        }
+        
         return response()->json(['status' => true]);
     }
 }
