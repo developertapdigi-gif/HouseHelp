@@ -227,7 +227,7 @@ class TraderController extends Controller
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a></button>';
             } 
             if ($value->has_complain==1) {
-                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
+                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
             }        
             $agency = 'N/A';
             $url = '';

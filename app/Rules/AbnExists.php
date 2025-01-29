@@ -49,6 +49,6 @@ class AbnExists implements Rule
     }
     public function message()
     {
-        return 'The provided ABN is invalid or does not exist or postal does not match';
+        return 'The provided ABN is invalid or does not exist or postal code does not match';
     }
 }

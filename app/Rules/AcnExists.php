@@ -64,6 +64,6 @@ class AcnExists implements Rule
     }
     public function message()
     {
-        return 'The provided ACN/ABN is invalid or does not exist or postal does not match';
+        return 'The provided ACN/ABN is invalid or does not exist or postal code does not match';
     }
 }
