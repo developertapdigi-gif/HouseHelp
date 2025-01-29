@@ -367,7 +367,7 @@ class AuthController extends BaseController
     public function fetchSettings()
     {
         $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
-        $badges = Badge::where('status',1)->select(['id','name'])->get();
+        $badges = Badge::where('status',1)->select(['id','name','minimum_range','maximum_range'])->get();
         $settings = [
             'badges' => $badges,
             'skills' => $skills,
