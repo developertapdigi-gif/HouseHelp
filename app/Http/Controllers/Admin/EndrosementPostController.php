@@ -91,36 +91,6 @@ class EndrosementPostController extends Controller
             $agency_id = $user->agency_id;
         }
         $model = LikeEndorsement::create(['user_id'=>$agency_id,'post_id'=>$endorse->post_id,'endorsement_id'=>$id]);
-        $post = Post::find($endorse->post_id);
-        if($post){
-            if($post->author_id){
-                $notification = new Notification();
-                $savedNotification = $notification->saveNotification([
-                    'type' => 14,
-                    'type_text'=>'Endrosement Post Like',
-                    'sender_id'=>$agency_id,
-                    'receiver_id'=>$post->author->id,
-                    'reference_id'=>$post->id,
-                    'message'=> 'Your post has been liked by '.$endorse->agency->agency_name.'.'
-                ]);
-                if($post->author->device_token){
-                    $notification->sendNotification([
-                        'message' => [
-                            'token' =>$post->author->device_token,
-                            'notification' => [
-                                'title' =>'Endrosement Post Like',
-                                'body'  =>'Your post has been liked by '.$endorse->agency->agency_name.'.'
-                            ],
-                            'data'=>[
-                                'notification_id'=>(string)$savedNotification->id,
-                                'type'=>'endrosement_post_like',
-                                'id'=>(string)$post->id
-                            ]
-                        ]
-                    ]);
-                }
-            }
-        }
         return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
     }
 

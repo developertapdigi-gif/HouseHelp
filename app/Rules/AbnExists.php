@@ -25,10 +25,11 @@ class AbnExists implements Rule
         
         $value = str_replace(' ', '', $value);
         try {   
+            $pincode = request()->pincode;
             $response = Http::get("https://abr.business.gov.au/json/AbnDetails.aspx", [
                 'abn' => $value,
                 'guid' => $this->apiKey,
-            ]);  
+            ]); 
             Log::info('ABN/ACN API response:', [
                 'status' => $response->status(),
                 'body' => $response->body(),
@@ -37,7 +38,7 @@ class AbnExists implements Rule
                 return false;
             }
             $body = $response->body();
-            if(str_contains($body,'Active') && str_contains($body,$value)){
+            if(str_contains($body,'Active') && str_contains($body,$value) && str_contains($body,$pincode) ){
                 return true;
             }
 
@@ -48,6 +49,6 @@ class AbnExists implements Rule
     }
     public function message()
     {
-        return 'The provided ABN is invalid or does not exist';
+        return 'The provided ABN is invalid or does not exist or postal does not match';
     }
 }

@@ -90,6 +90,7 @@ class AuthController extends BaseController
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
             'os' => 'nullable',
+            'pincode' => 'nullable',
             'device_token' => 'nullable',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
             'abn_acn' => ['required','min:11','max:11','unique:users,abn_acn',new AbnExists],

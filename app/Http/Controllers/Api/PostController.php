@@ -62,7 +62,35 @@ class PostController extends BaseController
             $user       = $request->user();  
             $inputs     = $request->all();
             $inputs['user_id']  = $user->id;
-            $comment    = PostComment::create($inputs);    
+            $comment    = PostComment::create($inputs); 
+            $post = Post::find($request->post_id);
+            if($post->author_id != $user->id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 17,
+                    'type_text'=>'Post Comment',
+                    'sender_id'=>$user->id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Comment has been added on your post by '.$user->first_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Post Comment',
+                                'body'  =>'Comment has been added on your post by '.$user->first_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'post_comment',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }   
             return $this->responseApi($comment, true, 'Comment added Successfully', 200);
         }
     }

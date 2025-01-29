@@ -24,14 +24,15 @@ class AcnExists implements Rule
     {   
         
         $value = str_replace(' ', '', $value);
-        try {              
+        try {   
+            $pincode = request()->pincode;           
             $response = Http::get("https://abr.business.gov.au/json/AcnDetails.aspx", [
                 'acn' => $value,
                 'guid' => $this->apiKey,
             ]); 
 
             $body = $response->body();            
-            if(str_contains($body,'Active') && str_contains($body,$value)){
+            if(str_contains($body,'Active') && str_contains($body,$value) && str_contains($body,$pincode) ){
                 return true;
             }else{   
                 Log::info('ACN API response:', [
@@ -51,7 +52,7 @@ class AcnExists implements Rule
                     return false;
                 }
                 $body = $response->body();
-                if(str_contains($body,'Active') && str_contains($body,$value)){
+                if(str_contains($body,'Active') && str_contains($body,$value) && str_contains($body,$pincode)){
                     return true;
                 } 
             }
@@ -63,6 +64,6 @@ class AcnExists implements Rule
     }
     public function message()
     {
-        return 'The provided ACN/ABN is invalid or does not exist';
+        return 'The provided ACN/ABN is invalid or does not exist or postal does not match';
     }
 }

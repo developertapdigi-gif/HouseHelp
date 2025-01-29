@@ -26,7 +26,8 @@ class Notification extends Model
         13=>'Extended Job Date',
         14=>'Endrosement Like',
         15=>'Endrosement Accepted',
-        16=>'Endrosement Rejected'
+        16=>'Endrosement Rejected',
+        17=>'Post Comment'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
@@ -88,7 +89,8 @@ class Notification extends Model
             13=>'Extended Job Date',
             14=>'Endrosement Like',
             15=>'Endrosement Accepted',
-            16=>'Endrosement Rejected'
+            16=>'Endrosement Rejected',
+            17=>'Post Comment'
         ];
         return $type[$typeid];
     }

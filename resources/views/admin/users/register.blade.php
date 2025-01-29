@@ -86,8 +86,14 @@ $model = Setting::setting();
                                          <div class="form-group form-login-group mb-4">
                                              <label for="address">Address</label>
                                              <input type="text" name="address" id="address" class="form-control" value="{{old('address')}}" placeholder="">
-                                             <input type="hidden" id="latitude" name="latitude" value="">
-                                            <input type="hidden" id="longitude" name="longitude" value="">
+                                             <input type="hidden" id="latitude" name="latitude" value="{{old('address')}}">
+                                            <input type="hidden" id="longitude" name="longitude" value="{{old('address')}}">
+                                            <input type="hidden" id="street" name="street" value="{{old('street')}}">
+                                            <input type="hidden" id="city" name="city" value="{{old('city')}}">
+                                            <input type="hidden" id="pincode" name="pincode" value="{{old('pincode')}}">
+                                            <input type="hidden" id="state" name="state" value="{{old('state')}}">
+                                            <input type="hidden" id="country" name="country" value="{{old('country')}}">
+
                                              @error('address')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>
                                             @enderror
@@ -140,8 +146,24 @@ $model = Setting::setting();
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();
+            console.log(place);
             $('#latitude').val(place.geometry.location.lat());
             $('#longitude').val(place.geometry.location.lng());
+            for (var i = 0; i < place.address_components.length; i++) {
+              for (var j = 0; j < place.address_components[i].types.length; j++) {
+                if (place.address_components[i].types[j] == "postal_code") { /* pincode */
+                  $('#pincode').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "route") {
+                    $('#street').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "locality") {
+                    $('#city').val(place.address_components[i].long_name);
+                }else if (place.address_components[i].types[j] == "administrative_area_level_1") {
+                    $('#state').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "country") {
+                    $('#country').val(place.address_components[i].long_name);
+                }
+              }
+            }
         });
     }
     var createform = $('#createform');
