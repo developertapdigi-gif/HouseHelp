@@ -375,7 +375,7 @@ class JobController extends Controller
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
-                'message'=> 'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name.'.'
+                'message'=> 'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name.'.'
             ]);
         if($model->trader->device_token){
             
@@ -384,7 +384,7 @@ class JobController extends Controller
                     'token' =>$model->trader->device_token,
                     'notification' => [
                         'title' =>'Bid Rejected',
-                        'body'  =>'Your bid on'.$job->title.' has been rejected by '.Auth::user()->agency_name
+                        'body'  =>'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name
                     ],
                     'data'=>[
                         'notification_id'=>(string)$savedNotification->id,

@@ -1247,7 +1247,7 @@ header {
 
 	position: absolute;
 
-	left: -3% ;
+	left: -3% !important;
 
 	bottom: 21%;
 
