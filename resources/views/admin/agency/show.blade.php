@@ -164,7 +164,7 @@
                             <div class="dashboard-listing text-center p-3"> 
                             <div class="listing-item  clearfix">
                                 <table>
-                                    <thead>Report</thead>
+                                    <thead style="font-size: 20px; font-weight:500; color:#000;">Report</thead>
                                     <tbody>
                             @foreach($complaint as $_complaint)  
                                 <tr>
