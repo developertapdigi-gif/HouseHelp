@@ -113,8 +113,8 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                        <p>{{$_message->body}}
                        </p>
                        <p>@if(date('Y-m-d') == Carbon\Carbon::parse($_message->created_at)->format('Y-m-d'))
-                           {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60)}}
-                           min ago
+                           {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 3600)}}
+                           hour ago
                         @else
                            {{$days = round(floor(floor((strtotime(now())-strtotime($_message->created_at)) / 60) / 60) / 24)}} days ago
                         @endif

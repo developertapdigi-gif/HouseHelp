@@ -434,7 +434,7 @@ class PostController extends BaseController
                                 'sender_id'=>$user->id,
                                 'receiver_id'=>$agency->id,
                                 'reference_id'=>$post->id,
-                                'message'=>$user->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
+                                'message'=>$user->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
                             ]);
                         if($agency->device_token){
                             
@@ -443,7 +443,7 @@ class PostController extends BaseController
                                     'token' =>$agency->device_token,
                                     'notification' => [
                                         'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
+                                        'body'  =>$agency->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
                                     ],
                                     'data'=>[
                                         'notification_id'=>$notification->id,
@@ -527,6 +527,45 @@ class PostController extends BaseController
                     1=>'Accepted',
                     2=>'Rejected'
                 ];
+                if($request->status == 1){
+                    $type = 15;
+                    $title_text = "Endrosement Accepted";
+                    $notify_type_text = "endrosement_accepted";
+                    $body = 'Your endrosement post has been accepeted by '.$user->first_name.'.';
+                }elseif($request->status == 2){
+                    $type = 16;
+                    $title_text = "Endrosement Rejected";
+                    $notify_type_text = "endrosement_rejected";
+                    $body = 'Your endrosement post has been rejected by '.$user->first_name.'.';
+                }
+                $post = Post::find($request->post_id);
+                if($post){
+                    $notification = new Notification();
+                    $savedNotification = $notification->saveNotification([
+                        'type' => $type,
+                        'type_text'=>$title_text,
+                        'sender_id'=>$user->id,
+                        'receiver_id'=>$post->author->id,
+                        'reference_id'=>$post->id,
+                        'message'=> $body
+                    ]);
+                    if($post->author->device_token){
+                        $notification->sendNotification([
+                            'message' => [
+                                'token' =>$post->author->device_token,
+                                'notification' => [
+                                    'title' =>$title_text,
+                                    'body'  =>$body
+                                ],
+                                'data'=>[
+                                    'notification_id'=>(string)$savedNotification->id,
+                                    'type'=>$notify_type_text,
+                                    'id'=>(string)$post->id
+                                ]
+                            ]
+                        ]);
+                    }
+                }
                 return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
             }else{
                 return $this->responseApi([], false,'Invalid endorsement', 400);
