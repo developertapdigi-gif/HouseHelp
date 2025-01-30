@@ -144,7 +144,7 @@
                                             <p>{{$_completed->location}}</p>
                                         </div>
                                     </div>
-                                    @endforeach
+                                    @endforeach 
                                     @php
                                     $text = '';
                                     if($completedJobs->total() == 0)
