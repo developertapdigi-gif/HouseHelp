@@ -164,9 +164,9 @@
                             <div class="dashboard-listing">
                                @foreach($complaint as $_complaint)
                                <div class="listing-item  clearfix">
+                                    {{$_complaint->trader->first_name??"NA"}}
                                     {{$_complaint->description}}
                                     {{date('d-m-Y',strtotime($_complaint->created_at))}}
-                                    {{$_complaint->trader->first_name??"NA"}}
                                </div>
                                @endforeach
                             </div>
