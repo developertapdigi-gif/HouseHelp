@@ -597,7 +597,7 @@ class JobController extends Controller
                     'sender_id'=>Auth::user()->id,
                     'receiver_id'=>$job_application->bidder_id,
                     'reference_id'=>$job_application->task_id,
-                    'message'=> Auth::user()->agency_name.' has been extended to '.date("Y-m-d H:i:s", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                    'message'=> Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
                 ]);
                 if($job_application->trader->device_token){
                 
@@ -606,7 +606,7 @@ class JobController extends Controller
                             'token' =>$job_application->trader->device_token,
                             'notification' => [
                                 'title' =>'Job Completed',
-                                'body'  =>Auth::user()->agency_name.' has been extended to '.date("Y-m-d H:i:s", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                                'body'  =>Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
                             ],
                             'data'=>[
                                 'notification_id'=>(string)$savedNotification->id,

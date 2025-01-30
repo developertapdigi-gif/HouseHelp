@@ -434,7 +434,7 @@ class PostController extends BaseController
                                 'sender_id'=>$user->id,
                                 'receiver_id'=>$agency->id,
                                 'reference_id'=>$post->id,
-                                'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                'message'=>$user->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
                             ]);
                         if($agency->device_token){
                             
@@ -443,7 +443,7 @@ class PostController extends BaseController
                                     'token' =>$agency->device_token,
                                     'notification' => [
                                         'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                        'body'  =>$agency->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
                                     ],
                                     'data'=>[
                                         'notification_id'=>$notification->id,

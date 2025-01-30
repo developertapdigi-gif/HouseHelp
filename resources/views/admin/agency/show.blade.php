@@ -158,8 +158,22 @@
 
                     </div>
                 </div>
-
-            </div>   
+                @if(count($complaint))
+                    <div class="row">
+                        <div class="col-md-12 col-lg-12 col-xl-12">
+                            <div class="dashboard-listing">
+                               @foreach($complaint as $_complaint)
+                               <div class="listing-item  clearfix">
+                                    {{$_complaint->description}}
+                                    {{date('d-m-Y',strtotime($_complaint->created_at))}}
+                                    {{$_complaint->trader->first_name??"NA"}}
+                               </div>
+                               @endforeach
+                            </div>
+                        </div>
+                    </div>
+    @endif
+</div>   
 
 @endsection
 @section('script')
