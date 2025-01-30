@@ -162,20 +162,20 @@
                     <div class="row">
                         <div class="col-md-12 col-lg-12 col-xl-12">
                             <div class="dashboard-listing text-center p-3"> 
-                            @foreach($complaint as $_complaint)  
-                               <div class="listing-item  clearfix">
+                            <div class="listing-item  clearfix">
                                 <table>
                                     <thead>Report</thead>
                                     <tbody>
-                                        <tr>
-                                            <td> {{$_complaint->trader->first_name??"NA"}}</td>
-                                            <td>{{$_complaint->description}}</td>
-                                            <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
-                                        </tr>
-                                    </tbody>
+                            @foreach($complaint as $_complaint)  
+                                <tr>
+                                    <td> {{$_complaint->trader->first_name??"NA"}}</td>
+                                    <td>{{$_complaint->description}}</td>
+                                    <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
+                                </tr>
+                            @endforeach
+                               </tbody>
                                 </table> 
                                </div>
-                               @endforeach
                             </div>
                         </div>
                     </div>
