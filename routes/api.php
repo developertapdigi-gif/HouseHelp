@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController,ConnectionController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -20,7 +20,14 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         
-        Route::post('user/report', [AuthController::class, 'flagUser']);         
+        Route::post('user/report', [AuthController::class, 'flagUser']);   
+        Route::get('search/traders', [AuthController::class, 'searchTraders']);      
+        Route::post('user/online-status', [AuthController::class, 'setOnlineStatus']);      
+        # Connection APIS
+        Route::post('connection/add', [ConnectionController::class, 'addUser']);
+        Route::post('connection/remove', [ConnectionController::class, 'removeUser']);
+        Route::post('connection/action', [ConnectionController::class, 'statusUpdate']);
+        Route::get('connection/listing', [ConnectionController::class, 'listUser']);
         # Post APIS
         Route::get('post/comments/{id}', [PostController::class,'getComments']);  
         Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);
@@ -33,16 +40,27 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/get-media', [PostController::class,'getMedia']);  
         Route::post('post/delete', [PostController::class,'deletePost']);  
         Route::post('post/media/delete', [PostController::class,'deleteMedia']);  
+        Route::post('post/endorsement/status', [PostController::class,'endorsementStatus']);  
          # Job APIS
         Route::post('job/like-dislike', [JobController::class, 'jobLikeDislike']);
+        Route::post('job/review', [JobController::class,'jobReview']);       
+        Route::post('job/withdraw', [JobController::class,'withdrawBid']);       
+        Route::get('job/completed/{id}', [JobController::class,'markJobComplete']);       
+        Route::get('job/view/{id}', [JobController::class,'viewJobDetail']);       
         Route::post('job/apply', [JobController::class,'bidOnJob']);       
         Route::get('home/feeds', [JobController::class, 'homeFeeds']);
-        Route::get('trader/jobs', [JobController::class, 'homeListing']);
+        Route::get('job/listing', [JobController::class, 'mapListing']);
+        Route::get('trader/jobs', [JobController::class, 'tradersJob']);
+        Route::get('trader/job-need-to-complete', [JobController::class, 'needToComplete']);
 
         # General APIS
         Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
         Route::get('notification/setting', [NotificationController::class, 'setting']);
         Route::get('notification/listing', [NotificationController::class, 'getListing']);
         Route::get('notification/delete/{id}', [NotificationController::class, 'delete']);
+        Route::get('notification/read/{id}', [NotificationController::class, 'markRead']);
+        Route::get('notification/unreads', [NotificationController::class, 'unreadCount']);
+        Route::post('notification/test', [NotificationController::class, 'notificationTest']);
     });
 });
+

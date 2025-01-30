@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-@section('title','Agents')
+@section('title','Sub Users')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
@@ -18,9 +18,7 @@
         <div class="d-flex justify-content-end pb-2">
         <div class="page-view">
           
-            <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
-            <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-        </div> &nbsp; | &nbsp; Showing {{$agents->total()}} Sub Users Results
+        </div> Showing {{$agents->total()}} Sub Users Results
             
         </div>
    
@@ -30,8 +28,9 @@
         <table class="table skill-table-list" id="ajax_table">
             <thead>
                 <tr>
+                <th>SR no.</th>
                     <th></th>
-                    <th>SR no.</th>
+                    
                     <th>Name</th>
                     <th>Location</th>
                     <th>Email Address</th>
@@ -81,16 +80,23 @@
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_agent->status == 1)
-	                <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+	                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agent->id}}" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
                        
                         <i class="skill-table-action bi bi-x-lg"></i>
                         </button>
-                        @else
-                        <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agent->id}} d-none" onclick="activateRecord({{$_agent->id}},0)">
                        
                         <i class="skill-table-action bi bi-check skill-tooltip"></i>
                         </button>
-                        
+                        @else
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agent->id}}" onclick="activateRecord({{$_agent->id}},{{$_agent->status}})">
+                       
+                        <i class="skill-table-action bi bi-check skill-tooltip"></i>
+                        </button>
+                        <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agent->id}} d-none" onclick="activateRecord({{$_agent->id}},1)">
+                       
+                        <i class="skill-table-action bi bi-x-lg"></i>
+                        </button>
                         @endif
                         
                     
@@ -114,7 +120,9 @@
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         "columnDefs": [
-                {"className": "text-center", "targets": [6]}
+                {"className": "text-center", "targets": [6]},
+                {"targets": [1,6],"orderable": false},
+                //{"className":"d-none", "targets": [1]},
             ],
          language: {
                 'paginate': {
@@ -132,8 +140,9 @@ $(document).ready(function() {
             }
           },
           columns: [
-            { data: "logo" },
             { data: 'id' },
+            { data: "logo" },
+            
             { data: 'first_name' },
             { data: 'address' },
             { data: 'email' },     
@@ -141,6 +150,7 @@ $(document).ready(function() {
             { data: 'buttons' }
         ]
     });
+    ajax_table.column( 0 ).visible( false );
     $('#filter_skill').change(function(){
       ajax_table.draw();
     });
@@ -176,14 +186,12 @@ function activateRecord(id,status){
                     url: url,
                     success: function(response) {
                         if(status == 1){
-                            $("#close").removeClass("d-none");
-                            $("#check").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }else{
-                            $("#check").removeClass("d-none");
-                            $("#close").addClass("d-none");
-                            $("#button-attribute").attr("data", status);
-                        }
+                                $('.approve-'+id).removeClass('d-none');
+                                $('.decline-'+id).addClass('d-none');                                
+                            }else{
+                                $('.approve-'+id).addClass('d-none');
+                                $('.decline-'+id).removeClass('d-none');
+                            }
                         ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");

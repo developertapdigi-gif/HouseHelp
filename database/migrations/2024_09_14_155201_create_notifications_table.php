@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('sender_id');
             $table->unsignedBigInteger('receiver_id');
             $table->tinyInteger('type')->nullable();
-            $table->tinyInteger('is_viewed')->nullable();
+            $table->tinyInteger('is_viewed')->default(0);
             $table->timestamps();
             $table->foreign('receiver_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('sender_id')->references('id')->on('users')->onDelete('cascade');

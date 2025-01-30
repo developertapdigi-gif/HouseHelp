@@ -67,12 +67,19 @@
               @enderror
             </div>
           </div>
-          <div class="row mt-3">
-             <label for="profile_picture">Profile Picture</label>
-              <div class="form-group">
-                 <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" accept="image/*">
-              </div>
-          </div>
+          
+            <div class="row">  
+                  <div class="col-md-12">        
+                            <label>Upload Profile Picture</label>                         
+                                    <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
+                                        <div id="upload-label">
+                                <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
+                                    </div>
+                  </div>
+            </div>
           <div class="row">
               <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Update Profile</button>
@@ -84,6 +91,7 @@
   <hr/>
   @hasrole('admin')
   @else
+  @if(Auth::user()->user_type == 2)
   <div class="row py-1 mt-3">
     <div class="col-12 col-lg-10 m-auto">
       <form class="regular-form" action="{{ route('updateagency') }}" method="POST" enctype="multipart/form-data">
@@ -100,12 +108,23 @@
             </div>
         </div>
         <div class="row">
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">About Agency</label>
+                    <textarea class="form-control" id="about_agency" name="about_agency" rows="6\4" value="{{  $model->about_agency }}">{{$model->about_agency}}</textarea>
+                </div>
+            </div>
+        <div class="row">
             <div>
                 <label class="form-label">Location<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="address" name="address" class="form-control @error('address') is-invalid @enderror" type="text" value="{{ $model->address }}">
                   <input type="hidden" id="latitude" name="latitude" value="{{$model->latitude }}">
                   <input type="hidden" id="longitude" name="longitude" value="{{ $model->longitude }}">
+                  <input type="hidden" id="street" name="street" value="{{ $model->street }}">
+                  <input type="hidden" id="city" name="city" value="{{ $model->city }}">
+                  <input type="hidden" id="pincode" name="pincode" value="{{ $model->pincode }}">
+                  <input type="hidden" id="state" name="state" value="{{ $model->state }}">
+                  <input type="hidden" id="country" name="country" value="{{ $model->country }}">
                 </div>
                 @error('address')
                     <div class="alert alert-danger">{{ $message }}</div>
@@ -126,25 +145,29 @@
             <input type="url" name="twitter_url" id="twitter_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->twitter_url }}"/>
           </div>
         </div>
-        <div class="row">
-            <div class="col-8">
-                <label for="logo">Agency Logo</label>
-                 <div class="form-group">
-                    <input type="file" class="form-control @error('logo') is-invalid @enderror" name="logo" accept="image/*">
-                 </div>
-             </div>
-        </div>
+       
+        <div class="row">  
+                    <div class="col-md-12">        
+                            <label>Agency Logo</label>                         
+                                    <div id="logozone"  class="dropzone upload_dropZone dropzone_logo upload_dropZone_logo" style="height:auto;border:0">
+                                        <div id="upload-label-logo">
+                                <i class="bi bi-upload bold-upload-logo" id="display-bold-logo" onclick="$('.dropzone_logo').get(0).dropzone.hiddenFileInput.click()"></i>
+                            </div> </div>
+                                    <div class="fallback">                            
+                                        <input type="hidden" name="logo" id="filenames_logo" value="{{$model->logo}}" />
+                                    </div>
+                    </div>
+                </div>
         <div class="row">
               <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Update Agency Details</button>
               </div>
           </div>
-        <!-- <div class="submit-buttons">
-            <button type="submit" class="btn btn-primary">Update Agency Details</button>
-         </div> -->
+       
       </form>
     </div>
   </div>
+  @endif
 </hr>
   @endhasrole
   <div class="row  py-1 mt-3">
@@ -184,7 +207,82 @@
 </div>
 @endsection
 @section('script')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" rel="stylesheet" />
+{{-- ...Some more scripts... --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script type="text/javascript">
+  Dropzone.autoDiscover = false;  
+var dropzone = new Dropzone('div#imgzone', {
+    url: "{{ route('user.storeMedia') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    clickable: true,
+    //clickable: "#upload-label",
+    dictDefaultMessage: "Drag & Drop or click to upload image",
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames').val(response.name);            
+        if($('#filenames').val(response.name)){
+            $('#upload-label').css('visibility', 'hidden');
+        }
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+            
+      });
+    }     
+});
+let mockFile = { name: "{{$model->profile_picture}}",size:100};
+if(mockFile.name){
+    $('#upload-label').css('visibility', 'hidden');
+    dropzone.displayExistingFile(mockFile,"{{asset($model->profile_picture)}}");  
+}
+$('.dz-remove').on('click',function(){
+    $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
+});
+
+Dropzone.autoDiscover = false;  
+var dropzonelogo = new Dropzone('div#logozone', {
+    url: "{{ route('user.storeLogoMedia') }}",
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    addRemoveLinks:true,
+    thumbnailWidth: 200,
+    uploadMultiple: false,
+    maxFiles: 1,
+    clickable: true,
+    //clickable: "#upload-label",
+    dictDefaultMessage: "Drag & Drop or click to upload logo",
+    acceptedFiles: ".jpeg,.jpg,.png,.gif,.webp",
+    success: function(file, response) {
+        $('#filenames_logo').val(response.name);            
+        if($('#filenames_logo').val(response.name)){
+            $('#upload-label-logo').css('visibility', 'hidden');
+        }
+    },     
+    init: function() {
+      this.on("maxfilesexceeded", function(file) {
+            this.removeAllFiles();
+            this.addFile(file);
+            
+      });
+    }     
+});
+let mockFilelogo = { name: "{{$model->logo}}",size:100};
+if(mockFilelogo.name){
+  console.log(mockFilelogo);
+    $('#upload-label-logo').css('visibility', 'hidden');
+    dropzonelogo.displayExistingFile(mockFilelogo,"{{asset($model->logo)}}");  
+}
+$('.dz-remove').on('click',function(){
+    $('#upload-label-logo').css('visibility', 'visible');
+    $('#filenames_logo').val('');
+});
     var createform = $('#createform');
     createform.validate({
         ignore: [],
@@ -215,12 +313,28 @@
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();
+            console.log(place);
             $('#latitude').val(place.geometry.location.lat());
             $('#longitude').val(place.geometry.location.lng());
+            for (var i = 0; i < place.address_components.length; i++) {
+              for (var j = 0; j < place.address_components[i].types.length; j++) {
+                if (place.address_components[i].types[j] == "postal_code") { /* pincode */
+                  $('#pincode').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "route") {
+                    $('#street').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "locality") {
+                    $('#city').val(place.address_components[i].long_name);
+                }else if (place.address_components[i].types[j] == "administrative_area_level_1") {
+                    $('#state').val(place.address_components[i].long_name);
+                }else  if (place.address_components[i].types[j] == "country") {
+                    $('#country').val(place.address_components[i].long_name);
+                }
+              }
+            }
         });
     }
 </script>

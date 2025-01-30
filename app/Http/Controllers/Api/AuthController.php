@@ -6,13 +6,14 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Rules\MatchOldPassword;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Chatify\Facades\ChatifyMessenger as Chatify;
+use App\Rules\{MatchOldPassword,AbnExists};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection};
+use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
-use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags};
-use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\Otp;
 class AuthController extends BaseController
 {    
@@ -28,16 +29,22 @@ class AuthController extends BaseController
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required',
+            'os' => 'nullable',
+            'device_token' => 'nullable',
         ]);
         if ($validator->fails()) {
             return $this->responseApi($validator->messages()->first(), false, __('Validation Errors'), 400);
         } else {
             $credentials = $request->only(["email", "password"]);
-            $user = User::where('email', $credentials['email'])->where('status',1)->first();          
+            $user = User::where('email', $credentials['email'])->first();          
             if ($user && $user->hasRole('trader')) {
                 if (!Auth::attempt($credentials)) {
-                    return $this->responseApi([], false, __('Invalid email or password'), 417);
-                }              
+                    return $this->responseApi([], false, __('Invalid email or password'), 400);
+                }   
+                if($user->status == 0){ // user block
+                    return $this->responseApi([], false, __('Your account has been blocked by Tradehook. Please contact us.'), 400);
+                }  
+                #DB::table('oauth_access_tokens')->where('user_id',$user->id)->delete();         
                 $tokenResult = $user->createToken('authToken');
                 $token = $tokenResult->token;
                 if ($request->remember_me){
@@ -48,13 +55,17 @@ class AuthController extends BaseController
                 if($user->status==0){    
                    $this->sendOtp($user);
                 }
+                $user->os = $request->os;
+                $user->device_token = $request->device_token;
+                $user->is_logged_in = 1;
+                $user->save();
                 $userData = $user->getApiData($user);                                
                 $userData['token_type'] = 'Bearer';                
                 $userData['expires_at'] = Carbon::parse($tokenResult->token->expires_at)->toDateTimeString();
                 $userData['token'] = $tokenResult->accessToken;
                 return $this->responseApi($userData, true, 'User Login Successfully', 200);
             } else {
-                return $this->responseApi([], false, __('Sorry, This User does not exist'), 401);
+                return $this->responseApi([], false, __('Sorry, This User does not exist'),400);
             }
         }
     }
@@ -78,8 +89,17 @@ class AuthController extends BaseController
             'email' => 'required|email|unique:users,email',
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
             'address'=>'required',
+            'os' => 'nullable',
+            'pincode' => 'nullable',
+            'device_token' => 'nullable',
             'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
-            'abn_acn'=>'required|unique:users,abn_acn',
+            'abn_acn' => ['required','min:11','max:11','unique:users,abn_acn',new AbnExists],
+        ],
+        [
+            'abn_acn.required'=>"The ABN field is required",
+            'abn_acn.unique'=>"This ABN already exists",            
+            'abn_acn.min'=>"Please enter 11 digit in the ABN field.",            
+            'abn_acn.max'=>"Please enter 11 digit in the ABN field.",      
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
@@ -125,7 +145,7 @@ class AuthController extends BaseController
                 $userData = $user->getApiData($user);
                 return $this->responseApi($userData, true, 'Email verified Successfully.', 200);
             }else{
-                return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
+                return $this->responseApi([], false, __('OTP expired or incorrect'), 400);
             }
         }
     }
@@ -153,7 +173,8 @@ class AuthController extends BaseController
             'skill_category_id'=>'required',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
-            'trader_licence' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
+            'trader_licence' => 'nullable|max:5120',
+            'experience_certificate' => 'nullable|max:5120',
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',
@@ -161,13 +182,22 @@ class AuthController extends BaseController
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
-        } else {
-            $licence      = $request->file('trader_licence');
+        } else {            
             $input        = $request->all();    
             $user->update($input);            
             /*Save Licence*/
+            if($request->hasfile('experience_certificate')){
+                $certificate    = $request->file('experience_certificate');
+                $fileName      = strtolower($certificate->getClientOriginalName());
+                $fileName      = explode('.', $fileName)[0];
+                $fileName      = str_replace(' ', '-', $fileName);
+                $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $certificate->getClientOriginalExtension();
+                $certificate->move(public_path() . '/uploads/licence/',$fileName);
+                $image_url = 'uploads/licence/' . $fileName;
+                $user->experience_certificate = $image_url;
+            }
             if($request->hasfile('trader_licence')){
-                $licence      = $request->file('trader_licence');
+                $licence    = $request->file('trader_licence');
                 $file_name  = strtolower($licence->getClientOriginalName());
                 $file_name  = explode('.', $file_name)[0];
                 $file_name  = str_replace(' ', '-', $file_name);
@@ -175,8 +205,9 @@ class AuthController extends BaseController
                 $licence->move(public_path() . '/uploads/licence/',$filename);
                 $image_url = 'uploads/licence/' . $filename;
                 $user->trader_licence = $image_url;
-                $user->save();
+                
             }
+            $user->save();
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
         }
@@ -186,6 +217,11 @@ class AuthController extends BaseController
      *       
     */
     public function logout(Request $request){
+        $model = User::find($request->user()->id);
+        $model->update([
+            'is_logged_in'=>0,
+            'active_status'=>2,
+        ]);
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
     }
@@ -258,7 +294,7 @@ class AuthController extends BaseController
                 $userData['token'] = $token;
                 return $this->responseApi($userData, true, 'OTP verified Successfully.', 200);
             }else{
-                return $this->responseApi([], false, __('OTP expired or incorrect'), 417);
+                return $this->responseApi([], false, __('OTP expired or incorrect'), 400);
             }
         }
     }
@@ -293,7 +329,7 @@ class AuthController extends BaseController
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Profile data fetched Successfully', 200);
         } else {
-            return $this->responseApi([], false, __('Sorry, User does not exist'), 401);
+            return $this->responseApi([], false, __('Sorry, User does not exist'), 400);
         }
     }
     public function updateProfileImage(Request $request)
@@ -301,11 +337,11 @@ class AuthController extends BaseController
         $validator = Validator::make(
             $request->all(),
             [
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120'
             ],
             [
                 'image.image' => 'The type of the uploaded file should be an image.',
-                'image.max' => 'Failed to upload an image. The image maximum size is 2 MB.',
+                'image.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
             ]
         );
         if ($validator->fails()) {
@@ -331,10 +367,11 @@ class AuthController extends BaseController
     public function fetchSettings()
     {
         $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
-        $badges = Badge::where('status',1)->select(['id','name'])->get();
+        $badges = Badge::where('status',1)->select(['id','name','minimum_range','maximum_range'])->get();
         $settings = [
             'badges' => $badges,
             'skills' => $skills,
+            'job_withdraw_time_limit'=>48,
         ];
         return $this->responseApi($settings, true, 'Settings Fetched', 200);
     }
@@ -346,17 +383,42 @@ class AuthController extends BaseController
     }
 
     public function searchUsers(Request $request){
+        $user      = $request->user();  
         $pageSize  = $request->page_size ?? $request->page_size;  
-        $condition = 'user_type in(2,3)';  
+        $condition = "user_type in(2,3) and id!={$user->id}";  
         if($request->term){
             $query = $request->term;
-            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
+            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or agency_name  like '%$query%')";
         }    
         $posts   = User::query()
                     ->whereRaw($condition)
                     ->orderBy('id','desc')
                     ->paginate($pageSize);
         return new UserCollection($posts);
+    }
+    public function searchTraders(Request $request){
+        $user      = $request->user();  
+        $pageSize  = $request->page_size ?? $request->page_size;  
+        $sentFriedIds = UserConnection::where('user_id',$user->id)  
+            ->where('status',1)        
+            ->pluck('connection_id')
+            ->toArray();
+        $recievedFriedIds = UserConnection::where('connection_id',$user->id)        
+            ->where('status',1)     
+            ->pluck('user_id')
+            ->toArray();
+        $allUserIds = array_merge($sentFriedIds, $recievedFriedIds);
+        $friendsIds    = $allUserIds ? implode(',', $allUserIds):  0;      
+        $condition = "id!={$user->id} and user_type=3 and id not in($friendsIds)";         
+        if($request->term){
+            $query = $request->term;
+            $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
+        }    
+        $users   = User::query()
+                ->whereRaw($condition)
+                ->orderBy('id','desc')
+                ->paginate($pageSize);
+        return new UserCollection($users);
     }
 
     public function flagUser(Request $request){
@@ -386,8 +448,40 @@ class AuthController extends BaseController
     public function accountDeactivate(Request $request){
         $user = $request->user(); 
         $user->status = 2;
+        $user->is_logged_in = 0;
+        $user->active_status = 0;
         $user->save();
         $user->token()->revoke();
+        Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_offline',[]);
         return $this->responseApi([], true, 'Account deactivate successfully', 200);
     }   
+    public function setOnlineStatus(Request $request){
+        $user                   = $request->user();
+        $activeStatus           = $request->is_logged_in == 1 ? 1 : 0; 
+        $user->is_logged_in     = $activeStatus;
+        $user->save();    
+        if($request->is_logged_in!=1){
+            Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_offline',[]);
+        }else{
+            Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_online',[]);
+        }  
+        #send event to my friends        
+        $connectionIds = UserConnection::where('status', 1)
+            ->where(function($query) use ($user) {
+                $query->where('user_id', $user->id)
+                      ->orWhere('connection_id', $user->id);
+            })
+            ->selectRaw('CASE 
+                WHEN user_id = ? THEN connection_id 
+                WHEN connection_id = ? THEN user_id 
+            END as connected_id', [$user->id, $user->id])
+            ->pluck('connected_id')
+            ->toArray();    
+        $users   = User::where('is_logged_in',1)->whereIn('id',$connectionIds)->get();            
+        foreach($users as $_friend){
+            Chatify::push('tapdigi-tradehook.'.$_friend->id,'new_contact_update',[]);    
+        }
+        #$userData = $user->getApiData($user);
+        return $this->responseApi([], true, 'Status changed successfully', 200);
+    }
 }

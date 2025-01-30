@@ -1,3 +1,7 @@
+@php
+use App\Models\Setting;
+$model = Setting::setting();
+@endphp
 <!DOCTYPE html>
 <html>
 <body>
@@ -6,7 +10,7 @@
       <tr>
          <td style="text-align: center; padding-bottom:20px;">
             <a href="{{route('home')}}" target="blank">
-            	<img src="{{asset('images/logo-small.png')}}" alt="logo"
+            	<img src="{{ $model['website_logo'] }}" alt="logo"
                   style="display: block; margin: 0 auto;" />
               </a>
          </td>

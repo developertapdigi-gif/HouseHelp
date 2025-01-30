@@ -1,18 +1,22 @@
+@php
+use App\Models\Setting;
+$model = Setting::setting();
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Skill House</title>
+  <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
+  <title>@yield('title') | {{$model['name_of_website']}}</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
-
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
   <link href="{{ asset('css/slider.css') }}" rel="stylesheet">
+  <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
 
   <link rel="stylesheet" type="text/css" href="{{ asset('css/slick.css') }}">
   <link rel="stylesheet" type="text/css" href="{{ asset('css/slick-theme.css') }}">
@@ -26,7 +30,7 @@
       <div class="top-content  position-relative d-flex align-items-center justify-content-between">
         <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
           <!-- Uncomment the line below if you also wish to use an image logo -->
-          <img src="{{ asset('images/logo.png') }}" alt="">
+          <img src="{{ $model['website_logo'] }}" alt="">
 
         </a>
 
@@ -37,11 +41,11 @@
             <li ><a href="{{  route('services') }}" class="{{Str::contains(url()->current(), 'services') ? 'active' : '' }}"><span>Services</span></a></li>
             <li ><a href="{{  route('contact') }}" class="{{Str::contains(url()->current(), 'contact') ? 'active' : '' }}">Contact</a></li>
             @auth
-             <li class="mobile-content"><a href="{{  route('dashboard') }}">Dashboard</a></li>
+             <li class="mobile-content"><a  style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;"  class="btn btn-primary ms-1 me-1" href="{{  route('dashboard') }}">Dashboard</a></li>
              @endauth
              @guest
-            <li class="mobile-content"><a href="{{ route('user.login') }}">Login</a></li>
-            <li class="mobile-content"><a href="{{ route('user.register') }}">Register</a></li>
+            <li class="mobile-content"><a style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;" class="btn btn-primary ms-1 me-1"  href="{{ route('user.login') }}">Login</a></li>
+            <li class="mobile-content"><a  style="color:#fff; text-align:center" class="btn btn-primary btn-black text-decoration-none" href="{{ route('user.register') }}">Register</a></li>
             @endguest
 
           </ul>
@@ -67,21 +71,21 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-4 col-lg-3 footer-logo">
-          <img src="{{ asset('images/logo.png') }}" />
+        <a href="/"><img src="{{ $model['website_logo'] }}" /></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
-          <p>Customer Care - <b>789 756 9546 </b> | Need Support? - <b>support@skillhouse.com</b>
+          Need Support? - <b>{{$model['support_email']}}</b>
           </p>
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
           <p class="blue-circle facebook-icn">
-           <a href="#"><i class="bi bi-only-facebook"></i></a>
+           <a href="{{$model['fb_link']}}" target="_blank"><i class="bi bi-only-facebook"></i></a>
           </p>
           <p class="twitter-icn">
-            <a href="#"><i class="bi bi-only-twitter"></i></a>
+            <a href="{{$model['twitter_link']}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
           </p>
           <p class="linkdin-icn">
-            <a href="#"><i class="bi bi-only-linkdin"></i></a>
+            <a href="{{$model['linkedIn_link']}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
           </p>
 
 
@@ -91,11 +95,12 @@
   </section>
   <footer class="skill-website-footer">
     <div class="container">
-      <p class="footer-text-left">© 2024 SkillHouse. All Right Reserved.</p>
+      <p class="footer-text-left">© 2024 {{$model['name_of_website']}}. All Right Reserved.</p>
       <p class="footer-text-right">Community Guidelines</p>
     </div>
   </footer>
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
 <script src="{{ asset('js/slick.min.js') }}" type="text/javascript" charset="utf-8"></script>
 @yield('script')

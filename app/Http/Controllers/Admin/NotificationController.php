@@ -12,8 +12,24 @@ class NotificationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        if($request->isviewed == 1){
+            $user = User::find(Auth::user()->id);
+        $data = [];
+        if($user->user_type == User::ROLE['agency']){
+           $data = Notification::where('receiver_id',$user->id.' and is_viewed =0')->paginate(4);
+        }elseif($user->user_type == User::ROLE['agency_sub_user']){
+            $data = Notification::whereRaw('receiver_id ='.$user->agency_id.' and is_viewed =0')->paginate(4);
+        }
+        else{
+           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);
+        } 
+        foreach($data as $notify_view){
+            $notify_view->is_viewed = 1;
+            $notify_view->update();
+        }
+        }
         $condition = 'id>0';
         if(Auth::user()->user_type == User::ROLE['agency']){
             $condition = ' receiver_id ='. Auth::user()->id;
@@ -68,5 +84,15 @@ class NotificationController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function viewed($id){
+        $model = Notification::find($id);
+       // print_r($model);die;
+        if($model){
+            $model->is_viewed = 1;
+            $model->update();
+            return response()->json(['status' => 200]);
+        }
     }
 }

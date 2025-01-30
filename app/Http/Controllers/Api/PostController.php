@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
 use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -33,10 +33,13 @@ class PostController extends BaseController
     }
     public function getListing(Request $request)
     { 
+        $user      = $request->user(); 
         $pageSize  = $request->page_size ?? $request->page_size;  
         $condition = 'id>0';  
         if($request->author_id){
-        	$condition .= ' and author_id='.$request->author_id;
+        	$condition .= ' and status=1 and author_id='.$request->author_id;
+        }else{
+            $condition .= ' and author_id='.$user->id;
         }    
         $posts   = Post::query()
         			->whereRaw($condition)
@@ -59,11 +62,38 @@ class PostController extends BaseController
             $user       = $request->user();  
             $inputs     = $request->all();
             $inputs['user_id']  = $user->id;
-            $comment    = PostComment::create($inputs);    
+            $comment    = PostComment::create($inputs); 
+            $post = Post::find($request->post_id);
+            if($post->author_id != $user->id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 17,
+                    'type_text'=>'Post Comment',
+                    'sender_id'=>$user->id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Comment has been added on your post by '.$user->first_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Post Comment',
+                                'body'  =>'Comment has been added on your post by '.$user->first_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'post_comment',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }   
             return $this->responseApi($comment, true, 'Comment added Successfully', 200);
         }
     }
-
     /*
     * 
     * 
@@ -81,18 +111,54 @@ class PostController extends BaseController
             $user       = $request->user();  
             $isExists   = PostLike::where('user_id',$user->id)                      
                         ->where('post_id',$request->post_id)
-                        ->first();
+                        ->first();    
             if($isExists){
+                $likes = [
+                    'type'=>2,
+                    'user_id'=>$isExists->user_id,                   
+                    'post_id'=>$isExists->post_id,
+                    'updated_at'=>$isExists->updated_at,
+                    'created_at'=>$isExists->created_at,
+                    'id'=>$isExists->id,
+                ];
                 $isExists->delete();
-            }                        
-            $typeText = [
-                1=>'Like',
-                2=>'Dislike'
-            ];
-            $inputs     = $request->all();
-            $inputs['user_id']  = $user->id;
-            $likes    = PostLike::create($inputs);    
-            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
+                $message = 'Like removed Successfully';               
+            }else{
+                $inputs     = $request->all();
+                $inputs['user_id']  = $user->id;
+                $inputs['type']     = 1;
+                $message    = 'Like added Successfully';
+                $likes      = PostLike::create($inputs);  
+                $post = Post::find($request->post_id);
+            if($post->author_id != $user->id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 17,
+                    'type_text'=>'Post Like',
+                    'sender_id'=>$user->id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Your post liked by '.$user->first_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Post Like',
+                                'body'  =>'Your post liked by '.$user->first_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'post_like',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }    
+            }              
+            return $this->responseApi($likes, true,$message, 200);
             
         }
     }
@@ -109,20 +175,55 @@ class PostController extends BaseController
         } else {
             $user       = $request->user();  
             $isExists   = PostCommentLike::where('user_id',$user->id)                      
-                        ->where('comment_id',$request->comment_id)->first();
-            if($isExists){
+                        ->where('comment_id',$request->comment_id)->first();                              
+           if($isExists){
+                $likes = [
+                    'type'=>2,
+                    'comment_id'=>$isExists->comment_id,                   
+                    'user_id'=>$isExists->user_id,
+                    'updated_at'=>$isExists->updated_at,
+                    'created_at'=>$isExists->created_at,
+                    'id'=>$isExists->id,
+                ];
                 $isExists->delete();
-            }                        
-            $typeText = [
-                1=>'Like',
-                2=>'Dislike'
-            ];
-            $comment    = PostComment::find($request->comment_id);
-            $inputs     = $request->all();
-            $inputs['user_id']  = $user->id;
-            $inputs['post_id']  = $comment->post_id;
-            $likes    = PostCommentLike::create($inputs);    
-            return $this->responseApi($likes, true, $typeText[$request->type].' added Successfully', 200);
+                $message    = 'Like removed Successfully';                                
+            }else{
+                $message = 'Like added Successfully';
+                $comment    = PostComment::find($request->comment_id);
+                $inputs     = $request->all();
+                $inputs['user_id']  = $user->id;
+                $inputs['post_id']  = $comment->post_id;
+                $likes    = PostCommentLike::create($inputs);  
+                $post = Post::find($comment->post_id);
+                if($comment->user_id != $user->id){
+                    $notification = new Notification();
+                    $savedNotification = $notification->saveNotification([
+                        'type' => 17,
+                        'type_text'=>'Post Comment Like',
+                        'sender_id'=>$user->id,
+                        'receiver_id'=>$comment->user_id,
+                        'reference_id'=>$post->id,
+                        'message'=> 'Your comment liked by '.$user->first_name.'.'
+                    ]);
+                    if($comment->user->device_token){
+                        $notification->sendNotification([
+                            'message' => [
+                                'token' =>$comment->user->device_token,
+                                'notification' => [
+                                    'title' =>'Post Like',
+                                    'body'  =>'Your comment liked by '.$user->first_name.'.'
+                                ],
+                                'data'=>[
+                                    'notification_id'=>(string)$savedNotification->id,
+                                    'type'=>'post_like',
+                                    'id'=>(string)$post->id
+                                ]
+                            ]
+                        ]);
+                    }
+                }
+            }            
+            return $this->responseApi($likes, true,$message, 200);
             
         }
     }
@@ -150,7 +251,7 @@ class PostController extends BaseController
             'title'=>$post->title,
             'location'=>$post->location,
             'content'=>$post->content,
-            'skill_id'=>new SkillResource($post->SkillCategory),
+            'skill_id'=>$post->skill_id>0 ? new SkillResource($post->SkillCategory) : null,
             'post_type'=>$post->post_type,
             'status'=>$post->status,
             'created_at'=>$post->created_at,
@@ -174,17 +275,17 @@ class PostController extends BaseController
             'content' => 'required',
             'location' => 'required',
             'status' => 'required',
-            'skill_id' => ['required','exists:skill_categories,id'],
+            //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',
-            'image.*' => 'nullable|mimes:png,jpeg,jpg|max:2048',
+            'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5120',
             'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:10240',
         ], 
         [
             'skill_id.required' => 'Please select skill',
             'skill_id.exists' => 'Please select valid skill',
             'image.*.mimes' => 'Gallery image must be a image',
-            'image.*.max' => 'Image should be 2 MB max.',
-            'video.*.max' => 'Video should be 10 MB max.',
+            'image.*.max' => 'Image should be 5 MB max.',
+            'video.*.max' => 'Video should be 50 MB max.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
@@ -224,6 +325,34 @@ class PostController extends BaseController
                         'skill_id'=>$post->skill_id,
                         'status'=>0,
                    ]); 
+                   $agency = User::find($user_id);
+                   $notification = new Notification();
+                            $notification->saveNotification([
+                                'type' => 7,
+                                'type_text'=>'agency_endorsement_post',
+                                'is_sent'=>1,
+                                'sender_id'=>$user->id,
+                                'receiver_id'=>$agency->id,
+                                'reference_id'=>$post->id,
+                                'message'=>$user->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                            ]);
+                        if($agency->device_token){
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose her post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'notification_id'=>$notification->id,
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            
+                        }
                 }
             }
         	return $this->responseApi(PostResource::make($post), true, 'Post added Successfully', 200);
@@ -242,17 +371,17 @@ class PostController extends BaseController
             'content' => 'required',
             'location' => 'required',
             'status' => 'required',
-            'skill_id' => ['required','exists:skill_categories,id'],
+            //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',
-            'image.*' => 'nullable|mimes:png,jpeg,jpg|max:2048',
-            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:10240',
+            'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5048',
+            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:50240',
         ], 
         [
             'skill_id.required' => 'Please select skill',
             'skill_id.exists' => 'Please select valid skill',
             'image.*.mimes' => 'Gallery image must be a image',
-            'image.*.max' => 'Image should be 2 MB max.',
-            'video.*.max' => 'Video should be 10 MB max.',
+            'image.*.max' => 'Image should be 5 MB max.',
+            'video.*.max' => 'Video should be 50 MB max.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);            
@@ -280,6 +409,60 @@ class PostController extends BaseController
     		  		'post_id'=>$post->id,
     		  	]);  
         	}
+            if($request->users){
+                $endorseUsers = explode(',', $request->users);
+                $userIds   = PostEndorsement::where('post_id',$id)->pluck('user_id')->toArray();
+                $result    = array_diff($userIds,$endorseUsers);
+                $existingIds = [];
+                foreach($endorseUsers as $user_id){
+                    $endorse = PostEndorsement::where('post_id',$id)
+                                ->where('user_id',$user_id)
+                                ->first();
+                    if(!$endorse){
+                        PostEndorsement::create([
+                            'user_id'=>$user_id,
+                            'post_id'=>$post->id,
+                            'skill_id'=>$post->skill_id,
+                            'status'=>0,
+                        ]);
+                        $agency = User::find($user_id);
+                        $notification = new Notification();
+                            $notification->saveNotification([
+                                'type' => 7,
+                                'type_text'=>'agency_endorsement_post',
+                                'is_sent'=>1,
+                                'sender_id'=>$user->id,
+                                'receiver_id'=>$agency->id,
+                                'reference_id'=>$post->id,
+                                'message'=>$user->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
+                            ]);
+                        if($agency->device_token){
+                            
+                            $notification->sendNotification([
+                                'message' => [
+                                    'token' =>$agency->device_token,
+                                    'notification' => [
+                                        'title' =>'Endorsement Post',
+                                        'body'  =>$agency->first_name.' like you to endrose post. Please review and consider his request. Thank you!'
+                                    ],
+                                    'data'=>[
+                                        'notification_id'=>$notification->id,
+                                        'type'=>'agency_endorsement_post',
+                                        'id'=>$post->id
+                                    ]
+                                ]
+                            ]);
+                            
+                        }
+                    }
+                    array_push($existingIds, $user_id);
+                }
+                if(count($existingIds)){
+                    PostEndorsement::where('post_id',$id)->whereNotIN('user_id',$existingIds)->delete();
+                }  
+            }else{
+                PostEndorsement::where('post_id',$id)->delete();
+            }
         	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
         }
     }
@@ -304,21 +487,51 @@ class PostController extends BaseController
     /*
     * Get all Videos
     */
-    public function getMedia(Request $request){
-        $user       = $request->user();
+    public function getMedia(Request $request){        
         $validator = Validator::make($request->all(), [           
             'type' =>['required', 'integer', 'between:1,2'],
+            'user_id'=>['nullable']
         ],[
             'type.between'=>'Type field must be 1 or 2'
         ]);
         if ($validator->messages()->first()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         }else{
+            $user       = $request->user();
+            if($request->user_id){
+                $user = User::find($request->user_id);
+            }
             $pageSize  = $request->page_size ?? $this->pageSize;  
             $videoes = PostGallery::where('type',$request->type)->whereHas("post", function ($q) use ($user) {
                     $q->where('author_id', $user->id);
             })->orderBy('id','desc')->paginate($pageSize);
             return new GalleryCollection($videoes);
+        }
+    }
+    public  function endorsementStatus(Request $request){
+        $validator = Validator::make($request->all(), [           
+            'status' =>['required', 'integer', 'between:1,2'],
+            'post_id' => 'required|integer|exists:posts,id',
+        ],[
+            'type.between'=>'Type field must be 1 or 2'
+        ]);
+        if ($validator->messages()->first()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            $user  = $request->user();
+            $model = PostEndorsement::where('post_id',$request->post_id)->where('user_id',$user->id)->first();
+            if($model){
+                $model->status = $request->status;
+                $model->save();
+                $typeText = [
+                    1=>'Accepted',
+                    2=>'Rejected'
+                ];
+                return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
+            }else{
+                return $this->responseApi([], false,'Invalid endorsement', 400);
+            }
+            
         }
     }
 }

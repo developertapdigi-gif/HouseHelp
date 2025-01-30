@@ -14,12 +14,16 @@ class JobObserver
         $agency = User::find($job->agency_id);
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
+        $premium = NULL;
+        if($agency->subscription->plan->name == 'Premium Plan' || $agency->subscription->plan->name == 'premium plan' || $agency->subscription->plan->name == 'Premium plan')
+        $premium = 1;
         #add Job in feed
-        if($job->status==1){
+        if(in_array($job->status,[1,2])){
             HomeFeed::create([
                 'job_id'=>$job->id,
                 'type'=>1,
                 'user_id'=>$job->agency_id,
+                'premium'=>$premium
             ]);
         }
     }
@@ -33,7 +37,7 @@ class JobObserver
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
         #add Job in feed
-        if($job->status==1){
+        if( in_array($job->status,[1,2]) ){
             HomeFeed::updateOrCreate(
                 [
                     'job_id'=>$job->id

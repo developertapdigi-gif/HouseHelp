@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use App\Models\UserConnection;
 class UserResource extends JsonResource
 {
     /**
@@ -14,6 +14,16 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user       = $request->user();  
+        $isFRqSent  = UserConnection::where('status',0)
+                    ->where('user_id',$user->id)->where('connection_id', $this->id)
+                    ->orWhere('user_id',$this->id)
+                    ->where('connection_id',$user->id)
+                    ->exists(); 
+        $isonline = false;
+        if($this->active_status == 1){
+            $isonline = true;
+        }
         return [
             'id'=>$this->id,
             'first_name'=>$this->first_name,
@@ -24,14 +34,17 @@ class UserResource extends JsonResource
             'mobile'=>$this->mobile,
             'address'=>$this->address,
             'abn_acn'=>$this->abn_acn,     
+            "is_online" => $isonline,     
+            "is_logged_in" =>(boolean)$this->is_logged_in,     
             'notification_status'=>$this->notification,  
             'post_count'=>$this->posts->count(), 
-            'connect_count'=>0, 
+            'connect_count'=>$this->connection_count, 
             'over_all_rating'=>$this->over_all_rating,      
             'logo'=>$this->logo ? url($this->logo): '',          
             'skill_id' => $this->skill_category_id ? new SkillResource($this->SkillCategory) : null,
             'badge_id' =>$this->badge ? new BadgeResource($this->badge) : null,
-            'profile_picture '=>$this->profile_picture  ? url($this->profile_picture ): '',
+            'profile_picture'=>$this->profile_picture  ? url($this->profile_picture ): '',
+            'is_request_sent'=>$isFRqSent
         ];
     }
 }

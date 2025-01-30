@@ -11,9 +11,9 @@
             <div class="col-xl-4 col-lg-3 col-md-12">
                 <div class="border-sub-block">
                     <b>Current Plan</b>
-                    <p class="mt-2">Basic Plan</p>
-                    <p>Pending Subscription Limits - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
-                    <p class="blue-font"><b>Used Subscription Limits - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
+                    <p class="mt-2">{{$activeSubscription->plan->name}}</p>
+                    <p>Unused Job Posting - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
+                    <p class="blue-font"><b>Used Job Posting - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
                 </div>
             </div>
             <div class="col-xl-4 col-lg-5 col-md-12">
@@ -48,8 +48,8 @@
 <div class="subscription-detail">
     <div class="row">
         <div class="col-12">
-            <h2 class="text-danger">Your Agency don't have a active subscription</h2>
-            <p class="d-inline-block mt-2 fw-bold">Please subscribe one of below plan as per your need and get your exclusive benefits today.</p>
+            <h2 class="text-danger">Your agency doesn’t have an active subscription.</h2>
+            <p class="d-inline-block mt-2 fw-bold">Please subscribe to get your exclusive benefits today.</p>
         </div>
     </div>
 </div>
@@ -64,7 +64,7 @@
             @if($upgradeAble)
                 Upgrade your subscription plan    
             @elseif($activeSubscription && !$upgradeAble)
-                You are already on a heigher plan
+                You are already on a higher plan
             @elseif(!$activeSubscription && $expiredSubscription)        
                 Renew your subscription plan   
             @else  
@@ -72,9 +72,9 @@
             @endif           
         </h2>        
         <div class="sub-plan-btns">
-            @if(request()->type == 'yearly')
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="yearly-button plan-white-button">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="monthly-button plan-blue-button">Yearly</button></a>
+            @if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2))
+                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button plan-white-button">Monthly</button></a>
+                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button plan-blue-button">Yearly</button></a>
             @else
                 <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0 plan-blue-button">Monthly</button></a>
                 <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button plan-white-button">Yearly</button></a>
@@ -85,33 +85,20 @@
     @foreach($plans as $_plan)   
         <div class="col-md-4 my-2">
             <div class="sub-service agency-sub-service">
-                <div class="title"><i class="bi bi-tag-fill {{$_plan->class_name}}-tag"></i>
+                <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
                     <h3>{{$_plan->name}}</h3>
                 </div>
                 <div class="package-detail {{$_plan->class_name}}-plan-detail">
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Monthly Job Postings: Post up to {{$_plan->job_limit}} jobs per month</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Tradesmen Access: View profiles and portfolios of up to {{$_plan->tradesman_limit}} tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p> Communication: In-app messaging with tradesmen</p>
-                    </div>
-                    <div>
-                        <i class="bi bi-check"></i>
-                        <p>Support: Standard customer support</p>
-                    </div>
+                
+                    {!! $_plan->description !!}
+                    
                 </div>
                 <div class="package-bottom-detail {{$_plan->class_name}}-plan-desc">
                     @php
                         $twelveMonthFees = $_plan->monthly_price*12;
                         $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
                         
-                        if(request()->type == 'yearly'){
+                        if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2)){
                             $subscriptionType = 2;
                             $price = number_format($_plan->yearly_price,0);
                         }else{
@@ -122,7 +109,14 @@
 
                     <b>${{$price}}</b>
 
-                    <p>Annually Save {{ number_format($savingAmount,2) }}%</p>
+                    <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
+                    @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
+                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
+                    @endif
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
@@ -132,6 +126,7 @@
                          <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Rejected</button>
                     @endif
                     
+
                     @if(!$activeSubscription && !$pendingSubscription)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Choose Plan</button>
                     @elseif($upgradeAble && in_array($_plan->id,$upgradeAble))
@@ -141,11 +136,50 @@
             </div>
         </div> 
     @endforeach
+    <div class="col-md-4">
+                <div class="sub-service agency-sub-service">
+                    <div class="title"><i class="fas brown-tag"></i>
+                        <h3>Pay-as-you-go</h3>
+                    </div>
+                    <form id="pay-as-you-form">
+                    @csrf
+                    <div class="package-detail brown-plan-detail">
+                    
+                    @foreach($addonplans as $_aplans)
+                        <div> <input type="checkbox" name="amount" data-planid="{{$_aplans->id}}" value="    {{$_aplans->price}}">{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                    @endforeach                    
+                    </div>
+                    <div class="package-bottom-detail brown-plan-desc">                            
+                       <button class="btn-primary" type="submit">Choose Plan</button>
+                    </div>
+                    </form>
+                </div>
+            </div>
     </div>
 </div>                
 @endsection
 @section('script')
 <script type="text/javascript">
+    $(document).ready(function() {
+      $('#pay-as-you-form').submit(function(e){
+        e.preventDefault();
+
+        var amount = $('input[name="amount"]:checked').map(function() {
+                    return this.value;
+                }).get();
+                var id = $('input[name="amount"]:checked').map(function() {
+                    return this.getAttribute('data-planid');
+                }).get();
+                console.log(amount.length);
+                console.log(id); 
+                if(amount.length == 0){
+                    Swal.fire("Warning!", "Please select atleast one option.",
+                                "error");
+                }else{
+                    window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
+                }
+      });  
+    });
 var token = "{{ csrf_token() }}";
 function SubscribeNow(id) {
     if (id) {
@@ -167,33 +201,8 @@ function SubscribeNow(id) {
                 var type = 1;
                 if(subtype=='yearly'){
                     type = 2;
-                }       
-                $.ajax({
-                    method: "POST",
-                    url: "{{route('subscription.store')}}",
-                    data: {id: id, _token: token,type:type},
-                    success: function(response) {
-                        $('.loader').hide();
-                        if (response.status==200) {
-                           Swal.fire({
-                              title: 'Done!',
-                              text:response.message,
-                              icon: 'success',
-                              confirmButtonText: 'ok',
-                              showCloseButton: true,
-                                willClose: () => {
-                                location.reload();
-                              }
-                            });
-                        } else {
-                            Swal.fire("Error!", "Please try later");
-                        }
-                    },
-                    error: function(xhr, ajaxOptions, thrownError) {
-                         $('.loader').hide();
-                        Swal.fire("Error!", "Error, Please Try Again", "error");
-                    }
-                });
+                }
+                window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+type;
             }
         });
     }

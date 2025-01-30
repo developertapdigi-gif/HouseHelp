@@ -18,6 +18,7 @@ class SettingController extends Controller
        // echo'<pre>';print_r($request->all());die;
         $request->validate([
             'site_logo' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'favicon' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'site_name' => 'required',
             'emails'=>'required',
             'address' => 'required',
@@ -27,7 +28,7 @@ class SettingController extends Controller
             'monthly_reminder'=>'nullable',
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
-            'instagram_link'=>'nullable'
+            'linkedIn_link'=>'nullable'
         ]);
         $input = $request->all();
         if($request->hasfile('site_logo'))
@@ -35,6 +36,12 @@ class SettingController extends Controller
             $fileName = time().'.'.$request->site_logo->extension();
             $request->site_logo->move(public_path('uploads/logo'), $fileName);
             $input['site_logo'] = 'uploads/logo/'.$fileName;
+        }
+        if($request->hasfile('favicon'))
+        {
+            $fileName = time().'.'.$request->favicon->extension();
+            $request->favicon->move(public_path('uploads/favicon'), $fileName);
+            $input['favicon'] = 'uploads/logo/'.$fileName;
         }
         $model = Setting::create($input);
         return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');
@@ -52,6 +59,7 @@ class SettingController extends Controller
         $model  = Setting::find($id);
         $request->validate([
             'site_logo' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'favicon' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'site_name' => 'required',
             'emails'=>'required',
             'address' => 'required',
@@ -61,7 +69,7 @@ class SettingController extends Controller
             'monthly_reminder'=>'nullable',
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
-            'instagram_link'=>'nullable'
+            'linkedIn_link'=>'nullable'
         ]);
         //echo'<pre>';print_r($request->all());die;
 
@@ -70,10 +78,19 @@ class SettingController extends Controller
         {
 
             $fileName = time().'.'.$request->site_logo->extension();
-            $request->site_logo->move(public_path('uploads/jobs'), $fileName);
-            $input['site_logo'] = 'uploads/jobs/'.$fileName;
+            $request->site_logo->move(public_path('uploads/logo'), $fileName);
+            $input['site_logo'] = 'uploads/logo/'.$fileName;
         }else{
             $input['site_logo'] = $model->site_logo;
+        }
+        if($request->hasfile('favicon'))
+        {
+
+            $fileName = time().'.'.$request->favicon->extension();
+            $request->favicon->move(public_path('uploads/favicon'), $fileName);
+            $input['favicon'] = 'uploads/favicon/'.$fileName;
+        }else{
+            $input['favicon'] = $model->favicon;
         }
         $model->update($input);
         return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');

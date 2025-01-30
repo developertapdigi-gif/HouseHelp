@@ -19,27 +19,7 @@
           <form id="createform" class="regular-form" action="{{ route('trader.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <!-- <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-                        </div> -->
+        
                         <div class="row">  
                           <div class="col-md-12">        
                             <label>Upload Picture</label>                         
@@ -49,7 +29,7 @@
                                         </div> 
                                     </div>
                                     <div class="fallback">                            
-                                        <input type="hidden" name="profile_picture" id="filenames" value="{{old('filenames')}}" />
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
                                     </div>
                             </div>
                         </div>
@@ -105,40 +85,7 @@
                 @enderror
               </div>
             </div>
-            <div class="row mt-3">
-              <div class="col-6">
-                <label class="form-label">Agency<span class="text-danger">*</span></label>
-                <div class="input-group">
-
-                    <select name="agency_id" class="form-control form-select" aria-label="Default select example">
-                        <option value="">Select Agency</option>
-                        @foreach ($agency as $agencyname)
-                            <option value="{{ $agencyname->id}}" {{ ($agencyname->id == $model->agency_id)?'selected':''}}>{{ $agencyname->first_name.' '.$agencyname->last_name }}</option>
-                        @endforeach
-
-                      </select>
-                </div>
-                @error('agency_id')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-              <div class="col-6">
-                <label class="form-label">Status<span class="text-danger">*</span></label>
-                <div class="input-group">
-
-                    <select name="status" class="form-control form-select" aria-label="Default select example">
-                        <!--option value="0">Select Status</option-->
-                        @foreach ($status as $key=>$statusvalue)
-                            <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
-                        @endforeach
-
-                      </select>
-                </div>
-                @error('status')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-            </div>
+            
             <div class="row mt-3">
               <div class="col-6">
                 <label class="form-label">Skill Category<span class="text-danger">*</span></label>
@@ -171,6 +118,25 @@
                   @error('badge_id')
                   <div class="alert alert-danger">{{ $message }}</div>
                   @enderror
+              </div>
+            </div>
+            <div class="row mt-3">
+              
+              <div class="col-6">
+                <label class="form-label">Status<span class="text-danger">*</span></label>
+                <div class="input-group">
+
+                    <select name="status" class="form-control form-select" aria-label="Default select example">
+                        <!--option value="0">Select Status</option-->
+                        @foreach ($status as $key=>$statusvalue)
+                            <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
+                        @endforeach
+
+                      </select>
+                </div>
+                @error('status')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
               </div>
             </div>
             <div class="row">
@@ -228,7 +194,7 @@
 <script type="text/javascript">
   Dropzone.autoDiscover = false;  
 var dropzone = new Dropzone('div#imgzone', {
-    url: "{{ route('agent.storeImage') }}",
+    url: "{{ route('trader.storeImage') }}",
     headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
     addRemoveLinks:true,
     thumbnailWidth: 200,
@@ -255,12 +221,13 @@ if(mockFile.name){
 }
 $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
 });
     function initialize() {
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();

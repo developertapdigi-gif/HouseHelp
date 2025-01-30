@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\{Job,JobLike};
+use App\Models\{Job,JobLike,JobApplication};
 class JobResource extends JsonResource
 {
     /**
@@ -25,9 +25,21 @@ class JobResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
-        $jobLike   = JobLike::where('task_id',$this->id)
-                    ->where('user_id',$user->id)
-                    ->first(); 
+        $jobLike   = JobLike::where('task_id',$this->id)->where('user_id',$user->id)->first(); 
+        $applied = JobApplication::where('bidder_id',$user->id)->where('task_id',$this->id)->first();
+        $is_applied = 0;
+        if($applied){
+            $is_applied = 1;
+        }
+        $status = 'Open';
+        $today      = date('Y-m-d 00:00:00'); 
+        if($applied && $applied->status==1 && $this->start_date>$today){
+            $status = 'Upcoming';
+        }else if($applied && $applied->status==1 && $this->start_date<=$today && $this->end_date>=$today){
+            $status = 'Ongoing';
+        }else if($applied && $applied->status==1 && $this->end_date<$today){
+            $status = 'Completed';
+        }
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
@@ -41,6 +53,8 @@ class JobResource extends JsonResource
             'maximum_price'=>$this->maximum_price,
             'start_date'=>$this->start_date,
             'end_date'=>$this->end_date,
+            'status'=>$status,
+            'is_applied'=>$is_applied,
             'note'=>$this->note,      
             'like_count'=>$likes->count(),
             'user_likes'=>new JobLikeResource($jobLike),           

@@ -36,10 +36,16 @@
                 <div class="row">
                   <div class="col-6">
                   <input id="minimum_range" name="minimum_range" min="0" class="form-control @error('minimum_range') is-invalid @enderror" type="number" value="{{ old('minimum_range') ?? $model->minimum_range }}">
-                  </div>
+                  @error('minimum_range')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror  
+                </div>
                   <div class="col-6">                   
                   <input id="maximum_range" name="maximum_range" min="0" class="form-control @error('maximum_range') is-invalid @enderror" type="number" value="{{ old('maximum_range') ?? $model->maximum_range}}">
-                  </div> 
+                  @error('maximum_range')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror  
+                </div> 
                 </div>                
               </div>
 
@@ -47,18 +53,41 @@
                 <label class="form-label">Status<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select name="status" class="form-control form-select" aria-label="Default select example">
+                    <select name="status" class="form-control form-select" aria-label="Default select example" {{($model->JobBadge)?'disabled':''}}>
                         <option value="0">Select Status</option>
                         @foreach ($status as $key=>$statusvalue)
                             <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
                         @endforeach
 
                       </select>
+                      @php 
+                      if($model->JobBadge){
+                        @endphp
+                        <input type="hidden" name="status" value="{{$model->status}}" />
+                      @php   
+                      }
+                      @endphp
                 </div>
-                @error('company_id')
+                @error('status')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
+            </div>
+            <div class="row">
+            <div class="col-md-6">
+                    <label class="form-label">Class Name<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <select name="class_name" class="form-select form-select-lg @error('class_name') is-invalid @enderror">
+                            <option value="">Select Class Name</option>
+                            @foreach ($classnames as $key =>$classname)
+                                <option value="{{ $key}}" @if($key==$model->class_name || $key==old('class_name')) selected @endif>{{ $classname }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('class_name')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
             </div>
             <div class="row">
               <div class="mt-5">

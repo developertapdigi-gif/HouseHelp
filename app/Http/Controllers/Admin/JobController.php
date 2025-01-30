@@ -7,11 +7,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApproveJobPost;
+use App\Mail\CompleteJob;
+use App\Mail\CancelJob;
+use App\Mail\RejectJobPost;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
-use App\Models\{User,AgencySubscription};
+use App\Models\{User,AgencySubscription,Notification,JobTradersComplaint};
 use App\Models\Badge;
 use Carbon\Carbon;
 
@@ -28,10 +31,10 @@ class JobController extends Controller
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
         }
-       //echo'<pre>';print_r($request->all());die;
         if(!empty($request->all())){
-            //print_r($request->all());die;
             $query = $request->query('title');
             $skill = ($request->query('skill_id') && $request->skill!='-1')?$request->query('skill_id'):'';
             if($query)
@@ -41,14 +44,16 @@ class JobController extends Controller
         $text   = Job::JOBLABEL;
         $today  = date('Y-m-d 00:00:00');
         if($request->type==$text[3]){ // ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
-        }else if($request->type==$text[2]){ //upcoming
-            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
+        }else if($request->type==$text[2]){ //upcoming 
+            $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
             $condition .= " and status = 6";
-        }else{
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+        }else if($request->type==$text[1]){ // open
+            $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
+        }else{ // draft
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status=0";
         }    
         if($request->skill_id && $request->skill_id!='-1'){
             $condition .= " and skill_category={$request->skill_id}";
@@ -59,55 +64,49 @@ class JobController extends Controller
         return view('admin.job.list_n_grid',compact('jobs','skill_categories','text','notfound'));
         
     }
-    public function gridIndex(){
-        $user = Auth::user();
-        if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
-        }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
-        }
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);      
-        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
-    }
-
-    public function gridOngoingIndex(){
-        $user = Auth::user();
-        if($user->user_type == User::ROLE['agency']){
-            $condition = " (agency_id = '$user->id')";
-        }elseif($user->user_type == User::ROLE['admin']){
-            $condition = "(status != 0)";
-        }
-        $currentDate = date('Y-m-d');  
-        $condition .= "(start_date <= '$currentDate' and end_date >= '$currentDate')";
-        $model = DB::table('tasks')->whereRaw($condition)->paginate(10);     
-        return view('admin.job.grid-index',['model'=> $model,'count'=>count($model)]);
-    }
-
-    public function upcoming(){
-        return view('admin.job.upcoming');
-    }
-    public function ongoing(){
-        return view('admin.job.ongoing');
-    }
-    public function completed(){
-        return view('admin.job.completed');
-    }
+   
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        $status = Job::STATUS;
-        $categories =SkillCategory::getAllSkillCategory();
-        $agencies = User::getAgencyList();
-        $company_address = '';
-        if(Auth::user()->user_type == User::ROLE['agency']){
-            $company_address = Auth::user()->address;
-            $company_latitude = Auth::user()->latitude;
-            $company_longitude = Auth::user()->longitude;
+        $user = Auth::user(); 
+        $sub_user = 0;
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+            $sub_user = 1;
         }
-        $experience_range = Badge::getAllBadges();
-        return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
+        $subcription = AgencySubscription::where('agency_id',$agency_id)->first();
+        //echo'<pre>';print_r($subcription);die;
+        if($subcription){
+            if($subcription->job_limit > $subcription->used_job_qty){
+                $status = Job::STATUS;
+                $categories =SkillCategory::getAllSkillCategory();
+                $agencies = User::getAgencyList();
+                $company_address = '';
+                if(Auth::user()->user_type == User::ROLE['agency']){
+                    $company_address = Auth::user()->address;
+                    $company_latitude = Auth::user()->latitude;
+                    $company_longitude = Auth::user()->longitude;
+                }elseif(Auth::user()->user_type == User::ROLE['agency_sub_user']){
+                    $company_address = Auth::user()->agency->address;
+                    $company_latitude = Auth::user()->agency->latitude;
+                    $company_longitude = Auth::user()->agency->longitude;
+                }
+                $experience_range = Badge::getAllBadges();
+                return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
+            }else{
+                if($sub_user ==1){
+                    return redirect('dashboard')->with('error', "You are not allowed to post a job please contact your agency!");
+                }else{
+                    return redirect('subscription');
+                }
+            }
+    }else{
+            return redirect('subscription');
+        }
     }
 
     public function storeMedia(Request $request)
@@ -134,10 +133,8 @@ class JobController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        //echo'<pre>';print_r($request->all());die;   
-        $request->validate([
-            //'image'=> 'nullable',
+    {        
+        $request->validate([         
             'title'=>'required',
             'skill_category'=> 'required',
             'agency_id'=> 'required',
@@ -158,25 +155,62 @@ class JobController extends Controller
         $input = $request->all();
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
-        $input['agency_id'] =Auth::user()->id;
-        $input['status'] =1;
-       /*  if($request->hasfile('image'))
-        {
-            $fileName = time().'.'.$request->image->extension();
-            $request->image->move(public_path('uploads/jobs'), $fileName);
-            $input['image'] = 'uploads/jobs/'.$fileName;
-        } */
+        $input['created_by'] =Auth::user()->id;
+        $input['updated_by'] =Auth::user()->id;        
+       $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription) && $request->status != 0){
+                $subscription->increment('used_job_qty', 1);
+            }
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
 
+    public function preview(Request $request){
+        $data = $request->session()->all();
+        $agency = User::find($request->agency_id);
+        $jobmodel = new Job;
+        $data = [
+            'image'=>$request->image,
+            'title'=>$request->title,
+            'skill_category'=>$request->skill_category,
+            'agency_id'=>$request->agency_id,
+            'experiance_range'=>$request->experiance_range,
+            'number_of_employees'=>$request->number_of_employees,
+            'status'=> $jobmodel->getStatusValue($request->status),
+            'company_address'=>$request->company_address,
+            'company_latitude'=>$request->company_latitude,
+            'company_longitude'=>$request->company_longitude,
+            'location'=>$request->location,
+            'latitude'=>$request->latitude,
+            'longitude'=>$request->longitude,
+            'start_date'=>$request->start_date,
+            'end_date'=>$request->end_date,
+            'minimum_price'=>$request->minimum_price,
+            'maximum_price'=>$request->maximum_price,
+            'note'=>$request->note,
+            'agency_name'=>$agency->agency_name,
+            'logo'=>$agency->logo,
+            'address'=>$agency->address,
+            'facebook'=>$agency->facebook_url,
+            'linkedin'=>$agency->linkedin_url,
+            'twitter'=>$agency->twitter_url,
+            'over_all_rating'=>$agency->over_all_rating
+        ];      
+        $request->session()->put($data);  
+        return response()->json(['status'=>200,'message'=>'']); 
+    }
+    public function previewdata(Request $request){
+        $data = $request->session()->all();
+        return view('admin.job.preview')->with('data',$data);
+    }
     /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
         $model = Job::find($id);
-        return view('admin.job.show')->with(['model'=>$model]);
+        $today  = date('Y-m-d 00:00:00');
+        return view('admin.job.show')->with(['model'=>$model,'today'=>$today]);
     }
 
     /**
@@ -217,24 +251,24 @@ class JobController extends Controller
             'minimum_price'=> 'required',
             'maximum_price'=> 'required|gt:minimum_price'
         ],
-        [
-            //'start_date.after' => 'Please select current date or greater than current date',
+        [            
             'end_date.after' => 'Please select greater than Start Date',
             'maximum_price'=> 'Please add greater than Minimum price'
         ]);      
-        //echo'<pre>';print_r($request->all());die;
+        $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
-        /* if($request->hasfile('image'))
-        {
-
-            $fileName = time().'.'.$request->image->extension();
-            $request->image->move(public_path('uploads/jobs'), $fileName);
-            $input['image'] = 'uploads/jobs/'.$fileName;
-        }else{
-            $input['image'] = $model->image;
-        } */
+        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+            if(!empty($subscription) && $request->status != 0){
+                $subscription->increment('used_job_qty', 1);
+            }else if($request->status == 0){
+                $subscription->decrement('used_job_qty', 1);
+            }
         $model->update($input);
-        return redirect('job')->with('success', 'Job has been updated successfully!');
+        if($request->ajax()){
+            return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
+        }else{
+            return redirect('job')->with('success', 'Job has been updated successfully!');
+        }
     }
 
     /**
@@ -244,6 +278,7 @@ class JobController extends Controller
     {
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model = Job::find($id);
+            DB::table('task_applications')->where('task_id',$model->id)->delete();
             $model->delete();
         }
         return response()->json(['data' => true]);
@@ -252,11 +287,11 @@ class JobController extends Controller
         $model = Job::find($request->id);  
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model->update(['status'=>2]);
-            /* $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
+            $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
             if(!empty($subscription)){
                 $subscription->used_job_qty += 1;
                 $subscription->update($subscription->used_job_qty);
-            } */
+            }
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
@@ -271,13 +306,46 @@ class JobController extends Controller
     //Approve Hired Employee
     public function approveEmployee(Request $request){
         $model = JobApplication::find($request->id);
-            $model->status = 1; // Accepted
-            $model->agency_id = Auth::user()->id;
+        $model->status = 1; // Accepted
+        $model->agency_id = Auth::user()->id;
         $model->save();
+        $job = Job::find($model->task_id);
+        $job->update(['is_hired'=>1]);
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        $data = [
+            'agency' => Auth::user()->agency_name,
+            'name' => $name,
+            'job_name'=>$job->title,
+            'start_date'=>date('Y-m-d',strtotime($job->start_date))
+        ];
+        $notification = new Notification();
+            $savedNotification = $notification->saveNotification([
+                'type' => 3,
+                'type_text'=>'agency_job_accept',
+                'sender_id'=>$model->agency_id,
+                'receiver_id'=>$model->trader->id,
+                'reference_id'=>$job->id,
+                'message'=> 'Your bid on '.$job->title.' has been accepted by '.Auth::user()->agency_name.'.'
+            ]);
+        if($model->trader->device_token){
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Accepted',
+                        'body'  =>'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'notification_id'=> (string)$savedNotification->id,
+                        'type'=>'agency_job_accept',
+                        'id'=>(string)$job->id
+                    ]
+                ]
+            ]);
+           
+        }
         Mail::to($trader_email)->send(new ApproveJobPost($data));
         return response()->json(['status' => true]);
     }
@@ -288,10 +356,45 @@ class JobController extends Controller
             $model->status = 2; //Rejected
             $model->agency_id = Auth::user()->id;
         $model->save();
+        $jobapp = JobApplication::where('task_id',$model->task_id)->get();
+        $job = Job::find($model->task_id);
+        if(count($jobapp)<=1){
+            $job->update(['is_hired'=>0]);
+        }
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
-        $data = ['agency' => Auth::user()->agencyname,'name' => $name];
+        $data = [
+            'agency' => Auth::user()->agency_name,
+            'name' => $name
+        ];
+        $notification = new Notification();
+            $savedNotification = $notification->saveNotification([
+                'type' => 4,
+                'type_text'=>'agency_job_cancel',
+                'sender_id'=>$model->agency_id,
+                'receiver_id'=>$model->trader->id,
+                'reference_id'=>$job->id,
+                'message'=> 'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name.'.'
+            ]);
+        if($model->trader->device_token){
+            
+            $notification->sendNotification([
+                'message' => [
+                    'token' =>$model->trader->device_token,
+                    'notification' => [
+                        'title' =>'Bid Rejected',
+                        'body'  =>'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name
+                    ],
+                    'data'=>[
+                        'notification_id'=>(string)$savedNotification->id,
+                        'type'=>'agency_job_cancel',
+                        'id'=>(string)$job->id
+                    ]
+                ]
+            ]);
+            
+        }
         Mail::to($trader_email)->send(new RejectJobPost($data));
         return response()->json(['status' => true]);
     }
@@ -317,6 +420,8 @@ class JobController extends Controller
             $condition = "agency_id = '$user->id'";
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
         }
 
         if($searchValue){
@@ -325,14 +430,16 @@ class JobController extends Controller
        
         # Job Tab filter starts from here        
         if($request->job_status==$text[3]){ //ongoing
-            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6 and status!=3";
         }else if($request->job_status==$text[2]){ //upcoming
-            $condition .= " and DATE(start_date) < '$today' and is_hired=1";
+            $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->job_status==$text[4]){ //completed
             $condition .= " and status = 6";
+        }else if($request->job_status==$text[1]){ //open
+            $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{
-            $condition .= " and DATE(end_date) > '$today' and is_hired!=1";
+            $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }
         if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category={$request->filter_skill}";
@@ -353,9 +460,6 @@ class JobController extends Controller
             
             $buttons = '';
 
-            /* if($value->status==1){
-                $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveJob(' . $value->id . ')"><i class="skill-table-action fas fa-check"></i></button>';
-            } */
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
@@ -363,10 +467,11 @@ class JobController extends Controller
             $data_arr[] = array(
               "id" =>$value->id,
               "title" =>ucfirst($value->title),
-              "start_date" => date('Y-m-d',strtotime($value->start_date)),
-              "end_date" => date('Y-m-d',strtotime($value->end_date)),
+              "start_date" => date('d/m/Y',strtotime($value->start_date)),
+              "end_date" => date('d/m/Y',strtotime($value->end_date)),
               'location'=>mb_strimwidth($value->location,0,30,'...'),           
               "number_of_employees"=> $value->number_of_employees,
+              "skill_category"=> $value->SkillCategory?$value->SkillCategory->name:'NA',
               'minimum_price'=>'$'.$value->minimum_price .' - $'. $value->maximum_price,          
               "buttons"=>$buttons
             );
@@ -400,7 +505,7 @@ class JobController extends Controller
         if($request->employee_status=='Hired'){
             $condition .= " and status=1";
         }else if($request->employee_status=='Applicant'){
-            $condition .= " and status=2";
+            $condition .= " and status=0";
         }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
@@ -417,7 +522,7 @@ class JobController extends Controller
             foreach ($collection as $key => $value) {
                 $buttons = '';
                 if(Auth::user()->user_type == User::ROLE['admin']){
-                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-eye"></i></a>';
+                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->bidder_id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
                 }else{
                     if($value->status != 2)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
@@ -425,8 +530,9 @@ class JobController extends Controller
                     if($value->status != 1)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
-                        <i class="fa fa-star unchecked"></i>
+                        <i class="fa fa-star unchecked me-0"></i>
                     </button>';
+                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark complaintModalbtn" data-bs-toggle="modal" data-bs-target="#complaintModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-flag"></i></button>';
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
@@ -448,8 +554,7 @@ class JobController extends Controller
         exit;
     }
 
-    public function ratingEmployee(Request $request){
-        //print_r($request->all());die;
+    public function ratingEmployee(Request $request){        
         $request->validate([
             'rating' => 'required',
             'comment' => 'required',       
@@ -457,21 +562,240 @@ class JobController extends Controller
           'rating.required'=>'Please enter rating',
           'comment.required'=>'Please enter comment',
       ]); 
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
         $model = JobApplication::findOrFail($request->task_id);
         $model->rating = $request->rating;
         $model->comment = $request->comment;
-        $model->agency_id = Auth::user()->id;
+        $model->agency_id = $agency_id;
         $model->save();
+        $bidderUser = User::find($model->bidder_id);
+        if($bidderUser->over_all_rating == 0){
+            $bidderUser->over_all_rating = $request->rating;
+        }else{
+            $bidderUser->over_all_rating = ($bidderUser->over_all_rating + $request->rating)/2;
+        }
+        $bidderUser->save();
         return response()->json(['status' => true]);
     }
 
     public function extensionEmployee(Request $request){
         $job_application = JobApplication::find($request->application_id);
-      if($job_application){
-        $job_application->end_date = $request->extension_date;
-        $job_application->agency_id = Auth::user()->id;
-        $job_application->save();
-        return response()->json(['status' => true]);
-      }
+        if($job_application)
+        {
+            $job_application->end_date = $request->extension_date;
+            $job_application->agency_id = Auth::user()->id;
+            $job_application->save();
+            $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 13,
+                    'type_text'=>'agency_extend_date',
+                    'sender_id'=>Auth::user()->id,
+                    'receiver_id'=>$job_application->bidder_id,
+                    'reference_id'=>$job_application->task_id,
+                    'message'=> Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                ]);
+                if($job_application->trader->device_token){
+                
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$job_application->trader->device_token,
+                            'notification' => [
+                                'title' =>'Job Completed',
+                                'body'  =>Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'agency_report_trader',
+                                'id'=>(string)$job_application->task_id
+                            ]
+                        ]
+                    ]);
+                    
+                }
+            return response()->json(['status' => true]);
+        }
+    }
+//agency_report_trader
+    public function complaintEmployee(Request $request){
+        $job_application = JobApplication::find($request->application_id);
+        if($job_application){
+            //$input = $request->all();
+            $input['agency_id'] = Auth::user()->id;
+            $input['task_id'] = $job_application->task_id;
+            $input['trader_id'] = $job_application->bidder_id;
+            $input['description'] = $request->description;
+            $user = User::find($job_application->bidder_id);
+            $user->update(['has_complain'=>1]);
+            JobTradersComplaint::create($input);
+            $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 10,
+                    'type_text'=>'agency_report_trader',
+                    'sender_id'=>Auth::user()->id,
+                    'receiver_id'=>$job_application->bidder_id,
+                    'reference_id'=>$job_application->task_id,
+                    'message'=> Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
+                ]);
+            if($job_application->trader->device_token){
+                
+                $notification->sendNotification([
+                    'message' => [
+                        'token' =>$job_application->trader->device_token,
+                        'notification' => [
+                            'title' =>'Job Completed',
+                            'body'  =>Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
+                        ],
+                        'data'=>[
+                            'notification_id'=>(string)$savedNotification->id,
+                            'type'=>'agency_report_trader',
+                            'id'=>(string)$job_application->task_id
+                        ]
+                    ]
+                ]);
+                
+            }
+            return response()->json(['status' => true]);
+        }
+    }
+
+    public function completeJob(Request $request){
+        $job = $model = Job::find($request->id);
+        $model->status = 6;
+        $model->update();
+        $traders = JobApplication::where('task_id',$request->id)->get();
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $userID = $user->id;
+            $agency_name = $user->agency_name;
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $userID = '';
+            $agency_name = '';
+        }else{
+            $userID = $user->agency_id;
+            $agency_name = $user->agency->agency_name;
+        }
+        if(count($traders)){
+            foreach($traders as $_trader){ 
+                $notification = new Notification();
+                    $savedNotification = $notification->saveNotification([
+                        'type' => 8,
+                        'type_text'=>'agency_job_complete',
+                        'sender_id'=>$userID,
+                        'receiver_id'=>$_trader->bidder_id,
+                        'reference_id'=>$request->id,
+                        'message'=> 'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
+                    ]);
+                if($_trader->device_token){
+                    
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$_trader->device_token,
+                            'notification' => [
+                                'title' =>'Job Completed',
+                                'body'  =>'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'agency_job_complete',
+                                'id'=>(string)$job->id
+                            ]
+                        ]
+                    ]);
+                }
+                $name = $_trader->trader->first_name;
+                $trader_email = $_trader->trader->email;
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                Mail::to($trader_email)->send(new CompleteJob($data));
+                return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
+            }
+        }
+    }
+    public function cancelJob(Request $request){
+        $job = $model = Job::find($request->id);
+        $today  = date('Y-m-d 00:00:00');
+        $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));
+        $model->status = 3;
+        $model->update();
+        
+        $traders = JobApplication::where('task_id',$request->id)->get();
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $userID = $user->id;
+            $agency_name = $user->agency_name;
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $userID = '';
+            $agency_name = '';
+        }else{
+            $userID = $user->agency_id;
+            $agency_name = $user->agency->agency_name;
+        }
+        if(count($traders)){
+            if($model->start_date < $added_hours){
+                $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
+                $agency = User::find($user_id);
+                if($agency->over_all_rating){
+                    $agency->over_all_rating = $agency->over_all_rating - 0.5;
+                    $agency->update();
+                }
+            }
+            foreach($traders as $_trader){
+                $input['sender_id'] = $userID;
+                $input['receiver_id'] = $_trader->bidder_id;
+                $input['reference_id'] = $request->id;
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 9,
+                    'type_text'=>'agency_job_withdraw_cancel',
+                    'sender_id'=>$userID,
+                    'receiver_id'=>$_trader->bidder_id,
+                    'reference_id'=>$request->id,
+                    'message'=> 'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
+                ]);
+                if($_trader->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$_trader->device_token,
+                            'notification' => [
+                                'title' =>'Job Canceled',
+                                'body'  =>'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'agency_job_withdraw_cancel',
+                                'id'=>(string)$job->id
+                            ]
+                        ]
+                    ]);
+                }
+                    
+                $name = $_trader->trader->first_name;
+                $trader_email = $_trader->trader->email;
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                Mail::to($trader_email)->send(new CancelJob($data));
+                return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
+            }
+        }else{
+            return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
+        }
+    }
+
+    public function getRating($id){
+        $job_application = JobApplication::find($id);
+        $data = [
+            'rating'=>$job_application->rating,
+            'comment'=> $job_application->comment,
+        ];
+        if(empty($data)){
+            $data = '';
+        }
+            return response()->json([
+                'status' => 'success',
+                'data' => $data
+            ]);
     }
 }

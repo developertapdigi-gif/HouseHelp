@@ -2,20 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
-use App\Http\Controllers\{HomeController,CkeditorController};
-use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController};
+use App\Http\Controllers\{HomeController,CkeditorController,CheckoutController};
+use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController,PreviewPostJobController,AddonPlansController};
 /* Common Routes*/
 Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('ckeditor.image-upload');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/mobile/contactus', [HomeController::class, 'contactUs'])->name('contactus');
 Route::post('contact/post',[HomeController::class, 'submitForm'])->name('submitform');
 Route::get('/services', [HomeController::class, 'services'])->name('services');
-
-Route::get('login', function() {
-    return redirect(route('user.login'));
-})->name('login');
-
+Route::get('/mobile/aboutus', [HomeController::class, 'aboutUs'])->name('aboutus');
+Route::get('/mobile/terms', [HomeController::class, 'terms'])->name('terms');
+Route::get('/mobile/privacy', [HomeController::class, 'privacy'])->name('privacy');
+Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');
         Route::post('loginpost', [UserController::class, 'loginPost'])->name('loginpost');
@@ -28,9 +28,17 @@ Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {
 });   
 
 Route::group(['middleware' => ['auth']], function() {
+    Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
+    Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
+    //Route::get('/search', [DashboardController::class,'search'])->name('dashboard.search');
+    Route::get('/global-search', [DashboardController::class, 'search'])->name('global.search');
+    Route::get('/earnings-data', [DashboardController::class, 'getEarningsData']);
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // profile
+    Route::post('user/media', [UserController::class, 'storeMedia'])->name('user.storeMedia');
+    Route::post('user/medialogo', [UserController::class, 'storeLogoMedia'])->name('user.storeLogoMedia');
+    Route::get('agency/fetch-recentjobs', [AgencyController::class, 'fetchRecentData'])->name('fetch.recentagencyjobs');
     Route::get('showprofile', [UserController::class, 'showProfile'])->name('showprofile');
     Route::get('profile', [UserController::class, 'getProfile'])->name('profile');
     Route::put('profile/update', [UserController::class, 'updateProfile'])->name('profile.update');
@@ -41,16 +49,23 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('job/media', [JobController::class, 'storeMedia'])->name('job.storeMedia');
         Route::get('job/fetch-jobs', [JobController::class, 'fetchData'])->name('fetch.jobs');
         Route::post('job/approve', [JobController::class, 'approveJob'])->name('job.approve');
+        Route::get('job/get-rating/{id}', [JobController::class, 'getRating'])->name('get.rating');
         Route::post('job/rating', [JobController::class, 'ratingEmployee'])->name('job.rating');
+        Route::post('job/complaint', [JobController::class, 'complaintEmployee'])->name('job.complaint');
         Route::post('job/extension', [JobController::class, 'extensionEmployee'])->name('job.extension');
         Route::get('job/hired-employees', [JobController::class, 'hiredEmployee'])->name('fetch.hiredemployees');
         Route::post('job/approveemployee', [JobController::class, 'approveEmployee'])->name('job.approveemployee');
         Route::post('job/rejectEmployee', [JobController::class, 'rejectEmployee'])->name('job.rejectEmployee');
+        Route::post('job/completeJob', [JobController::class, 'completeJob'])->name('job.completeJob');
+        Route::post('job/cancelJob', [JobController::class, 'cancelJob'])->name('job.cancelJob');
+        Route::post('job/preview', [JobController::class, 'preview'])->name('job.preview');
+        Route::get('preview/job', [JobController::class, 'previewData'])->name('job.previewdata');
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::post('agent/image', [AgentController::class, 'storeImage'])->name('agent.storeImage');
         Route::get('agent/changestatus/{id}',[AgentController::class, 'changeStatus'])->name('agent.changestatus');
         Route::resource('agent',AgentController::class);
+        Route::get('notification/viewed/{id}',[NotificationController::class, 'viewed'])->name('notification.viewed');
         Route::resource('notifications',NotificationController::class);  
         Route::resource('subscription',AgencySubscriptionController::class); 
         Route::get('like-endorse/{id}',[EndrosementPostController::class,'likeEndorse'])->name('like-endorse');
@@ -64,10 +79,13 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('skill-categories/changestatus/{id}',[SkillCategoriesController::class, 'changeStatus'])->name('skill-categories.changestatus');
         Route::resource('skill-categories',SkillCategoriesController::class);
         Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
+        Route::get('trader/fetch-recentjobs', [TraderController::class, 'fetchRecentData'])->name('fetch.recentjobs');
+        Route::post('trader/image', [TraderController::class, 'storeImage'])->name('trader.storeImage');
         Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');
         Route::resource('trader',TraderController::class);
         Route::get('agency/fetch-agency', [AgencyController::class, 'fetchData'])->name('fetch.agencies');
         Route::get('agency/changestatus/{id}',[AgencyController::class, 'changeStatus'])->name('agency.changestatus');
+        Route::post('agency/image', [AgencyController::class, 'storeImage'])->name('agency.storeImage');
         Route::resource('agency',AgencyController::class);
         Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
         Route::resource('role',RoleController::class);
@@ -77,7 +95,9 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('plans/activate', [SubscriptionPlanController::class, 'activateSubscription'])->name('plans.activate');
         Route::get('subscribers', [SubscriptionPlanController::class, 'getSubscribers'])->name('subscriber.view');
         Route::get('subscriber/list', [SubscriptionPlanController::class, 'fetchSubscriber'])->name('subscriber.list');
-        Route::resource('plans',SubscriptionPlanController::class); 
+        Route::get('subscriber/recentlist', [UserController::class, 'fetchSubscriber'])->name('showprofile.subscriberlist');
+        Route::resource('plans',SubscriptionPlanController::class);
+        Route::resource('addon-plans',AddonPlansController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');
         Route::resource('badges',BadgesController::class);
         Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');

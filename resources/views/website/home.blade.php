@@ -1,9 +1,12 @@
 @extends('website.layouts.master')
+@section('title')
+Home
+@endsection
 @section('content')
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">
       <div class="col-md-6 col-sm-12">
-        <h1>Connecting skilled trades of Australia with opportunity in construction</h1>
+        <h1>Connecting skilled trades of Australia with opportunities in construction</h1>
         <h3>Showcase your craft, find jobs and collaborate with Australia’s best tradesmen and companies in construction</h3>
         <div class="d-md-flex social-ads">
           <a href="#">
@@ -43,60 +46,56 @@
     Empowering the trades community with the tools to thrive in today’s competition 
     </h2>
     <div class="empower-images  justify-content-center desktop-content1 row">
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob1.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
         <p>Showcase your work</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob2.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/FindJobsEffortlessly.png') }}" />
         <p>Find jobs effortlessly</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob3.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/GetRecognised.png') }}" />
         <p>Get recognised</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/psd-images/mob4.png') }}" />
+      <div class="col-lg-3"><img src="{{ asset('images/JointheCommunity.png') }}" />
         <p>Join the community</p>
       </div>
     </div>
 
 
     <div id="carouselExampleControls" class="carousel slide mobile-content1" data-bs-ride="carousel">
+    <ol class="carousel-indicators app-image-indicators">
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="3" aria-label="Slide 3"></button>
+  </ol>
       <div class="carousel-inner">
-        <div class="carousel-item active" data-bs-interval="100000000">
+        <div class="carousel-item active" >
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob1.png') }}"  />
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <img class="d-block" src="{{ asset('images/ShowcaseYourWork.png') }}"  />
+            <p>Showcase your work</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob2.png') }}" />
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <img class="d-block" src="{{ asset('images/FindJobsEffortlessly.png') }}" />
+            <p>Find jobs effortlessly</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob3.png') }}"/>
-            <p>Find jobs effortlessly and receive real time notifications</p>
+            <img class="d-block" src="{{ asset('images/GetRecognised.png') }}"/>
+            <p>Get recognised</p>
           </div>
         </div>
-        <div class="carousel-item" data-bs-interval="100000000">
+        <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/psd-images/mob4.png') }}"/>
-            <p>Get connected to people</p>
+            <img class="d-block" src="{{ asset('images/JointheCommunity.png') }}"/>
+            <p>Join the community</p>
           </div>
         </div>
       </div>
 
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon bi bi-chevron-compact-left" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon bi bi-chevron-compact-right" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-
+    
     </div>
 
   </section>
@@ -105,9 +104,9 @@
     <h2 class="mid-title">
     Explore the platform to connect with skilled tradesmen
     </h2>
-    <p style="font-size: 20px; color:#636364;text-align: center; margin-bottom: 65px;">Discover top talent, post job listings in minutes and manage jobs
+    <p class="slider-sub-detail">Discover top talent, post job listings in minutes and manage jobs
       seamlessly to hire the best tradesmen.</p>
-    <div class="container-fluid text-center my-3">
+    <div class="container-fluid text-center my-3"> 
 
 
         <!-----------------new slider--------->
@@ -132,8 +131,8 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
-          <h3>Hire with confidence and track your jobs</h3>
-          <p>Explore platform to connect with tradesmen far or near you and manage your jobs easily.</p>
+          <h3>Hire with confidence</h3>
+          <p>Explore the platform to connect with tradesmen far or near you and manage the jobs easily.</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img

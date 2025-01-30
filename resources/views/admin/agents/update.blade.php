@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Update Agent
+  Update Sub User
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -18,27 +18,7 @@
           <form id="createform" class="regular-form" action="{{ route('agent.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <!-- <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-                        </div> -->
+          
                         <div class="row">  
             <div class="col-md-12">        
                             <label>Upload Picture</label>                         
@@ -47,7 +27,7 @@
                                 <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
                             </div> </div>
                                     <div class="fallback">                            
-                                        <input type="hidden" name="profile_picture" id="filenames" value="{{old('filenames')}}" />
+                                        <input type="hidden" name="profile_picture" id="filenames" value="{{$model->profile_picture}}" />
                                     </div>
             </div>
         </div>
@@ -104,27 +84,10 @@
               </div>
             </div>
             
-            <div class="row mt-3">
-              <div class="col-6">
-                <label class="form-label">Status<span class="text-danger">*</span></label>
-                <div class="input-group">
-
-                    <select name="status" class="form-control form-select" aria-label="Default select example">
-                        <!--option value="0">Select Status</option-->
-                        @foreach ($status as $key=>$statusvalue)
-                            <option value="{{ $key }}" {{ ($key == $model->status)?'selected':''}}>{{ $statusvalue }}</option>
-                        @endforeach
-
-                      </select>
-                </div>
-                @error('company_id')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-            </div>
+           
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Update Trader</button>
+              <button class="btn btn-primary" type="submit">Update Sub User</button>
                 <a href="{{ route('agent.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-secondary btn btn-primary">Reset</a>
               </div>
@@ -196,12 +159,13 @@ if(mockFile.name){
 }
 $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
 });
     function initialize() {
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();

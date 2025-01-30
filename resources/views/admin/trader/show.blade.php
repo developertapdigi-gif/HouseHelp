@@ -14,6 +14,7 @@ if($model->profile_picture)
     }                           
 @endphp
 <div class="container-fluid middle-content dashboard-content">
+<input type="hidden" name="trader_id" id="trader_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="profile-black"></i>Trader Profile</h2>
 
@@ -69,7 +70,7 @@ if($model->profile_picture)
                                                  <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="{{$model->over_all_rating}}" readonly />
                                             </p> -->
                                             
-                                            <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating}}" type="range" value="{{$model->over_all_rating}}">
+                                            <input class="rating trader-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}">
                                             
                                                 
                                             
@@ -93,78 +94,19 @@ if($model->profile_picture)
                                         <b> Recent Job Posts</b>
                                         <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <table class="table mb-0">
+                                    <table class="table skill-table-list" id="ajax_table">
                                         <thead>
                                             <tr>
+                                                <th scope="col"></th>
                                                 <th scope="col">Job Name</th>
                                                 <th scope="col">Start Date</th>
-                                                <th scope="col">Location</th>
+                                                <!-- <th scope="col">Location</th> -->
                                                 <th scope="col">Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>800 Howard Ave, New Haven,..</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>c1/210 Willoughby Rd, St Leonards...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>Grand Commercial Tower, ...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>03/251 Oxford St, Bondi Junction..</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-
-                                        </tbody>
+                                        
                                     </table>
-                                    <div class="skill-table-pagintion d-flex">
-                                        <span> Showing 5 of 25 records</span>
-                                        <nav aria-label="Page navigation example float-right">
-                                            <ul class="pagination">
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-left"></i></a></li>
-                                                <li class="page-item"><a class="page-link active" href="#">1</a>
-                                                </li>
-                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-right"></i></a></li>
-                                            </ul>
-                                        </nav>
-                                    </div>
-
-
+                                    
                                 </div>
                             </div>
 
@@ -172,45 +114,21 @@ if($model->profile_picture)
                                 <div class="dashboard-listing">
                                     <div class="listing-title">
                                         <b>Completed Jobs</b>
-                                        <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <div class="listing-item  clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    @foreach($completedJobs as $_completed)
+                                    @if($_completed['jobTraderCompleted'])
+                                        <div class="listing-item  clearfix">
+                                        <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
+                                            <div style="width:90%">
+                                                <h4><a href="{{ route('job.show',$_completed['jobTraderCompleted']->id) }}">{{$_completed['jobTraderCompleted']->title}}</a></h4>
+                                                <p>{{$_completed['jobTraderCompleted']->location}}</p>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item clearfix ">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item last-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
+                                    @endif
+                                    
+                                    @endforeach
+                                    
 
 
                                 </div>
@@ -223,4 +141,42 @@ if($model->profile_picture)
             </div>   
 
 
+@endsection
+@section('script')
+<script type="text/javascript">
+var ajax_table;
+$(document).ready(function() {
+    ajax_table = $('#ajax_table').DataTable({
+        language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
+          processing: true,
+          serverSide: true,
+          searching: false,
+          bLengthChange: false,
+          order: [[0, 'desc']],
+          ajax: {
+            url:"{{route('fetch.recentjobs')}}",
+            data: function(data){                
+                data.trader_id  = $('#trader_id').val();                    
+            }
+          },
+          columns: [   
+            { data: 'id' },      
+            { data: 'title' },
+            { data: 'start_date' },
+            { data: 'status' },         
+            
+        ],
+        columnDefs: [          
+            //{ "searchable": false, targets: [1,2,3] },
+            { "orderable": false, "targets": [1,2,3] }
+        ],
+    });  
+    ajax_table.column( 0 ).visible( false ); 
+});
+</script>
 @endsection

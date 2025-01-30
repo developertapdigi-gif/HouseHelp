@@ -1,4 +1,7 @@
 @extends('website.layouts.master')
+@section('title')
+About Us
+@endsection
 @section('content')
 
 
@@ -10,29 +13,29 @@
             
 
             <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li>Home <i class="bi bi-arrow-right"></i></li>
+                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
                 <li>About Us</li>
             </ul>
         </div>
     </div>
 
-    <div class="container-fluid">
-        <div class="mid-content skill-about-content">
+    <div class="container">
+        <div class="mid-content skill-about-content no-side-padding">
             <div class="row">
                 <div class="col-lg-6 col-sm-12 col-md-12">
                     <div class="contact-left-content about-mobile-background">
                      <div class="about-left-banner pe-0">
                         <img class="img-fluid desktop-image" src="../images/about-mobile-background.png" />
-                        <img class="overlap-image img-fluid" src="../images/about-mobile.png" />
+                        <img class="overlap-image img-fluid" src="../images/about-mobile-1.png" />
                      </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12 col-sm-12">
-                    <h4>Welcome to Skill House</h4>
+                    <h4>Welcome to Tradehook</h4>
 
                     <div class="about-detail">
-                        <h5>Your Gateway to Quality Tradesmen Services and Job Opportunities!</h5>
-                        <p>At Skill House, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
+                        <h5>Your gateway to quality tradesmen services and job opportunities!</h5>
+                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
                             homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
                          professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>
 
@@ -43,7 +46,7 @@
 
                             <br>
                          <h5>Our Story</h5>
-                        <p>Skill House was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
+                        <p>Tradehook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
                              saw a need for a centralised platform that could not only help tradesmen showcase their skills but also streamline the job-finding process. </p>
 
                     </div>
@@ -55,7 +58,7 @@
                 <div class="clients-ads">
                 <div class="col-md-12 text-center">
                     <div class="sub-heading-logo">
-                        Trusted by 100+ clients around the world. Lorem ipsum dolor sit Trusted by 100+ clients around the world. Lorem ipsum dolor sit
+                        Trusted by many trades around Australia ….
                     </div>  
                 </div>
                 <div class="client-logo-section mb-5">

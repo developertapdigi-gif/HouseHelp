@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\SkillCategory;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 #[ObservedBy([\App\Observers\PostObserver::class])]
 class Post extends Model
@@ -38,15 +39,26 @@ class Post extends Model
         return $this->hasMany(PostComment::class,'post_id','id');
     }
     public function likes(){
-        return $this->hasMany(PostLike::class,'post_id','id');
+        return $this->hasMany(PostLike::class,'post_id','id')->where('type',1);
     }
 
     public function like()
     {
-        return $this->hasOne(PostLike::class, 'id', 'post_id');
+        return $this->hasOne(PostLike::class, 'id', 'post_id')->where('type',1);
     }
     public function endorsements(){
         return $this->hasMany(PostEndorsement::class,'post_id','id');
+    }
+
+    public function endorsementStatus()
+    {
+        $user = Auth::user();
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else{
+            $agency_id = $user->agency_id;
+        }
+        return $this->hasOne(PostEndorsement::class, 'post_id', 'id')->where('user_id',$agency_id);
     }
 
 

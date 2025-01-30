@@ -18,39 +18,21 @@
           <form id="createform" class="regular-form" action="{{ route('agency.update',$model->id) }}" method="POST" enctype="multipart/form-data">
           @csrf
           @method('PUT')
-          <!-- <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0"></div>
-
-                                </fieldset>
-                            </div>
-          </div> -->
+          
                         <div class="row">  
                           <div class="col-md-12">        
-                            <label>Upload Picture</label>                         
+                            <label>Upload Logo</label>                         
                                     <div id="imgzone"  class="dropzone upload_dropZone" style="height:auto;border:0">
                                         <div id="upload-label">
                                           <i class="bi bi-upload bold-upload" id="display-bold" onclick="$('.dropzone').get(0).dropzone.hiddenFileInput.click()"></i>
                                         </div> 
                                     </div>
                                     <div class="fallback">                            
-                                        <input type="hidden" name="profile_picture" id="filenames" value="{{old('filenames')}}" />
+                                        <input type="hidden" name="logo" id="filenames" value="{{$model->logo}}" />
                                     </div>
                             </div>
                         </div>
+                        
             <div class="row">
               <div class="col-6">
                 <label class="form-label">First Name<span class="text-danger">*</span></label>
@@ -166,7 +148,7 @@
 <script type="text/javascript">
    Dropzone.autoDiscover = false;  
 var dropzone = new Dropzone('div#imgzone', {
-    url: "{{ route('agent.storeImage') }}",
+    url: "{{ route('agency.storeImage') }}",
     headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
     addRemoveLinks:true,
     thumbnailWidth: 200,
@@ -186,19 +168,20 @@ var dropzone = new Dropzone('div#imgzone', {
       });
     }     
 });  
-let mockFile = { name: "{{$model->profile_picture}}",size:100};
+let mockFile = { name: "{{$model->logo}}",size:100};
 if(mockFile.name){
     $('#upload-label').css('visibility', 'hidden');
-    dropzone.displayExistingFile(mockFile,"{{asset($model->profile_picture)}}");  
+    dropzone.displayExistingFile(mockFile,"{{asset($model->logo)}}");  
 }
 $('.dz-remove').on('click',function(){
     $('#upload-label').css('visibility', 'visible');
+    $('#filenames').val('');
 });
     function initialize() {
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();

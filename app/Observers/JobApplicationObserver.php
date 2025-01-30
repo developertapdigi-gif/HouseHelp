@@ -44,7 +44,7 @@ class JobApplicationObserver
 
         if($application->status==1){
              Notification::create([
-                'message'=>ucfirst('Your application accepted by '.$agency->agency_name),
+                'message'=>ucfirst($application->trader->first_name.' your application accepted by '.$agency->agency_name),
                 'sender_id'=>$agency->id,
                 'receiver_id'=>$application->bidder_id,
                 'reference_id'=>$application->task_id,
@@ -53,7 +53,7 @@ class JobApplicationObserver
             ]);
         }else if($application->status==2){
             Notification::create([
-                'message'=>ucfirst('Your application rejected by '.$agency->agency_name),
+                'message'=>ucfirst($application->trader->first_name.' your application rejected by '.$agency->agency_name),
                 'sender_id'=>$agency->id,
                 'receiver_id'=>$application->bidder_id,
                 'reference_id'=>$application->task_id,

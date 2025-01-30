@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,SkillCategory,AgencySubscription};
-use App\Mail\PasswordReset;
+use App\Models\{User,SkillCategory,AgencySubscription,Job,JobTradersComplaint};
+use App\Mail\{PasswordReset,ApproveUser,BlockUser,UnBlock};
 use File;
 
 class AgencyController extends Controller
@@ -30,6 +30,26 @@ class AgencyController extends Controller
         $agencies = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
         return view('admin.agency.list_n_grid',compact('agencies','skill_categories'));
+    }
+
+    public function storeImage(Request $request)
+    {
+        $path = public_path('uploads/logo');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/logo/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
     }
 
     /**
@@ -53,7 +73,7 @@ class AgencyController extends Controller
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
             'address'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input              = $request->all();
         $input['user_type'] = User::ROLE['agency'];
@@ -77,7 +97,10 @@ class AgencyController extends Controller
     public function show(string $id)
     {
         $model = User::find($id);
-        return view('admin.agency.show')->with(['model'=>$model]);
+        $completedJobs = Job::whereRaw('agency_id ='.$id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
+        $complaint = JobTradersComplaint::whereRaw('agency_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
+        //print_r(count($complaint));die;
+        return view('admin.agency.show')->with(['model'=>$model,'completedJobs'=>$completedJobs,'complaint'=>$complaint]);
     }
 
     /**
@@ -100,22 +123,16 @@ class AgencyController extends Controller
     {
         $model  = User::find($id);
         $validator =  $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
+            'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users,email,'.$model->id,
-            'mobile' => 'required|unique:users,mobile,'.$model->id,
+            'mobile' => 'required|numeric|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'logo'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();
         $model->update($input);
-        if($request->hasfile('profile_picture')){
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $request->request->remove('profile_picture');
-            $model->profile_picture = 'uploads/profile/'.$fileName;
-            $model->save();
-        }
+        
         return redirect('agency')->with('success', 'Agency has been updated successfully!');
     }
 
@@ -130,6 +147,8 @@ class AgencyController extends Controller
             DB::table('tasks')->where('agency_id',$model->id)->delete();
             DB::table('task_applications')->where('agency_id',$model->id)->delete();
             DB::table('agency_subscriptions')->where('agency_id',$model->id)->delete();
+            DB::table('users')->where('agency_id',$model->id)->delete();
+            DB::table('ch_messages')->whereRaw("from_id=$model->id or to_id=$model->id")->delete();
             $model->delete();
         }
         return response()->json(['data' => true]);
@@ -170,7 +189,7 @@ class AgencyController extends Controller
             }
         }
         if($searchValue){
-            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%')";
+            $condition .= " and (agency_name like '%$searchValue%' or email like '%$searchValue%' or first_name like '%$searchValue%' or address like '%$searchValue%')";
         } 
      
         $totalRecords = User::select('count(*) as allcount')
@@ -198,10 +217,10 @@ class AgencyController extends Controller
             }
             if ($user->can('admin-agency-view')) {
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agency.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';  
-                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
+                $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i></button>';
             }          
             if ($value->has_complain==1) {
-                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
+                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
             }
             $url = '';
             if($value->logo && (File::exists(public_path($value->logo)))){
@@ -212,12 +231,14 @@ class AgencyController extends Controller
             $rating_value = $value->over_all_rating ?? 0;
             $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';
             $data_arr[] = array(
+                "id"=>$value->id,
               "logo"=>$url,            
               "first_name" => $value->agency_name ?? 'NA',
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
+              "created_at" => date('d M Y',strtotime($value->created_at)),
               "hiring_count" => $value->hiring_count,
               "completed_jobs" => $value->completed_jobs ?? 0,
-              'rating' => $rating,        
+              'over_all_rating' => $rating,        
               "buttons"=>$buttons
             );
         }
@@ -232,14 +253,89 @@ class AgencyController extends Controller
     }
 
     public function changeStatus($id){
+        $status = $_GET['oldstatus'];
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
-                $model->status = 0;
-            else
+            if($status == 1){
+                $model->status = 2;
+                $model->active_status=2;
+                $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'blocked'];
+                Mail::to($model->email)->send(new BlockUser($data));
+            }elseif($status == 2){
+                $model->status = 1;
+                $data = ['name'=>$model->first_name,'email' => $model->email];
+                Mail::to($model->email)->send(new UnBlock($data));
+            }else{
             $model->status = 1;
+            $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'approved'];
+                Mail::to($model->email)->send(new ApproveUser($data));
+            }
         $model->save();
         }
         return response()->json(['data' => true]);
+    }
+
+    public function fetchRecentData(Request $request){
+        $user = Auth::user();
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $userType = User::ROLE['admin'];
+        $today  = date('Y-m-d 00:00:00');
+        $text   = Job::JOBLABEL;
+        if($user->user_type == User::ROLE['agency']){
+            $condition = "agency_id = '$user->id'";
+        }elseif($user->user_type == User::ROLE['admin']){     
+            $condition = "agency_id = '$request->agency_id'";
+        }else{
+            $condition = "agency_id = '$user->agency_id'";
+        }
+
+        if($searchValue){
+            $condition .= " and (title like '%$searchValue%' or location like '%$searchValue%')";
+        }
+       
+        
+        $totalRecords = Job::select('count(*) as allcount')  
+            ->whereRaw($condition)        
+            ->count();
+        $totalRecordswithFilter = Job::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
+                    ->count();
+        $collection = Job::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('tasks.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+        foreach ($collection as $key => $value) {
+            
+            
+            $data_arr[] = array(
+               // "id" => $value->id,
+              "title" =>ucfirst($value->title),
+              "start_date" => date('Y-m-d',strtotime($value->start_date)),
+              'location'=>mb_strimwidth($value->location,0,30,'...'),  
+              'status'=>$value->getStatusValue($value->status),          
+             
+            );
+        }
+        $response = array(
+            "draw" => intval($draw),
+            "iTotalRecords" => $totalRecords,
+            "iTotalDisplayRecords" => $totalRecordswithFilter,
+            "aaData" => $data_arr
+        );
+        echo json_encode($response);
+        exit;
     }
 }

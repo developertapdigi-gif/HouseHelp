@@ -12,7 +12,7 @@ use App\Http\Resources\{BadgeResource,SkillResource};
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens;
-    CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3];
+    CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3,'agency_sub_user'=>4];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
 
@@ -43,7 +43,7 @@ class User extends Authenticatable
         if($status == 1){
             return "<a class='skill-activate'>Approve</a>";
         }elseif($status == 2){
-            return "<a class='skill-deactivate'>Blocked</a>";
+            return "<a class='skill-red-warning'>Blocked</a>";
         }else{
             return "<a class='skill-deactivate'>Pending</a>";
         }
@@ -65,13 +65,35 @@ class User extends Authenticatable
         return $this->hasOne(Badge::class,'id','badge_id');
     }
     public function JobApplication(){
-        return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status','1');
+        return $this->hasMany(JobApplication::class,'bidder_id','id')->where('status',1);
     }
     public function posts(){
-        return $this->hasMany(Post::class,'author_id','id')->where('status','1');
+        return $this->hasMany(Post::class,'author_id','id');
+    }
+    public function jobs()
+    {
+        return $this->hasMany(Job::class,'agency_id','id');
+    }
+
+    public function getUnReadCountSender(){
+        return $this->hasMany(ChMessage::class,'from_id','id')->where('seen',0);
+    }
+    public function getUnReadCountReceiver(){
+        return $this->hasMany(ChMessage::class,'to_id','id')->where('seen',0);
+    }
+    public function getUnreadSender($from_id,$to_id){
+        return ChMessage::where('from_id',$from_id)->where('to_id',$to_id)->where('seen',0)->count();
+    }
+    public function subscription()
+    {
+        return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
     }
 
     public function getApiData($user){
+        $isonline = false;
+        if($user->active_status == 1){
+            $isonline = true;
+        }
         return [            
             'id' => $user->id,
             'first_name' => $user->first_name,
@@ -79,16 +101,19 @@ class User extends Authenticatable
             'email' => $user->email,
             "mobile" => $user->mobile,
             "abn_acn" => $user->abn_acn,
+            "is_online" => $isonline,
+            "is_logged_in" =>(boolean)$user->is_logged_in,     
             "address" => $user->address,
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 
             'post_count'=>$this->posts->count(), 
-            'connect_count'=>0, 
+            'connect_count'=>$this->connection_count, 
             'skill_id' => $user->skill_category_id ? new SkillResource($this->SkillCategory) : null,
             'badge_id' =>$user->badge ? new BadgeResource($user->badge) : null,
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
+            'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
         ];
     }
 }

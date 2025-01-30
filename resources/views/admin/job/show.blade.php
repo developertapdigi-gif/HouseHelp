@@ -2,9 +2,13 @@
 @section('title')
  Job Detail
 @endsection
+@php 
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+@endphp
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-<input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
+                <input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
 
@@ -17,10 +21,24 @@
                         }else{
                             $style= "pointer-events: none;";
                         }
+                        if(Auth::user()->user_type == User::ROLE['agency'] || Auth::user()->user_type== User::ROLE['agency_sub_user']){
+                        
+                        if($model->is_hired == 1 && $model->start_date > $today && $model->status != 3 ){   
                         @endphp
-                        @hasrole('agency')
+                        <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
+                        @php 
+                        }elseif($model->is_hired == 1 && $model->start_date <= $today && $model->end_date >= $today && $model->status != 6){
+                        @endphp
+                        <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-check"></i>Complete Job</button>
+                        @php
+                        }
+                        if($model->status != 6){
+                        @endphp
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
-                        @endrole
+                        @php 
+                        }
+                    }
+                        @endphp
                     </div>
                 </div>
                 <div class="post-job">
@@ -85,9 +103,13 @@
                                     </div>
                                 </div>
                                 <div class="row mt-3">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <b>Address</b>
                                         <p>{{$model->location}}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <b>Skill Category</b>
+                                        <p>{{$model->SkillCategory?$model->SkillCategory->name:'NA'}}</p>
                                     </div>
                                 </div>
                                 <div class="row mt-3 no-border">
@@ -143,62 +165,48 @@
                             <div class="dashboard-listing job-listing pt-0">
                                 <div class="listing-title">
                                     <b> Recent Activities</b>
-                                    <button class="transparent-button">View All</button>
+                                    <!-- <button class="transparent-button">View All</button> -->
                                 </div>
-                                <div class="listing-item  clearfix first-listing blue">
+                                @php 
+                                $text = '';
+                                if(count($model->notificationAgency)){
+                                @endphp 
+                                @foreach($model->notificationAgency as $key=>$notify) 
+                                @php 
+                                    if($key == 0)
+                                    $class = 'first-listing blue';
+                                    elseif($key == (count($model->notificationAgency)-1))
+                                    $class = 'last-item';
+                                    else
+                                    $class = '';
+                                @endphp
+                                <div class="listing-item  clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                    <h4><a href="#">{{$notify->message}}</a></h4>
+                                    <!-- <p>40 E 7th St, New York, NY 10003, USA.</p> -->
                                     </div>
-                                    <small>23 may</small>
+                                    <small>{{date('d M',strtotime($notify->created_at))}}</small>
                                   </div>
-                                  <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>13 may</small>
-                                  </div>
-
-                                  <div class="listing-item clearfix ">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>23 may</small>
-                                  </div>
-                                  <div class="listing-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
-
-                                  <div class="listing-item last-item clearfix">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>8 may</small>
-                                  </div>
-
-
+                                @endforeach
+                                @php
+                                }else{
+                                    $text = 'No Result Found';
+                                }
+                                @endphp 
+                                {{$text}} 
+                                
                             </div>
                         </div>
                     </div>
                 </div>
                 
-
+</div>
 @endsection
 @section('script')
 <link href="{{ asset('css/flatpickr.min.css') }}" rel="stylesheet">
 <script src="{{asset('js/flatpickr.js')}}"></script>
+
 <!-- Rating Modals -->
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -249,6 +257,7 @@
     </div>
   </div>
 </div>
+
 <!-- Extension Modals -->
 <div class="modal fade" id="extensionModal" tabindex="-1" role="dialog" aria-labelledby="extensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -265,12 +274,47 @@
             <div class="row">                   
                 <label for="payment" class="form-label">Extension Date</label>
                     <div class="row">
+                                <div class="col-12">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
+                                    </div>
+                                </div>
+                        <input type="hidden" id="applicationId" />       
+                    </div>
+            </div>
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                    <button type="submit" class="btn bg-primary text-white">Submit</button>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
+<!-- Compliant Modals -->
+<div class="modal fade" id="complaintModal" tabindex="-1" role="dialog" aria-labelledby="complaintModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="complaint_form">   
+            @csrf
+            <div class="row">                   
+                <label for="payment" class="form-label">Description</label>
+                    <div class="row">
                         <div class="col-12">
                             <div class="input-group">
-                                <input type="text" class="form-control datepicker" placeholder="dd-mm-YYYY" name="end_date" id="end_date"  onfocus="focused(this)" onfocusout="defocused(this)" required>
+                            <textarea class="form-control" id="description" name="description" rows="6\4" required>{{ old('description') }}</textarea>
                             </div>
                         </div>
-                <input type="hidden" id="applicationId" />       
+                <input type="hidden" id="jobapplicationId" />       
             </div>
             
             <div class="row mt-4">    
@@ -284,7 +328,6 @@
     </div>
   </div>
 </div>
-
 <script type="text/javascript">
 
 var ajax_table;
@@ -331,6 +374,19 @@ $(document).ready(function() {
     $(document).on('click', '#for_rating', function () {
         var id = $(this).data('userid');
         $('#userId').val(id);
+        $.ajax({
+            method:'GET',
+            url: 'get-rating/'+id,
+            data: id,
+            success: function(response){
+                $('#comment').val(response.data.comment);
+                $('#rating').val(response.data.rating);
+                    $('#rating').attr('style','--value:'+response.data.rating);
+            },
+            error: function(xhr, status, error) {
+                console.log('Error fetching rating:', error);
+            }
+        });
     })
     // rating form
     $('#filter_form').submit(function(e){
@@ -347,9 +403,10 @@ $(document).ready(function() {
                 "comment": comment
             }
         }).done(function( response ) {
-            ajax_table.ajax.reload();
+            location.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Rating added Successfully.", "success");
+                            window.reload();
                         }else {
                             Swal.fire("Error!", "Rating cannot be added",
                                 "error");
@@ -384,7 +441,7 @@ $(document).on('click', '#for_extension', function () {
             ajax_table.ajax.reload();
                         if (response.status==true) {
                             Swal.fire("Done!", "Extension added Successfully.", "success");
-                            window.reload();
+                            window.location.reload();
                         }else {
                             Swal.fire("Error!", "Extension cannot be added",
                                 "error");
@@ -405,6 +462,34 @@ $('#end_date').flatpickr({
     minDate: "today",
     enableTime: false,
     dateFormat: "Y-m-d",
+});
+//complaint for trader
+$(document).on('click', '.complaintModalbtn', function () {
+    var id = $(this).attr('data-applicationid');
+    $('#applicationId').val(id);
+});
+$('#complaint_form').submit(function(e){
+    e.preventDefault();
+    var name = $('.complaint').prop('value');
+    var description = $('#description').val();
+    $.ajax({
+        type: "POST",
+        url: "{{route('job.complaint')}}",
+        data:{
+            "_token": "{{ csrf_token() }}",
+            "application_id": $('#applicationId').val(),
+            "description": description
+        }
+    }).done(function( response ) {
+        if (response.status==true) {
+                        Swal.fire("Done!", "Report added Successfully.", "success");
+                        window.location.reload();
+                    }else {
+                        Swal.fire("Error!", "Report cannot be added",
+                            "error");
+                    }
+                    
+    });
 });
 function approveEmployee(id,status) {
     if (id) {
@@ -494,5 +579,98 @@ function rejectEmployee(id,status) {
         });
     }
 }
+
+function completeJob(id) {
+    if (id) {
+            message = 'Are you sure you want to complete this job ?';
+    
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('.loader').show();
+                var url = "{{ route('job.completeJob') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        $('.loader').hide();
+                        ajax_table.ajax.reload();
+                        if (response.status==200) {
+                            Swal.fire("Done!", "Job has been completed Successfully.", "success");
+                            location.reload();
+                        } else {
+                            Swal.fire("Error!", "Error, Please Try Again",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+
+function cancelJob(id) {
+    if (id) {
+            message = 'Are you sure you want to cancel this job ?';
+    
+        Swal.fire({
+            text: message,
+            icon: "warning",
+            showCancelButton: !0,
+            buttonsStyling: !1,
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, Cancel",
+            customClass: {
+                confirmButton: "btn fw-bold btn-danger",
+                cancelButton: "btn fw-bold btn-secondary",
+            },
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('.loader').show();
+                var url = "{{ route('job.cancelJob') }}";               
+                $.ajax({
+                    headers: {
+                        "X-CSRF-Token": "{{ csrf_token() }}",
+                    },
+                    url: url,
+                    type: "POST",
+                    data: {id:id},
+                    success: function(response) {
+                        $('.loader').hide();
+                        ajax_table.ajax.reload();
+                        if (response.status==200) {
+                            Swal.fire("Done!", "Job has been canceled Successfully.", "success");
+                            location.reload();
+                        } else {
+                            Swal.fire("Error!", "Error, Please Try Again",
+                                "error");
+                        }
+                    },
+                    error: function(xhr, ajaxOptions, thrownError) {
+                        Swal.fire("Error!", "Error, Please Try Again", "error");
+                    }
+                });
+            }
+        });
+    }
+}
+
 </script>
 @endsection

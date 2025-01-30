@@ -17,6 +17,7 @@ class GalleryResource extends JsonResource
         return [
             'id'=>$this->id,
             'type'=>$this->type,
+            'post_id'=>$this->post_id,
             'path'=>url($this->path),
         ];
     }

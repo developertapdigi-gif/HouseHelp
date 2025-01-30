@@ -7,6 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
 class JobPost extends Mailable
@@ -27,6 +28,10 @@ class JobPost extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: new address(config('mail.from.address'),config('app.name')),
+            replyTo: [
+                new Address(config('mail.reply.email'),config('mail.reply.name')),
+            ],
             subject: 'Request For Approval',
         );
     }

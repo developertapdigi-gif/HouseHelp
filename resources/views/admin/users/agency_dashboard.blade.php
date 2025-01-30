@@ -3,6 +3,9 @@ use App\Models\Notification;
 
 @endphp
 @extends('admin.layouts.master')
+@section('title')
+Dashboard
+@endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
@@ -18,29 +21,29 @@ use App\Models\Notification;
           <div class="row">
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card blue-card">
-                   <i class="jobs-grey"></i>
+                   <i class="totaljob-grey"></i>
                    <div class="stat-card-text">Total Jobs</div>
                    <div class="stat-card-number">{{$totaljobs}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
-                   <i class="jobs-grey"></i>
+                   <i class="ongoingjob-grey"></i>
                    <div class="stat-card-text">Ongoing Jobs</div>
                    <div class="stat-card-number">{{$ongoingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card green-card">
-                   <i class="jobs-grey"></i>
+                   <i class="upcomingjob-grey"></i>
                    <div class="stat-card-text">Upcoming Jobs</div>
                    <div class="stat-card-number">{{$upcomingJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card black-card">
-                   <i class="jobs-grey"></i>
-                   <div class="stat-card-text">Assigned Jobs</div>
+                   <i class="newjob-grey"></i>
+                   <div class="stat-card-text">Opened Jobs</div>
                    <div class="stat-card-number">{{$asignedJobs->total()}}</div>
                 </div>
              </div>
@@ -53,9 +56,9 @@ use App\Models\Notification;
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
-                   <i class="skill-tile"></i>
-                   <div class="stat-card-text">Skillers</div>
-                   <div class="stat-card-number">15</div>
+                   <i class="endorsment-grey"></i>
+                   <div class="stat-card-text">Endrosement Post</div>
+                   <div class="stat-card-number">{{count($endrosementposts)}}</div>
                 </div>
              </div>
           </div>
@@ -64,7 +67,7 @@ use App\Models\Notification;
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Ongoing Jobs</b>
-                <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'ongoing']) }}"><button  class="transparent-button">View All</button></a>
+                <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'Ongoing']) }}"><button  class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
                 <thead>
@@ -82,12 +85,20 @@ use App\Models\Notification;
                       <td>{{$_ongoing_job->title}}</td>
                       <td>{{date('d M Y',strtotime($_ongoing_job->start_date))}}</td>
                       <td>{{date('d M Y',strtotime($_ongoing_job->end_date))}}</td>
-                      <td><a href="{{route('job.show', $_upcoming->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
+                      <td><a href="{{route('job.show', $_ongoing_job->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
                    </tr>
                    @endforeach
                   
                 </tbody>
              </table>
+        <div class="skill-table-pagintion grid-pagintion  d-flex">
+         @php
+         $text = '';
+         if($ongoingJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         {{$text}}      
+    </div>
           </div>
        </div>
     </div>
@@ -98,7 +109,7 @@ use App\Models\Notification;
                   <div class="bar-chart">
                      <div class="table-title">
                         <b> Job Status</b>
-                        <a class="ms-auto" ><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('job.index') }}"><button class="transparent-button">View All</button></a>
                         <!--span class="chart-total">$25,000</span-->
                      </div>
                      <div id="myChart" width="900" height="600"></div>
@@ -108,7 +119,7 @@ use App\Models\Notification;
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
                         <b> Upcoming Jobs</b>
-                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'upcoming']) }}"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Upcoming']) }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table ">
                 <thead>
@@ -131,25 +142,47 @@ use App\Models\Notification;
                    
                 </tbody>
              </table>
+             @php
+         $text = '';
+         if($upcomingJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         <p class="ms-2">{{$text}}  </p>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="dashboard-listing job-listing">
-                     <div class="listing-title">
-                        <b> Recently Activity</b>
-                        <!-- <a class="ms-auto" ><button class="transparent-button">View All</button></a> -->
+               <div class="table-responsive dashboard-table">
+                     <div class="table-title">
+                        <b> Completed Jobs</b>
+                        <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Completed']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     @foreach(Notification::getNotificationsForDashboard(Auth::user()->id) as $notify)
-                     <div class="listing-item ">
-                                    <img src="../images/icons/brand-logo3.png" alt="">
-                                    <div style="width:80%">
-                                    <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                    <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                    </div>
-                                    <small>23 may</small>
-                     </div>
-                     @endforeach
-                                
+                     <table class="table ">
+                <thead>
+                   <tr>
+                      <th scope="col">Job Name</th>
+                      <th scope="col">Start Date</th>
+                      <th scope="col">End Date</th>
+                      <th scope="col">Actions</th>
+                   </tr>
+                </thead>
+                <tbody>
+                  @foreach($completedJobs as $_completed)
+                  <tr>
+                  <td>{{$_completed->title}}</td>
+                      <td>{{date('d M Y',strtotime($_completed->start_date))}}</td>
+                      <td>{{date('d M Y',strtotime($_completed->end_date))}}</td>
+                      <td><a href="{{route('job.show', $_completed->id)}}"><i class="fa fa-eye view-entry"></i></a></td>
+                   </tr>
+                  @endforeach
+                   
+                </tbody>
+             </table>
+             @php
+         $text = '';
+         if($completedJobs->total() == 0)
+         $text = 'No Result Found';
+         @endphp   
+         <p class="ms-2">{{$text}}  </p>
                   </div>
                </div>
             </div>
@@ -159,16 +192,16 @@ use App\Models\Notification;
 <script src="{{ asset('js/apexcharts.min.js') }}"></script> 
 <script>
   var options = {
-          series: [44, 55, 17, 41],
+          series: [{{$ongoingJobs->total()}}, {{$upcomingJobs->total()}}, {{$completedJobs->total()}}, {{$asignedJobs->total()}}],
           chart: {
           type: 'donut',
         },
-        labels: ['Ongoing', 'Upcoming', 'Completed', 'New'],
+        labels: ['Ongoing', 'Upcoming', 'Completed', 'Open'],
         dataLabels: {
           enabled: false
         },
         responsive: [{
-          breakpoint: 480,
+          breakpoint: 320,
           options: {
             chart: {
               width: 200

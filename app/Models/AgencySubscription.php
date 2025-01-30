@@ -11,7 +11,7 @@ class AgencySubscription extends Model
 {
     use HasFactory;    
     protected $guarded = [];
-    CONST TYPE = [1=>'Monthly',2=>'Yearly'];    
+    CONST TYPE = [1=>'Monthly',2=>'Yearly',3=>'Add-on'];    
 
     public function plan(){
         return $this->hasOne(SubscriptionPlans::class,'id','plan_id');
@@ -27,6 +27,14 @@ class AgencySubscription extends Model
     {
         return self::where('agency_id',Auth::user()->id)->first();
     }
+
+    public function getStatus($status){
+        if($status == 1){
+            return "<a class='skill-activate'>Paid</a>";
+        }else{
+            return "<a class='skill-red-warning'>Pending</a>";
+        }
+    } 
     public function isUpgradeAvailable(){
         $agencyId = Auth::user()->id;
         $activePlan = AgencySubscription::where('agency_id',$agencyId)
@@ -35,8 +43,7 @@ class AgencySubscription extends Model
             ->first();
         $status = false;
         if($activePlan){
-            $getHeigherPlans = Plan::where('monthly_price','>',$activePlan->plan->monthly_price)
-                ->where('job_limit','>',$activePlan->plan->job_limit)
+            $getHeigherPlans = Plan::where('status',1)
                 ->pluck('id')
                 ->toArray();
             if($getHeigherPlans){

@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Add new Agent
+  Add new Sub User
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -203,7 +203,7 @@ $('.dz-remove').on('click',function(){
             const input = document.getElementById('address');
             const autocomplete = new google.maps.places.Autocomplete(input);
             autocomplete.setComponentRestrictions({
-            country: ["in","ae"],
+            country: ["au","in"],
         });
         autocomplete.addListener('place_changed', function() {
             const place = autocomplete.getPlace();

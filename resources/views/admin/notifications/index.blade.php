@@ -11,10 +11,16 @@
 	    <ul class="notification-list">
 			@foreach($notifications as $notify)
 			<li>
-	            <img class="img-fluid" src="{{($notify->sender->profile_picture)?asset($notify->sender->profile_picture):asset('images/person1.png')}}"/>
+			@php
+                  $route = "#";
+                  if($notify->type == 1 || $notify->type == 3 || $notify->type == 4){
+                     $route = route('job.show',$notify->reference_id);
+                  }
+                  @endphp
+				  <img class="img-fluid" src="{{($notify->sender)?(($notify->sender->profile_picture)?asset($notify->sender->profile_picture):asset('images/person1.png')):asset('images/person1.png')}}"/>
 	            <div>
-	                <b>{{$notify->message}}</b>
-	                <p> {{$notify->sender->address}}</p>
+					<a href="{{$route}}"><b>{{$notify->message}}</b></a>
+	                <p> {{($notify->sender)?$notify->sender->address:''}}</p>
 	            </div> 
 	            <div class="not-time">
 

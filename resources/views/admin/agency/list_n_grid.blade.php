@@ -66,13 +66,15 @@
         <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
             <thead>
                 <tr>
+                    <th>SR no.</th>
                     <th>Logo</th>                                
                     <th>Name</th>
                     <th>Location</th>
+                    <th>Created On</th>
                     <th>Hired Employees</th>
                     <th>No of Jobs</th>
                     <th>Rating</th>                              
-                    <th>Action</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
         </table>
@@ -115,9 +117,14 @@
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     @if($_agency->status == 1)
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-x-lg"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},0)"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    @elseif($_agency->status == 2)
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},2)"><i class="skill-table-action bi bi-x-lg"></i></button>
                     @else
-                    <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark approve-{{$_agency->id}}" onclick="activateRecord({{$_agency->id}},{{$_agency->status}})"><i class="skill-table-action bi bi-check skill-tooltip"></i></button>
+                    <button type="button" class="btn btn-icon btn-sm btn-color-dark decline-{{$_agency->id}} d-none" onclick="activateRecord({{$_agency->id}},1)"><i class="skill-table-action bi bi-x-lg"></i></button>
                     @endif
                     
                     <a href="{{ route('agency.show',$_agency->id) }}"><i class="bi bi-arrow-down-right-circle-fill"></i></a>
@@ -140,7 +147,8 @@
     $(document).ready(function() {
         ajax_table = $('#ajax_table').DataTable({
             "columnDefs": [
-                {"className": "text-center", "targets": [3,4,5,6]}
+                {"className": "text-center", "targets": [3,4,5,6]},
+                {"targets": [1,8],"orderable": false},
             ],
              language: {
                 'paginate': {
@@ -160,15 +168,18 @@
                 }
               },
               columns: [
+                { data: 'id' },
                 { data: 'logo' },                
                 { data: 'first_name' },
                 { data: 'address' },
+                { data: 'created_at' },
                 { data: 'hiring_count' },
                 { data: 'completed_jobs' },
-                { data: 'rating'},        
+                { data: 'over_all_rating'},        
                 { data: 'buttons' }
             ]
     }); 
+    ajax_table.column( 0 ).visible( false );
     $('#select_rating,#select_reports,#select_subscriber').change(function(){
       ajax_table.draw();
     }); 
@@ -187,12 +198,12 @@
 function activateRecord(id,status){
     if(id){
         if(status == 1){
-        popMessage = "Do you want to block this account?";
+        popMessage = "Are you sure you want to block this account?";
     }else{
-        popMessage = "Do you want to approve this account?";
+        popMessage = "Are you sure you want to approve this account?";
     }
         Swal.fire({
-            text: "{{ __('Are you sure you want to change the status ?') }}",
+            text: popMessage,
             icon: "warning",
             showCancelButton: !0,
             buttonsStyling: !1,
@@ -208,9 +219,17 @@ function activateRecord(id,status){
                 url = url.replace(':id', id);
                 $.ajax({
                     url: url,
+                    data: { oldstatus : status }, 
                     success: function(response) {
                         ajax_table.ajax.reload();
                         if (response.data) {
+                            if(status == 1){
+                                $('.approve-'+id).removeClass('d-none');
+                                $('.decline-'+id).addClass('d-none');                                
+                            }else{
+                                $('.approve-'+id).addClass('d-none');
+                                $('.decline-'+id).removeClass('d-none');
+                            }
                             Swal.fire("Done!", "Changed Successfully.", "success");
                         } else {
                             Swal.fire("Error!", "This row cannot be chnaged",

@@ -12,6 +12,8 @@ class SubscriptionPlans extends Model
     CONST STATUS = [1=>'Enable',0=>'Disable'];
     CONST CLASSNAME = ['red'=>'Red','blue'=>'Blue','yellow'=>'Yellow','mustard'=>'Mustard','brown'=>'Brown','green'=>'Green'];
 
-
+    public function AgencySubscription(){
+        return $this->hasMany(AgencySubscription::class,'plan_id','id');
+    }
     
 }

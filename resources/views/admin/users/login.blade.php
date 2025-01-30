@@ -1,10 +1,14 @@
+@php
+use App\Models\Setting;
+$model = Setting::setting();
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="{{ asset('images/favicon.png') }}" rel="icon" type="image/x-icon">
-    <title>{{config('app.name')}} - Login</title>
+    <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
+    <title>{{$model['name_of_website']}} - Login</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
@@ -15,7 +19,7 @@
                 <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
                     <div class="left-login-section">
                         <a href="/">
-                            <img src="{{ asset('images/logo.png') }}" class="login-logo d-sm-block d-md-none"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-sm-block d-md-none"/>
                         </a>
                         <div class="left-login-top-text">
                             <h1>Find the right professionals for your jobs.</h1>
@@ -30,13 +34,12 @@
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
                     <div class="right-login-section">
                         <a href="/">
-                            <img src="{{ asset('images/logo.png') }}" class="login-logo d-none d-md-block"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
                         </a>
                         <div class="login-user-details">
                             Login to your account
                             <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}" id='createform'>
-                               @csrf
-                               <input style="display: none;" type="password" name="whatever" autocomplete="new-password" />
+                               @csrf                          
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email</label>
                                   <input type="email" name="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-label="Email" @if(Cookie::get('login_email')) value="{{ Cookie::get('login_email') }}" @endif>
@@ -80,7 +83,7 @@
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">All Rights Reserved by Skill House</div>
+                    <div class="reserved">All Rights Reserved by {{$model['name_of_website']}}</div>
                 </div>
               </div>
         </main>
@@ -99,7 +102,6 @@
         }
     </style>
     <script type="text/javascript">
-        /* auto close flash message*/
         $(document).ready(function() {
         $("#show_hide_password").on('click', function(event) {
         

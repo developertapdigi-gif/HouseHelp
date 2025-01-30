@@ -7,10 +7,12 @@ use Illuminate\Http\Request;
 use App\Models\Setting;
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
+use App\Models\PlansAddon;
+
 class HomeController  extends Controller
 {
 	public function index()
-    {
+    {  
        return view('website.home');
     }
 
@@ -18,20 +20,32 @@ class HomeController  extends Controller
         return view('website.about');
     }
 
+    public function aboutUs(){
+        return view('website.aboutus');
+    }
+    public function terms(){
+        return view('website.terms');
+    }
     public function contact(){
         return view('website.contact');
     }
-
+     public function contactUs(){
+        return view('website.contactus');
+     }
+     public function privacy(){
+        return view('website.privacy');
+     }
     public function services(){    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
-        return view('website.services',compact('plans'));
+        $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
+        return view('website.services',compact('plans','addonplans'));
     }
     public function submitForm(Request $request){     
        $request->validate([
-              'first_name' => 'required',
-              'last_name' => 'required',
+              'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
+              'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
               'email' => 'required|email:rfc,dns',        
-              'phone' => ['required','min:10'],           
+              'phone' => 'nullable',           
               'subject' => 'required',        
               'message' => 'required',        
           ],[
@@ -44,7 +58,7 @@ class HomeController  extends Controller
         $model = Setting::orderBy('id', 'DESC')->get();
         $email_array = preg_split ("/\,/", $model[0]->emails);
         foreach($email_array as $email){
-            Mail::to("dev.aprai@gmail.com")->send(new ContactForm($request));
+            Mail::to(trim($email))->send(new ContactForm($request));
        }
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']);       
     }

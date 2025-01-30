@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{Badge,SkillCategory,User};
-use App\Mail\PasswordReset;
+use App\Models\{Badge,SkillCategory,User,JobApplication};
+use App\Mail\{PasswordReset,UnBlock};
 use File;
 class TraderController extends Controller
 {
@@ -30,6 +30,25 @@ class TraderController extends Controller
         $skill_categories =SkillCategory::getAllSkillCategory();
         $badges =Badge::getAllBadges();
         return view('admin.trader.list_n_grid',compact('skill_categories','badges','traders'));      
+    }
+    public function storeImage(Request $request)
+    {
+        $path = public_path('uploads/profile');
+
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $file = $request->file('file');
+
+        $name = uniqid() . '_' . trim($file->getClientOriginalName());
+
+        $file->move($path, $name);
+
+        return response()->json([
+            'name'          => 'uploads/profile/'.$name,
+            'original_name' => $file->getClientOriginalName(),
+        ]);
     }
 
     /**
@@ -60,22 +79,16 @@ class TraderController extends Controller
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'agency_id'=>'required',
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+           // 'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]); 
         $input              = $request->all();
         $input['user_type'] = User::ROLE['trader'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
-        if($request->hasfile('profile_picture'))
-        {
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $input['profile_picture'] = 'uploads/profile/'.$fileName;
-        }
+        
         $model = User::create($input);
         $model->assignRole('trader');
         $token =Str::random(40);
@@ -98,7 +111,9 @@ class TraderController extends Controller
         $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
         else
         $agencyName = 'NA';
-        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName]);
+        $completedJobs = JobApplication::with(['jobTraderCompleted'])->whereRaw('bidder_id ='.$id)->orderby('id', 'desc')->get();
+        //echo'<pre>';print_r($completedJobs);die;
+        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs]);
     }
 
     /**
@@ -130,21 +145,14 @@ class TraderController extends Controller
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
-            'agency_id'=>'required',
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
-            'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
+            //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
         $input       = $request->all();     
         $model->update($input);
-        if($request->hasfile('profile_picture')){
-            $fileName = time().'.'.$request->profile_picture->extension();
-            $request->profile_picture->move(public_path('uploads/profile'), $fileName);
-            $request->request->remove('profile_picture');
-            $model->profile_picture = 'uploads/profile/'.$fileName;
-            $model->save();
-        }
+        
         return redirect('trader')->with('success', 'Trader has been updated successfully!');
     }
 
@@ -177,7 +185,7 @@ class TraderController extends Controller
         $userType = User::ROLE['trader'];
         $condition = "user_type=$userType";
         if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%' or address like '%$searchValue%')";
         }
         if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category_id={$request->filter_skill}";
@@ -216,25 +224,22 @@ class TraderController extends Controller
             }
             
             if ($user->can('admin-trader-view')) {
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a>';
+                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a></button>';
             } 
             if ($value->has_complain==1) {
-                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag"></i></a>';
+                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
             }        
             $agency = 'N/A';
             $url = '';
-            if($value->agency){
-                $agency = $value->agency->first_name.' '.$value->agency->last_name;
-                
+               
                 if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
                     $url .= '<img src="'.asset($value->profile_picture).'" height="50px" class="profile-image">';
                 }else{
                     $url .= '<img src="'.url('/').'/images/company-name.png" height="50px" class="profile-image">';
                 }
-            }else{
-                $url = '<img src="'.url('/').'/images/company-name.png" height="50px">';
-            }
-            $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$value->over_all_rating.'" type="range" value="'.$value->over_all_rating.'">';
+           
+            $rating_value = $value->over_all_rating ?? 0;
+            $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';
             if($value->badge){
                 $class = 'skill-yellow-warning';
                     if($value->badge->name == 'Experience' || $value->badge->name == 'experience'){
@@ -253,11 +258,11 @@ class TraderController extends Controller
             $data_arr[] = array(
                 "logo"=> $url,
               "first_name" => ucfirst($value->first_name).' '.ucfirst($value->last_name),
-              'skill'=>($value->skill_category_id)?$value->skillCategory->name:'0',
-              'Completed_job' => ($value->JobApplication)? count($value->JobApplication):'0',
+              'skill_category_id'=>($value->skill_category_id)?$value->skillCategory->name??'':'0',
+              'completed_jobs' => ($value->JobApplication)? count($value->JobApplication):'0',
               "address" => ($value->address)?mb_strimwidth(ucfirst($value->address),0,30,'...'):'NA',
-              'badge'=> $badge,
-              'rating' => $rating,           
+              'badge_id'=> $badge,
+              'over_all_rating' => $rating,           
               "buttons"=>$buttons
             );
         }
@@ -274,12 +279,73 @@ class TraderController extends Controller
     public function changeStatus($id){
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
-                $model->status = 0;
-            else
-            $model->status = 1;
-        $model->save();
+            if($model->status == 1){
+                $model->status = 2;
+                $model->is_logged_in=0;
+                $model->active_status=2;
+                DB::table('oauth_access_tokens')->where('user_id',$model->id)->delete();
+            }else{
+                if($model->status == 2){
+                    $data = ['name'=>$model->first_name,'email' => $model->email];
+                    Mail::to($model->email)->send(new UnBlock($data));
+                }
+                $model->status = 1;
+            }
+            $model->save();
         }
         return response()->json(['data' => true,]);
+    }
+
+    public function fetchRecentData(Request $request){
+        $data_arr = array();
+        $draw = $request->get('draw');
+        $start = $request->get("start");
+        $rowperpage = $request->get("length"); // Rows display per page
+        $columnIndex_arr = $request->get('order');
+        $columnName_arr = $request->get('columns');
+        $order_arr = $request->get('order');
+        $search_arr = $request->get('search');
+        $columnIndex = $columnIndex_arr[0]['column']; // Column index
+        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
+        $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $searchValue = $search_arr['value']; // Search value
+        $condition = "bidder_id  = '$request->trader_id'";
+        
+        #hiredstatus 
+        if($request->employee_status=='Hired'){
+            $condition .= " and status=1";
+        }else if($request->employee_status=='Applicant'){
+            $condition .= " and status=2";
+        }
+        $totalRecords = JobApplication::select('count(*) as allcount')  
+            ->whereRaw($condition)        
+            ->count();
+        $totalRecordswithFilter = JobApplication::select('count(*) as allcount')  
+                    ->whereRaw($condition)                 
+                    ->count();
+        $collection = JobApplication::orderBy($columnName,$columnSortOrder) 
+            ->whereRaw($condition)    
+           ->select('task_applications.*')
+           ->skip($start)
+           ->take($rowperpage)
+           ->get();
+            foreach ($collection as $key => $value) {
+                
+                //$job = Job::find($request->job_id);           
+                $data_arr[] = array(
+                    "id" =>$value->id,
+                    "title" =>$value->job->title,
+                    "start_date" => date('d M Y',strtotime($value->start_date)),         
+                    "status" =>$value->job->getStatusValue($value->job->status), 
+                  );
+            }
+            $response = array(
+                "draw" => intval($draw),
+                "iTotalRecords" => $totalRecords,
+                "iTotalDisplayRecords" => $totalRecordswithFilter,
+                "aaData" => $data_arr
+            );
+        echo json_encode($response);
+        exit;
     }
 }

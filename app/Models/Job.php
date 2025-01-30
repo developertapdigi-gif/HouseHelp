@@ -13,10 +13,10 @@ class Job extends Model
     protected $table = 'tasks';
     protected $guarded = [];
     CONST STATUS = [
-        0=>'Approved',
+        0=>'Draft',
         1=>'Approved',
         2=>'Approved',
-        3=>'Rejected',
+        3=>'Cancelled',
         4=>'Ongoing',
         5=>'Upcoming',
         6=>'Completed',
@@ -25,7 +25,8 @@ class Job extends Model
         1=> 'Open',
         2=> 'Upcoming',
         3=> 'Ongoing',
-        4=> 'Completed'
+        4=> 'Completed',
+        5=> 'Draft'
     ];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 
@@ -38,7 +39,7 @@ class Job extends Model
         elseif($value== 2)
         return 'Approved';
         elseif($value== 3)
-        return 'Rejected';
+        return 'Cancelled';
         elseif($value== 4)
         return 'Ongoing';
         elseif($value== 5)
@@ -53,7 +54,32 @@ class Job extends Model
     {
         return $this->hasOne(User::class, 'id', 'agency_id');
     }
+    public function badge()
+    {
+        return $this->hasOne(Badge::class, 'id', 'experiance_range');
+    }
+    public function SkillCategory()
+    {
+        return $this->hasOne(SkillCategory::class, 'id', 'skill_category');
+    }
     public function likes(){
         return $this->hasMany(JobLike::class,'task_id','id');
     }
-}
+    public function agent(){
+        return $this->hasOne(User::class,'id','created_by');
+    }
+    public function trader(){
+        return $this->hasOne(User::class,'id','bidder_id');
+    }
+    public function applications()
+    {
+        return $this->hasMany(JobApplication::class,'task_id','id')->where('task_applications.status',1);
+    } 
+
+    public function notification(){
+        return $this->hasMany(Notification::class,'reference_id','id')->whereNotIn('notifications.type',[1,13])->orderBy('id','desc');
+    }
+    public function notificationAgency(){
+        return $this->hasMany(Notification::class,'reference_id','id')->whereIn('notifications.type',[2,8])->orderBy('id','desc');
+    }
+ }

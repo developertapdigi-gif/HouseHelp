@@ -25,7 +25,7 @@ class BadgesController extends Controller
     public function create()
     {
         $status = Badge::STATUS;
-        return view('admin.badges.create',['status'=>$status]);
+        return view('admin.badges.create',['status'=>$status,'classnames' =>Badge::CLASSNAME]);
     }
 
     /**
@@ -42,7 +42,6 @@ class BadgesController extends Controller
         $request->except(['_token', '_method']);
         $input = $request->all();
         $model = Badge::create($input);
-
         return redirect('badges')->with('success', 'Badges has been created successfully!');
     }
 
@@ -63,7 +62,8 @@ class BadgesController extends Controller
         return view('admin.badges.update',
             [
             'model'=>$model,
-            'status' => Badge::STATUS
+            'status' => Badge::STATUS,
+            'classnames' =>Badge::CLASSNAME
         ]);
     }
 

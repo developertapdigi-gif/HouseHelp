@@ -1,10 +1,13 @@
 @extends('admin.layouts.master')
+@section('title')
+Dashboard
+@endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
        <h2 class="mobile-hide"><i class="home-black"></i>Dashboard</h2>
        <div class="right-title">
-          <button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button>
+         <a href="{{ route('plans.create') }}" class="text-white"><button class="primary-btn blue-button"><i class="icon-plus"></i>New Subscription Plan</button></a>
           <a href ="{{ route('skill-categories.index') }}" class="primary-btn black-button"><i class="icon-eye"></i>Skill Categories</a>
        </div>
     </div>
@@ -87,8 +90,8 @@
                      <td><img src="{{$thumbnail}}" class="profile-image"/></td>
                         <td>{{$_agency->agency_name}}</td>
                         <td>{{mb_strimwidth(ucfirst($_agency->address),0,15,'...')}}</td>
-                        <td class="text-center">101</td>
-                        <td>
+                        <td class="text-center">{{$_agency->completed_jobs??0}}</td>
+                        <td class="text-center">
                            <div id="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_agency->over_all_rating??0}}" type="range" value="{{$_agency->over_all_rating??0}}">
                            </div>
@@ -107,8 +110,8 @@
                <div class="col-lg-4 col-sm-12">
                   <div class="bar-chart">
                      <div class="table-title">
-                        <b> Total Earnings</b>
-                        <span class="chart-total">$25,000</span>
+                        <b> Subscription This Month</b>
+                        <span class="chart-total">${{$totalEarnings}}</span>
                      </div>
                      <div id="myChart" width="900" height="600"></div> 
                   </div>
@@ -141,8 +144,8 @@
                            <tr>
                               <th scope="row"><img src="{{$thumbnail}}" class="profile-image"/></th>
                               <td>{{$_trader->first_name}} {{$_trader->last_name}}</td>
-                              <td>{{($_trader->skillCategory)?$_trader->skillCategory->name:'0'}}</td>
-                              <td>
+                              <td>{{($_trader->SkillCategory)?$_trader->skillCategory->name:'NA'}}</td>
+                              <td class="text-center">
                               <div class="full-stars-example">
                               <input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_trader->over_all_rating??0}}" type="range" value="{{$_trader->over_all_rating??0}}">
                                  </div>
@@ -158,41 +161,30 @@
                   <div class="dashboard-listing">
                      <div class="listing-title">
                         <b> Subscription Expired This Month</b>
-                        <a class="ms-auto"><button class="transparent-button">View All</button></a>
+                        <a class="ms-auto" href="{{ route('subscriber.view',['status'=>'3']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
+                     @php 
+                     $text ='';
+                     if(count($subscribers)){
+                     @endphp
+                        @foreach($subscribers as $_subscribe)
+                        <div class="listing-item clearfix">
+                        <img src="{{($_subscribe->agency->logo)?asset($_subscribe->agency->logo):'../../images/icons/brand-logo3.png'}}" alt="" class="profile-image">
                         <div style="width:80%">
-                           <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
+                           <h4><a href="#">{{$_subscribe->agency->agency_name}}</a></h4>
+                           <p>{{date('d M',strtotime($_subscribe->start_date))}}</p>
                         </div>
-                        <small>23 may</small>
+                        <small>{{date('d M',strtotime($_subscribe->end_date))}}</small>
                      </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>13 may</small>
-                     </div>
+                        @endforeach
+                     @php 
+                     }else{
+                        $text = 'No Result Found';
+                     }
+                     @endphp
+                    <p class="ms-4"> {{$text}}</P>
                      
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo3.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
-                     <div class="listing-item clearfix">
-                        <img src="../../images/icons/brand-logo4.png" alt="">
-                        <div style="width:80%">
-                           <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                           <p>40 E 7th St, New York, NY 10003, USA.</p>
-                        </div>
-                        <small>8 may</small>
-                     </div>
+                     
                   </div>
                </div>
             </div>
@@ -200,67 +192,29 @@
 @endsection
 @section('script')
 <script src="{{ asset('js/apexcharts.min.js') }}"></script>  
-<script>
-var options = {
-          series: [{
-          name: 'Month',
-          data: [44, 55, 41, 67, 22, 43, 21, 49, 22, 43, 21, 49]
-        }, {
-          name: 'Earnings',
-          data: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
-        }],
-          chart: {
-          type: 'bar',
-          height: 350,
-          stacked: true,
-          stackType: '100%'
-        },
-        plotOptions: {
-          bar: {
-            columnWidth: '30%',
-          }
-        },
-        stroke: {
-    show: true,
-    curve: 'straight',
-    lineCap: 'butt',
-    colors: '#000' ,
-    width: 1,
-    dashArray: 0, 
-},
-        responsive: [{
-          breakpoint: 480,
-          options: {
-            legend: {
-              position: 'bottom',
-              offsetX: -10,
-              offsetY: 0
-            }
-          }
-        }],
-        xaxis: {
-          categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-            'Jul', 'Aug', 'Sep', 'Oct', 'Nov','Dec'
-          ],
-        },
-        fill: {
-          opacity: 1
-        },
-        dataLabels: {
-          enabled: false
-        },
-        colors: ['#004aad','#e2e5ec'],
-        legend: {
-          position: 'bottom',
-          offsetX: -10,
-          offsetY: 0
-        },
-        };
+<script>      
+        fetch('/earnings-data')
+        .then(response => response.json())
+        .then(({ labels, data }) => {
+            var options = {
+                chart: {
+                    type: 'bar',
+                    height: 350
+                },
+                series: [{
+                    name: 'Earnings',
+                    data: data
+                }],
+                xaxis: {
+                    categories: labels
+                },
+                
+                colors: ['#008FFB']
+            };
 
-        var chart = new ApexCharts(document.querySelector("#myChart"), options);
-        chart.render();
-      
-      
+            var chart = new ApexCharts(document.querySelector("#myChart"), options);
+            chart.render();
+        });
 
   
  

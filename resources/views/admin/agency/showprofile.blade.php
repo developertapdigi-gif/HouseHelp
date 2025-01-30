@@ -26,7 +26,7 @@
                             @endphp
                                 <img src="{{ $thumbnail}}" />
                                 <h4>{{($model->agency_name)?$model->agency_name:$model->first_name}}</h4>
-                                <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p>
+                                <p><a href="#">{{ ($model->user_type == 2)?'Construction Company': 'Sub User' }}</a></p>
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4 d-flex center-align">
                                         <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{$model->address}}
@@ -69,49 +69,50 @@
 
 
                     <div class="col-md-9">
-                        <div class="row profile-detail-desc">
-                            <div class="col-md-12 white-background">
-                                <div class="company-detail-1 profile-detail-1">
+                        <div class="row profile-detail-desc  white-background">
+                            <div class="col-md-6 white-background">
+                                <div class="company-detail-1 profile-detail-1 border-right">
                                     <h4> Info</h4>
 
                                     <div class="row">
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-6 col-sm-4">
                                             <b>First Name</b>
                                             <p>{{$model->first_name}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-6 col-sm-4">
                                             <b>Last Name</b>
                                             <p>{{$model->last_name}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-md-12">
                                             <b>Address</b>
                                             <p>{{$model->address}}</p>
                                         </div>
+                                        
                                     </div>
-                                    <div class="row mt-3">
+                                    @php 
+                                    use App\Models\User;
+                                    if($model->user_type == User::ROLE['agency']){
+                                        @endphp
+                                        <div class="row mt-3">
                                         
                                         <div class="col-md-4 col-sm-4">
-                                            <b>Total Earning</b>
-                                            <p>$40000</p>
-                                        </div>
-                             
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Agencies</b>
-                                            <p>300</p>
-                                        </div>
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Tradesmen</b>
-                                            <p>100</p>
+                                            <b>ACN Details</b>
+                                            <p>{{$model->abn_acn}}</p>
                                         </div>
                                     </div>
-                                    <div class="row mt-3 no-border">
-                                        
-                                        <div class="col-md-4 col-sm-4">
-                                            <b>Total Subscriptions </b>
-                                            <p>50</p>
-                                        </div>
-                                    </div>
+                                    @php 
+                                    }
+                                    
+                                    @endphp
+                                    
+                                   
                                 </div>
+                            </div>
+                            <div class="col-md-6 job-desc ">
+                                <h4> About Agency</h4>
+                                <p>{{$model->about_agency}}</p>
                             </div>
                         </div>
 
@@ -123,7 +124,7 @@
                                         <b> Recent Job Posts</b>
                                         <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
-                                    <table class="table mb-0">
+                                    <table class="table skill-table-list" id="ajax_table">
                                         <thead>
                                             <tr>
                                                 <th scope="col">Job Name</th>
@@ -132,67 +133,9 @@
                                                 <th scope="col">Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>800 Howard Ave, New Haven,..</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>c1/210 Willoughby Rd, St Leonards...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>Grand Commercial Tower, ...</td>
-                                                
-                                                <td><span class='skill-yellow-warning'>Ongoing</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-red-warning'>Upcoming</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>03/251 Oxford St, Bondi Junction..</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-                                            <tr>
-                                            <td>Wall Painting</td>
-                                                <td>06 Sept 2024</td>
-                                                <td>4650 Harrison Blvd, Ogden, UT...</td>
-                                                
-                                                <td><span class='skill-activate'>Completed</span></td>
-                                            </tr>
-
-                                        </tbody>
+                                        
                                     </table>
-                                    <div class="skill-table-pagintion d-flex">
-                                        <span> Showing 5 of 25 records</span>
-                                        <nav aria-label="Page navigation example float-right">
-                                            <ul class="pagination">
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-left"></i></a></li>
-                                                <li class="page-item"><a class="page-link active" href="#">1</a>
-                                                </li>
-                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                                <li class="page-item"><a class="page-link" href="#"><i
-                                                            class="bi bi-arrow-right"></i></a></li>
-                                            </ul>
-                                        </nav>
-                                    </div>
+                                    
 
 
                                 </div>
@@ -202,46 +145,23 @@
                                 <div class="dashboard-listing">
                                     <div class="listing-title">
                                         <b>Completed Jobs</b>
-                                        <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
+                                        <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
+                                    @foreach($completedJobs as $_completed)
                                     <div class="listing-item  clearfix">
                                     <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
                                         <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
+                                            <h4><a href="{{ route('job.show',$_completed->id) }}">{{$_completed->title}}</a></h4>
+                                            <p>{{$_completed->location}}</p>
                                         </div>
                                     </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Blueprint Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item clearfix ">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Ironworks Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-                                    <div class="listing-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="listing-item last-item clearfix">
-                                    <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                        <div style="width:90%">
-                                            <h4><a href="#">Homesmiths Subscription Nearing Expiry</a></h4>
-                                            <p>40 E 7th St, New York, NY 10003, USA.</p>
-                                        </div>
-                                    </div>
-
+                                    @endforeach
+                                    @php
+                                    $text = '';
+                                    if($completedJobs->total() == 0)
+                                    $text = 'No Result Found';
+                                    @endphp   
+                                    {{$text}}
 
                                 </div>
                             </div>
@@ -251,4 +171,41 @@
                 </div>
 
             </div>
+@endsection
+@section('script')
+<script type="text/javascript">
+     var ajax_table;
+    $(document).ready(function() {
+        ajax_table = $('#ajax_table').DataTable({
+            "bLengthChange" : false, //thought this line could hide the LengthMenu
+            searching: false,    
+             language: {
+                'paginate': {
+                    'previous': '<i class="bi bi-arrow-left"></i>',
+                    'next': '<i class="bi bi-arrow-right"></i>'
+                }
+            },
+              processing: true,
+              serverSide: true,            
+              order: [[0, 'desc']],
+              ajax: {
+                url:"{{route('fetch.recentagencyjobs')}}",
+              },
+              columns: [         
+            { data: 'title' },
+            { data: 'start_date' },
+            { data: 'location' },
+            { data: 'status'},   
+            ],
+            columnDefs: [          
+            //{ "searchable": false, targets: [1,2,3] },
+            { "orderable": false, "targets": [1,2,3] }
+        ],
+    }); 
+    
+      
+});
+
+
+</script>
 @endsection

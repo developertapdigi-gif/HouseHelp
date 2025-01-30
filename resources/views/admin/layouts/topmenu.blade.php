@@ -1,16 +1,22 @@
 @php
-use App\Models\Notification;
-
+use App\Models\{Notification,ChMessage};
+use App\Http\Resources\MessageCollection;
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
+$query = ChMessage::LatestConversations(Auth::user()->id)->paginate(3);
+$messages = new MessageCollection($query);
+$unread = ChMessage::LatestConversations(Auth::user()->id)->count();
+//echo'<pre>';print_r($unread);die;
 @endphp
 <div class="container-fluid">
   <button type="button" id="sidebarCollapse" class="fa-bars"></button>
   <!----------------Search Bar start---------->
   <div class="search-bar">
-     <form class="top-search-form d-flex align-items-center" action="#">
-        <input type="text" name="query" placeholder="Search" title="Enter search keyword">
-        <button type="submit" title="Search"><i class="bi bi-search"></i></button>
-     </form>
+     
+     <div class="top-search-form d-flex align-items-center" >
+         <input type="text" id="search-input" placeholder="Search..." />
+         <i class="bi bi-search"></i>
+      </div>
+   <div class="d-absolute" id="search-results"></div>
   </div>
   <!----------------Search Bar end---------->
   <nav class="header-nav ms-auto">
@@ -23,7 +29,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
               <li class="dropdown-header">
                  You have {{$count}} new notifications
-                 <a href="{{route('notifications.index')}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 <a href="{{route('notifications.index',['isviewed=1'])}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
@@ -36,13 +42,19 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <div>
                   @php
                   $route = "#";
-                  if($notify->type == 3 || $notify->type == 4){
+                  if($notify->type == 1 || $notify->type == 3 || $notify->type == 4){
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
-                    <a href="{{$route}}"><h4>{{$notify->sender->first_name}}</h4></a>
+                    <a href="{{$route}}"><h4>{{ $notify->sender ? $notify->sender->first_name : '' }}</h4></a>
+                    
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
-                    <p>2 hrs. ago</p>
+                    <p>@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))
+                     {{round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60)}}
+                     min ago
+                     @else
+                        {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} days ago
+                     @endif</p>
                  </div>
               </li>
               <li>
@@ -52,7 +64,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
               
              
               <li class="dropdown-footer">
-                 <a href="{{route('notifications.index')}}">Show all notifications</a>
+                 <a href="{{route('notifications.index',['isviewed=1'])}}">Show all notifications</a>
               </li>
            </ul>
            <!-- End Notification Dropdown Items -->
@@ -61,64 +73,65 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
         <li class="nav-item dropdown">
            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
            <i class="bi bi-chat-left-text"></i>
-           <span class="badge bg-success badge-number">3</span>
+           <span class="badge bg-success badge-number">{{$unread}}</span>
            </a><!-- End Messages Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
               <li class="dropdown-header">
-                 You have 3 new messages
-                 <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View
+                 You have {{$unread}} new messages
+                 <a href="/messages" target="_blank"><span class="badge rounded-pill bg-primary p-2 ms-2">View
                  all</span></a>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
+              @if($messages)
+              @foreach($messages as $_message)
               <li class="message-item">
-                 <a href="#">
-                    <img src="../../images/messages-1.jpg" alt="" class="rounded-circle">
+               @php 
+               if($_message->from_id==Auth::user()->id){
+                  if($_message->receiver->logo && (File::exists(public_path($_message->receiver->logo)))){
+                     $url = asset($_message->receiver->logo);
+                  }else if($_message->receiver->profile_picture && (File::exists(public_path($_message->receiver->profile_picture)))){
+                     $url = asset($_message->receiver->profile_picture);
+                  }else{
+                  $url = url('/').'/images/icons/Profile.svg';
+                  }
+               }else{
+                  if($_message->sender->logo && (File::exists(public_path($_message->sender->logo)))){
+                     $url = asset($_message->sender->logo);
+                  }else if($_message->sender->profile_picture && (File::exists(public_path($_message->sender->profile_picture)))){
+                        $url = asset($_message->receiver->profile_picture);
+                  }else{
+                     $url = url('/').'/images/icons/Profile.svg';}
+               }
+               @endphp
+              
+                 <a href="messages/{{$_message->from_id==Auth::user()->id?$_message->receiver->id:$_message->sender->id}}" target="_blank">
+                    <img src="{{ $url }}" alt="" class="rounded-circle profile-image">
                     <div>
-                       <h4>Maria Hudson</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
+                       <h4>{{$_message->from_id==Auth::user()->id?$_message->receiver->first_name:$_message->sender->first_name}}</h4>
+                       <p>{{$_message->body}}
                        </p>
-                       <p>4 hrs. ago</p>
+                       <p>@if(date('Y-m-d') == Carbon\Carbon::parse($_message->created_at)->format('Y-m-d'))
+                           {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60)}}
+                           min ago
+                        @else
+                           {{$days = round(floor(floor((strtotime(now())-strtotime($_message->created_at)) / 60) / 60) / 24)}} days ago
+                        @endif
+                       </p>
                     </div>
                  </a>
               </li>
               <li>
                  <hr class="dropdown-divider">
               </li>
-              <li class="message-item">
-                 <a href="#">
-                    <img src="../../images/messages-2.jpg" alt="" class="rounded-circle">
-                    <div>
-                       <h4>Anna Nelson</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
-                       </p>
-                       <p>6 hrs. ago</p>
-                    </div>
-                 </a>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
-              <li class="message-item">
-                 <a href="#">
-                    <img src="../../images/messages-3.jpg" alt="" class="rounded-circle">
-                    <div>
-                       <h4>David Muldon</h4>
-                       <p>Velit asperiores et ducimus soluta repudiandae labore officia est
-                          ut...
-                       </p>
-                       <p>8 hrs. ago</p>
-                    </div>
-                 </a>
-              </li>
-              <li>
-                 <hr class="dropdown-divider">
-              </li>
+              
+              @endforeach
+              @endif
+              
+              
               <li class="dropdown-footer">
-                 <a href="#">Show all messages</a>
+                 <a href="/messages" target="_blank">Show all messages</a>
               </li>
            </ul>
         </li>
@@ -154,7 +167,7 @@ $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
                  <hr class="dropdown-divider">
               </li>
               <li>
-                 <a class="dropdown-item d-flex align-items-center" href="#">
+                 <a class="dropdown-item d-flex align-items-center" href="/contact" target="_blank">
                  <i class="bi bi-question-circle"></i>
                  <span>Need Help?</span>
                  </a>

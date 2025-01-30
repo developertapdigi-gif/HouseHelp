@@ -7,6 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
 class ContactForm extends Mailable
@@ -22,13 +23,14 @@ class ContactForm extends Mailable
         $this->data=$data;
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
-    {
+    {           
         return new Envelope(
-            subject: "New Contact Us Query",
+            from: new address(config('mail.from.address'),config('app.name')),
+            replyTo: [
+                new Address(config('mail.reply.email'),config('mail.reply.name')),
+            ],
+            subject: 'New Contact Us Query',
         );
     }
 

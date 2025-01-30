@@ -26,5 +26,8 @@ class JobApplication extends Model
     {
         return $this->hasOne(Job::class,'id','task_id');
     } 
-
+    public function jobTraderCompleted()
+    {
+        return $this->hasOne(Job::class,'id','task_id')->where('tasks.status',6);
+    }
 }

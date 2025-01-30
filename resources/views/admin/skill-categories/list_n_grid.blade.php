@@ -38,7 +38,7 @@
                         <th>Name</th>
                         <th>Status</th>
                         <th>Created On</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -55,16 +55,23 @@
 
                                 <div class="sub-list">
                                     <h3>{{$_skill->name}}</h3>
-                                    <p>Lorem Ipsum has been the industry's standard dummy text ever si</p>
                                 </div>
                                 <a  href="{{route('skill-categories.edit',$_skill->id)}}"><i class="bi bi-pencil-square"></i></a>
                             </div>
                             @if($_skill->status == '1')
+                            @if($_skill->JobSkillCategory)
+                            <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn grey-button d-none"><i class="bi bi-x cross-icon"></i>Deactivate</a>
+                            <button class="primary-btn black-button d-none" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            @else
                             <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn grey-button"><i class="bi bi-x cross-icon"></i>Deactivate</a>
+                            <button class="primary-btn black-button" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            @endif
+                            
                             @else
                             <a href="{{route('skill-categories.changestatus',$_skill->id)}}" class="primary-btn blue-button"><i class="bi bi-check2"></i>Activate</a>
                             @endif
-                            <button class="primary-btn black-button" onclick="deleteRecord({{$_skill->id}})" ><i class="bi bi-trash"></i>Delete</button>
+                            
+                            
                             
                            
                         </div>
@@ -85,7 +92,9 @@
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
         "columnDefs": [
-                {"className": "text-center", "targets": [4]}
+                {"className": "text-center", "targets": [4]},
+                {"targets": 4,"orderable": false},
+                {"className":"d-none", "targets": [0]},
             ],
          language: {
                 'paginate': {

@@ -18,10 +18,10 @@
                 <div class="skill-sub-plan">                
                     <div class="sub-plan row equal-height-row d-flex flex-wrap">
                         @foreach($plans as $_plan)
-                        <div class="col-md-4 my-2">
+                        <div class="col-md-4 my-2" id="delete-{{$_plan->id}}">
                             <div class="plan-{{$_plan->class_name}}">
                                 <div class="plan-header">
-                                    <i class="bi bi-rocket-takeoff-fill {{$_plan->class_name}}-tag"></i>
+                                    <i class="fas {{$_plan->class_name}}-tag"></i>
                                     <b> {{$_plan->name}}</b>
                                     <div class="price">
                                     @if(request()->type == 'yearly')
@@ -37,11 +37,16 @@
                                 @if($_plan->status == 1)
                                 <a href="#" ><button class="primary-btn grey-button" onclick="activate({{$_plan->id}})"><i class="bi bi-x cross-icon"></i>Deactivate</button></a>
                                     @else
-                                    <button class="primary-btn blue-button me-2" onclick="activate({{$_plan->id}})"><i class="bi bi-check"></i> Activate</button>
+                                    <button class="primary-btn blue-button me-2 {{($_plan->id == 4 || $_plan->id == 6)?'d-none':''}}" onclick="activate({{$_plan->id}})" {{($_plan->id == 4 || $_plan->id == 6)?"disabled":''}}><i class="bi bi-check"></i> Activate</button>
                                     @endif
                                     <a  href="{{route('plans.edit',$_plan->id)}}"><button class="primary-btn black-button badge-black-button"><i class="bi bi-pencil-square"></i>Edit</button></a>
-
-                                    <i class="bi bi-trash float-end"></i>
+                                    @php 
+                                    if(!count($_plan->AgencySubscription)){
+                                    @endphp
+                                    <button class="deletebutton {{($_plan->id == 4 || $_plan->id == 6)?'d-none':''}}" onclick="deleteRecord({{$_plan->id}})" ><i class="bi bi-trash float-end"></i></button>
+                                    @php 
+                                    }
+                                    @endphp
                                 </div>
                             </div>
                         </div>
@@ -99,7 +104,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                var url = "{{ route('skill-categories.destroy', ':id') }}";
+                var url = "{{ route('plans.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
                     headers: {

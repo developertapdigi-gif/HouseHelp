@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\SkillCategory;
 use App\Models\Badge;
-use App\Mail\PasswordReset;
+use App\Mail\{AgentRegister,UnBlock};
 use File;
 class AgentController extends Controller
 {
@@ -27,11 +27,10 @@ class AgentController extends Controller
             $query = $request->query('query');
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
-        $condition .= ' and user_type='.User::ROLE['trader'] .' and agency_id = '.Auth::user()->id;
+        $condition .= ' and user_type='.User::ROLE['agency_sub_user'] .' and agency_id = '.Auth::user()->id;
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
         return view('admin.agents.list_n_grid',compact('agents','skill_categories'));
-        //return view('admin.trader.index');
     }
     public function storeImage(Request $request)
     {
@@ -79,25 +78,27 @@ class AgentController extends Controller
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'user_type' => 'nullable',
-            'address'=>'required',
-            'profile_picture'=> ['nullable']
+            'address'=>'required',            
         ]); 
         $input              = $request->all();
-        $input['user_type'] = User::ROLE['trader'];
-        $input['status']    = 1;
+        $input['user_type'] = User::ROLE['agency_sub_user'];      
         $input['password']  = Hash::make('apr_800#');
         $input['agency_id'] = Auth::user()->id;
         
         $model = User::create($input);
-        $model->assignRole('trader');
+        $model->assignRole('agency_sub_user');
         $token =Str::random(40);
         DB::table('password_reset_tokens')->insert([
             'email' => $model->email,
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
-        return redirect('agent')->with('success', 'Agent has been created successfully!');
+        if($model->status==1){
+            $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
+            $data = ['agency' => $agency_name,'name' => $model->first_name];
+            Mail::to($model->email)->send(new AgentRegister($data,$token)); 
+        }        
+        return redirect('agent')->with('success', 'Sub User has been created successfully!');
     }
 
     /**
@@ -138,14 +139,11 @@ class AgentController extends Controller
             'email' => 'required|email|unique:users,email,'.$model->id,
             'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
-            /* 'badge_id'=>'required',
-            'skill_category_id'=>'required', */
-            'profile_picture'=> ['nullable']
         ]);
-        $input       = $request->all();
+        $input       = $request->all();        
         $model->update($input);
-       
-        return redirect('agent')->with('success', 'Agent has been updated successfully!');
+        
+        return redirect('agent')->with('success', 'Sub User has been updated successfully!');
     }
 
     /**
@@ -176,10 +174,10 @@ class AgentController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
-        $userType = User::ROLE['trader'];
+        $userType = User::ROLE['agency_sub_user'];
         $condition = "(user_type=$userType and agency_id = $user->id)";
         if($searchValue){
-             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%')";
+             $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%' or address like '%$searchValue%')";
         }
         if($request->filter_skill && $request->filter_skill!='-1'){
             $condition .= " and skill_category_id={$request->filter_skill}";
@@ -225,10 +223,11 @@ class AgentController extends Controller
                 
             }
             $data_arr[] = array(
+                "id" => $value->id,
                 "logo"=> $url,
-              "id" => $value->id,
+              
               "first_name" => $value->first_name.' '.$value->last_name,
-              "address" => ($value->agency)?$value->agency->address:'NA',
+              "address" => $value->address,
               "email" => $value->email,
               //"mobile"=> $value->mobile,
               "agency_id" => $agency,
@@ -249,10 +248,33 @@ class AgentController extends Controller
     public function changeStatus($id){
         $model = User::find($id);
         if($model){
-            if($model->status == 1)
-                $model->status = 0;
-            else
-            $model->status = 1;
+            if($model->status == 1){
+                $model->status = 2;
+                $model->active_status=2;
+            }else{
+                if($model->status == 2){
+                    $data = ['name'=>$model->first_name,'email' => $model->email];
+                    Mail::to($model->email)->send(new UnBlock($data));
+                }else{
+                    if($model->email_verified_at){}else{
+                        $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
+                        if($password_token){
+                            $token = $password_token->token;
+                        }else{
+                            $token =Str::random(40);
+                            DB::table('password_reset_tokens')->insert([
+                                'email' => $model->email,
+                                'token' => $token,
+                                'created_at' => Carbon::now()
+                            ]);
+                        }
+                        $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
+                        $data = ['agency' => $agency_name,'name' => $model->first_name];
+                        Mail::to($model->email)->send(new AgentRegister($data,$token));
+                    }
+                }
+                $model->status = 1;
+            }
         $model->save();
         }
         return response()->json(['data' => true,]);
