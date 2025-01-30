@@ -54,7 +54,7 @@ class ChMessage extends Model
     {
         return $query->select('t1.*')
             ->from("{$this->table} as t1")
-            ->where('status',0)
+            ->where('t1.seen',0)
                 ->join(DB::raw(
                     "(
                         SELECT LEAST(from_id, to_id) AS user1, 

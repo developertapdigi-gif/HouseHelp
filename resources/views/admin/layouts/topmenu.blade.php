@@ -4,7 +4,7 @@ use App\Http\Resources\MessageCollection;
 $count = count(Notification::getNotificationsByRecieverId(Auth::user()->id));
 $query = ChMessage::LatestConversations(Auth::user()->id)->paginate(3);
 $messages = new MessageCollection($query);
-$unread = ChMessage::LatestConversations(Auth::user()->id)->count();
+$unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
 //echo'<pre>';print_r($unread);die;
 @endphp
 <div class="container-fluid">
