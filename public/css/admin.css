@@ -4404,6 +4404,7 @@ a.primary-btn{
 .center-align{
     align-items: center;
     overflow-wrap: anywhere;
+ word-break: break-word; /* Fallback for Safari */
 }
 
 
@@ -5592,3 +5593,4 @@ a.jobtab {
     text-align: center;
     margin: 4em 0 !important;
 }
+
