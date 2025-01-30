@@ -1247,7 +1247,7 @@ header {
 
 	position: absolute;
 
-	left: -3% ;
+	left: -3%;
 
 	bottom: 21%;
 
@@ -4641,7 +4641,6 @@ a.primary-btn{
 .center-align{
     align-items: center;
     overflow-wrap: anywhere;
- word-break: break-word; /* Fallback for Safari */
 }
 
 
@@ -6009,4 +6008,70 @@ a.jobtab {
 }.dropzone .dz-message {
     text-align: center;
     margin: 4em 0 !important;
+}
+
+#upload-label-logo i {
+    top: -25px;
+}
+/******* home css amendements 28-10 ***********/
+.slider-section .container-fluid{
+	padding:0px ;
+    max-width:100%;
+}
+.no-side-padding{
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+.app-image-indicators button {
+    border: 1px solid #cfcbcb;
+    border-radius: 50%;
+    background: #cfcbcb;
+	margin-right: 4px;
+	bottom: -42px;
+    margin-top: 0rem;
+    border:1px solid transparent;
+}
+.app-image-indicators button.active{
+	background: #004aad !important;
+
+}
+.app-image-indicators [data-bs-target]{
+    border:1px solid transparent;   
+}
+#search-results{
+	position: absolute;
+	z-index: 999;
+    width: 258px;
+   background-color: #fff;
+    margin-top: 1px;
+    margin-left: 19px;
+    border-radius: 9px;
+    border-color: #eee;
+}
+
+.top-search-form i.bi-search {
+	right: 10px;
+    position: absolute;
+}
+.bi-accept{
+	height: 20px !important;
+    font-size: 25px;
+	color: #fff;
+	width: 24px;
+	margin-right: 0px;
+}
+.bi-reject{
+	color: #fff;
+	height: 15px;
+}
+
+#filter_form label{
+	min-width: 55px;
+}
+.rust-icon{
+	color: #e95d4f !important;
+    background:#f9d3cf !important
+}
+.rust-icon:before {
+	color: #e95d4f !important;
 }
