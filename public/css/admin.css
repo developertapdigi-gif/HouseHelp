@@ -6075,3 +6075,56 @@ a.jobtab {
 .rust-icon:before {
 	color: #e95d4f !important;
 }
+@media (min-width: 992px) {
+.frst-banner-img {
+    left: 50% !important;
+    transform: translateX(-50%);
+    position: absolute;
+}
+}
+.scnd-banner-img {
+    left: -7%;
+}
+@media (max-width :1520px) {
+.scnd-banner-img {
+		left: -6%;
+	}
+}
+@media (max-width :1400px) {
+.scnd-banner-img {
+		left: -2%;
+	}
+}
+@media (max-width :1300px) {
+.scnd-banner-img {
+		left: 0%;
+	}
+}
+@media (max-width :1200px) {
+.scnd-banner-img {
+		left: 0%;
+	}
+}
+@media (min-width: 1200px) {
+	.frst-banner-img{
+		bottom:-85px;
+	}
+}
+@media (max-width: 1294px) {
+	.frst-banner-img{
+		width:84% !important ;
+		scale:1 !important;
+	}
+}
+@media (max-width: 1200px) {
+	.frst-banner-img{
+		width:80%  !important ;
+		scale:1 !important;
+	}
+}
+@media (max-width: 992px) {
+	.frst-banner-img{
+		width:35%  !important ;
+		scale:1 !important;
+	}
+}
