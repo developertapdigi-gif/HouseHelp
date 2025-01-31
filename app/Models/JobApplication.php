@@ -13,7 +13,7 @@ class JobApplication extends Model
     use HasFactory;
     protected $table = 'task_applications';
     protected $guarded = [];
-
+  
     public function trader()
     {
         return $this->belongsTo(User::class, 'bidder_id');
@@ -24,7 +24,7 @@ class JobApplication extends Model
     }
     public function job()
     {
-        return $this->hasOne(Job::class,'id','task_id');
+        return $this->belongsTo(Job::class,'id','task_id');
     } 
     public function jobTraderCompleted()
     {
