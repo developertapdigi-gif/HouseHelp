@@ -78,7 +78,7 @@ class JobController extends Controller
             $agency_id = $user->agency_id;
             $sub_user = 1;
         }
-        $subcription = AgencySubscription::where('agency_id',$agency_id)->whereDate('end_date','!>=',Carbon::today())->first();
+        $subcription = AgencySubscription::where('agency_id',$agency_id)->whereDate('end_date','>=',Carbon::today())->first();
         //echo'<pre>';print_r($subcription);die;
         if($subcription){
             if($subcription->job_limit > $subcription->used_job_qty){
