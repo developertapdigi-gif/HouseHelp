@@ -145,7 +145,12 @@ class CheckoutController extends Controller
                    $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
                 }
                 $activeSub->end_date    = $end_date;
-                
+                if($request->addon_id){
+                    if($activeSub->end_date < Carbon::today()){
+                        $cal_date = date('Y-m-d H:i:s');
+                        $activeSub->end_date = date('Y-m-d H:i:s',strtotime("$cal_date + 1 day"));
+                    }
+                }
                 $activeSub->amount      = $amount+$activeSub->amount;
                 $activeSub->save();
                 if($request->addon_id){
@@ -176,6 +181,7 @@ class CheckoutController extends Controller
                             $job_limit = 1;
                         }
                     }
+                    $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
                     $addon_id = $request->addon_id;
                     $pay_plan = SubscriptionPlans::find(6);
                     $activeSub = AgencySubscription::create([            
@@ -189,7 +195,7 @@ class CheckoutController extends Controller
                         'used_job_qty'=>0,
                         'used_tradesman_qty'=>0,
                         'start_date'=>$start_date,
-                        //'end_date'=>$end_date,
+                        'end_date'=>$end_date,
                     ]);
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,

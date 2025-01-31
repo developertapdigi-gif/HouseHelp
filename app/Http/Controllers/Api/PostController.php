@@ -278,14 +278,14 @@ class PostController extends BaseController
             //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',
             'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5120',
-            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:10240',
+            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:25600',
         ], 
         [
             'skill_id.required' => 'Please select skill',
             'skill_id.exists' => 'Please select valid skill',
             'image.*.mimes' => 'Gallery image must be a image',
             'image.*.max' => 'Image should be 5 MB max.',
-            'video.*.max' => 'Video should be 50 MB max.',
+            'video.*.max' => 'Video should be 25 MB max.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);
@@ -374,14 +374,14 @@ class PostController extends BaseController
             //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',
             'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5048',
-            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:50240',
+            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:25600',
         ], 
         [
             'skill_id.required' => 'Please select skill',
             'skill_id.exists' => 'Please select valid skill',
             'image.*.mimes' => 'Gallery image must be a image',
             'image.*.max' => 'Image should be 5 MB max.',
-            'video.*.max' => 'Video should be 50 MB max.',
+            'video.*.max' => 'Video should be 25 MB max.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 417);            
