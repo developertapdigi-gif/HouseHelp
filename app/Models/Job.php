@@ -75,7 +75,11 @@ class Job extends Model
     {
         return $this->hasMany(JobApplication::class,'task_id','id')->where('task_applications.status',1);
     } 
-
+    /* */
+    public function bidding()
+    {
+        return $this->hasMany(JobApplication::class,'task_id','id');
+    } 
     public function notification(){
         return $this->hasMany(Notification::class,'reference_id','id')->whereNotIn('notifications.type',[1,13])->orderBy('id','desc');
     }

@@ -28,14 +28,29 @@ class JobStatusComplete extends Command
     public function handle()
     {
         $today = Carbon::today()->toDateString();
-        $tasks = Job::where('start_date', $today)
-        ->whereHas('applications', function ($query) {
-            $query->where('status', 1);
-        })
-        ->whereIn('status',[1,2])
-        ->get();
-        foreach($tasks as $_job){
-           $_job->update(['status'=>4]);
+        $jobs = Job::where('end_date', '<', $today)
+                ->where('status',4)
+                ->with(['bidding' => function ($query) {
+                    $query->select('task_id', 'status'); 
+                }])->get();
+
+        $results = $jobs->map(function ($task) {
+            $totalBidding        = $task->bidding->count();
+            $completedBidding    = $task->bidding->where('status',3)->count(); 
+            $percentageCompleted = $totalBidding > 0 ? ($completedBidding / $totalBidding) * 100 : 0;
+            return [
+                'task_id' => $task->id,
+                'total_bidding' => $totalBidding,
+                'completed_bidding' => $completedBidding,
+                'percentage_completed' => round($percentageCompleted, 2),
+            ];
+        });
+        foreach ($results as $_job) {
+            if($_job['percentage_completed']>=50){
+                $model = Job::find($_job['id']);
+                $model->status = 6;
+                $model->update();
+            }
         }
     }
 }

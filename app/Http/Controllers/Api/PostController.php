@@ -278,7 +278,7 @@ class PostController extends BaseController
             //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',
             'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5120',
-            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:10240',
+            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:50240',
         ], 
         [
             'skill_id.required' => 'Please select skill',
