@@ -78,7 +78,7 @@ class JobController extends Controller
             $agency_id = $user->agency_id;
             $sub_user = 1;
         }
-        $subcription = AgencySubscription::where('agency_id',$agency_id)->first();
+        $subcription = AgencySubscription::where('agency_id',$agency_id)->whereDate('end_date','>=',Carbon::today())->first();
         //echo'<pre>';print_r($subcription);die;
         if($subcription){
             if($subcription->job_limit > $subcription->used_job_qty){
@@ -460,9 +460,9 @@ class JobController extends Controller
             
             $buttons = '';
 
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" data-toggle="tooltip" data-placement="top" title="Location" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" data-toggle="tooltip" data-placement="top" title="View" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
             
             $data_arr[] = array(
               "id" =>$value->id,
