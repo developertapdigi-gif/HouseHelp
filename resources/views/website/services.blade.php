@@ -117,7 +117,7 @@ professionals.
                     <div class="contact-left-content about-mobile-background">
                         <div class="about-left-banner service-right-sec pe-0">
                             <img class="img-fluid" src="../images/about-mobile-background.png" />
-                            <img class="overlap-image scnd-banner-img img-fluid" src="../images/screen1.png" />
+                            <img id="scnd-banner-img" class="overlap-image scnd-banner-img img-fluid" src="../images/screen1.png" />
                         </div>
                     </div>
 

@@ -6082,26 +6082,26 @@ a.jobtab {
     position: absolute;
 }
 }
-.scnd-banner-img {
-    left: -7%;
+#scnd-banner-img {
+    left: -7% ;
 }
 @media (max-width :1520px) {
-.scnd-banner-img {
+#scnd-banner-img {
 		left: -6%;
 	}
 }
 @media (max-width :1400px) {
-.scnd-banner-img {
+#scnd-banner-img {
 		left: -2%;
 	}
 }
 @media (max-width :1300px) {
-.scnd-banner-img {
+#scnd-banner-img {
 		left: 0%;
 	}
 }
 @media (max-width :1200px) {
-.scnd-banner-img {
+#scnd-banner-img {
 		left: 0%;
 	}
 }
