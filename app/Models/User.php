@@ -8,7 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Passport\HasApiTokens;
-use App\Http\Resources\{BadgeResource,SkillResource};
+use App\Http\Resources\{BadgeResource,SkillResource,ExperienceCertificateResource};
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens;
@@ -113,7 +113,7 @@ class User extends Authenticatable
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
-            'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
+            'experience_certificate' => ExperienceCertificateResource::collection($this->experience_certificate),  
         ];
     }
 }
