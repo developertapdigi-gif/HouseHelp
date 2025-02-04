@@ -74,7 +74,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Job::class,'agency_id','id');
     }
-
+    public function UserExperienceCertificate(){
+        return $this->hasMany(UserExperienceCertificate::class,'user_id','id');
+    }
     public function getUnReadCountSender(){
         return $this->hasMany(ChMessage::class,'from_id','id')->where('seen',0);
     }
@@ -113,7 +115,7 @@ class User extends Authenticatable
             'status' => $user->status,
             'profile_picture' => $user->profile_picture ? url($user->profile_picture) : '',      
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
-            'experience_certificate' => ExperienceCertificateResource::collection($this->experience_certificate),  
+            'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
         ];
     }
 }

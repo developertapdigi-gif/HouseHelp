@@ -18,6 +18,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('user/search', [AuthController::class, 'searchUsers']);
         Route::post('profile/update', [AuthController::class, 'profileUpdate']);
         Route::post('profile/edit', [AuthController::class, 'editProfile']);
+        Route::post('profile/certificate/delete', [AuthController::class,'deleteCertificate']);
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);
         Route::post('user/profile-image', [AuthController::class, 'updateProfileImage']);
         Route::post('email/otp-verify', [AuthController::class, 'emailOtpVerification']);         

@@ -239,7 +239,7 @@ class AuthController extends BaseController
             /*Save Licence*/
             if($request->file('experience_certificate')){
                 $certificate = $request->file('experience_certificate');
-                foreach($certificate as $_file){
+                 foreach($certificate as $_file){
                     //print_r($_file->getClientOriginalName());die;
                     $fileName      = strtolower($_file->getClientOriginalName());
                     $fileName      = explode('.', $fileName)[0];
@@ -252,7 +252,7 @@ class AuthController extends BaseController
 	    		  		'type'=>1,
 	    		  		'user_id'=>$user->id,
 	    		  	]);   
-                }
+                } 
             }
             if($request->hasfile('trader_licence')){
                 $licence    = $request->file('trader_licence');
@@ -270,6 +270,20 @@ class AuthController extends BaseController
             return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
         }
     }
+
+    public function deleteCertificate(Request $request){
+        $validator = Validator::make($request->all(), [
+            'user_id' => ['required','exists:users,id'],
+            'experience_certificate_id' => ['required','exists:user_experience_certificates,id'],
+        ]);
+         if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            UserExperienceCertificate::where('id',$request->experience_certificate_id)->first()->delete();
+            return $this->responseApi([], true, 'Attachment deleted Successfully', 200);
+        }
+    }
+    
     /**
      * Trader Logout (Revoke the token)
      *       
