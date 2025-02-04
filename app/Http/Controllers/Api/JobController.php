@@ -129,7 +129,7 @@ class JobController extends BaseController
             $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
            $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
         }else{ // completed
-            $condition .= " and status=6 or DATE(end_date) <= '$today' and id in($acids)";           
+            $condition .= " and status=6 or DATE(end_date) < '$today' and id in($acids)";           
         }
         $jobsids = Job::whereRaw($condition)->pluck('id');
         $pageSize  = $request->page_size ?? $request->page_size;        
