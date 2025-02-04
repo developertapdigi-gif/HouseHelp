@@ -527,7 +527,7 @@ class JobController extends Controller
                     if($value->status != 2)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
-                    if($value->status != 1)
+                    if($value->status != 1 && $value->job->status != 6)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked me-0"></i>
