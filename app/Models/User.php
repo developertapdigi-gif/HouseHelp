@@ -8,10 +8,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Passport\HasApiTokens;
+use Laravel\Cashier\Billable;
 use App\Http\Resources\{BadgeResource,SkillResource};
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable,HasRoles,HasApiTokens;
+    use HasFactory, Notifiable,HasRoles,HasApiTokens,Billable;
     CONST ROLE = ['admin'=>1,'agency'=>2,'trader'=>3,'agency_sub_user'=>4];
     CONST STATUS = ['Pending','Approved','Blocked'];
     protected $guarded = [];
@@ -84,10 +85,10 @@ class User extends Authenticatable
     public function getUnreadSender($from_id,$to_id){
         return ChMessage::where('from_id',$from_id)->where('to_id',$to_id)->where('seen',0)->count();
     }
-    public function subscription()
+   /* public function subscription()
     {
         return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
-    }
+    }*/
 
     public function getApiData($user){
         $isonline = false;

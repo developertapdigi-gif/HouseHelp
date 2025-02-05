@@ -28,8 +28,12 @@ Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {
 });   
 
 Route::group(['middleware' => ['auth']], function() {
+    Route::get('/checkout/failure',[CheckoutController::class, 'failure'])->name('stripe.failure');
+    Route::get('/checkout/success',[CheckoutController::class, 'success'])->name('stripe.success');
+    Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
+   
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     //Route::get('/search', [DashboardController::class,'search'])->name('dashboard.search');
     Route::get('/global-search', [DashboardController::class, 'search'])->name('global.search');
