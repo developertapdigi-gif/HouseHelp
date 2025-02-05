@@ -80,7 +80,7 @@
                                                 @php 
                                                 if($_gallery->type == 2){
                                                 @endphp
-                                                <video width="640" height="360" controls>
+                                                <video class="aspect-square object-cover w-full cursor-pointer" width="640" height="360" controls>
                                                     <source src="{{asset($_gallery->path)}}"  type="video/mp4">
                                                 </video>
                                                 @php 

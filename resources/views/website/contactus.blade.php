@@ -96,7 +96,7 @@ $model = Setting::setting();
             </div>
         </div>
     </div> 
-    <section class="blue-footer">
+    <!-- <section class="blue-footer">
         <div class="container">
             <div class="row">
                 <div class="col-md-8">
@@ -110,7 +110,7 @@ $model = Setting::setting();
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
     <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('js/main.js') }}"></script>
 <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>

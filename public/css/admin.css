@@ -6099,6 +6099,35 @@ a.jobtab {
     color: #636364;
     font-size: 14px;
   }
+  .mid-content.outer_content{
+	text-align: left;
+  }
+  .skill_filter_category {
+	position: relative;
+  }
+  .filter_icon {
+	position: absolute;
+	top: 12px;
+	left: 5px;
+  }
+  .list_title {
+    padding: 0px 4px;
+    height: auto;
+}
+.tick_checking {
+    margin-left: 0px;
+}
+.list_items {
+    padding: 0px 4px;
+    margin-top: 20px;
+}
+
+.list_items  h4 {
+    margin-left: 68px;
+}
+.list_items  p {
+    margin-left: 66px;
+}
 @media (min-width: 992px) {
 .frst-banner-img {
     left: 50% !important;

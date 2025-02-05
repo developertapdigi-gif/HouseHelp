@@ -45,13 +45,17 @@
 	                        <input id="title_search" name="title" class="form-control  @error('title') is-invalid @enderror" type="text" value="{{ request()->title??'' }}" placeholder="Search">
 	                    
                         </div>
-                        <i class="bi person-gear"></i>
+                        <div class ="col-md-9 d-flex justify-content-end">
+                        <div class="skill_filter_category">
+                        <i class="bi person-gear filter_icon"></i>
         <select class="no-border" id="filter_skill" name="skill_id">
                         <option value="-1">Skill Category</option>
                         @foreach($skill_categories as $_cat)
                             <option value="{{ $_cat->id}}" @if($_cat->id == request()->skill_id) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
                         @endforeach
                     </select>
+                    </div>
+                    </div>
                     </div>
     </form>
     </div>

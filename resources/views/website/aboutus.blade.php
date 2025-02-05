@@ -109,7 +109,7 @@ $model = Setting::setting();
    
 
   
-    <section class="about-blue-footer mt-3">
+    <!-- <section class="about-blue-footer mt-3">
         <div class="container">
         <div class="row about-blue-footer-right">
                 <div class="col-xl-5 col-lg-4  col-md-0">
@@ -146,14 +146,14 @@ $model = Setting::setting();
                   
                             </a>
                            
-                            <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>-->
+                            <a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>
                   
                           </div>
                 </div>
             </div>
         </div>
 
-    </section>
+    </section> -->
 
 
  

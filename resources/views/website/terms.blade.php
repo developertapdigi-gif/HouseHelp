@@ -41,10 +41,11 @@ $model = Setting::setting();
     </div>
 
     <div class="container">
-        <div class="mid-content skill-about-content no-side-padding">
+        <div class="mid-content outer_content skill-about-content no-side-padding">
             <div class="row">
                 <div class="col-md-12">
                 <div class="col-md-12">
+                    <p></p>
                     <p>The service may offer subscriptions that automatically renew. Please 
                         read these Terms and Conditions of Use carefully before starting a trial  
                         of 14 days or completing a purchase for auto-renewing subscription 
@@ -92,10 +93,13 @@ $model = Setting::setting();
                     </div>
                     <div class="about-detail">
                     <h4>4. Service</h4>
-                        <p>4.1. When you use the Service, you represent and warrant to the 
-                        Company that: (i) all required information you submit is truthful and 
-                        accurate; (ii) your use of the Service does not violate any applicable law 
-                        or regulation or these Terms. </p>
+                        <div class="service_content">
+                            <p>4.1. When you use the Service, you represent and warrant to the 
+                            Company that:</p>
+                            <p> (i) all required information you submit is truthful and 
+                            accurate; </p><p>(ii) your use of the Service does not violate any applicable law 
+                            or regulation or these Terms. </p>
+                        </div>
                         <p>4.2. The Company reserves the right to suspend or terminate your use 
                         of Service, or your access to the Service, in the event that you breach 
                         these Terms.</p>
@@ -208,7 +212,7 @@ $model = Setting::setting();
    
 
   
-    <section class="about-blue-footer mt-3">
+    <!-- <section class="about-blue-footer mt-3">
         <div class="container">
         <div class="row about-blue-footer-right">
                 <div class="col-xl-5 col-lg-4  col-md-0">
@@ -245,14 +249,14 @@ $model = Setting::setting();
                   
                             </a>
                            
-                            <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>-->
+                            <a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>
                   
                           </div>
                 </div>
             </div>
         </div>
 
-    </section>
+    </section> -->
 
 
  

@@ -111,16 +111,16 @@ if($model->profile_picture)
                             </div>
 
                             <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-md-0 pe-lg-0">
-                                <div class="dashboard-listing">
-                                    <div class="listing-title">
+                                <div class="dashboard-listing p-3">
+                                    <div class="listing-title list_title">
                                         <b>Completed Jobs</b>
                                         <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     @foreach($completedJobs as $_completed)
                                     @if($_completed['jobTraderCompleted'])
-                                        <div class="listing-item  clearfix">
-                                        <i class="tick-check"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
-                                            <div style="width:90%">
+                                        <div class="listing-item list_items  clearfix">
+                                        <i class="tick-check tick_checking"><img  src="{{asset('images/icons/tick.jpg')}}" alt=""></i>
+                                            <div style="width:100%">
                                                 <h4><a href="{{ route('job.show',$_completed['jobTraderCompleted']->id) }}">{{$_completed['jobTraderCompleted']->title}}</a></h4>
                                                 <p>{{$_completed['jobTraderCompleted']->location}}</p>
                                             </div>
