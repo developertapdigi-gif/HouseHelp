@@ -94,7 +94,10 @@ class SubscriptionPlanController extends Controller
             'tradesman_limit' => 'required',
             'description'=>'required',
             'status'=>'required',
-            'class_name'=>'required'
+            'class_name'=>'required',
+            'stripe_product_id'=>'required',
+            'stripe_monthly_price_id'=>'required',
+            'stripe_yearly_price_id'=>'required',
         ]);
         $input     = $request->all();
         $model->update($input);
