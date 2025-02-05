@@ -109,7 +109,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-12 col-lg-7 col-xl-8 ps-md-0 ps-lg-0 mt-3">
+                            <div class="col-md-12 col-lg-7 col-xl-8 ps-md-0 ps-lg-0 mt-3 pe-0">
                                 <div class="table-responsive dashboard-table">
 
                                     <div class="table-title">
@@ -131,7 +131,7 @@
                             </div>
 
                             <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-md-0 pe-lg-0">
-                                <div class="dashboard-listing text-center p-3">
+                                <div class="dashboard-listing p-3">
                                     <div class="listing-title">
                                         <b>Completed Jobs</b>
                                         <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
@@ -155,31 +155,33 @@
                                 </div>
                             </div>
                         </div>
-
+                        @if(count($complaint))
+                        <div class="row">
+                                <div class="col-md-12 col-lg-12 col-xl-12 p-0">
+                                    <div class="dashboard-listing report_complaint">
+                                        <div class="clearfix">
+                                           <h5> Report </h5>
+                                            <table>
+                                                <tbody>
+                                                @foreach($complaint as $_complaint)
+                                                    <tr>
+                                                        <td>{{$_complaint->trader->first_name??"NA"}}</td>
+                                                        <td>{{$_complaint->description}}</td>
+                                                        <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
+                                                    </tr>
+                                                    @endforeach
+                                                    
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    
+    @endif
                     </div>
                 </div>
-                @if(count($complaint))
-                    <div class="row">
-                        <div class="col-md-12 col-lg-12 col-xl-12">
-                            <div class="dashboard-listing text-center p-3"> 
-                            <div class="listing-item  clearfix">
-                                <table>
-                                    <thead style="font-size: 20px; font-weight:500; color:#000;">Report</thead>
-                                    <tbody>
-                            @foreach($complaint as $_complaint)  
-                                <tr>
-                                    <td> {{$_complaint->trader->first_name??"NA"}}</td>
-                                    <td>{{$_complaint->description}}</td>
-                                    <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
-                                </tr>
-                            @endforeach
-                               </tbody>
-                                </table> 
-                               </div>
-                            </div>
-                        </div>
-                    </div>
-    @endif
+          
 </div>   
 
 @endsection

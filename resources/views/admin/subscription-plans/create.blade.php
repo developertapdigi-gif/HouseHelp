@@ -63,6 +63,35 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
+                    <label class="form-label">Stripe Id<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="stripe_product_id" name="stripe_product_id" class="form-control @error('stripe_product_id') is-invalid @enderror" type="text" value="{{ old('stripe_product_id') }}">
+                    </div>
+                    @error('stripe_product_id')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Stripe Monthly Price<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="stripe_monthly_price_id" name="stripe_monthly_price_id" class="form-control @error('stripe_monthly_price_id') is-invalid @enderror" type="text" value="{{ old('stripe_monthly_price_id') }}">
+                    </div>
+                    @error('stripe_monthly_price_id')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Stripe Yearly Price<span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input id="stripe_yearly_price_id" name="stripe_yearly_price_id" class="form-control @error('stripe_yearly_price_id') is-invalid @enderror" type="text" value="{{ old('stripe_yearly_price_id') }}">
+                    </div>
+                    @error('stripe_yearly_price_id')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
                     <label class="form-label">Job Limit<span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input id="job_limit" name="job_limit" min="0" class="form-control @error('job_limit') is-invalid @enderror" type="number" value="{{ old('job_limit') }}">
