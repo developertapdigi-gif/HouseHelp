@@ -141,12 +141,19 @@ if($model->profile_picture)
                                         <div class="clearfix">
                                            <h5> Report </h5>
                                             <table>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Description</th>                                                
+                                                </tr>
+                                            </thead>
                                                 <tbody>
                                                 @foreach($complaint as $_complaint)
                                                     <tr>
                                                         <td>{{$_complaint->trader->first_name??"NA"}}</td>
-                                                        <td>{{$_complaint->description}}</td>
                                                         <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
+                                                        <td>{{$_complaint->description}}</td>
                                                     </tr>
                                                     @endforeach
                                                     
