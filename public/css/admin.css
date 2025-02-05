@@ -6082,17 +6082,22 @@ a.jobtab {
 }
 .report_complaint h5 {
 	font-weight: 600;
-	font-size: 19px;
-	margin-bottom: 12px;
+    font-size: 16px;
+    margin-bottom: 12px;
   }
   .report_complaint table {
 	width: 100%;
   }
+  .report_complaint table th {
+    padding: 10px 22px;
+    background: #f5f8fc;
+    font-size: 14px;
+}
   .report_complaint table td{
-	padding: 8px;
-	border-bottom: 1px solid #dee2e6;
-	color: #636364;
-	font-size: 14px;
+	padding: 10px 22px;
+    border-bottom: 1px solid #dee2e6;
+    color: #636364;
+    font-size: 14px;
   }
 @media (min-width: 992px) {
 .frst-banner-img {

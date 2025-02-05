@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,SkillCategory,AgencySubscription,Job,JobTradersComplaint};
+use App\Models\{User,SkillCategory,AgencySubscription,Job,JobTradersComplaint,JobReviews};
 use App\Mail\{PasswordReset,ApproveUser,BlockUser,UnBlock};
 use File;
 
@@ -99,7 +99,7 @@ class AgencyController extends Controller
         $model = User::find($id);
         $completedJobs = Job::whereRaw('agency_id ='.$id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
         $complaint = JobTradersComplaint::whereRaw('agency_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
-        //print_r(count($complaint));die;
+        $complaint = Job::join('job_reviews', 'tasks.id', '=', 'job_reviews.job_id')->select('job_reviews.*')->where('agency_id',$id)->get();
         return view('admin.agency.show')->with(['model'=>$model,'completedJobs'=>$completedJobs,'complaint'=>$complaint]);
     }
 

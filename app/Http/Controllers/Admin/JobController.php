@@ -632,7 +632,7 @@ class JobController extends Controller
             $user = User::find($job_application->bidder_id);
             $user->update(['has_complain'=>1]);
             JobTradersComplaint::create($input);
-            $notification = new Notification();
+            /*$notification = new Notification();
                 $savedNotification = $notification->saveNotification([
                     'type' => 10,
                     'type_text'=>'agency_report_trader',
@@ -658,7 +658,7 @@ class JobController extends Controller
                     ]
                 ]);
                 
-            }
+            }*/
             return response()->json(['status' => true]);
         }
     }

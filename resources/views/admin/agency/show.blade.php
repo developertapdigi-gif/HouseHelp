@@ -4,7 +4,8 @@
     {{ $model->first_name }} {{ $model->last_name }}
 @endsection
 @section('content')
-@php               
+@php   
+use App\Models\User;            
     if($model->logo && (File::exists(public_path($model->logo)))){
         $thumbnail = asset($model->logo);
     }else{
@@ -162,11 +163,18 @@
                                         <div class="clearfix">
                                            <h5> Report </h5>
                                             <table>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Description</th>                                                
+                                                </tr>
+                                            </thead>
                                                 <tbody>
                                                 @foreach($complaint as $_complaint)
                                                     <tr>
-                                                        <td>{{$_complaint->trader->first_name??"NA"}}</td>
-                                                        <td>{{$_complaint->description}}</td>
+                                                        <td>{{$_complaint->user_id?(User::find($_complaint->user_id)->first_name):"NA"}}</td>
+                                                        <td>{{$_complaint->comment}}</td>
                                                         <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
                                                     </tr>
                                                     @endforeach
