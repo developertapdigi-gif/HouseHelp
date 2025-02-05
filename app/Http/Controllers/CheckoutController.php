@@ -17,38 +17,30 @@ class CheckoutController extends Controller
     public function index(Request $request)
     {
         $addon_id =0;
-         if($request->addon == 1){
-           $addon_id = $request->id;
-           $amount = $request->type; 
-           $amount = 0;
-           $plan = Plan::find(6);
-           foreach(explode(",",$addon_id) as $id){
-            $addon_plan = PlansAddon::find($id);
-            $amount += $addon_plan->price;
-           }
+        if($request->addon == 1){
+            $addon_id = $request->id;
+            $amount = $request->type; 
+            $amount = 0;
+            $plan = Plan::find(6);
+            foreach(explode(",",$addon_id) as $id){
+                $addon_plan = PlansAddon::find($id);
+                $amount += $addon_plan->price;
+            }
         }else{ 
             if(!$request->id){
-                return redirect('subscription')->with('error', 'Please choose plan');
+                return redirect('subscription')->with('error', 'Please choose a plan');
             }
             $plan = Plan::find($request->id);
             if(!$plan){
-                return redirect('subscription')->with('error', 'Please choose valid plan');
-            }
-            if($request->type==1){   
-                $amount     = $plan->monthly_price;
-                $amount = $plan->stripe_monthly_price_id;
-            }else{           
-                $amount     = $plan->yearly_price;
-                $amount = $plan->stripe_yearly_price_id;
-            }
-        }
-        $user  = Auth::user();
-       return $request->user()->newSubscription(
-        $plan->stripe_product_id, $amount
-        )->checkout([
-            'success_url' => route('stripe.success'),
-            'cancel_url' => route('stripe.failure'),
-        ]);   
+                return redirect('subscription')->with('error', 'Please choose a valid plan');
+            } 
+            $priceID    = $request->type ==1 ?  $plan->stripe_monthly_price_id : $plan->stripe_yearly_price_id;
+            return $request->user()->newSubscription($plan->stripe_product_id,$priceID)
+                ->checkout([
+                'success_url' => route('stripe.success'),
+                'cancel_url' => route('stripe.failure'),
+            ]); 
+        } 
     }
     public function failure(Request $request){
          dd($request->all());
