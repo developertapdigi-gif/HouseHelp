@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Cashier\Billable;
-use App\Http\Resources\{BadgeResource,SkillResource};
+use App\Http\Resources\{BadgeResource,SkillResource,ExperienceCertificateResource};
 class User extends Authenticatable
 {
     use HasFactory, Notifiable,HasRoles,HasApiTokens,Billable;
@@ -75,7 +75,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Job::class,'agency_id','id');
     }
-
+    public function UserExperienceCertificate(){
+        return $this->hasMany(UserExperienceCertificate::class,'user_id','id');
+    }
     public function getUnReadCountSender(){
         return $this->hasMany(ChMessage::class,'from_id','id')->where('seen',0);
     }

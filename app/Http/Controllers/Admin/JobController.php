@@ -49,7 +49,7 @@ class JobController extends Controller
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
-            $condition .= " and status = 6";
+            $condition .= " and status = 6 or DATE(end_date) < '$today'";
         }else if($request->type==$text[1]){ // open
             $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{ // draft
@@ -435,7 +435,7 @@ class JobController extends Controller
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->job_status==$text[4]){ //completed
-            $condition .= " and status = 6";
+            $condition .= " and status = 6 or DATE(end_date) < '$today'";
         }else if($request->job_status==$text[1]){ //open
             $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{
@@ -460,9 +460,9 @@ class JobController extends Controller
             
             $buttons = '';
 
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" data-toggle="tooltip" data-placement="top" title="Location" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" data-toggle="tooltip" data-placement="top" title="Location" alt="" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" data-toggle="tooltip" data-placement="top" title="View" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" data-toggle="tooltip" data-placement="top" title="View" alt="" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
             
             $data_arr[] = array(
               "id" =>$value->id,
@@ -527,7 +527,7 @@ class JobController extends Controller
                     if($value->status != 2)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
-                    if($value->status != 1)
+                    if($value->status != 1 && $value->job->status != 6)
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked me-0"></i>

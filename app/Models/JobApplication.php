@@ -24,7 +24,7 @@ class JobApplication extends Model
     }
     public function job()
     {
-        return $this->belongsTo(Job::class,'id','task_id');
+        return $this->belongsTo(Job::class,'task_id');
     } 
     public function jobTraderCompleted()
     {

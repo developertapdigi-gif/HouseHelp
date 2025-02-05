@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Chatify\Facades\ChatifyMessenger as Chatify;
 use App\Rules\{MatchOldPassword,AbnExists};
-use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate};
 use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
@@ -212,6 +212,78 @@ class AuthController extends BaseController
             return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
         }
     } 
+
+    public function editProfile(Request $request){
+        $user = $request->user(); 
+        $validator = Validator::make($request->all(), [
+            'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'email' => 'required|email|unique:users,email,'. $user->id,
+            'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
+            'address'=>'required',
+            'skill_category_id'=>'required',
+            'badge_id'=>'required',            
+            'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
+            'trader_licence' => 'nullable|max:5120',
+            'experience_certificate.*' => 'nullable|max:5120',
+        ],
+        [
+            'trader_licence.image' => 'The type of the uploaded file should be an image.',
+            'trader_licence.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        } else {            
+            $input        = $request->all();    
+            $user->update($input);            
+            /*Save Licence*/
+            if($request->file('experience_certificate')){
+                $certificate = $request->file('experience_certificate');
+                 foreach($certificate as $_file){
+                    //print_r($_file->getClientOriginalName());die;
+                    $fileName      = strtolower($_file->getClientOriginalName());
+                    $fileName      = explode('.', $fileName)[0];
+                    $fileName      = str_replace(' ', '-', $fileName);
+                    $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $_file->getClientOriginalExtension();
+                    $_file->move(public_path() . '/uploads/licence/',$fileName);
+                    $image_url = 'uploads/licence/' . $fileName;	
+                    UserExperienceCertificate::create([
+	    		  		'path'=>$image_url,
+	    		  		'type'=>1,
+	    		  		'user_id'=>$user->id,
+	    		  	]);   
+                } 
+            }
+            if($request->hasfile('trader_licence')){
+                $licence    = $request->file('trader_licence');
+                $file_name  = strtolower($licence->getClientOriginalName());
+                $file_name  = explode('.', $file_name)[0];
+                $file_name  = str_replace(' ', '-', $file_name);
+                $filename   = $file_name . '-' . time() . rand(0, 9999) . '.' . $licence->getClientOriginalExtension();
+                $licence->move(public_path() . '/uploads/licence/',$filename);
+                $image_url = 'uploads/licence/' . $filename;
+                $user->trader_licence = $image_url;
+                
+            }
+            $user->save();
+            $userData = $user->getApiData($user);
+            return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
+        }
+    }
+
+    public function deleteCertificate(Request $request){
+        $validator = Validator::make($request->all(), [
+            'user_id' => ['required','exists:users,id'],
+            'experience_certificate_id' => ['required','exists:user_experience_certificates,id'],
+        ]);
+         if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(), 417);
+        }else{
+            UserExperienceCertificate::where('id',$request->experience_certificate_id)->first()->delete();
+            return $this->responseApi([], true, 'Attachment deleted Successfully', 200);
+        }
+    }
+    
     /**
      * Trader Logout (Revoke the token)
      *       
