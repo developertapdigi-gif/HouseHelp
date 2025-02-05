@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{Badge,SkillCategory,User,JobApplication};
+use App\Models\{Badge,SkillCategory,User,JobApplication,JobTradersComplaint};
 use App\Mail\{PasswordReset,UnBlock};
 use File;
 class TraderController extends Controller
@@ -112,8 +112,8 @@ class TraderController extends Controller
         else
         $agencyName = 'NA';
         $completedJobs = JobApplication::with(['jobTraderCompleted'])->whereRaw('bidder_id ='.$id)->orderby('id', 'desc')->get();
-        //echo'<pre>';print_r($completedJobs);die;
-        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs]);
+        $complaint = JobTradersComplaint::whereRaw('trader_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
+        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs,'complaint'=>$complaint]);
     }
 
     /**
@@ -227,7 +227,7 @@ class TraderController extends Controller
                 $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '"><i class="skill-table-action bi bi-eye-fill"></i></a></button>';
             } 
             if ($value->has_complain==1) {
-                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
+                $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark" href="' . route("trader.show", $value->id) . '#report_complaint"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
             }        
             $agency = 'N/A';
             $url = '';

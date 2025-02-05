@@ -134,7 +134,30 @@ if($model->profile_picture)
                                 </div>
                             </div>
                         </div>
-
+                        @if(count($complaint))
+                        <div class="row" id = "report_complaint">
+                                <div class="col-md-12 col-lg-12 col-xl-12 p-0">
+                                    <div class="dashboard-listing report_complaint">
+                                        <div class="clearfix">
+                                           <h5> Report </h5>
+                                            <table>
+                                                <tbody>
+                                                @foreach($complaint as $_complaint)
+                                                    <tr>
+                                                        <td>{{$_complaint->trader->first_name??"NA"}}</td>
+                                                        <td>{{$_complaint->description}}</td>
+                                                        <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
+                                                    </tr>
+                                                    @endforeach
+                                                    
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    
+    @endif
                     </div>
                 </div>
 

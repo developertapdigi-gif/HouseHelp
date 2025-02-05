@@ -156,7 +156,7 @@
                             </div>
                         </div>
                         @if(count($complaint))
-                        <div class="row">
+                        <div class="row" id = "report_complaint">
                                 <div class="col-md-12 col-lg-12 col-xl-12 p-0">
                                     <div class="dashboard-listing report_complaint">
                                         <div class="clearfix">

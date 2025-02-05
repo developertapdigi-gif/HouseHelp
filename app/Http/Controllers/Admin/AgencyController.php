@@ -220,7 +220,7 @@ class AgencyController extends Controller
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i></button>';
             }          
             if ($value->has_complain==1) {
-                 $buttons .= '<a class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
+                 $buttons .= '<a href="' . route("agency.show", $value->id) . '#report_complaint"class="btn btn-icon btn-sm btn-color-dark"><i class="skill-table-action fas fa-flag rust-icon"></i></a>';
             }
             $url = '';
             if($value->logo && (File::exists(public_path($value->logo)))){
