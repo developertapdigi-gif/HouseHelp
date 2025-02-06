@@ -26,11 +26,11 @@ class StripeEventListener
                 # get plan details 
                 $planData   = $lineData['plan'];
                 $productId  = $planData['product'];                
-                $email      = $event->payload['data']['object']['customer_email'];
+                $stripeId   = $event->payload['data']['object']['customer'];
                 $subType    = $planData['interval'] == 'month' ? 1 : 2;
 
                 $plan       = Plan::where('stripe_product_id',$productId)->first();
-                $user       = User::where('email',$email)->first();
+                $user       = User::where('stripe_id',$stripeId)->first();
                 
                 $activeSub = AgencySubscription::where('agency_id',$user->id)
                             ->where('payment_status',1)
@@ -40,7 +40,7 @@ class StripeEventListener
                 if($activeSub){
                     $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
                     $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
-                    $activeSub->subscription_type   = $request->type;
+                    $activeSub->subscription_type   = $subType;
                     $activeSub->plan_id             = $plan->id;
                     $start_date                     = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
                     if($subType==1){           
