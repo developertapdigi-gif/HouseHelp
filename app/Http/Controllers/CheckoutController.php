@@ -9,6 +9,7 @@ use App\Models\{AgencySubscription,SubscriptionTransaction,PlansAddon,Subscripti
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Stripe\Stripe;
+use Laravel\Cashier\Subscription;
 class CheckoutController extends Controller
 {
     /**
@@ -59,6 +60,17 @@ class CheckoutController extends Controller
         'prod_Ri4ycXaKPR6RPe', 'price_1QoeoyHSfMJ3kIX5gUztrkH0'
         )->create($request->paymentMethodId);   
 
+    }
+
+    public function unSubscribe(){
+        // Get all active subscriptions...
+        $subscriptions = Subscription::query()->active()->get();
+        foreach($subscriptions as $_subscription){
+            if($_subscription->user_id == Auth::user()->id){
+                $_subscription->cancel();
+            }
+        }
+        return redirect('subscription')->with('success', 'Unsubscribed successfully!');
     }
 }
 /*

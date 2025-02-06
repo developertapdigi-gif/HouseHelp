@@ -87,10 +87,10 @@ class User extends Authenticatable
     public function getUnreadSender($from_id,$to_id){
         return ChMessage::where('from_id',$from_id)->where('to_id',$to_id)->where('seen',0)->count();
     }
-   /* public function subscription()
+    public function activePlan()
     {
         return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
-    }*/
+    }
 
     public function getApiData($user){
         $isonline = false;

@@ -119,7 +119,8 @@
                     @endif
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
-                        <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>Subscribed</button>
+                        <!-- <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>UnSubscribe</button> -->
+                        <a href="{{ route('unSubscribe') }}" class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}">UnSubscribe</a>
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==0)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>In Review</button>
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==2)
@@ -150,7 +151,7 @@
                     @endforeach                    
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            
-                       <button class="btn-primary" type="submit">Choose Plan</button>
+                       <button class="btn-primary" type="submit">Choose</button>
                     </div>
                     </form>
                 </div>

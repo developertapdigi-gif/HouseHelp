@@ -33,6 +33,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::get('/checkout',[CheckoutController::class, 'index'])->name('stripe.checkout');
     Route::post('/checkout/charge',[CheckoutController::class, 'charge'])->name('stripe.charge');
+    Route::get('/checkout/unsubscribe',[CheckoutController::class, 'unSubscribe'])->name('unSubscribe');
    
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     //Route::get('/search', [DashboardController::class,'search'])->name('dashboard.search');
