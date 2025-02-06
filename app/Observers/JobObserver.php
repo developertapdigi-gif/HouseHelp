@@ -15,7 +15,7 @@ class JobObserver
         $agency->completed_jobs = $this->getJobCount($job->agency_id);
         $agency->save();
         $premium = NULL;
-        if($agency->subscription->plan->name == 'Premium Plan' || $agency->subscription->plan->name == 'premium plan' || $agency->subscription->plan->name == 'Premium plan')
+        if($agency->activePlan->plan->name == 'Premium Plan' || $agency->activePlan->plan->name == 'premium plan' || $agency->activePlan->plan->name == 'Premium plan')
         $premium = 1;
         #add Job in feed
         if(in_array($job->status,[1,2])){

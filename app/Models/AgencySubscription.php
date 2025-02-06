@@ -43,13 +43,14 @@ class AgencySubscription extends Model
             ->first();
         $status = false;
         if($activePlan){
-            $getHeigherPlans = Plan::where('status',1)
+            $getHeigherPlans = Plan::where('status',1)->whereRaw('id!='.$activePlan->plan_id)
                 ->pluck('id')
                 ->toArray();
             if($getHeigherPlans){
                 $status = $getHeigherPlans;
             }
-        }       
+        }  
+        //print_r($status);die;     
         return $status;
     }
 }
