@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Chatify\Facades\ChatifyMessenger as Chatify;
 use App\Rules\{MatchOldPassword,AbnExists};
-use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate,Job,Post};
 use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
@@ -508,6 +508,15 @@ class AuthController extends BaseController
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
             $user       = $request->user(); 
+            if($request->type == 2){
+                $job = Job::find($request->model_id);
+                $agency_update = DB::table('users')->where('id',$job->agency_id)->update(['has_complain'=>1]);
+            }else if($request->type == 3){
+                $agency_update = DB::table('users')->where('id',$request->model_id)->update(['has_complain'=>1]);
+            }else if($request->type == 1){
+                $post = Post::find($request->model_id);
+                $agency_update = DB::table('users')->where('id',$post->author_id)->update(['has_complain'=>1]);
+            }
             UserFlags::create([
                 'model_id'=>$request->model_id,
                 'type'=>$request->type,
