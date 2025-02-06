@@ -9,7 +9,7 @@ use App\Models\{AgencySubscription,SubscriptionTransaction,PlansAddon,Subscripti
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Stripe\Stripe;
-use Laravel\Cashier\Subscription;
+use Laravel\Cashier\{Subscription,Cashier};
 class CheckoutController extends Controller
 {
     /**
@@ -27,6 +27,27 @@ class CheckoutController extends Controller
                 $addon_plan = PlansAddon::find($id);
                 $amount += $addon_plan->price;
             }
+        
+            $prices = Cashier::stripe()->prices->all([
+                'product' => $plan->stripe_product_id,
+                'active' => true, 
+                'limit' => 100, 
+            ]);
+            $priceID = '';
+            foreach ($prices->data as $price) {           
+                $unit_amount = $price->unit_amount / 100;
+                if ($unit_amount==$amount) {
+                    $priceID = $price->id;
+                }
+            }
+            if(!$request->id){
+                return redirect('subscription')->with('error', 'Please choose a plan');
+            }
+            return $request->user()->checkout([$priceID],[
+                'success_url' => route('stripe.success').'?addon='.str_replace(',','-',$addon_id),
+                'cancel_url' => route('stripe.failure'),
+            ]);
+           
         }else{ 
             if(!$request->id){
                 return redirect('subscription')->with('error', 'Please choose a plan');
@@ -47,6 +68,58 @@ class CheckoutController extends Controller
          dd($request->all());
     }
     public function success(Request $request){
+        if($request->addon){
+            $user  = Auth::user();
+            $activeSub = AgencySubscription::where('agency_id',$user->id)
+                ->where('payment_status',1)
+                ->whereDate('end_date','>=',Carbon::today()) 
+                ->first();
+                if($activeSub){
+                    $pay_plan = SubscriptionPlans::find(6);
+                    $amount = 0;
+                    foreach(explode(" ",$request->addon) as $addon_id){
+                        $checkAddonPlan =PlansAddon::find($addon_id);
+                        if($pay_plan){
+                            $activeSub->plan_id     = $activeSub->plan_id;
+                        }
+                        if($checkAddonPlan->name == "Job posting")
+                        $activeSub->job_limit = $activeSub->job_limit+1;
+                        $amount = $amount + $checkAddonPlan->price;
+                    }
+                    $activeSub->addon_id     = $request->addon;
+                    $start_date         = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
+                    if($activeSub->end_date < Carbon::today()){
+                        $cal_date = date('Y-m-d H:i:s');
+                        $activeSub->end_date = date('Y-m-d H:i:s',strtotime("$cal_date + 1 day"));
+                    }
+                    $activeSub->amount      = $amount+$activeSub->amount;
+                    $activeSub->save();
+                }else{
+                    $job_limit = 0;
+                        foreach(explode(" ",$request->addon) as $addon_id){
+                            $checkAddonPlan =PlansAddon::find($addon_id);
+                            if($checkAddonPlan->name == "Job posting")
+                            $job_limit = 1;
+                        }
+                    
+                    $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
+                    $addon_id = $request->addon;
+                    $pay_plan = SubscriptionPlans::find(6);
+                    $activeSub = AgencySubscription::create([            
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$pay_plan->id,
+                        'addon_id'=>$addon_id,
+                        'payment_status'=>1,          
+                        'job_limit'=>$job_limit,
+                        'subscription_type'=>$request->type,
+                        'amount'=>$amount,
+                        'used_job_qty'=>0,
+                        'used_tradesman_qty'=>0,
+                        'start_date'=>$start_date,
+                        'end_date'=>$end_date,
+                    ]);
+                }
+        }
        dd($request->all());
         
     }
@@ -65,12 +138,17 @@ class CheckoutController extends Controller
     public function unSubscribe(){
         // Get all active subscriptions...
         $subscriptions = Subscription::query()->active()->get();
-        foreach($subscriptions as $_subscription){
-            if($_subscription->user_id == Auth::user()->id){
-                $_subscription->cancel();
+        if(count($subscriptions)){
+            foreach($subscriptions as $_subscription){
+                if($_subscription->user_id == Auth::user()->id){
+                    $_subscription->cancel();
+                }
             }
+            return redirect('subscription')->with('success', 'Unsubscribed successfully!');
+        }else{
+            return redirect('subscription')->with('success', 'Unsubscribed not done!');
         }
-        return redirect('subscription')->with('success', 'Unsubscribed successfully!');
+        
     }
 }
 /*

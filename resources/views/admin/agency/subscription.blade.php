@@ -72,13 +72,23 @@
             @endif           
         </h2>        
         <div class="sub-plan-btns">
-            @if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2))
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button plan-white-button">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button plan-blue-button">Yearly</button></a>
-            @else
-                <a href="{{request()->fullUrlWithQuery(['type' => 'monthly'])}}"><button class="monthly-button me-0 plan-blue-button">Monthly</button></a>
-                <a href="{{request()->fullUrlWithQuery(['type' => 'yearly'])}}"><button class="yearly-button plan-white-button">Yearly</button></a>
-            @endif
+            @php 
+            if($activeSubscription && $activeSubscription->subscription_type==2){
+                $yearlyactiveClass = 'plan-blue-button';
+                $yearlywhiteClass = '';
+                $monthlyactiveClass = '';
+                $monthlywhiteClass =  'plan-white-button';
+            }else{
+                $yearlyactiveClass = 'plan-white-button';
+                $yearlywhiteClass = '';
+                $monthlyactiveClass = '';
+                $monthlywhiteClass =  'plan-blue-button';
+            }
+            @endphp
+
+                <button class="monthly-button {{$monthlyactiveClass}} {{$monthlywhiteClass}}" id="monthly">Monthly</button>
+                <button class="yearly-button {{$yearlyactiveClass}} {{$yearlywhiteClass}}">Yearly</button>
+            
         </div>
     </div>
     <div class="row equal-height-row d-flex flex-wrap">  
@@ -180,6 +190,24 @@
                     window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+amount+'&addon=1';
                 }
       });  
+      $('#monthly').click(function(){
+        $('#monthly').removeClass('plan-white-button').addClass('plan-blue-button');
+        $('#yearly').removeClass('plan-blue-button').addClass('plan-white-button');
+        $('.package-bottom-detail #yearly_price').addClass('d-none');
+        $('.package-bottom-detail #monthly_price').removeClass('d-none');
+    });
+    $('#yearly').click(function(){
+        $('#yearly').removeClass('plan-white-button').addClass('plan-blue-button');
+        $('#monthly').removeClass('plan-blue-button').addClass('plan-white-button');
+        const elements = document.querySelectorAll('#yearly_price');
+        const elements1 = document.querySelectorAll('#monthly_price');
+        elements.forEach(element => {
+                element.classList.remove('d-none');  // Remove the old class
+                elements1.forEach(element1 =>{
+                    element1.classList.add('d-none');     // Add the new class
+                });
+            });
+    });
     });
 var token = "{{ csrf_token() }}";
 function SubscribeNow(id) {

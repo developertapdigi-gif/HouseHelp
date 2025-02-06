@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,SkillCategory,AgencySubscription,Job,JobTradersComplaint,JobReviews};
+use App\Models\{User,SkillCategory,AgencySubscription,Job,JobTradersComplaint,JobReviews,UserFlags};
 use App\Mail\{PasswordReset,ApproveUser,BlockUser,UnBlock};
 use File;
 
@@ -100,6 +100,8 @@ class AgencyController extends Controller
         $completedJobs = Job::whereRaw('agency_id ='.$id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
         $complaint = JobTradersComplaint::whereRaw('agency_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
         $complaint = Job::join('job_reviews', 'tasks.id', '=', 'job_reviews.job_id')->select('job_reviews.*')->where('agency_id',$id)->get();
+        /* $userflag = UserFlags::join('tasks', 'user_flags.model_id', '=', 'tasks.id')->join('posts','user_flags.model_id','=','posts.id')->select('tasks.agency_id,posts.author_id','user')->get();
+        echo'<pre>';print_r($userflag);die; */
         return view('admin.agency.show')->with(['model'=>$model,'completedJobs'=>$completedJobs,'complaint'=>$complaint]);
     }
 
