@@ -79,6 +79,8 @@ class StripeEventListener
                     'body' =>$e->getMessage(),
                 ]); 
             } 
+        }else if ($event->payload['object'] === 'checkout.session' && $event->payload['payment_status']=='paid') {
+            
         }
     }
 }
