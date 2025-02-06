@@ -49,7 +49,7 @@ class StripeEventListener
                        $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
                     }
                     $activeSub->end_date    = $end_date;
-                    $activeSub->amount      = $planData['amount']+$activeSub->amount;
+                    $activeSub->amount      = ($planData['amount']/100)+$activeSub->amount;
                     $activeSub->save();
                 }else{
                     $activeSub = AgencySubscription::create([            
@@ -59,7 +59,7 @@ class StripeEventListener
                         'tradesman_limit'=>$plan->tradesman_limit,
                         'job_limit'=>$plan->job_limit,
                         'subscription_type'=>$subType,
-                        'amount'=>$planData['amount'],
+                        'amount'=>($planData['amount']/100),
                         'used_job_qty'=>0,
                         'used_tradesman_qty'=>0,
                         'start_date'=>$start_date,
