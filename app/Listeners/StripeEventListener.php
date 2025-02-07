@@ -136,7 +136,7 @@ class StripeEventListener
                         'addon_id'=>$addon_id,
                         'payment_status'=>1,          
                         'job_limit'=>$job_limit,
-                        'subscription_type'=>1,
+                        'subscription_type'=>3,
                         'amount'=>($event->payload['data']['object']['amount_total'])/100,
                         'used_job_qty'=>0,
                         'used_tradesman_qty'=>0,
