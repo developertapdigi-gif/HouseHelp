@@ -87,7 +87,7 @@
             @endphp
 
                 <button class="monthly-button {{$monthlyactiveClass}} {{$monthlywhiteClass}}" id="monthly">Monthly</button>
-                <button class="yearly-button {{$yearlyactiveClass}} {{$yearlywhiteClass}}">Yearly</button>
+                <button class="yearly-button {{$yearlyactiveClass}} {{$yearlywhiteClass}}" id="yearly">Yearly</button>
             
         </div>
     </div>
@@ -108,16 +108,21 @@
                         $twelveMonthFees = $_plan->monthly_price*12;
                         $savingAmount    = (($twelveMonthFees - $_plan->yearly_price) / ($twelveMonthFees)) * 100;
                         
-                        if(request()->type == 'yearly' || ($activeSubscription && $activeSubscription->subscription_type==2)){
+                        if(($activeSubscription && $activeSubscription->subscription_type==2)){
                             $subscriptionType = 2;
                             $price = number_format($_plan->yearly_price,0);
+                            $yearlyclass = "";
+                            $monthclass = "d-none";
                         }else{
                             $subscriptionType = 1;
                             $price = number_format($_plan->monthly_price,0);
+                            $yearlyclass = "d-none";
+                            $monthclass = "";
                         }
                     @endphp
-
-                    <b>${{$price}}</b>
+                    <b id="monthly_price" class="{{$monthclass}}">${{number_format($_plan->monthly_price,0)}}</b>
+                    <b id="yearly_price" class="{{$yearlyclass}}">${{number_format($_plan->yearly_price,0)}}</b>
+                    
 
                     <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
                     @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
