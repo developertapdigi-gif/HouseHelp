@@ -62,7 +62,7 @@
         </div>
     </div>
     <div class="table-responsive-lg">
-              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list job_completed" id="ajax_table">
                   <thead>
                       <tr>
                         <th></th>

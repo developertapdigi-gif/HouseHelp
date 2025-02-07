@@ -123,17 +123,7 @@
                     <div class="address">
                         <img src="../images/icons/address.png" />{{ ucfirst($_job->location) }}
                     </div>
-                    <p class="job-rating">Rating - &nbsp;
-                        <div id="full-stars-example" class="d-inline-block">
-                            <div class="rating-group">
-                                <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-                                <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-                                <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-                                <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-                                <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-                            </div>
-                        </div>
-                    </p>
+                    
                     <hr />
                     <div class="d-flex justify-content-between align-items-center view-detail">
                     <div><i class="bi bi-map-fill"></i><a target="_blank" href="https://www.google.com/maps?daddr={{($_job->location)}}"> View Map</a></div>

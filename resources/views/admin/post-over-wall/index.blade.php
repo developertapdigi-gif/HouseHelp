@@ -13,7 +13,7 @@
                         @if($_postwall->type == 1)
                        
                         <li id="delete-{{$_postwall->id}}">
-                            <img class="" src="{{($_postwall->job->image)?asset($_postwall->job->image):($_postwall->job->agency->logo?asset($_postwall->job->agency->logo):asset('/images/icons/Profile.svg'))}}"/>
+                            <img class="" src="{{($_postwall->job->image)?asset($_postwall->job->image):($_postwall->job->agency->logo?asset($_postwall->job->agency->logo):asset('/images/icons/user.svg'))}}"/>
                             <div>
                                 <b>{{ucfirst($_postwall->job->agency->agency_name)}} Agency posted a job opening for {{$_postwall->job->number_of_employees}} {{$_postwall->job->skill_category>0 ? $_postwall->job->SkillCategory->name : ''}} with experience range from {{$_postwall->job->badge->minimum_range}} to {{$_postwall->job->badge->maximum_range}} years.</b>
                                 <p> {{$_postwall->job->location}}</p>

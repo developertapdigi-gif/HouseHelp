@@ -72,7 +72,7 @@
 
 
 
-                    <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
+                    <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8 image_size">
                         
                            
                                         @foreach($model->gallery as $_gallery)
