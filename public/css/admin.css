@@ -6165,6 +6165,14 @@ a.jobtab {
 table.job_completed tbody td:last-child {
     white-space: nowrap;
 }
+.notification-list.post_overall_list li img{
+	margin-right: 10px;
+    height: 65px;
+    object-fit: cover;
+    width: 65px;
+    border-radius: 50px;
+	padding: 0;	
+}
 @media (min-width: 992px) {
 .frst-banner-img {
     left: 50% !important;

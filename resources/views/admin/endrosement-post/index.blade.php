@@ -8,10 +8,10 @@
                 </div>
                 <div class="current-notifications">
                     <h3>   <a href=""><button class="primary-btn blue-button"><i class="bi bi-arrow-clockwise"></i>Refresh</button></h3></a>
-                    <ul class="notification-list">
+                    <ul class="notification-list post_overall_list">
                     @foreach($endrosementposts as $_postendrose)
                         <li id="delete-{{$_postendrose->id}}">
-                            <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/person1.png')}}"/>
+                            <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/icons/Profile.svg')}}"/>
                             <div>                               
                                  <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} sent a endorsement request to {{ ucwords(Auth::user()->agency_name ?? Auth::user()->first_name)}}. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postendrose->post->location}}</p>
