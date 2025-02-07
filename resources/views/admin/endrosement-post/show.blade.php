@@ -30,7 +30,7 @@ Endrosement Post Detail
                                     if($model->author->profile_picture){
                                         $thumbnail = asset($model->author->profile_picture);
                                     }else{
-                                        $thumbnail = "";
+                                        $thumbnail = asset('/images/icons/user.svg');
                                     }                       
                                 @endphp
                                     <img class ="m-auto" src="{{$thumbnail}}" />
