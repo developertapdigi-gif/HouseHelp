@@ -460,9 +460,9 @@ class JobController extends Controller
             
             $buttons = '';
 
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" data-toggle="tooltip" data-placement="top" title="Location" alt="" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" target="_blank" data-toggle="tooltip" data-placement="top" data-tooltip="Location" alt="" href="http://maps.google.com/maps?q='.urlencode($value->location).'"><i class="skill-table-action bi bi-geo-alt-fill"></i></a>';    
             
-            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" data-toggle="tooltip" data-placement="top" title="View" alt="" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
+            $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" data-toggle="tooltip" data-placement="top" data-tooltip="View" alt="" href="' . route("job.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';         
             
             $data_arr[] = array(
               "id" =>$value->id,

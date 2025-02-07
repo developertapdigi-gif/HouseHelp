@@ -65,63 +65,10 @@ class CheckoutController extends Controller
         } 
     }
     public function failure(Request $request){
-         dd($request->all());
+        return view('checkout.failed');
     }
     public function success(Request $request){
-        if($request->addon){
-            $user  = Auth::user();
-            $activeSub = AgencySubscription::where('agency_id',$user->id)
-                ->where('payment_status',1)
-                ->whereDate('end_date','>=',Carbon::today()) 
-                ->first();
-                if($activeSub){
-                    $pay_plan = SubscriptionPlans::find(6);
-                    $amount = 0;
-                    foreach(explode(" ",$request->addon) as $addon_id){
-                        $checkAddonPlan =PlansAddon::find($addon_id);
-                        if($pay_plan){
-                            $activeSub->plan_id     = $activeSub->plan_id;
-                        }
-                        if($checkAddonPlan->name == "Job posting")
-                        $activeSub->job_limit = $activeSub->job_limit+1;
-                        $amount = $amount + $checkAddonPlan->price;
-                    }
-                    $activeSub->addon_id     = $request->addon;
-                    $start_date         = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
-                    if($activeSub->end_date < Carbon::today()){
-                        $cal_date = date('Y-m-d H:i:s');
-                        $activeSub->end_date = date('Y-m-d H:i:s',strtotime("$cal_date + 1 day"));
-                    }
-                    $activeSub->amount      = $amount+$activeSub->amount;
-                    $activeSub->save();
-                }else{
-                    $job_limit = 0;
-                        foreach(explode(" ",$request->addon) as $addon_id){
-                            $checkAddonPlan =PlansAddon::find($addon_id);
-                            if($checkAddonPlan->name == "Job posting")
-                            $job_limit = 1;
-                        }
-                    
-                    $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
-                    $addon_id = $request->addon;
-                    $pay_plan = SubscriptionPlans::find(6);
-                    $activeSub = AgencySubscription::create([            
-                        'agency_id'=>$user->id,
-                        'plan_id'=>$pay_plan->id,
-                        'addon_id'=>$addon_id,
-                        'payment_status'=>1,          
-                        'job_limit'=>$job_limit,
-                        'subscription_type'=>$request->type,
-                        'amount'=>$amount,
-                        'used_job_qty'=>0,
-                        'used_tradesman_qty'=>0,
-                        'start_date'=>$start_date,
-                        'end_date'=>$end_date,
-                    ]);
-                }
-        }
-       dd($request->all());
-        
+        return view('checkout.success');
     }
     /**
      * @return RedirectResponse

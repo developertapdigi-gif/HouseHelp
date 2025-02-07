@@ -78,7 +78,7 @@
         </div>
     </div>
     <div class="table-responsive-lg">    
-        <table class="table skill-table-list" id="ajax_table">
+        <table class="table skill-table-list job_completed" id="ajax_table">
             <thead>
                 <tr>
                     <th>ID</th>

@@ -114,7 +114,7 @@ class StripeEventListener
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
-                        'transaction_id'=>$event->payload['data']['object']['charge'],
+                        'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
                 }else{
@@ -147,7 +147,7 @@ class StripeEventListener
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
-                        'transaction_id'=>$event->payload['data']['object']['charge'],
+                        'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
                 }           

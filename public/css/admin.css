@@ -4189,17 +4189,16 @@ i.bold-upload,i.bold-upload-logo {
 	height: 66px;
 }
 
-a[title]:hover::after {
-	content: attr(title);
-	font-size: 14px;
-	color: white;
-	background-color: #0035a3;
-	padding: 5px 10px;
-	border-radius: 5px;
-	position: absolute;
-	margin-top: 28px;
-	margin-left: -45px;
-
+a[data-tooltip]:hover::after {
+	content: attr(data-tooltip);
+    font-size: 14px;
+    color: white;
+    background-color: #0035a3;
+    padding: 5px 10px;
+    border-radius: 5px;
+    position: absolute;
+    margin-top: 28px;
+    margin-left: -45px;
 }
 
 .job-listing .listing-item img {
@@ -6130,6 +6129,41 @@ a.jobtab {
 }
 .package-detail.brown_plan div input {
     margin-right: 15px;
+}
+.success {
+	background-color: white;
+	border-radius: 14px;
+	max-width: 600px;
+	box-shadow: 0 2px 15px #00000021;
+	margin: 60px auto;
+	padding: 30px;
+	text-align: center;
+}
+.payment_success {
+	margin-top: 25px;
+}
+.success_btn {
+	padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    font-size: 13px;
+    line-height: 18px;
+    background-color: #034bad;
+    color: #fff;
+}
+.payment_success h4 {
+	font-weight: 600;
+	margin-bottom: 12px;
+	color: #6DD176;
+}
+.payment_success p {
+	color: #8b8b96;
+}
+.payment_success.pay_failed h4 {
+	color: #F44336;
+}
+table.job_completed tbody td:last-child {
+    white-space: nowrap;
 }
 @media (min-width: 992px) {
 .frst-banner-img {
