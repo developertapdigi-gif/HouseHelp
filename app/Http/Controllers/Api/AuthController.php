@@ -175,6 +175,7 @@ class AuthController extends BaseController
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
             'trader_licence' => 'nullable|max:5120',
             'experience_certificate' => 'nullable|max:5120',
+            'new_experience_certificate.*' => 'nullable|max:5120',
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',
@@ -195,6 +196,23 @@ class AuthController extends BaseController
                 $certificate->move(public_path() . '/uploads/licence/',$fileName);
                 $image_url = 'uploads/licence/' . $fileName;
                 $user->experience_certificate = $image_url;
+            }
+            if($request->file('new_experience_certificate')){
+                $newcertificate = $request->file('new_experience_certificate');
+                 foreach($newcertificate as $_file){
+                    //print_r($_file->getClientOriginalName());die;
+                    $fileName      = strtolower($_file->getClientOriginalName());
+                    $fileName      = explode('.', $fileName)[0];
+                    $fileName      = str_replace(' ', '-', $fileName);
+                    $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $_file->getClientOriginalExtension();
+                    $_file->move(public_path() . '/uploads/licence/',$fileName);
+                    $image_url = 'uploads/licence/' . $fileName;	
+                    UserExperienceCertificate::create([
+	    		  		'path'=>$image_url,
+	    		  		'type'=>1,
+	    		  		'user_id'=>$user->id,
+	    		  	]);   
+                } 
             }
             if($request->hasfile('trader_licence')){
                 $licence    = $request->file('trader_licence');

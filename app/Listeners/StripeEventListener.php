@@ -7,7 +7,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Laravel\Cashier\Events\WebhookReceived;
 use Illuminate\Support\Facades\Log;
 use App\Models\SubscriptionPlans as Plan;
-use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans};
+use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans,AgencySubscriptionAddon};
 use Carbon\Carbon;
 class StripeEventListener
 {
@@ -110,6 +110,13 @@ class StripeEventListener
                     $amount = ($event->payload['data']['object']['amount_total'])/100;
                     $activeSub->amount      = $amount+$activeSub->amount;
                     $activeSub->save();
+                    foreach(explode("-",$addonId) as $_addonId){
+                        $agency_addon = AgencySubscriptionAddon::create([
+                            'agency_subscription_id'=>$activeSub->id,
+                            'addon_id'=>$_addonId,
+                            'agency_id'=>$user->id,
+                        ]);
+                    }
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
@@ -143,6 +150,13 @@ class StripeEventListener
                         'start_date'=>$start_date,
                         'end_date'=>$end_date,
                     ]);
+                    foreach(explode("-",$addon_id) as $_addonId){
+                        AgencySubscriptionAddon::create([
+                            'agency_subscription_id'=>$activeSub->id,
+                            'addon_id'=>$_addonId,
+                            'agency_id'=>$user->id,
+                        ]);
+                    }
                     SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
