@@ -6173,7 +6173,7 @@ table.job_completed tbody td:last-child {
     border-radius: 50px;
 	padding: 0;	
 }
-image_size {
+.image_size div img, .image_size div video{
     height: 187.47px;
 }
 @media (min-width: 992px) {
