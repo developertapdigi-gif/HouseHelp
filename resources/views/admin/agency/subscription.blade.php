@@ -200,10 +200,14 @@
         $('#yearly').removeClass('plan-blue-button').addClass('plan-white-button');       
         $('.package-bottom-detail #yearly_price').addClass('d-none');
         $('.package-bottom-detail #monthly_price').removeClass('d-none');
+        $('.unsubscribe_update').removeClass('d-none');
+        $('.unsubscribe_active').addClass('d-none');
     });
     $('#yearly').click(function(){
         $('#yearly').removeClass('plan-white-button').addClass('plan-blue-button');
         $('#monthly').removeClass('plan-blue-button').addClass('plan-white-button');
+        $('.unsubscribe_update').removeClass('d-none');
+        $('.unsubscribe_active').addClass('d-none');
         const elements = document.querySelectorAll('#yearly_price');
         const elements1 = document.querySelectorAll('#monthly_price');
         elements.forEach(element => {
