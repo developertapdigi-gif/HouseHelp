@@ -119,14 +119,16 @@ class StripeEventListener
                     ]);
                 }else{
                     $job_limit = 0;
-                    foreach(explode(" ",$request->addon) as $addon_id){
+                    preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
+                    $addonId = $matches[1];
+                    foreach(explode("-",$addonId) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
                         if($checkAddonPlan->name == "Job posting")
                         $job_limit = 1;
                     }
-                
+                    $start_date = date('Y-m-d H:i:s');
                     $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
-                    $addon_id = $request->addon;
+                    $addon_id = $addonId;
                     $pay_plan = SubscriptionPlans::find(6);
                     $activeSub = AgencySubscription::create([            
                         'agency_id'=>$user->id,
