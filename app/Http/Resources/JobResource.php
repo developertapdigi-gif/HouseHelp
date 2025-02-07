@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\{Job,JobLike,JobApplication};
+use App\Models\{Job,JobLike,JobApplication,JobReviews};
 class JobResource extends JsonResource
 {
     /**
@@ -25,6 +25,7 @@ class JobResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
+        $hasRated = JobReviews::where('job_id',$this->id)->where('user_id',$user->id)->exists();
         $jobLike   = JobLike::where('task_id',$this->id)->where('user_id',$user->id)->first(); 
         $applied = JobApplication::where('bidder_id',$user->id)->where('task_id',$this->id)->first();
         $is_applied = 0;
@@ -57,6 +58,7 @@ class JobResource extends JsonResource
             'is_applied'=>$is_applied,
             'note'=>$this->note,      
             'like_count'=>$likes->count(),
+            'has_rated'=>$hasRated,
             'user_likes'=>new JobLikeResource($jobLike),           
             'image'=>$this->image ? url($this->image): '',
             'skill_category'=>$this->skill->name ?? '',

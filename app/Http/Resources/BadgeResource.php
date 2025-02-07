@@ -16,7 +16,9 @@ class BadgeResource extends JsonResource
     {
         return [
             'id'=>$this->id,
-            'name'=>$this->name
+            'name'=>$this->name,
+            'minimum_range'=>$this->minimum_range,
+            'maximum_range'=>$this->maximum_range,
         ];
     }
 }

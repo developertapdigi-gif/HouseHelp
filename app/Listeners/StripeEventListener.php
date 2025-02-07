@@ -79,8 +79,7 @@ class StripeEventListener
                     'body' =>$e->getMessage(),
                 ]); 
             } 
-        }else if ($event->payload['type'] === 'checkout.session.completed') {
-            if(str_contains($event->payload['data']['object']['success_url'],'addon')){
+        }else if ($event->payload['type'] === 'checkout.session.completed') {           
                 preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
                 $addonId = $matches[1];
                 $stripeId   = $event->payload['data']['object']['customer'];
@@ -102,7 +101,7 @@ class StripeEventListener
                         $activeSub->job_limit = $activeSub->job_limit+1;
                         //$amount = $amount + $checkAddonPlan->price;
                     }
-                    $activeSub->addon_id     = $request->addon;
+                    $activeSub->addon_id     = $addonId;
                     $start_date         = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
                     if($activeSub->end_date < Carbon::today()){
                         $cal_date = date('Y-m-d H:i:s');
@@ -126,36 +125,30 @@ class StripeEventListener
                         $job_limit = 1;
                     }
                 
-                $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
-                $addon_id = $request->addon;
-                $pay_plan = SubscriptionPlans::find(6);
-                $activeSub = AgencySubscription::create([            
-                    'agency_id'=>$user->id,
-                    'plan_id'=>$pay_plan->id,
-                    'addon_id'=>$addon_id,
-                    'payment_status'=>1,          
-                    'job_limit'=>$job_limit,
-                    'subscription_type'=>$request->type,
-                    'amount'=>($event->payload['data']['object']['amount_total'])/100,
-                    'used_job_qty'=>0,
-                    'used_tradesman_qty'=>0,
-                    'start_date'=>$start_date,
-                    'end_date'=>$end_date,
-                ]);
-                SubscriptionTransaction::create([
-                    'agency_id'=>$user->id,
-                    'plan_id'=>$pay_plan->id,
-                    'subscription_id'=>$activeSub->id,
-                    'transaction_id'=>$event->payload['data']['object']['charge'],
-                    'additional_information'=>json_encode($event->payload),
-                ]);
-                }
-
-            }
+                    $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
+                    $addon_id = $request->addon;
+                    $pay_plan = SubscriptionPlans::find(6);
+                    $activeSub = AgencySubscription::create([            
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$pay_plan->id,
+                        'addon_id'=>$addon_id,
+                        'payment_status'=>1,          
+                        'job_limit'=>$job_limit,
+                        'subscription_type'=>1,
+                        'amount'=>($event->payload['data']['object']['amount_total'])/100,
+                        'used_job_qty'=>0,
+                        'used_tradesman_qty'=>0,
+                        'start_date'=>$start_date,
+                        'end_date'=>$end_date,
+                    ]);
+                    SubscriptionTransaction::create([
+                        'agency_id'=>$user->id,
+                        'plan_id'=>$pay_plan->id,
+                        'subscription_id'=>$activeSub->id,
+                        'transaction_id'=>$event->payload['data']['object']['charge'],
+                        'additional_information'=>json_encode($event->payload),
+                    ]);
+                }           
         }
-        Log::info('Stripe payment_succeeded:', [
-            'status' => 400,
-            'body' =>$event->payload,
-        ]);
     }
 }
