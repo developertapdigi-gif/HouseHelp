@@ -1,3 +1,4 @@
 <p><b>Greetings from Tradehook, </b></p>
 Your application on {{$data['job_name']}} starting from {{$data['start_date']}} has been approved by {{$data['agency']}}. 
 <p>Please login to your tradehook app to see more details.</p>
+<p style="font-size:22px; color:#241f20; letter-spacing:0.5px; margin-top:15px;margin-bottom:20px;">This is an automated email. Please do not reply to this message.</p>

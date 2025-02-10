@@ -6,8 +6,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Laravel\Cashier\Events\WebhookReceived;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans,AgencySubscriptionAddon};
+use App\Mail\Invoice;
 use Carbon\Carbon;
 class StripeEventListener
 {
@@ -117,13 +119,20 @@ class StripeEventListener
                             'agency_id'=>$user->id,
                         ]);
                     }
-                    SubscriptionTransaction::create([
+                    $transaction = SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
                         'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
+                    $data = [
+                        'amount_paid' => $amount,
+                        'plan_name' => $pay_plan->name,
+                        'transaction_id'=>$transaction->transaction_id,
+                        'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
+                    ];
+                    Mail::to($user->email)->send(new Invoice($data));
                 }else{
                     $job_limit = 0;
                     preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);

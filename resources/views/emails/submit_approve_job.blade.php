@@ -64,6 +64,7 @@ $model = Setting::setting();
                Change how often I get email about referrals | <a href="#" style="color:#646464; text-decoration: none;"
                   target="blank">Unsubscribe</a>
             </p>
+            <p style="font-size:22px; color:#241f20; letter-spacing:0.5px; margin-top:15px;margin-bottom:20px;">This is an automated email. Please do not reply to this message.</p>
          </td>
       </tr>
    </table>
