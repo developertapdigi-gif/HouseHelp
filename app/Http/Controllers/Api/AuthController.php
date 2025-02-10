@@ -243,7 +243,7 @@ class AuthController extends BaseController
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
             'trader_licence' => 'nullable|max:5120',
-            'experience_certificate.*' => 'nullable|max:5120',
+            'new_experience_certificate.*' => 'nullable|max:5120',
         ],
         [
             'trader_licence.image' => 'The type of the uploaded file should be an image.',
@@ -252,13 +252,16 @@ class AuthController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {            
-            $input        = $request->all();    
-            $user->update($input);            
+            $certificate = $request->new_experience_certificate;
+            $input= $request->all();
+            unset($input['new_experience_certificate']);
+            unset($input['experience_certificate']);
+            $user->update($input);    
             /*Save Licence*/
-            if($request->file('experience_certificate')){
-                $newcertificate = $request->file('experience_certificate');
+            if($request->file('new_experience_certificate')){
+                $certificate = $request->file('new_experience_certificate');
                 DB::table('user_experience_certificates')->where('user_id',$user->id)->delete();
-                 foreach($newcertificate as $_file){
+                 foreach($certificate as $_file){
                     $fileName      = strtolower($_file->getClientOriginalName());
                     $fileName      = explode('.', $fileName)[0];
                     $fileName      = str_replace(' ', '-', $fileName);
@@ -271,7 +274,7 @@ class AuthController extends BaseController
 	    		  		'user_id'=>$user->id,
 	    		  	]);   
                 } 
-                $user->experience_certificate = '';
+                //$user->experience_certificate = '';
             }
             if($request->hasfile('trader_licence')){
                 $licence    = $request->file('trader_licence');
