@@ -85,7 +85,7 @@ class StripeEventListener
                 'amount_paid' => ($planData['amount']/100),
                 'plan_name' => $plan->name,
                 'transaction_id'=>$transaction->transaction_id,
-                'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
+                'paid_date'=>date('d-m-Y',strtotime($activeSub->start_date))
             ];
             Mail::to($user->email)->send(new Invoice($data));   
         }else if ($event->payload['type'] === 'checkout.session.completed') {           
@@ -179,7 +179,7 @@ class StripeEventListener
                     'amount_paid' => $amount,
                     'plan_name' => $pay_plan->name,
                     'transaction_id'=>$transaction->transaction_id,
-                    'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
+                    'paid_date'=>date('d-m-Y',strtotime($activeSub->start_date))
                 ];
                 Mail::to($user->email)->send(new Invoice($data));        
         }

@@ -5,8 +5,8 @@
     <title> Invoice</title>
 </head>
 
-<body style="margin: 0px; background-color: #f6f9fc;">
-    <table cellpadding="0" style="border-top-left-radius: 16px; border-top-right-radius: 16px; border: 0px; margin: 80px auto 0px auto; max-width: 600px; font-family: proxima nova; background-color:#ffffff;">
+<body style="margin: 0px; background-color: #f3f3f3;padding: 80px 0px 30px 0px;">
+    <table cellpadding="0" style="border-top-left-radius: 16px; border-top-right-radius: 16px; border: 0px; margin:auto; max-width: 600px; font-family: proxima nova; background-color:#ffffff;">
         <tbody>
             <tr>
                 <td style="border: 0px; margin: 0px; padding: 0px;">
@@ -52,7 +52,7 @@
                             </tr>
                             <tr>
                                 <td align="center"
-                                    style="border: 0px; border-collapse: collapse; margin: 0px; padding: 11px 0px 0px 0px; width: 472px; vertical-align: middle; color: #8898aa; font-size: 15px;">
+                                    style="border: 0px; border-collapse: collapse; margin: 0px; padding: 11px 0px 0px 0px; width: 472px; vertical-align: middle; color: #525f7f; font-size: 15px;">
                                     Transaction Id&nbsp;:-&nbsp;&nbsp; {{$data['transaction_id']}}
                                 </td>
                             </tr>
@@ -71,11 +71,11 @@
                                                     &nbsp;
                                                 </th>
                                                 <th
-                                                    style="border: 0px; text-align: left; border-collapse: collapse; margin: 0px; width: 45%; padding: 0px; vertical-align: middle; color: #8898aa;font-size: 12px;line-height: 16px;font-weight: bold;text-transform: uppercase;">
+                                                    style="border: 0px; text-align: left; border-collapse: collapse; margin: 0px; width: 45%; padding: 0px; vertical-align: middle; color: #525f7f;font-size: 12px;line-height: 16px;font-weight: bold;text-transform: uppercase;">
                                                     Amount paid
                                                 </th>
                                                 <th
-                                                    style="border: 0px; text-align: left; border-collapse: collapse;margin: 0px;padding: 0px;vertical-align: middle;color: #8898aa;font-size: 12px;line-height: 16px;font-weight: bold;text-transform: uppercase;">
+                                                    style="border: 0px; text-align: left; border-collapse: collapse;margin: 0px;padding: 0px;vertical-align: middle;color: #525f7f;font-size: 12px;line-height: 16px;font-weight: bold;text-transform: uppercase;">
                                                     Date paid
                                                 </th>
                                                 <th width="48"
@@ -139,7 +139,7 @@
                                     style="border: 0px; margin: 0px; padding: 0px; font-size: 1px; line-height: 1px; ">
                                     &nbsp;
                                 </td>
-                                <td style="border: 0px; margin: 0px; background-color:#f6f9fc; padding: 15px 20px; border-radius: 8px;">
+                                <td style="border: 0px; margin: 0px; background-color:#f3f3f3; padding: 15px 20px; border-radius: 8px;">
                                     <table border="0" cellpadding="0" style="padding: 0px; border-collapse: collapse;" width="100%">
                                         <tbody>
                                             <tr>
@@ -191,7 +191,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <table style="border: 0px;border-collapse: collapse;margin: 0px;padding: 0px; margin-bottom: 84px; background-color: #ffffff;">
+                    <table style="border: 0px;border-collapse: collapse;margin: 0px;padding: 0px; margin-bottom: 84px; background-color: #ffffff;text-align:center;">
                         <tbody>
                             <tr>
                                 <td width="64"

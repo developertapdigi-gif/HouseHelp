@@ -183,8 +183,10 @@ class AuthController extends BaseController
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
-        } else {            
-            $input        = $request->all();    
+        } else {             
+            $newcertificate = $request->new_experience_certificate;
+            $input= $request->all();
+            unset($input['new_experience_certificate']);  
             $user->update($input);            
             /*Save Licence*/
             if($request->hasfile('experience_certificate')){
@@ -197,8 +199,7 @@ class AuthController extends BaseController
                 $image_url = 'uploads/licence/' . $fileName;
                 $user->experience_certificate = $image_url;
             }
-            if($request->file('new_experience_certificate')){
-                $newcertificate = $request->file('new_experience_certificate');
+            if($newcertificate){
                  foreach($newcertificate as $_file){
                     //print_r($_file->getClientOriginalName());die;
                     $fileName      = strtolower($_file->getClientOriginalName());
@@ -206,7 +207,8 @@ class AuthController extends BaseController
                     $fileName      = str_replace(' ', '-', $fileName);
                     $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $_file->getClientOriginalExtension();
                     $_file->move(public_path() . '/uploads/licence/',$fileName);
-                    $image_url = 'uploads/licence/' . $fileName;	
+                    $image_url = 'uploads/licence/' . $fileName;
+                    DB::table('user_experience_certificates')->where('user_id',$user->id)->delete();
                     UserExperienceCertificate::create([
 	    		  		'path'=>$image_url,
 	    		  		'type'=>1,
