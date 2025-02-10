@@ -68,7 +68,7 @@ class StripeEventListener
                         'end_date'=>$end_date,
                     ]);                   
                 }
-                SubscriptionTransaction::create([
+                $transaction = SubscriptionTransaction::create([
                     'agency_id'=>$user->id,
                     'plan_id'=>$plan->id,
                     'subscription_id'=>$activeSub->id,
@@ -80,7 +80,14 @@ class StripeEventListener
                     'status' => 400,
                     'body' =>$e->getMessage(),
                 ]); 
-            } 
+            }
+            $data = [
+                'amount_paid' => ($planData['amount']/100),
+                'plan_name' => $plan->name,
+                'transaction_id'=>$transaction->transaction_id,
+                'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
+            ];
+            Mail::to($user->email)->send(new Invoice($data));   
         }else if ($event->payload['type'] === 'checkout.session.completed') {           
                 preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
                 $addonId = $matches[1];
@@ -126,13 +133,6 @@ class StripeEventListener
                         'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
-                    $data = [
-                        'amount_paid' => $amount,
-                        'plan_name' => $pay_plan->name,
-                        'transaction_id'=>$transaction->transaction_id,
-                        'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
-                    ];
-                    Mail::to($user->email)->send(new Invoice($data));
                 }else{
                     $job_limit = 0;
                     preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
@@ -166,14 +166,22 @@ class StripeEventListener
                             'agency_id'=>$user->id,
                         ]);
                     }
-                    SubscriptionTransaction::create([
+                    $transaction = SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
                         'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
-                }           
+                    $amount = $activeSub->amount;
+                }   
+                $data = [
+                    'amount_paid' => $amount,
+                    'plan_name' => $pay_plan->name,
+                    'transaction_id'=>$transaction->transaction_id,
+                    'paid_date'=>date('Y-m-d',strtotime($activeSub->start_date))
+                ];
+                Mail::to($user->email)->send(new Invoice($data));        
         }
     }
 }

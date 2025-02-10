@@ -1,6 +1,7 @@
 <html>
 
 <head>
+<link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <title> Invoice</title>
 </head>
 
@@ -18,24 +19,24 @@
                                 <tr>
                                     <td
                                         style="background-color: #525F7F; height:156px; width:252px; border: 0px; border-collapse: collapse; margin: 0px; padding: 0px; line-height: 0px; background-size: 100% 100%; border-top-left-radius: 5px;">
-                                        <a style="outline: 0px; text-decoration: none;">
+                                        <div style="outline: 0px; text-decoration: none;">
                                             <img src="{{asset('images/Left.png')}}"
                                                 style="border: 0px; line-height: 100%; height:156px; width:252px;">
-                                        </a>
+                                        </div>
                                     </td>
                                     <td
                                         style="background-color: #525F7F; border: 0px; border-collapse: collapse; margin: 0px; padding: 0px; line-height: 0px; background-size: 100% 100%; width: 96px; height:156px;">
-                                        <a style="outline: 0px; text-decoration: none;">
+                                        <div style="outline: 0px; text-decoration: none;">
                                             <img src="{{asset('images/Icon--empty.png')}}"
                                                 style="border: 0px; line-height: 100%; height:156px; width:96px;">
-                                        </a>
+                                        </div>
                                     </td>
                                     <td
                                         style="background-color: #525F7F; border: 0px; border-collapse: collapse; margin: 0px; padding: 0px; line-height: 0px; background-size: 100% 100%; border-top-right-radius: 5px; height:156px; width:252px;">
-                                        <a style="outline: 0px; text-decoration: none;">
+                                        <div style="outline: 0px; text-decoration: none;">
                                             <img src="{{asset('images/Right.png')}}"
                                                 style="border: 0px; line-height: 100%; width: 100%; height:156px; width:252px;">
-                                        </a>
+                                        </div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -52,7 +53,7 @@
                             <tr>
                                 <td align="center"
                                     style="border: 0px; border-collapse: collapse; margin: 0px; padding: 11px 0px 0px 0px; width: 472px; vertical-align: middle; color: #8898aa; font-size: 15px;">
-                                    Transaction Id {{$data['transaction_id']}}
+                                    Transaction Id&nbsp;:-&nbsp;&nbsp; {{$data['transaction_id']}}
                                 </td>
                             </tr>
                         </tbody>
