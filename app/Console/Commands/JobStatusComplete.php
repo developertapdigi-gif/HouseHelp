@@ -35,18 +35,18 @@ class JobStatusComplete extends Command
                 }])->get();
 
         $results = $jobs->map(function ($task) {
-            $totalBidding        = $task->bidding->count();
+            $totalBidding        = $task->bidding->whereIn('status',[1,3])->count();           
             $completedBidding    = $task->bidding->where('status',3)->count(); 
             $percentageCompleted = $totalBidding > 0 ? ($completedBidding / $totalBidding) * 100 : 0;
             return [
-                'task_id' => $task->id,
+                'id' => $task->id,
                 'total_bidding' => $totalBidding,
                 'completed_bidding' => $completedBidding,
                 'percentage_completed' => round($percentageCompleted, 2),
             ];
         });
-        foreach ($results as $_job) {
-            if($_job['percentage_completed']>=50){
+        foreach ($results as $_job) {           
+            if($_job['percentage_completed']>=50){               
                 $model = Job::find($_job['id']);
                 $model->status = 6;
                 $model->update();

@@ -28,7 +28,7 @@ class JobStatusInProgress extends Command
     public function handle()
     {
         $today = Carbon::today()->toDateString();
-        $tasks = Job::where('start_date',$today)
+        $tasks = Job::where('start_date','<=',$today)
         ->whereHas('bidding', function ($query) {
             $query->where('status', 1);
         })

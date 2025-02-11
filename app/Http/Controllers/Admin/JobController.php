@@ -509,12 +509,15 @@ class JobController extends Controller
         }
         $totalRecords = JobApplication::select('count(*) as allcount')  
             ->whereRaw($condition)        
+            ->whereHas('trader')
             ->count();
         $totalRecordswithFilter = JobApplication::select('count(*) as allcount')  
-                    ->whereRaw($condition)                 
+                    ->whereRaw($condition)             
+                    ->whereHas('trader')    
                     ->count();
         $collection = JobApplication::orderBy($columnName,$columnSortOrder) 
             ->whereRaw($condition)    
+            ->whereHas('trader')
            ->select('task_applications.*')
            ->skip($start)
            ->take($rowperpage)
