@@ -6,8 +6,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Laravel\Cashier\Events\WebhookReceived;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use App\Models\SubscriptionPlans as Plan;
-use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans};
+use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans,AgencySubscriptionAddon};
+use App\Mail\Invoice;
 use Carbon\Carbon;
 class StripeEventListener
 {
@@ -66,7 +68,7 @@ class StripeEventListener
                         'end_date'=>$end_date,
                     ]);                   
                 }
-                SubscriptionTransaction::create([
+                $transaction = SubscriptionTransaction::create([
                     'agency_id'=>$user->id,
                     'plan_id'=>$plan->id,
                     'subscription_id'=>$activeSub->id,
@@ -78,7 +80,14 @@ class StripeEventListener
                     'status' => 400,
                     'body' =>$e->getMessage(),
                 ]); 
-            } 
+            }
+            $data = [
+                'amount_paid' => ($planData['amount']/100),
+                'plan_name' => $plan->name,
+                'transaction_id'=>$transaction->transaction_id,
+                'paid_date'=>date('d-m-Y',strtotime($activeSub->start_date))
+            ];
+            Mail::to($user->email)->send(new Invoice($data));   
         }else if ($event->payload['type'] === 'checkout.session.completed') {           
                 preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
                 $addonId = $matches[1];
@@ -110,7 +119,14 @@ class StripeEventListener
                     $amount = ($event->payload['data']['object']['amount_total'])/100;
                     $activeSub->amount      = $amount+$activeSub->amount;
                     $activeSub->save();
-                    SubscriptionTransaction::create([
+                    foreach(explode("-",$addonId) as $_addonId){
+                        $agency_addon = AgencySubscriptionAddon::create([
+                            'agency_subscription_id'=>$activeSub->id,
+                            'addon_id'=>$_addonId,
+                            'agency_id'=>$user->id,
+                        ]);
+                    }
+                    $transaction = SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
@@ -143,14 +159,29 @@ class StripeEventListener
                         'start_date'=>$start_date,
                         'end_date'=>$end_date,
                     ]);
-                    SubscriptionTransaction::create([
+                    foreach(explode("-",$addon_id) as $_addonId){
+                        AgencySubscriptionAddon::create([
+                            'agency_subscription_id'=>$activeSub->id,
+                            'addon_id'=>$_addonId,
+                            'agency_id'=>$user->id,
+                        ]);
+                    }
+                    $transaction = SubscriptionTransaction::create([
                         'agency_id'=>$user->id,
                         'plan_id'=>$pay_plan->id,
                         'subscription_id'=>$activeSub->id,
                         'transaction_id'=>$event->payload['data']['object']['payment_intent'],
                         'additional_information'=>json_encode($event->payload),
                     ]);
-                }           
+                    $amount = $activeSub->amount;
+                }   
+                $data = [
+                    'amount_paid' => $amount,
+                    'plan_name' => $pay_plan->name,
+                    'transaction_id'=>$transaction->transaction_id,
+                    'paid_date'=>date('d-m-Y',strtotime($activeSub->start_date))
+                ];
+                Mail::to($user->email)->send(new Invoice($data));        
         }
     }
 }

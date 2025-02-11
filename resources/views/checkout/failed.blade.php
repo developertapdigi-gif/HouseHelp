@@ -6,7 +6,7 @@
     <div class="col-12">
       <div class="success">
         <div class="">
-          <img src="https://shrirammandirteerth.com/images/failed.svg">
+          <img src="{{asset('images/failed.svg')}}">
       </div>
       <div class="payment_success pay_failed">
         <h4>Payment Failed</h4>

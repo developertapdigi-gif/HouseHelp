@@ -20,7 +20,7 @@
                                     if($model->author->profile_picture){
                                         $thumbnail = asset($model->author->profile_picture);
                                     }else{
-                                        $thumbnail = "";
+                                        $thumbnail = asset('/images/icons/user.svg');
                                     }                       
                                 @endphp
                                     <img class="m-auto" src="{{$thumbnail}}" />
@@ -58,58 +58,37 @@
                         </div>
                     </div>
                     <div class="row white-background">
-                        
-                  
 
    <!-- Slides with indicators -->
     <div class="row" style="margin-top:10px; border-top:1px #f2f3f8 solid; padding-top:20px;">
        
         <div class="col-md-2"></div>
         <div class="col-md-8">
-
-
-
-
-
-
-                    <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8">
-                        
-                           
-                                        @foreach($model->gallery as $_gallery)
-                                             <div data-swg data-swg-page class="col-md-3 gap-4 m-auto mt-2">
-                                                @php 
-                                                if($_gallery->type == 2){
-                                                @endphp
-                                                <video class="aspect-square object-cover w-full cursor-pointer" width="640" height="360" controls>
-                                                    <source src="{{asset($_gallery->path)}}"  type="video/mp4">
-                                                </video>
-                                                @php 
-                                                }else{
-                                                @endphp
-                                                <div data-swg-item >
-                                                <img  src="{{asset($_gallery->path)}}"  class="aspect-square object-cover w-full cursor-pointer" alt="..."/>
-                                                </div>
+            <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8 image_size">
+                @foreach($model->gallery as $_gallery)
+                    <div data-swg data-swg-page class="col-md-3 gap-4 m-auto mt-2">
+                        @php 
+                            if($_gallery->type == 2){
+                        @endphp
+                            <video class="aspect-square object-cover w-full cursor-pointer" width="640" height="360" controls>
+                                <source src="{{asset($_gallery->path)}}"  type="video/mp4">
+                            </video>
+                        @php 
+                            }else{
+                        @endphp
+                            <div data-swg-item >
+                                <img  src="{{asset($_gallery->path)}}"  class="aspect-square object-cover w-full cursor-pointer" alt="..."/>
+                            </div>
                                                
-                                                @php
-                                                }
-                                                @endphp 
-                                                </div>
-                                            @endforeach
-                            
-                           
-                        
-                </div><!-- End Slides with indicators -->
-
-
-
+                        @php
+                            }
+                        @endphp 
+                    </div>
+                @endforeach
+            </div><!-- End Slides with indicators -->
         </div>
         <div class="col-md-2"></div>        
      </div>
-                                
- 
-
-                                </div>
-
-                @endsection
-
-                <script src="{{ asset('js/tailwind.js') }}"></script>
+    </div>
+@endsection
+<script src="{{ asset('js/tailwind.js') }}"></script>

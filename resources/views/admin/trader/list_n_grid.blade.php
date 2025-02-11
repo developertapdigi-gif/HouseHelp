@@ -62,7 +62,7 @@
         </div>
     </div>
     <div class="table-responsive-lg">
-              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list" id="ajax_table">
+              <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list job_completed" id="ajax_table">
                   <thead>
                       <tr>
                         <th></th>
@@ -85,7 +85,7 @@
 	            <div class="job-listing">
 	                <div class="d-flex justify-content-between align-items-start">
 	                    <div>
-	                        <h3>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }}</h3>
+	                        <h3>{{ ucfirst(($_trader->agency_name)?$_trader->agency_name:$_trader->first_name) }} {{ ucfirst(($_trader->agency_name)?'':$_trader->last_name) }}</h3>
 	                        <p>Job Completed - <b>{{ ($_trader->no_of_jobs)?$_trader->no_of_jobs:'10'}}</b></p>
 	                    </div>
                             @php               
@@ -119,15 +119,7 @@
 	                    <img src="../images/icons/address.png" />{{ ucfirst($_trader->address) }}
 	                </div>
 	                <p class="job-rating">Rating - &nbsp;
-	                    <div id="full-stars-example" class="d-inline-block">
-	                        <div class="rating-group">
-	                            <label aria-label="1 star" class="rating__label" for="rating-1"><i class="rating__icon rating__icon--star fa fa-star"></i></label>          
-	                            <label aria-label="2 stars" class="rating__label" for="rating-2"><i class="rating__icon rating__icon--star fa fa-star"></i></label>           
-	                            <label aria-label="3 stars" class="rating__label" for="rating-3"><i class="rating__icon rating__icon--star fa fa-star"></i></label>       
-	                            <label aria-label="4 stars" class="rating__label" for="rating-4"><i class="rating__icon rating__icon--star fa fa-star"></i></label>        
-	                            <label aria-label="5 stars" class="rating__label" for="rating-5"><i class="rating__icon rating__icon--star fa fa-star"></i></label>
-	                        </div>
-	                    </div>
+                    <input class="rating trader-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$_trader->over_all_rating??0}}" type="range" value="{{$_trader->over_all_rating??0}}">
 	                </p>
 	                <hr />
 	                <div class="d-flex justify-content-between align-items-center view-detail">

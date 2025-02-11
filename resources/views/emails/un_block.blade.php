@@ -9,6 +9,7 @@
 			<p style="font-size:22px; color:#241f20; letter-spacing:0.5px; margin-top:15px;margin-bottom:20px;">Thank you for your patience and understanding.</p>
 			<p style="font-size:22px; color:#241f20; letter-spacing:0.5px; margin-top:15px;margin-bottom:20px;">Sincerely,</p>
 			<p style="font-size:22px; color:#241f20; letter-spacing:0.5px; margin-top:15px;margin-bottom:20px;">The {{config('app.name')}} Team</p>
+			<p>This is an automated email. Please do not reply to this message.</p>
 		</td>
 	</tr>
 @endsection

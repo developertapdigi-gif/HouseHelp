@@ -335,7 +335,7 @@ class JobController extends Controller
                     'token' =>$model->trader->device_token,
                     'notification' => [
                         'title' =>'Bid Accepted',
-                        'body'  =>'Your bid on'.$job->title.' has been accepted by '.Auth::user()->agency_name
+                        'body'  =>'Your bid on '.$job->title.' has been accepted by '.Auth::user()->agency_name
                     ],
                     'data'=>[
                         'notification_id'=> (string)$savedNotification->id,

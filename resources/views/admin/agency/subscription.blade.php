@@ -134,8 +134,8 @@
                     @endif
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)
-                        <!-- <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>UnSubscribe</button> -->
-                        <a href="{{ route('unSubscribe') }}" class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}">UnSubscribe</a>
+                    <a href="{{ route('unSubscribe') }}"><button class="btn-primary btn-subscription unsubscribe_active" id="btn_subscription_{{$_plan->id}}">UnSubscribe</button></a>
+                    <button class="btn-primary btn-subscription unsubscribe_update d-none" id="btn_subscription_{{$_plan->id}}" onclick="SubscribeNow({{$_plan->id}})">Upgrade Plan</button>
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==0)
                         <button class="btn-primary btn-subscription" id="btn_subscription_{{$_plan->id}}" disabled>In Review</button>
                     @elseif($pendingSubscription && $_plan->id==$pendingSubscription->plan_id && $pendingSubscription->payment_status==2)
@@ -197,13 +197,17 @@
       });  
       $('#monthly').click(function(){
         $('#monthly').removeClass('plan-white-button').addClass('plan-blue-button');
-        $('#yearly').removeClass('plan-blue-button').addClass('plan-white-button');
+        $('#yearly').removeClass('plan-blue-button').addClass('plan-white-button');       
         $('.package-bottom-detail #yearly_price').addClass('d-none');
         $('.package-bottom-detail #monthly_price').removeClass('d-none');
+        $('.unsubscribe_update').removeClass('d-none');
+        $('.unsubscribe_active').addClass('d-none');
     });
     $('#yearly').click(function(){
         $('#yearly').removeClass('plan-white-button').addClass('plan-blue-button');
         $('#monthly').removeClass('plan-blue-button').addClass('plan-white-button');
+        $('.unsubscribe_update').removeClass('d-none');
+        $('.unsubscribe_active').addClass('d-none');
         const elements = document.querySelectorAll('#yearly_price');
         const elements1 = document.querySelectorAll('#monthly_price');
         elements.forEach(element => {
