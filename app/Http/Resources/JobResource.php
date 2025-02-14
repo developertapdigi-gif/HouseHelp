@@ -32,14 +32,18 @@ class JobResource extends JsonResource
         if($applied){
             $is_applied = 1;
         }
-        $status = 'Open';
+        
         $today      = date('Y-m-d 00:00:00'); 
-        if($applied && $applied->status==1 && $this->start_date>$today){
-            $status = 'Upcoming';
-        }else if($applied && $applied->status==1 && $this->start_date<=$today && $this->end_date>=$today){
+        $status = 'Open';
+        if($this->start_date>=$today){
+            $status = 'Open';
+        }else if($this->status==4){
             $status = 'Ongoing';
-        }else if($applied && $applied->status==1 && $this->end_date<$today){
+        }else if($this->status==6){
             $status = 'Completed';
+        }
+        if($applied && $applied->status==1 && $this->start_date>$today){
+            $status = 'Upcoming';            
         }
         return [
             'id'=>$this->id,
