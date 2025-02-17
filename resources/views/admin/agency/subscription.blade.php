@@ -202,12 +202,22 @@
         $('.package-bottom-detail #monthly_price').removeClass('d-none');
         $('.unsubscribe_update').removeClass('d-none');
         $('.unsubscribe_active').addClass('d-none');
+        const element = document.querySelector('#monthly');
+        if (element.matches('.plan-blue-button')) {
+            $('.unsubscribe_update').addClass('d-none');
+            $('.unsubscribe_active').removeClass('d-none');
+        }
     });
     $('#yearly').click(function(){
         $('#yearly').removeClass('plan-white-button').addClass('plan-blue-button');
         $('#monthly').removeClass('plan-blue-button').addClass('plan-white-button');
         $('.unsubscribe_update').removeClass('d-none');
         $('.unsubscribe_active').addClass('d-none');
+        const mainelement = document.querySelector('#yearly');
+        if (mainelement.matches('.plan-blue-button')) {
+            $('.unsubscribe_update').addClass('d-none');
+            $('.unsubscribe_active').removeClass('d-none');
+        }
         const elements = document.querySelectorAll('#yearly_price');
         const elements1 = document.querySelectorAll('#monthly_price');
         elements.forEach(element => {
