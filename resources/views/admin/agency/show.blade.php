@@ -173,7 +173,7 @@ use App\Models\User;
                                                 <tbody>
                                                 @foreach($complaint as $_complaint)
                                                     <tr>
-                                                        <td>{{$_complaint->user_id?(User::find($_complaint->user_id)->first_name):"NA"}}</td>
+                                                        <td>{{$_complaint->author_id?(User::find($_complaint->author_id)->first_name):"NA"}}</td>
                                                         <td>{{$_complaint->comment}}</td>
                                                         <td>{{date('d-m-Y',strtotime($_complaint->created_at))}}</td>
                                                     </tr>
