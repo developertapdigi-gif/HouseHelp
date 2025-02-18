@@ -203,7 +203,9 @@
         $('.unsubscribe_update').removeClass('d-none');
         $('.unsubscribe_active').addClass('d-none');
         const element = document.querySelector('#monthly');
-        if (element.matches('.plan-blue-button')) {
+        const unsubscribe = document.querySelector('#btn_subscription_1');
+        if (element.matches('.plan-blue-button') && unsubscribe.classList.contains('d-none')) {
+            console.log('month');
             $('.unsubscribe_update').addClass('d-none');
             $('.unsubscribe_active').removeClass('d-none');
         }
@@ -214,7 +216,9 @@
         $('.unsubscribe_update').removeClass('d-none');
         $('.unsubscribe_active').addClass('d-none');
         const mainelement = document.querySelector('#yearly');
-        if (mainelement.matches('.plan-blue-button')) {
+        const unsubscribe = document.querySelector('#btn_subscription_2');
+        if (mainelement.matches('.plan-blue-button') && unsubscribe.classList.contains('d-none')) {
+            console.log('year');
             $('.unsubscribe_update').addClass('d-none');
             $('.unsubscribe_active').removeClass('d-none');
         }
