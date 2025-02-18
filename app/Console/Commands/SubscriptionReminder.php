@@ -45,7 +45,7 @@ class SubscriptionReminder extends Command
             }else{
                 $amount = $plan->yearly_price; 
             }
-            Mail::to(trim('dev.aprai@gmail.com'))->send(new SubscriptionPaymentReminder($agencyName,$endDate,$amount));
+            Mail::to(trim($user->email))->send(new SubscriptionPaymentReminder($agencyName,$endDate,$amount));
         }
     }
 }
