@@ -40,15 +40,14 @@ class JobStatusComplete extends Command
             $percentageCompleted = $totalBidding > 0 ? ($completedBidding / $totalBidding) * 100 : 0;
             return [
                 'id' => $task->id,
-                'total_bidding' => $totalBidding,
-                'completed_bidding' => $completedBidding,
+                'end_date' => $task->end_date,
                 'percentage_completed' => round($percentageCompleted, 2),
             ];
         });
         foreach ($results as $_job) {      
-            $endDate = strtotime('2025-02-12 00:00:00');
+            $endDate = strtotime($_job['end_date']);
             $hrsDiff = ((time()-$endDate) / 60)/60;     
-            if($_job['percentage_completed']=100 || ($_job['percentage_completed']>=50 and $hrsDiff>=48) ){               
+            if( $_job['percentage_completed']=100 || ($_job['percentage_completed']>=50 && $hrsDiff>=48) ){               
                 $model = Job::find($_job['id']);
                 $model->status = 6;
                 $model->update();

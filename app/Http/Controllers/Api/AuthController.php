@@ -315,6 +315,7 @@ class AuthController extends BaseController
         $model->update([
             'is_logged_in'=>0,
             'active_status'=>2,
+            'device_token'=>NULL,
         ]);
         $request->user()->token()->revoke();
         return $this->responseApi([], true, 'Logout Successfully', 200);
