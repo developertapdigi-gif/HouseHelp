@@ -295,7 +295,7 @@ class JobController extends BaseController
                         ->where('status',1)
                         ->pluck('task_id')
                         ->toArray();   
-        $job = Job::whereIn('id',$jobsIds)->where('status',6)->first();
+        $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();
         if($job){                       
             $data = new JobResource($job);
             return $this->responseApi($data, true,'Job fetched Successfully', 200); 
