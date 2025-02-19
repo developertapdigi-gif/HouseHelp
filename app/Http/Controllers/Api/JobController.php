@@ -129,7 +129,7 @@ class JobController extends BaseController
             $ids = $pendingApplicationsJobIds ? implode(',', $pendingApplicationsJobIds):  0;            
            $condition .= " and id in($ids) and (DATE(end_date) >= '$today')";
         }else{ // completed
-            $condition .= " and status=6 or DATE(end_date) < '$today' and id in($acids)";           
+            $condition .= " and status=6 and DATE(end_date) < '$today' and id in($acids)";           
         }
         $jobsids = Job::whereRaw($condition)->pluck('id');
         $pageSize  = $request->page_size ?? $request->page_size;        
@@ -291,12 +291,14 @@ class JobController extends BaseController
     }
     public function needToComplete(Request $request){
         $user     = $request->user();
+        $today     = date('Y-m-d 00:00:00');
         $jobsIds  = JobApplication::where('bidder_id',$user->id)
                         ->where('status',1)
                         ->pluck('task_id')
                         ->toArray();   
+                        $now = new DateTime();
         $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();
-        if($job){                       
+        if($job && $job->end_date == $today){                       
             $data = new JobResource($job);
             return $this->responseApi($data, true,'Job fetched Successfully', 200); 
         }else{
