@@ -295,9 +295,10 @@ class JobController extends BaseController
         $jobsIds  = JobApplication::where('bidder_id',$user->id)
                         ->where('status',1)
                         ->pluck('task_id')
-                        ->toArray();   
-                        $now = new DateTime();
-        $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();
+                        ->toArray();
+        $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();   
+        $now = new DateTime();
+        $eveningtime = $now->setTime(16, 0, 0);
         if($job && $job->end_date == $today){                       
             $data = new JobResource($job);
             return $this->responseApi($data, true,'Job fetched Successfully', 200); 
