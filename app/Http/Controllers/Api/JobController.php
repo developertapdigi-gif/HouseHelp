@@ -297,8 +297,6 @@ class JobController extends BaseController
                         ->pluck('task_id')
                         ->toArray();
         $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();   
-        $now = new DateTime();
-        $eveningtime = $now->setTime(16, 0, 0);
         if($job && $job->end_date == $today){                       
             $data = new JobResource($job);
             return $this->responseApi($data, true,'Job fetched Successfully', 200); 
