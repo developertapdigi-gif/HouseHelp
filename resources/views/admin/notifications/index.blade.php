@@ -13,7 +13,7 @@
 			<li>
 			@php
                   $route = "#";
-                  if($notify->type == 1 || $notify->type == 3 || $notify->type == 4){
+                  if($notify->type == 1 || $notify->type == 2 || $notify->type == 3 || $notify->type == 4){
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
