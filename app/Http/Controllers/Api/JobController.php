@@ -120,9 +120,9 @@ class JobController extends BaseController
         $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)->where('status',0)->pluck('task_id')->toArray();
         $acceptedApplicationsJobIds = JobApplication::where('bidder_id',$user->id)->where('status',1)->pluck('task_id')->toArray();
         $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
-        $condition  = "status!=888";
+        $condition  = "created_at>0";
         if(strtolower($request->status)=='ongoing'){
-            $condition .= " and (DATE(start_date) <= '$today' and DATE(end_date) >= '$today') and id in($acids)";
+            $condition .= " and status=4 and id in($acids)";
         }else if(strtolower($request->status)=='upcoming'){
             $condition .= " and ('$today' < DATE(start_date) ) and id in($acids)";
         }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){

@@ -35,7 +35,7 @@ class JobResource extends JsonResource
         
         $today      = date('Y-m-d 00:00:00'); 
         $status = 'Open';
-        if($this->start_date>=$today){
+        if($this->start_date>=$today && in_array($this->status,[1,2])){
             $status = 'Open';
         }else if($this->status==4){
             $status = 'Ongoing';
