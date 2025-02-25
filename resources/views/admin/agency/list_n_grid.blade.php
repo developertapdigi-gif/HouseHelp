@@ -178,9 +178,9 @@
     $('#select_jobs').change(function(){
         let jobOrder = $(this).val();
         if(jobOrder=='low'){
-            ajax_table.order([4, 'asc']).draw();
+            ajax_table.order([6, 'asc']).draw();
         }else if(jobOrder=='high'){
-            ajax_table.order([4, 'desc']).draw();
+            ajax_table.order([6, 'desc']).draw();
         }        
     });
     $(".mode_radio").change(function(){

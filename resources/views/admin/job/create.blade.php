@@ -96,7 +96,7 @@
                         <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="experiance_range" id="experiance_range">
                         <option value="">Select Experience Range</option>
                             @foreach ($experience_range as $key=>$experiance)
-                                <option value="{{ $experiance->id }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }}</option>
+                                <option value="{{ $experiance->id }}" @if($experiance->id == old('experiance_range')) {{ 'selected' }} @endif>{{ $experiance->name }} ( {{$experiance->minimum_range}} to {{$experiance->maximum_range}} years)</option>
                             @endforeach
 
                           </select>

@@ -31,6 +31,12 @@ $model = Setting::setting();
             Companies
         </a>
     </li>
+    <li class="{{Str::contains(url()->current(), 'agent') ? 'active' : '' }}">
+        <a href="{{route('agent.index')}}">
+            <i class="employees-icon"></i>
+             Sub Users
+        </a>
+    </li>
     <li class="{{Str::contains(url()->current(), 'trader') ? 'active' : '' }}">
             <a href="{{ route('trader.index') }}">
                 <i class="employees-icon"></i>

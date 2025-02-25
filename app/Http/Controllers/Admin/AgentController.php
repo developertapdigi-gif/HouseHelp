@@ -27,7 +27,10 @@ class AgentController extends Controller
             $query = $request->query('query');
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
-        $condition .= ' and user_type='.User::ROLE['agency_sub_user'] .' and agency_id = '.Auth::user()->id;
+        $condition .= ' and user_type='.User::ROLE['agency_sub_user']; 
+        if(User::ROLE['agency'] == Auth::user()->role_id){
+            $condition .= ' and agency_id = '.Auth::user()->id;
+        }
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
         $skill_categories =SkillCategory::getAllSkillCategory();
         return view('admin.agents.list_n_grid',compact('agents','skill_categories'));
@@ -151,7 +154,7 @@ class AgentController extends Controller
      */
     public function destroy(string $id)
     {
-        if(Auth::user()->user_type == User::ROLE['agency']){
+        if(Auth::user()->user_type == User::ROLE['agency'] || Auth::user()->user_type == User::ROLE['admin']){
             $model = User::find($id);
                 if($model->agency_id == Auth::user()->id){
                     DB::table('password_reset_tokens')->where('email',$model->email)->delete();
@@ -175,7 +178,10 @@ class AgentController extends Controller
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = $search_arr['value']; // Search value
         $userType = User::ROLE['agency_sub_user'];
-        $condition = "(user_type=$userType and agency_id = $user->id)";
+        $condition = "(user_type=$userType)";
+        if(User::ROLE['agency'] == $user->user_type){
+            $condition .= "and agency_id = $user->id";
+        }
         if($searchValue){
              $condition .= " and (first_name like '%$searchValue%' or email like '%$searchValue%' or address like '%$searchValue%')";
         }
@@ -207,13 +213,14 @@ class AgentController extends Controller
                             <i class="skill-table-action bi bi-check skill-tooltip" id="check"></i>
                         </button>';
                 }  
-                $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
-           
+                if(User::ROLE['agency'] == $user->user_type){
+                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("agent.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
+                }    
                 $buttons .= ' <button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="deleteRecord(' . $value->id . ')"><i class="skill-table-action fas fa-trash"></i>';
             }
             $agency = 'N/A';
             if($value->agency){
-                $agency = $value->agency->first_name.' '.$value->agency->last_name;
+                $agency = $value->agency->agency_name??$value->agency->first_name.' '.$value->agency->last_name;
                 $url = '';
                 if($value->profile_picture && (File::exists(public_path($value->profile_picture)))){
                     $url .= '<img src="'.asset($value->profile_picture).'" height="30px" class="profile-image">';
@@ -227,11 +234,9 @@ class AgentController extends Controller
                 "logo"=> $url,
               
               "first_name" => $value->first_name.' '.$value->last_name,
-              "address" => $value->address,
-              "email" => $value->email,
-              //"mobile"=> $value->mobile,
+              "address" => mb_strimwidth($value->address,0,30,'...'),
               "agency_id" => $agency,
-              //"created_at" =>Date(config('app.date_format'),strtotime($value->created_at)),
+              "email" => $value->email,
               "status" => $value->getStatus($value->status),
               "buttons"=>$buttons
             );

@@ -1,19 +1,29 @@
 @extends('admin.layouts.master')
 @section('title','Sub Users')
+@php 
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+$usertype = Auth::user()->user_type;
+$userrole = User::ROLE['agency'];
+@endphp
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
         <h2 class="desktop-content"><i class="traders-black"></i>Sub Users</h2>
         <div class="middle-title job-middle-title">
-        
+        <input type="hidden" id="usertype" name="usertype" value="{{$usertype}}">
+        <input type="hidden" id="role" name="role" value="{{$userrole}}">
         </div>
         <h2 class="mobile-content"><i class="traders-black"></i>Sub Users</h2>
+        @if(Auth::user()->user_type == User::ROLE['agency'])
         <div class="right-title  me-0">
         <a href="{{ route('agent.create') }}" class="btn-primary">
                 <i class="bi bi-plus-lg"></i>New Sub User
             </a>
             
         </div>
+        @endif
+        
     </div>
         <div class="d-flex justify-content-end pb-2">
         <div class="page-view">
@@ -25,7 +35,7 @@
 @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading ps-4">Sub Users</div>
     <div class="table-responsive-lg">
-        <table class="table skill-table-list" id="ajax_table">
+        <table class="table skill-table-list job_completed" id="ajax_table">
             <thead>
                 <tr>
                 <th>SR no.</th>
@@ -33,6 +43,7 @@
                     
                     <th>Name</th>
                     <th>Location</th>
+                    <th>Agency</th>
                     <th>Email Address</th>
                     <th>Status</th>
                     <th class="text-center">Actions</th>
@@ -145,7 +156,8 @@ $(document).ready(function() {
             
             { data: 'first_name' },
             { data: 'address' },
-            { data: 'email' },     
+            { data: 'agency_id' },
+            { data: 'email' },          
             { data: 'status' },
             { data: 'buttons' }
         ]
@@ -154,7 +166,11 @@ $(document).ready(function() {
     $('#filter_skill').change(function(){
       ajax_table.draw();
     });
+    if($('#usertype').val() == $('#role').val()){
+    ajax_table.column( 4 ).visible( false );
+}
 });
+
 $(function(){
     $(".mode_radio").change(function(){
 	    $('#form_check').submit();
