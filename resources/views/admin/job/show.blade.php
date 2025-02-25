@@ -114,7 +114,7 @@ use App\Models\User;
                                 </div>
                                 <div class="row mt-3 no-border">
                                     <div class="col-md-6 col-sm-6">
-                                        <b>No of employees</b>
+                                        <b>Tradies on Job</b>
                                         <p>{{$model->number_of_employees}}</p>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
@@ -136,7 +136,7 @@ use App\Models\User;
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
-                                    <b> <a class="employeetab primary-btn blue-button" data-status="All">All</a><a class="employeetab primary-btn white-button" data-status="Hired">Hired Employees</a> <a class="employeetab primary-btn white-button" data-status="Applicant">Applicant Tradesman</a></b>
+                                    <b> <a class="employeetab primary-btn blue-button" data-status="All">All</a><a class="employeetab primary-btn white-button" data-status="Hired">Hirees</a> <a class="employeetab primary-btn white-button" data-status="Applicant">Applicants</a></b>
                                     <input type="hidden" name="employee_status" id="employee_status" value="all"> 
                                     <!-- <button class="transparent-button">View All</button> -->
                                 </div>

@@ -57,7 +57,7 @@ Dashboard
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card rust-card">
                    <i class="endorsment-grey"></i>
-                   <div class="stat-card-text">Endrosement Post</div>
+                   <div class="stat-card-text">Endrosement Posts</div>
                    <div class="stat-card-number">{{count($endrosementposts)}}</div>
                 </div>
              </div>

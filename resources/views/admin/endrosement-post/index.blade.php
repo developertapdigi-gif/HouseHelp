@@ -13,8 +13,9 @@
                         <li id="delete-{{$_postendrose->id}}">
                             <img class="" src="{{($_postendrose->post->author->profile_picture)?asset($_postendrose->post->author->profile_picture):asset('/images/icons/user.svg')}}"/>
                             <div>                               
-                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} sent a endorsement request to {{ ucwords(Auth::user()->agency_name ?? Auth::user()->first_name)}}. Please review and consider his request. Thank you!</b>
+                                 <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} sent a endorsement request to {{ ucwords(Auth::user()->agency_name ?? Auth::user()->first_name)}}. Please review the request. Thank you!</b>
                                 <p> {{$_postendrose->post->location}}</p>
+                                <p>{{date("d-m-Y",strtotime($_postendrose->post->updated_at))}}</p>
                             </div> 
                             <div class="not-time comment-buttons">
                             <a href="{{route('endrosement-post.show',$_postendrose->post_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>

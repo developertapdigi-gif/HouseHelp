@@ -19,7 +19,7 @@ use App\Models\User;
 
                     <h2 class="mobile-content"><i class="profile-black"></i>Company Profile</h2>
                     <div class="right-title me-0">
-                        <a href="{{route('agency.edit',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye bi bi-pencil-square"></i>Edit Agency Profile</button></a>
+                        <a href="{{route('agency.edit',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye bi bi-pencil-square"></i>Edit Company Profile</button></a>
 
                     </div>
                 </div>
@@ -104,7 +104,7 @@ use App\Models\User;
                                 </div>
                             </div>
                             <div class="col-md-6 job-desc ">
-                                <h4> About Agency</h4>
+                                <h4> About Company</h4>
                                 <p>{{$model->about_agency}}</p>
                             </div>
                         </div>
