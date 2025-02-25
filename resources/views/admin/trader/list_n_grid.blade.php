@@ -1,13 +1,13 @@
 @extends('admin.layouts.master')
-@section('title','Traders')
+@section('title','Tradies')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="traders-black"></i>Traders</h2>
+        <h2 class="desktop-content"><i class="traders-black"></i>Tradies</h2>
         <div class="middle-title job-middle-title">
         
         </div>
-        <h2 class="mobile-content"><i class="traders-black"></i>Traders</h2>
+        <h2 class="mobile-content"><i class="traders-black"></i>Tradies</h2>
         <div class="right-title  me-0"> </div>        
     </div>
     <div class="d-flex justify-content-end pb-2">
@@ -15,7 +15,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div> &nbsp;  | &nbsp; Showing {{$traders->total()}} Traders Results
+      </div> &nbsp;  | &nbsp; Showing {{$traders->total()}} Tradies Results
    
 </div>
 @if(!request()->mode || request()->mode=='list')

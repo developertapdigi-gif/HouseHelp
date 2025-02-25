@@ -101,7 +101,7 @@
             </div>
             <div class="row">
               <div class="col-4">
-                <label class="form-label">Facebook Link<span class="text-danger">*</span></label>
+                <label class="form-label">Facebook Link</label>
                 <div class="input-group">
                   <input id="fb_link" name="fb_link" class="form-control @error('fb_link') is-invalid @enderror" type="fb_link" value="{{ $model->fb_link }}">
                 </div>
@@ -110,7 +110,7 @@
                 @enderror
               </div>
               <div class="col-4">
-              <label class="form-label">Twitter Link<span class="text-danger">*</span></label>
+              <label class="form-label">Twitter Link</label>
                 <div class="input-group">
                   <input id="twitter_link" name="twitter_link" class="form-control @error('twitter_link') is-invalid @enderror" type="twitter_link" value="{{$model->twitter_link }}">
                 </div>
@@ -119,7 +119,7 @@
                 @enderror
               </div>
               <div class="col-4">
-              <label class="form-label">LinkedIn Link<span class="text-danger">*</span></label>
+              <label class="form-label">LinkedIn Link</label>
                 <div class="input-group">
                   <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->instagram_link }}">
                 </div>

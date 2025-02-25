@@ -1,13 +1,13 @@
 @extends('admin.layouts.master')
-@section('title','Agencies')
+@section('title','Companies')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title mobile-page-title">
-        <h2 class="desktop-content"><i class="agency-black"></i>Agencies</h2>
+        <h2 class="desktop-content"><i class="agency-black"></i>Companies</h2>
         <div class="middle-title job-middle-title">
             
         </div>
-        <h2 class="mobile-content"><i class="agency-black"></i>Agencies</h2>        
+        <h2 class="mobile-content"><i class="agency-black"></i>Companies</h2>        
         <div class="right-filter job-right-filter">           
         </div>     
     </div>
@@ -16,7 +16,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div>  &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Agencies Results
+      </div>  &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Companies Results
             
            
     </div>        

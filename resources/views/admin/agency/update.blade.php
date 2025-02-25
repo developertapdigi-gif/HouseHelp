@@ -1,16 +1,16 @@
 @extends('admin.layouts.master')
 @section('title')
-  Update Agency
+  Update Company
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="agency-black"></i>Update Agency</h2>
+            <h2 class="desktop-content"><i class="agency-black"></i>Update Company</h2>
     
-            <h2 class="mobile-content"><i class="agency-black"></i>Update Agency</h2>
+            <h2 class="mobile-content"><i class="agency-black"></i>Update Company</h2>
             <div class="right-title">
             <a href="{{ route('agency.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Agencies</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Companies</button>
 </a>
             </div>
         </div>
@@ -104,7 +104,7 @@
             </div>
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Update Agency</button>
+              <button class="btn btn-primary" type="submit">Update Company</button>
                 <a href="{{ route('agency.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-secondary btn-primary">Reset</a>
               </div>

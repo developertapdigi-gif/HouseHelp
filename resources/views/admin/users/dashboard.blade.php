@@ -18,14 +18,14 @@ Dashboard
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card blue-card">
                    <i class="trades-tile"></i>
-                   <div class="stat-card-text">Registered Tradesmen</div>
+                   <div class="stat-card-text">Registered Tradies</div>
                    <div class="stat-card-number">{{$traders->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
                 <div class="stat-card orange-card">
                    <i class="agencies-tile"></i>
-                   <div class="stat-card-text">Registered Agencies</div>
+                   <div class="stat-card-text">Registered Companies</div>
                    <div class="stat-card-number">{{$agencies->total()}}</div>
                 </div>
              </div>
@@ -62,7 +62,7 @@ Dashboard
        <div class="col-lg-5  col-sm-12 white-backgound">
           <div class="table-responsive dashboard-table fix-height-table">
              <div class="table-title">
-                <b> Registered Agencies</b>
+                <b> Registered Companies</b>
                 <a class="ms-auto" href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
              </div>
              <table class="table ">
@@ -119,7 +119,7 @@ Dashboard
                <div class="col-lg-4 col-sm-12">
                   <div class="table-responsive dashboard-table">
                      <div class="table-title">
-                        <b> Registered Tradesmen</b>
+                        <b> Registered Tradies</b>
                         <a class="ms-auto" href="{{ route('trader.index') }}"><button class="transparent-button">View All</button></a>
                      </div>
                      <table class="table">

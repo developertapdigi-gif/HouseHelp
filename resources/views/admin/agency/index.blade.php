@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-@section('title','Agencies')
+@section('title','Companies')
 @section('content')
 <div class="container-fluid mx-3">
     <div class="row">
@@ -7,12 +7,12 @@
             
                 
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="agency-black"></i>Agency</h2>
+                    <h2 class="desktop-content"><i class="agency-black"></i>Companies</h2>
                     
-                    <h2 class="mobile-content"><i class="agency-black"></i>Agency</h2>
+                    <h2 class="mobile-content"><i class="agency-black"></i>Companies</h2>
                     <div class="right-title  me-0">
                     <a href="{{ route('agency.create') }}" class="text-white">
-                        <button class="primary-btn blue-button"><i class="icon-plus"></i>New Agency</button>
+                        <button class="primary-btn blue-button"><i class="icon-plus"></i>New Company</button>
                     </a>
                     </div>
                 </div>

@@ -12,7 +12,7 @@
                     <button class="subtab primary-btn white-button 2" data-status="2">Expiring this week</button>
                     <button class="subtab primary-btn white-button 3" data-status="3">Expiring this Month</button>
                     <button class="subtab primary-btn white-button 4" data-status="4">Expired Subscription</button> 
-                    <button class="subtab primary-btn white-button 5" data-status="5">Subscription this Month</button> 
+                    <button class="subtab primary-btn white-button 5" data-status="5">Subscribers this month</button> 
                     <input type="hidden" name="expiring" id="expiring" value="1">                     
                     <button class="primary-btn blue-button bg-warning" data-bs-toggle="modal" data-bs-target="#filterModal">
                         <i class="fas fa-sliders-h"></i>
@@ -25,10 +25,10 @@
                         <tr>
                             <th>ID</th>
                             <th>Plan</th>
-                            <th>Type</th>
-                            <th>Agency</th>
-                            <th>Job Limit</th>
-                            <th>Tradesman Limit</th>
+                            <th>Frequency</th>
+                            <th>Organisation</th>
+                            <th>Job Posting</th>
+                            <th>Talent Match</th>
                             <th>Start Date</th>
                             <th>End Date</th>                           
                         </tr>

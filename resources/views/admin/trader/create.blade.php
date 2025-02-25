@@ -1,16 +1,16 @@
 @extends('admin.layouts.master')
 @section('title')
-  Add new Trader
+  Add new Tradies
 @endsection
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="traders-black"></i>Add New Trader</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Add New Tradies</h2>
     
-            <h2 class="mobile-content"><i class="traders-black"></i>Add New Trader</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Add New Tradies</h2>
             <div class="right-title">
             <a href="{{ route('trader.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Traders</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Tradies</button>
 </a>
             </div>
         </div>

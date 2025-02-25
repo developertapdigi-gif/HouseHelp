@@ -1,17 +1,17 @@
 @extends('admin.layouts.master')
 @section('title')
-  Update Trader
+  Update Tradies
 @endsection
 @section('content')
 
 <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="traders-black"></i>Update Trader</h2>
+            <h2 class="desktop-content"><i class="traders-black"></i>Update Tradies</h2>
     
-            <h2 class="mobile-content"><i class="traders-black"></i>Update Trader</h2>
+            <h2 class="mobile-content"><i class="traders-black"></i>Update Tradies</h2>
             <div class="right-title">
             <a href="{{ route('trader.index') }}">
-              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Traders</button>
+              <button class="primary-btn blue-button"><i class="fas fa-eye btn-eye"></i>View All Tradies</button>
 </a>
             </div>
         </div>
@@ -141,7 +141,7 @@
             </div>
             <div class="row">
               <div class="mt-5">
-              <button class="btn btn-primary" type="submit">Update Trader</button>
+              <button class="btn btn-primary" type="submit">Update Tradies</button>
                 <a href="{{ route('trader.index') }}" class="btn btn-primary black-button">Cancel</a>
                 <a href="" class="btn btn-secondary btn btn-primary">Reset</a>
               </div>
