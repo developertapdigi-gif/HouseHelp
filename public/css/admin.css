@@ -5056,6 +5056,11 @@ select[name="class_name"] option[value="blue"] {
     rotate: 45deg;
 
 }
+.percentage_dynamic{
+	display: flex;
+    align-items: center;
+    justify-content: center;
+}
 .complete-per{
     position:absolute;
     font-size: 24px;
@@ -5065,6 +5070,12 @@ select[name="class_name"] option[value="blue"] {
     left: 21px;
     font-family: proximaNovaBold;
 
+}
+.complete_percentage{
+	font-size: 22px;
+    margin: 0px;
+    rotate: -45deg;
+	position: unset;
 }
 .sub-top-price{
     margin-left: 20px;

@@ -20,8 +20,8 @@
                 <div class="border-sub-block">
                     <b>Plan Usage</b>
                     <div class="d-flex mt-2" style="position:relative">
-                        <div class="half-circle"> </div>
-                        <p class="complete-per">{{round($percentage)}}%</p>
+                        <div class="half-circle percentage_dynamic"> <p class="complete-per complete_percentage">{{round($percentage)}}%</p></div>
+                        
                         <div>
                             <p>Start Date</p>
                             <p>End Date</p>
