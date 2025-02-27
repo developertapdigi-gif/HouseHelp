@@ -10,4 +10,7 @@ class AgencySubscriptionAddon extends Model
     use HasFactory;
     protected $guarded = [];
     
+    public function addon(){
+        return $this->hasOne(PlansAddon::class,'id','addon_id');
+    }
 }

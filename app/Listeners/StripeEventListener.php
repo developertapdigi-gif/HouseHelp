@@ -11,6 +11,7 @@ use App\Models\SubscriptionPlans as Plan;
 use App\Models\{User,AgencySubscription,SubscriptionTransaction,PlansAddon,SubscriptionPlans,AgencySubscriptionAddon};
 use App\Mail\Invoice;
 use Carbon\Carbon;
+use Laravel\Cashier\{Subscription,Cashier};
 class StripeEventListener
 {
    
@@ -40,6 +41,14 @@ class StripeEventListener
                             ->first();
                  
                 if($activeSub){
+                    $subscriptions = Subscription::query()->active()->get();
+                    if(count($subscriptions)){
+                        foreach($subscriptions as $_subscription){
+                            if($_subscription->user_id == $user->id){
+                                $_subscription->cancel();
+                            }
+                        }
+                    }
                     $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
                     $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
                     $activeSub->subscription_type   = $subType;

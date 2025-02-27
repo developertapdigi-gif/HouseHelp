@@ -21,17 +21,17 @@
                     <b>Plan Usage</b>
                     <div class="d-flex mt-2" style="position:relative">
                         <div class="half-circle"> </div>
-                        <p class="complete-per">50%</p>
+                        <p class="complete-per">{{round($percentage)}}%</p>
                         <div>
-                            <p>Bilable session reported</p>
-                            <p>Remaining billable sessions</p>
-                            <p>All billable sessions</p>
+                            <p>Start Date</p>
+                            <p>End Date</p>
+                            <p>Paid Amount</p>
 
                         </div>
                         <div class="sub-top-price">
-                            <p>12,500</p>
-                            <p>12,500</p>
-                            <p>12,500</p>
+                            <p>{{$activeSubscription->start_date ? date('d-m-Y',strtotime($activeSubscription->start_date)): 0}}</p>
+                            <p>{{$activeSubscription->end_date ? date('d-m-Y',strtotime($activeSubscription->end_date)): 0}}</p>
+                            <p>{{$activeSubscription->amount ?? 0}}</p>
                         </div>
                     </div>
                 </div>
