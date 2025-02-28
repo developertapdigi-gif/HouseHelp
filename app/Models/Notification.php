@@ -24,7 +24,7 @@ class Notification extends Model
         11=>'Friend Request Sent',
         12=>'Accept Friend Request',
         13=>'Extended Job Date',
-        14=>'Endrosement Like',
+        14=>'Post Like',
         15=>'Endrosement Accepted',
         16=>'Endrosement Rejected',
         17=>'Post Comment',
