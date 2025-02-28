@@ -6,7 +6,7 @@ use App\Models\SubscriptionPlans as Plan;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\Models\{AgencySubscription,PlansAddon,User};
+use App\Models\{AgencySubscription,PlansAddon,User,AgencySubscriptionAddon};
 use Carbon\Carbon;
 class AgencySubscriptionController extends Controller
 {
@@ -27,10 +27,23 @@ class AgencySubscriptionController extends Controller
                 ->first();
             $pendingSubscription = AgencySubscription::where('agency_id',$user->id)
                 ->whereNull('start_date')           
-                ->first();    
+                ->first(); 
+            $addonPlanssubscription = AgencySubscriptionAddon::where('agency_id',$user->id)->get();
+            $jobposting = $talentmatching = $optimisation = 0;
+            foreach($addonPlanssubscription as $_addon){
+                $addonsubscription = PlansAddon::find($_addon->addon_id);
+                if($_addon->addon_id == 3){
+                    $jobposting += $addonsubscription->price;
+                }else if($_addon->addon_id == 4){
+                    $talentmatching += $addonsubscription->price;
+                }else if($_addon->addon_id == 5){
+                    $optimisation += $addonsubscription->price;
+                }
+            }
+            $percentage = (($activeSubscription->job_limit - $activeSubscription->used_job_qty)/$activeSubscription->job_limit)*100;
             $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
             $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
-            return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription'));
+            return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription','jobposting','talentmatching','optimisation','percentage'));
         }elseif($user->user_type == User::ROLE['admin']){     
             return redirect('plans');
         }elseif($user->user_type == User::ROLE['agency_sub_user']){     
