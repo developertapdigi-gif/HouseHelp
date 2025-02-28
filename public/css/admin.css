@@ -5073,6 +5073,12 @@ select[name="class_name"] option[value="blue"] {
     margin: 0px;
 
 }
+.outer-planusage {
+    display: flex;
+    margin-top: 8px;
+    position: relative;
+    column-gap: 35px;
+}
 /* .complete_percentage{
 	font-size: 22px;
     margin: 0px;

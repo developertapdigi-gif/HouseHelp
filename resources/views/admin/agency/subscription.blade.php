@@ -19,7 +19,7 @@
             <div class="col-xl-4 col-lg-5 col-md-12">
                 <div class="border-sub-block">
                     <b>Plan Usage</b>
-                    <div class="d-flex mt-2" style="position:relative">
+                    <div class="outer-planusage">
                     <div class="progress-container">
                     <svg class="progress-circle" width="80" height="80">
                 <circle class="progress-bg" cx="40" cy="40" r="35"></circle>
