@@ -20,7 +20,13 @@
                 <div class="border-sub-block">
                     <b>Plan Usage</b>
                     <div class="d-flex mt-2" style="position:relative">
-                        <div class="half-circle percentage_dynamic"> <p class="complete-per complete_percentage">{{round($percentage)}}%</p></div>
+                    <div class="progress-container">
+                    <svg class="progress-circle" width="80" height="80">
+                <circle class="progress-bg" cx="40" cy="40" r="35"></circle>
+                <circle class="progress-fill" cx="40" cy="40" r="35"></circle>
+            </svg> 
+                        <!-- <div class="half-circle percentage_dynamic"> -->
+                             <p class="complete-per complete_percentage" id="percentageText">{{round($percentage)}}%</p></div>
                         
                         <div>
                             <p>Start Date</p>
@@ -258,6 +264,26 @@ function SubscribeNow(id) {
             }
         });
     }
-}   
+} 
+function updateProgress() {
+    let progressFill = document.querySelector(".progress-fill");
+    let percentageText = document.getElementById("percentageText");
+
+    let percentage = parseInt(percentageText.innerText.replace('%', ''), 10) || 0;
+
+    percentage = Math.min(Math.max(percentage, 0), 100);
+
+    let progress = (1 - percentage / 100) * 220;
+
+
+    progressFill.style.strokeDashoffset = progress;
+}
+
+updateProgress();
+
+const observer = new MutationObserver(updateProgress);
+observer.observe(document.getElementById("percentageText"), { childList: true, subtree: true });
+
+setInterval(updateProgress, 500);  
 </script>
 @endsection

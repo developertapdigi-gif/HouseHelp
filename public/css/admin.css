@@ -5063,20 +5063,22 @@ select[name="class_name"] option[value="blue"] {
 }
 .complete-per{
     position:absolute;
-    font-size: 24px;
     font-weight: bold;
     color: #004aad !important;
-    top:22px;
-    left: 21px;
     font-family: proximaNovaBold;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    margin: 0px;
 
 }
-.complete_percentage{
+/* .complete_percentage{
 	font-size: 22px;
     margin: 0px;
     rotate: -45deg;
 	position: unset;
-}
+} */
 .sub-top-price{
     margin-left: 20px;
     font-weight: bold;
@@ -5135,10 +5137,32 @@ select[name="class_name"] option[value="blue"] {
     margin-bottom: 16px !important;
   }
   .border-sub-block{
-    border-right: 1px solid #dce1e7;
     margin-right: 12px;
     height: 100%;
+    border-right: 1px solid rgb(220, 225, 231);
   }
+  .progress-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+.progress-circle {
+    transform: rotate(-90deg);
+}
+.progress-bg {
+    fill: none;
+    stroke: rgb(220, 225, 231);
+    stroke-width: 8;
+}
+
+.progress-fill {
+    fill: none;
+    stroke: rgb(0, 74, 173);
+    stroke-width: 8;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    transition: stroke-dashoffset 0.5s ease-in-out;
+}
   .subscription-detail hr{
     background-color: #dce1e7 !important;
     opacity: 1;
