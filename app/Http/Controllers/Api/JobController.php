@@ -318,6 +318,10 @@ class JobController extends BaseController
         } else {
             $user       = $request->user();
             $extendJobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
+            if($extendJobAplication->is_extended == 1){
+                $extendJobAplication->extended_status = $request->status;
+                $extendJobAplication->save();
+            }
             return $this->responseApi(true, 'Extended date is accepted Successfully', 200);
         }
     }

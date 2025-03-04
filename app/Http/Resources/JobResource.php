@@ -45,6 +45,10 @@ class JobResource extends JsonResource
         if($applied && $applied->status==1 && $this->start_date>$today){
             $status = 'Upcoming';            
         }
+        $extended_status = 0;
+        if($applied->is_extended == 1 ){
+            $extended_status = 1;
+        }
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
@@ -60,6 +64,7 @@ class JobResource extends JsonResource
             'end_date'=>$this->end_date,
             'status'=>$status,
             'is_applied'=>$is_applied,
+            'is_job_extended'=>$extended_status,
             'note'=>$this->note,      
             'like_count'=>$likes->count(),
             'has_rated'=>$hasRated,

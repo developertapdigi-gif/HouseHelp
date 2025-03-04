@@ -593,6 +593,7 @@ class JobController extends Controller
         {
             $job_application->end_date = $request->extension_date;
             $job_application->agency_id = Auth::user()->id;
+            $job_application->is_extended = 1;
             $job_application->save();
             $notification = new Notification();
                 $savedNotification = $notification->saveNotification([
