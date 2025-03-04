@@ -29,15 +29,15 @@
                              <p class="complete-per complete_percentage" id="percentageText">{{round($percentage)}}%</p></div>
                         
                         <div>
-                            <p>Start Date</p>
-                            <p>End Date</p>
-                            <p>Paid Amount</p>
+                            <p>Job Posting</p>
+                            <p>Talent Matching</p>
+                            <p>Optimisation of banner slots</p>
 
                         </div>
                         <div class="sub-top-price">
-                            <p>{{$activeSubscription->start_date ? date('d-m-Y',strtotime($activeSubscription->start_date)): 0}}</p>
-                            <p>{{$activeSubscription->end_date ? date('d-m-Y',strtotime($activeSubscription->end_date)): 0}}</p>
-                            <p>{{$activeSubscription->amount ?? 0}}</p>
+                            <p>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
+                            <p>{{$talent_matching}}</p>
+                            <p>{{$slot_optimisation}}</p>
                         </div>
                     </div>
                 </div>
