@@ -304,4 +304,21 @@ class JobController extends BaseController
             return $this->responseApi([],false,'Job not found',400);   
         }
     }
+
+    public function extendedJob(Request $request){
+        $validator = Validator::make($request->all(), [
+            'job_id' => ['required','exists:tasks,id'],
+            'status' =>['required', 'integer', 'between:1,2'],
+        ],[
+            'task_id.required'=>'Job id required',
+            'status.between'=>'Type field must be 1 or 2'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi([], false,$validator->messages()->first(),400);
+        } else {
+            $user       = $request->user();
+            $extendJobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
+            return $this->responseApi(true, ' added Successfully', 200);
+        }
+    }
 }

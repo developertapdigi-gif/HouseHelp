@@ -111,7 +111,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6 job-desc ">
-                                <h4> About Agency</h4>
+                                <h4> About Company</h4>
                                 <p>{{$model->about_agency}}</p>
                             </div>
                         </div>

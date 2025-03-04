@@ -98,7 +98,7 @@
         @csrf
         <div class="row">
             <div class="col-6">
-              <label class="form-label">Agency Name</label>
+              <label class="form-label">Company Name</label>
               <div class="form-group">
                 <input id="agency_name" name="agency_name" class="form-control @error('agency_name') is-invalid @enderror" type="text" value="{{ $model->agency_name }}">
               </div>
@@ -109,7 +109,7 @@
         </div>
         <div class="row">
                 <div class="mb-3">
-                    <label for="exampleFormControlTextarea1" class="form-label">About Agency</label>
+                    <label for="exampleFormControlTextarea1" class="form-label">About Company</label>
                     <textarea class="form-control" id="about_agency" name="about_agency" rows="6\4" value="{{  $model->about_agency }}">{{$model->about_agency}}</textarea>
                 </div>
             </div>
@@ -148,7 +148,7 @@
        
         <div class="row">  
                     <div class="col-md-12">        
-                            <label>Agency Logo</label>                         
+                            <label>Company Logo</label>                         
                                     <div id="logozone"  class="dropzone upload_dropZone dropzone_logo upload_dropZone_logo" style="height:auto;border:0">
                                         <div id="upload-label-logo">
                                 <i class="bi bi-upload bold-upload-logo" id="display-bold-logo" onclick="$('.dropzone_logo').get(0).dropzone.hiddenFileInput.click()"></i>
@@ -160,7 +160,7 @@
                 </div>
         <div class="row">
               <div class="mt-5">
-                <button class="btn btn-primary" type="submit">Update Agency Details</button>
+                <button class="btn btn-primary" type="submit">Update Company Details</button>
               </div>
           </div>
        

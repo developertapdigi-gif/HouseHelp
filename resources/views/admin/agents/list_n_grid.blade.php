@@ -43,7 +43,7 @@ $userrole = User::ROLE['agency'];
                     
                     <th>Name</th>
                     <th>Location</th>
-                    <th>Agency</th>
+                    <th>Company</th>
                     <th>Email Address</th>
                     <th>Status</th>
                     <th class="text-center">Actions</th>
