@@ -292,8 +292,8 @@ $('#post-job').click(function(){
 /********* Validation start from here ***********/
 $.validator.addMethod("payment_range", 
     function(value, element) {
-    	var min = $('#minimum_price').val();	
-    	var max = $('#maximum_price').val();	
+    	var min = parseFloat($('#minimum_price').val());	
+    	var max = parseFloat($('#maximum_price').val());	
     	if(max > min){
     		return true;
     	}else{

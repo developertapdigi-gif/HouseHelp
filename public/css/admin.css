@@ -6276,10 +6276,14 @@ table.job_completed tbody td:last-child {
 		width:35%  !important ;
 		scale:1 !important;
 	}
+	.empower-images.community img {
+		max-width: 92%;
+	   width: 100%;
+   }
 }
 @media only screen and (max-width: 1170px) {
 	.empower-images.community img {
-		max-width: 100%;
+		max-width: 90%;
 		width: 100%;
 	}
 	.empower-images.community img {
@@ -6288,4 +6292,9 @@ table.job_completed tbody td:last-child {
 	.empower-images.community div {
 		max-width: unset;
 	}
-}
+	}
+	@media only screen and (max-width: 760px) {
+	#carouselExampleControls .carousel-inner .carousel-item p {
+			padding-top: 15px;
+	}
+	}

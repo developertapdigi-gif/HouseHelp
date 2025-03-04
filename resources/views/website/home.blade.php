@@ -46,16 +46,16 @@ Home
     Empowering the trades community with the tools to thrive in today’s competition 
     </h2>
     <div class="empower-images community justify-content-center desktop-content1 row">
-      <div class="col-lg-3"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
         <p>Showcase your work</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/FindJobsEffortlessly.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/FindJobsEffortlessly.png') }}" />
         <p>Find jobs effortlessly</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/GetRecognised.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/GetRecognised.png') }}" />
         <p>Get recognised</p>
       </div>
-      <div class="col-lg-3"><img src="{{ asset('images/JointheCommunity.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/JointheCommunity.png') }}" />
         <p>Join the community</p>
       </div>
     </div>
@@ -68,7 +68,7 @@ Home
     <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2" aria-label="Slide 3"></button>
     <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="3" aria-label="Slide 3"></button>
   </ol>
-      <div class="carousel-inner">
+      <div class="carousel-inner competition">
         <div class="carousel-item active" >
           <div>
             <img class="d-block" src="{{ asset('images/ShowcaseYourWork.png') }}"  />
