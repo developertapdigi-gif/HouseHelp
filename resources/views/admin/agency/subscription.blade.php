@@ -10,15 +10,16 @@
         <div class="row">
             <div class="col-xl-4 col-lg-3 col-md-12">
                 <div class="border-sub-block">
-                    <b>Current Plan</b>
-                    <p class="mt-2">{{$activeSubscription->plan->name}}</p>
-                    <p>Unused Job Posting - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
-                    <p class="blue-font"><b>Used Job Posting - {{$activeSubscription->used_job_qty ?? 0}}</b></p>
+                    <b>Plan Usage</b>
+                    <!-- <p class="mt-2">{{$activeSubscription->plan->name}}</p> -->
+                    <p>Job Posting - <b>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</b></p>
+                    <p>Talent Matching - <b>{{$talent_matching}}</b></p>
+                    <p>Optimisation of banner slots - <b>{{$slot_optimisation}}</b></p>
                 </div>
             </div>
             <div class="col-xl-4 col-lg-5 col-md-12">
                 <div class="border-sub-block">
-                    <b>Pay As You Go</b>
+                    <b>Current Plan</b>
                     <div class="outer-planusage">
                     <div class="progress-container">
                     <svg class="progress-circle" width="80" height="80">
@@ -29,15 +30,15 @@
                              <p class="complete-per complete_percentage" id="percentageText">{{round($percentage)}}%</p></div>
                         
                         <div>
-                            <p>Job Posting</p>
-                            <p>Talent Matching</p>
-                            <p>Optimisation of banner slots</p>
+                            <p>Plan Start Date</p>
+                            <p>Plan End Date</p>
+                            <p>Renewal Date</p>
 
                         </div>
                         <div class="sub-top-price">
-                            <p>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
-                            <p>{{$talent_matching}}</p>
-                            <p>{{$slot_optimisation}}</p>
+                            <p>{{date('d-m-Y',strtotime($activeSubscription->start_date))}}</p>
+                            <p>{{date('d-m-Y',strtotime($activeSubscription->end_date))}}</p>
+                            <p>{{date('d-m-Y', strtotime($activeSubscription->end_date . ' +24 hours')); }}</p>
                         </div>
                     </div>
                 </div>

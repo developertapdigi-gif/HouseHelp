@@ -5079,6 +5079,13 @@ select[name="class_name"] option[value="blue"] {
     position: relative;
     column-gap: 35px;
 }
+.empower-images.community p {
+    padding-top: 20px;
+}
+.empower-images.community img {
+    max-width: 88%;
+    width: 100%;
+}
 /* .complete_percentage{
 	font-size: 22px;
     margin: 0px;
@@ -6268,5 +6275,17 @@ table.job_completed tbody td:last-child {
 	.frst-banner-img{
 		width:35%  !important ;
 		scale:1 !important;
+	}
+}
+@media only screen and (max-width: 1170px) {
+	.empower-images.community img {
+		max-width: 100%;
+		width: 100%;
+	}
+	.empower-images.community img {
+		scale: unset;
+	}
+	.empower-images.community div {
+		max-width: unset;
 	}
 }

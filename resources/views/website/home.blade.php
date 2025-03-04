@@ -45,7 +45,7 @@ Home
     <h2 class="mid-title">
     Empowering the trades community with the tools to thrive in today’s competition 
     </h2>
-    <div class="empower-images  justify-content-center desktop-content1 row">
+    <div class="empower-images community justify-content-center desktop-content1 row">
       <div class="col-lg-3"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
         <p>Showcase your work</p>
       </div>
