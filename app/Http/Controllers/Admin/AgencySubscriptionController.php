@@ -57,15 +57,14 @@ class AgencySubscriptionController extends Controller
                 ->where('payment_status',1)
                 ->whereDate('plan_id','=',6) 
                 ->first();
-                print_r($slot_optimisation);  
+ 
                 $slotsubscription = $activeaddonSubscription = AgencySubscriptionAddon::where('agency_id',$user->id)->where('agency_subscription_id',$activeSubscription->id); 
                 if($activeaddonSubscription){
                     $talent_matching += $activeaddonSubscription->where('addon_id',4)->count();
-    
+
                 }if($slotsubscription){
                     $slot_optimisation += AgencySubscriptionAddon::where('agency_id',$user->id)->where('agency_subscription_id',$activeSubscription->id)->where('addon_id',5)->count();
                 }
-                //echo'<pre>';print_r($slot_optimisation);die;
             $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
             $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
             return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription','jobposting','talentmatching','optimisation','percentage','talent_matching','slot_optimisation'));

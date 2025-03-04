@@ -18,7 +18,7 @@
             </div>
             <div class="col-xl-4 col-lg-5 col-md-12">
                 <div class="border-sub-block">
-                    <b>Plan Usage</b>
+                    <b>Pay As You Go</b>
                     <div class="outer-planusage">
                     <div class="progress-container">
                     <svg class="progress-circle" width="80" height="80">
