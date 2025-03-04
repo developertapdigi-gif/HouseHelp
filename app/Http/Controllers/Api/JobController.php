@@ -305,7 +305,7 @@ class JobController extends BaseController
         }
     }
 
-    public function extendedJob(Request $request){
+    public function extendedJobDate(Request $request){
         $validator = Validator::make($request->all(), [
             'job_id' => ['required','exists:tasks,id'],
             'status' =>['required', 'integer', 'between:1,2'],
@@ -318,7 +318,7 @@ class JobController extends BaseController
         } else {
             $user       = $request->user();
             $extendJobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
-            return $this->responseApi(true, ' added Successfully', 200);
+            return $this->responseApi(true, 'Extended date is accepted Successfully', 200);
         }
     }
 }

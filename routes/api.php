@@ -54,7 +54,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('job/listing', [JobController::class, 'mapListing']);
         Route::get('trader/jobs', [JobController::class, 'tradersJob']);
         Route::get('trader/job-need-to-complete', [JobController::class, 'needToComplete']);
-        Route::post('job/extended-job', [JobController::class, 'extendedJob']);
+        Route::post('job/extend-date', [JobController::class, 'extendedJobDate']);
 
         # General APIS
         Route::get('account/deactivate', [AuthController::class, 'accountDeactivate']);
