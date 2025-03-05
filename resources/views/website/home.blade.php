@@ -49,13 +49,13 @@ Home
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/ShowcaseYourWork.png') }}" />
         <p>Showcase your work</p>
       </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/FindJobsEffortlessly.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-2.png') }}" />
         <p>Find jobs effortlessly</p>
       </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/GetRecognised.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-3.png') }}" />
         <p>Get recognised</p>
       </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/JointheCommunity.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-4.png') }}" />
         <p>Join the community</p>
       </div>
     </div>
