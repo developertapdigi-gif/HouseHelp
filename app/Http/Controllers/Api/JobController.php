@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews,PostEndorsement};
 use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
+use Carbon\Carbon;
 class JobController extends BaseController
 {
     public function homeFeeds(Request $request){
@@ -317,12 +318,24 @@ class JobController extends BaseController
             return $this->responseApi([], false,$validator->messages()->first(),400);
         } else {
             $user       = $request->user();
-            $extendJobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
-            if($extendJobAplication->is_extended == 1){
-                $extendJobAplication->extended_status = $request->status;
-                $extendJobAplication->save();
+            $jobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
+            $jobAplication->extended_status = $request->status;
+            $jobAplication->is_extended     = 0;
+            $jobAplication->save();
+            if($request->status==1){                
+                $job        = Job::find($request->job_id);              
+                $bidEndDate = Carbon::parse($jobAplication->end_date);
+                $jobEndDate = Carbon::parse($job->end_date);
+                if ($bidEndDate->gt($jobEndDate)) {
+                    $job->end_date = $jobAplication->end_date;
+                    $job->save();
+                }
             }
-            return $this->responseApi(true, 'Extended date is accepted Successfully', 200);
+            $typeText = [
+                1=>'accepted',
+                2=>'rejected'
+            ]; 
+            return $this->responseApi([],true,'Extended date is '.$typeText[$request->status].' Successfully', 200);
         }
     }
 }

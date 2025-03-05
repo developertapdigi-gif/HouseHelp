@@ -29,8 +29,10 @@ class JobResource extends JsonResource
         $jobLike   = JobLike::where('task_id',$this->id)->where('user_id',$user->id)->first(); 
         $applied = JobApplication::where('bidder_id',$user->id)->where('task_id',$this->id)->first();
         $is_applied = 0;
+        $end_date = $this->end_date; 
         if($applied){
-            $is_applied = 1;
+           $is_applied = 1;
+           $end_date   = $applied->end_date;
         }
         
         $today      = date('Y-m-d 00:00:00'); 
@@ -46,7 +48,7 @@ class JobResource extends JsonResource
             $status = 'Upcoming';            
         }
         $extended_status = 0;
-        if($applied && $applied->is_extended == 1 ){
+        if($applied && $applied->is_extended == 1){
             $extended_status = 1;
         }
         return [
@@ -61,7 +63,7 @@ class JobResource extends JsonResource
             'minimum_price'=>$this->minimum_price,
             'maximum_price'=>$this->maximum_price,
             'start_date'=>$this->start_date,
-            'end_date'=>$this->end_date,
+            'end_date'=>$end_date,
             'status'=>$status,
             'is_applied'=>$is_applied,
             'is_job_extended'=>$extended_status,
