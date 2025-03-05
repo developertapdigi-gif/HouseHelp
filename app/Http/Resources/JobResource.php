@@ -46,7 +46,7 @@ class JobResource extends JsonResource
             $status = 'Upcoming';            
         }
         $extended_status = 0;
-        if($applied->is_extended == 1 ){
+        if($applied && $applied->is_extended == 1 ){
             $extended_status = 1;
         }
         return [
