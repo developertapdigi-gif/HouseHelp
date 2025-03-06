@@ -329,7 +329,6 @@ use App\Models\User;
   </div>
 </div>
 <script type="text/javascript">
-
 var ajax_table;
 $(document).ready(function() {
     ajax_table = $('#ajax_table').DataTable({
@@ -372,93 +371,92 @@ $(document).ready(function() {
         $(this).removeClass('white-button').addClass('blue-button');
         ajax_table.draw(); 
     });
-    $(document).on('click', '#for_rating', function () {
-        var id = $(this).data('userid');
-        $('#userId').val(id);
-        $.ajax({
-            method:'GET',
-            url: 'get-rating/'+id,
-            data: id,
-            success: function(response){
-                $('#comment').val(response.data.comment);
-                $('#rating').val(response.data.rating);
-                    $('#rating').attr('style','--value:'+response.data.rating);
-            },
-            error: function(xhr, status, error) {
-                console.log('Error fetching rating:', error);
-            }
-        });
-    })
-    // rating form
-    $('#filter_form').submit(function(e){
-        e.preventDefault();
-        var name = $('.rating').prop('value');
-        var comment = $('#comment').val();
-        $.ajax({
-            type: "POST",
-            url: "{{route('job.rating')}}",
-            data:{
-                "_token": "{{ csrf_token() }}",
-                "rating": $('#rating').val(),
-                "task_id": $('#userId').val(),
-                "comment": comment
-            }
-        }).done(function( response ) {
-            location.reload();
-                        if (response.status==true) {
-                            Swal.fire("Done!", "Rating added Successfully.", "success");
-                            window.reload();
-                        }else {
-                            Swal.fire("Error!", "Rating cannot be added",
-                                "error");
-                        }
-
-                        if(response.status === 422) {
-                    var errors = $.parseJSON(response.responseText).errors;
-                    Object.keys(errors).forEach(function (key) {                
-                        $("#" + key + "Input").addClass("is-invalid");
-                        $("#" + key + "Error").text(errors[key][0]);
-                    });
-                }
-                        
-        });
+});
+$(document).on('click', '#for_rating', function () {
+    var id = $(this).data('userid');
+    $('#userId').val(id);
+    $.ajax({
+        method:'GET',
+        url: 'get-rating/'+id,
+        data: id,
+        success: function(response){
+            $('#comment').val(response.data.comment);
+            $('#rating').val(response.data.rating);
+                $('#rating').attr('style','--value:'+response.data.rating);
+        },
+        error: function(xhr, status, error) {
+            console.log('Error fetching rating:', error);
+        }
     });
-//Extension End date
-$(document).on('click', '#for_extension', function () {
-        var id = $(this).data('applicationid');
-        $('#applicationId').val(id);
-    })
-    $('#extensionModal').submit(function(e){
-        e.preventDefault();
-        $.ajax({
-            type: "POST",
-            url: "{{route('job.extension')}}",
-            data:{
-                "_token": "{{ csrf_token() }}",
-                "extension_date": $('#end_date').val(),
-                "application_id": $('#applicationId').val(),
-            }
-        }).done(function( response ) {
-            ajax_table.ajax.reload();
-                        if (response.status==true) {
-                            Swal.fire("Done!", "Extension added Successfully.", "success");
-                            window.location.reload();
-                        }else {
-                            Swal.fire("Error!", "Extension cannot be added",
-                                "error");
-                        }
-
-                        if(response.status === 422) {
-                    var errors = $.parseJSON(response.responseText).errors;
-                    Object.keys(errors).forEach(function (key) {                
-                        $("#" + key + "Input").addClass("is-invalid");
-                        $("#" + key + "Error").text(errors[key][0]);
-                    });
-                }
-                        
-        });
+})
+    // rating form
+$('#filter_form').submit(function(e){
+    e.preventDefault();
+    var name = $('.rating').prop('value');
+    var comment = $('#comment').val();
+    $.ajax({
+        type: "POST",
+        url: "{{route('job.rating')}}",
+        data:{
+            "_token": "{{ csrf_token() }}",
+            "rating": $('#rating').val(),
+            "task_id": $('#userId').val(),
+            "comment": comment
+        }
+    }).done(function( response ) {
+        location.reload();
+        if (response.status==true) {
+            Swal.fire("Done!", "Rating added Successfully.", "success");
+            window.reload();
+        }else {
+            Swal.fire("Error!", "Rating cannot be added","error");
+        }
+        if(response.status === 422) {
+            var errors = $.parseJSON(response.responseText).errors;
+            Object.keys(errors).forEach(function (key) {                
+                $("#" + key + "Input").addClass("is-invalid");
+                $("#" + key + "Error").text(errors[key][0]);
+            });
+        }
+                    
     });
 });
+//Extension End date
+$(document).on('click', '#for_extension', function () {
+    var id = $(this).data('applicationid');
+    $('#applicationId').val(id);
+})
+$('#extensionModal').submit(function(e){
+    e.preventDefault();
+    $('.loader').show();
+    $.ajax({
+        type: "POST",
+        url: "{{route('job.extension')}}",
+        data:{
+            "_token": "{{ csrf_token() }}",
+            "extension_date": $('#end_date').val(),
+            "application_id": $('#applicationId').val(),
+        }
+    }).done(function( response ) {
+        $('.loader').hide();
+        ajax_table.ajax.reload();
+        if (response.status==true) {
+            Swal.fire("Done!", "Extension added Successfully.", "success");
+            window.location.reload();
+        }else {
+            Swal.fire("Error!", "Extension cannot be added","error");
+        }
+        if(response.status === 422) {
+            var errors = $.parseJSON(response.responseText).errors;
+            Object.keys(errors).forEach(function (key) {                
+                $("#" + key + "Input").addClass("is-invalid");
+                $("#" + key + "Error").text(errors[key][0]);
+            });
+        }
+                    
+    });
+});
+
 $('#end_date').flatpickr({
     minDate: "today",
     enableTime: false,

@@ -529,10 +529,12 @@ class JobController extends Controller
                     if($value->status != 2){
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     }
-                    if($value->job->status != 6){
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';}
+                    if($value->status==1 && $value->is_extended==0  && $value->job->status != 6){
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    }
                     if($value->status != 1 && $value->job->status != 6){
-                    $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';}
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
+                    }
                     $buttons .= '<button class="primary-btn blue-button" id="for_rating" data-bs-toggle="modal" data-bs-target="#filterModal" data-userId="'.$value->id.'">
                         <i class="fa fa-star unchecked me-0"></i>
                     </button>';
@@ -593,67 +595,24 @@ class JobController extends Controller
         {
             $job_application->end_date = $request->extension_date;
             $job_application->agency_id = Auth::user()->id;
-            $job_application->is_extended = 1;
+            $job_application->is_extended = 1;           
             $job_application->save();
             $notification = new Notification();
-                $savedNotification = $notification->saveNotification([
-                    'type' => 13,
-                    'type_text'=>'agency_extend_date',
-                    'sender_id'=>Auth::user()->id,
-                    'receiver_id'=>$job_application->bidder_id,
-                    'reference_id'=>$job_application->task_id,
-                    'message'=> Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
-                ]);
-                if($job_application->trader->device_token){
-                
-                    $notification->sendNotification([
-                        'message' => [
-                            'token' =>$job_application->trader->device_token,
-                            'notification' => [
-                                'title' =>'Job Completed',
-                                'body'  =>Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
-                            ],
-                            'data'=>[
-                                'notification_id'=>(string)$savedNotification->id,
-                                'type'=>'agency_report_trader',
-                                'id'=>(string)$job_application->task_id
-                            ]
-                        ]
-                    ]);
-                    
-                }
-            return response()->json(['status' => true]);
-        }
-    }
-//agency_report_trader
-    public function complaintEmployee(Request $request){
-        $job_application = JobApplication::find($request->application_id);
-        if($job_application){
-            //$input = $request->all();
-            $input['agency_id'] = Auth::user()->id;
-            $input['task_id'] = $job_application->task_id;
-            $input['trader_id'] = $job_application->bidder_id;
-            $input['description'] = $request->description;
-            $user = User::find($job_application->bidder_id);
-            $user->update(['has_complain'=>1]);
-            JobTradersComplaint::create($input);
-            /*$notification = new Notification();
-                $savedNotification = $notification->saveNotification([
-                    'type' => 10,
-                    'type_text'=>'agency_report_trader',
-                    'sender_id'=>Auth::user()->id,
-                    'receiver_id'=>$job_application->bidder_id,
-                    'reference_id'=>$job_application->task_id,
-                    'message'=> Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
-                ]);
-            if($job_application->trader->device_token){
-                
+            $savedNotification = $notification->saveNotification([
+                'type' => 13,
+                'type_text'=>'agency_extend_date',
+                'sender_id'=>Auth::user()->id,
+                'receiver_id'=>$job_application->bidder_id,
+                'reference_id'=>$job_application->task_id,
+                'message'=> Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+            ]);
+            if($job_application->trader->device_token){                
                 $notification->sendNotification([
                     'message' => [
                         'token' =>$job_application->trader->device_token,
                         'notification' => [
                             'title' =>'Job Completed',
-                            'body'  =>Auth::user()->agency_name.' agency added complaint for your job '.$job_application->job->title.'.'
+                            'body'  =>Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
                         ],
                         'data'=>[
                             'notification_id'=>(string)$savedNotification->id,
@@ -663,7 +622,21 @@ class JobController extends Controller
                     ]
                 ]);
                 
-            }*/
+            }
+            return response()->json(['status' => true]);
+        }
+    }
+//agency_report_trader
+    public function complaintEmployee(Request $request){
+        $job_application = JobApplication::find($request->application_id);
+        if($job_application){        
+            $input['agency_id'] = Auth::user()->id;
+            $input['task_id'] = $job_application->task_id;
+            $input['trader_id'] = $job_application->bidder_id;
+            $input['description'] = $request->description;
+            $user = User::find($job_application->bidder_id);
+            $user->update(['has_complain'=>1]);
+            JobTradersComplaint::create($input);          
             return response()->json(['status' => true]);
         }
     }
