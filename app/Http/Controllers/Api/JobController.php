@@ -346,7 +346,7 @@ class JobController extends BaseController
                 'sender_id'=>$user->id,
                 'receiver_id'=>$jobAplication->agency_id,
                 'reference_id'=>$jobAplication->task_id,
-                'message'=> $user->first_name.' has been '.$extenstatus.' for extended '.date("d-m-Y", strtotime($jobAplication->extension_date)).' your job '.$jobAplication->job->title.'.'
+                'message'=> $user->first_name.' has been '.$extenstatus.' for extended '.date("d-m-Y", strtotime($jobAplication->extended_date)).' your job '.$jobAplication->job->title.'.'
             ]);
             $typeText = [
                 1=>'accepted',
