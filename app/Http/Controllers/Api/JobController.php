@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews,PostEndorsement};
+use App\Models\{Job,HomeFeed,JobApplication,JobLike,User,UserConnection,Post,JobReviews,PostEndorsement,Notification};
 use App\Http\Resources\{JobResource,JobCollection,HomeFeedResource,HomeFeedCollection};
 use Carbon\Carbon;
 class JobController extends BaseController
@@ -331,6 +331,23 @@ class JobController extends BaseController
                     $job->save();
                 }
             }
+            if($request->status==1){
+                $extenstatus = "accepted";
+            }else if($request->status==2){
+                $extenstatus = "rejected";
+            }else{
+                $extenstatus = "pending";
+            }
+            $user      = $request->user();
+            $notification = new Notification();
+            $savedNotification = $notification->saveNotification([
+                'type' => 13,
+                'type_text'=>'agency_extend_date_status',
+                'sender_id'=>$user->id,
+                'receiver_id'=>$jobAplication->agency_id,
+                'reference_id'=>$jobAplication->task_id,
+                'message'=> $user->first_name.' has been '.$extenstatus.' for extended '.date("d-m-Y", strtotime($jobAplication->extension_date)).' your job '.$jobAplication->job->title.'.'
+            ]);
             $typeText = [
                 1=>'accepted',
                 2=>'rejected'

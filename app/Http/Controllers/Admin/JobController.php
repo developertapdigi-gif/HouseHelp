@@ -529,8 +529,10 @@ class JobController extends Controller
                     if($value->status != 2){
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     }
-                    if($value->status==1 && $value->is_extended==0  && $value->job->status != 6){
+                    if($value->status==1 && $value->is_extended==0  && $value->job->status != 6 && $value->extended_status==0){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
+                    }else if($value->status==1 && $value->extended_date && $value->extended_status!=0){
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="after_extension" data-bs-toggle="modal" data-bs-target="#afterextensionModal" data-applicationId="'.$value->id.'" data-extensionDate="'.date('d M Y',strtotime($value->extended_date)).'" data-extensionStatus="'.$value->extended_status.'"><i class="fas fa-solid fa-calendar"></i></button>';
                     }
                     if($value->status != 1 && $value->job->status != 6){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
@@ -593,7 +595,7 @@ class JobController extends Controller
         $job_application = JobApplication::find($request->application_id);
         if($job_application)
         {
-            $job_application->end_date = $request->extension_date;
+            $job_application->extended_date = $request->extension_date;
             $job_application->agency_id = Auth::user()->id;
             $job_application->is_extended = 1;           
             $job_application->save();

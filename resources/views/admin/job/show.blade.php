@@ -293,6 +293,40 @@ use App\Models\User;
     </div>
   </div>
 </div>
+<!-- Extension Modals -->
+<div class="modal fade" id="afterextensionModal" tabindex="-1" role="dialog" aria-labelledby="afterextensionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="client_popupLabel">Proposal Extension</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <!-- <span aria-hidden="true">&times;</span> -->
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="extension_form">   
+            @csrf
+            <div class="row">                   
+                <label for="payment" class="form-label">Proposal Extension Date</label>
+                    <div class="row">
+                                <div class="col-12">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control " placeholder="dd-mm-YYYY" name="extended_date" id="extended_date" value="" readonly>
+                                    </div>
+                                </div>
+                        <input type="hidden" id="applicationId" />       
+                    </div>
+            </div>
+            <div class="row mt-4">    
+                <div class="col-12 text-center">
+                    <p>Your Proposal Extension Date is: <span id="extension_date_status"></span></p>
+                </div> 
+            </div>
+        </form>
+      </div>   
+    </div>
+  </div>
+</div>
 <!-- Compliant Modals -->
 <div class="modal fade" id="complaintModal" tabindex="-1" role="dialog" aria-labelledby="complaintModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog" role="document">
@@ -462,6 +496,24 @@ $('#end_date').flatpickr({
     enableTime: false,
     dateFormat: "Y-m-d",
 });
+//proposal extended date
+$(document).on('click', '#after_extension', function () {
+    var id = $(this).data('applicationid');
+    var date = $(this).data('extensiondate');
+    var status = $(this).data('extensionstatus');
+    if(date){
+        const datefield = document.getElementById('extended_date');
+        datefield.value = date;
+        //datefield.value += date;
+    }
+    if(status == 1){
+        $("#extension_date_status").append('Approved');
+    }else if(status == 2){
+        $("#extension_date_status").append('Rejected');
+    }else{
+        $("#extension_date_status").append('Pending');
+    }
+})
 //complaint for trader
 $(document).on('click', '.complaintModalbtn', function () {
     var id = $(this).attr('data-applicationid');
