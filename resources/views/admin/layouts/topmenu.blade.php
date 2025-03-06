@@ -42,7 +42,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                  <div>
                   @php
                   $route = "#";
-                  if($notify->type == 1 || $notify->type == 2 || $notify->type == 3 || $notify->type == 4){
+                  if($notify->type == 1 || $notify->type == 2 || $notify->type == 3 || $notify->type == 4 || $notify->type == 13){
                      $route = route('job.show',$notify->reference_id);
                   }
                   @endphp
