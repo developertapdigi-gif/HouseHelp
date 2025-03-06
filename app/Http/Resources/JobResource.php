@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\{Job,JobLike,JobApplication,JobReviews};
+use App\Models\{Job,JobLike,JobApplication,JobReviews,Badge};
 class JobResource extends JsonResource
 {
     /**
@@ -15,8 +15,9 @@ class JobResource extends JsonResource
     public function toArray(Request $request): array
     {      
         $user       = $request->user();   
-        if(array_key_exists($this->experiance_range, Job::EXPERIENCE_RANGE)){
-           $range = Job::EXPERIENCE_RANGE[$this->experiance_range];
+        $badge      = Badge::find($this->experiance_range);
+        if($badge){
+           $range = $badge->name;
         }else{
             $range = Job::EXPERIENCE_RANGE[1];
         }
@@ -25,9 +26,9 @@ class JobResource extends JsonResource
         if($user->id==$this->author_id){
             $isOwner    = true;
         }
-        $hasRated = JobReviews::where('job_id',$this->id)->where('user_id',$user->id)->exists();
-        $jobLike   = JobLike::where('task_id',$this->id)->where('user_id',$user->id)->first(); 
-        $applied = JobApplication::where('bidder_id',$user->id)->where('task_id',$this->id)->first();
+        $hasRated   = JobReviews::where('job_id',$this->id)->where('user_id',$user->id)->exists();
+        $jobLike    = JobLike::where('task_id',$this->id)->where('user_id',$user->id)->first(); 
+        $applied    = JobApplication::where('bidder_id',$user->id)->where('task_id',$this->id)->first();
         $is_applied = 0;
         $end_date = $this->end_date; 
         if($applied){
