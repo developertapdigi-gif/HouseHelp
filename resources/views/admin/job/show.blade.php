@@ -318,7 +318,7 @@ use App\Models\User;
                     </div>
             </div>
             <div class="row mt-4">    
-                <div class="col-12 text-center">
+                <div class="col-12">
                     <p>Your Proposal Extension Date is: <span id="extension_date_status"></span></p>
                 </div> 
             </div>
@@ -506,12 +506,13 @@ $(document).on('click', '#after_extension', function () {
         datefield.value = date;
         //datefield.value += date;
     }
+    $("#extension_date_status").text('');
     if(status == 1){
-        $("#extension_date_status").append('Approved');
+        $("#extension_date_status").html('Approved');
     }else if(status == 2){
-        $("#extension_date_status").append('Rejected');
+        $("#extension_date_status").html('Rejected');
     }else{
-        $("#extension_date_status").append('Pending');
+        $("#extension_date_status").html('Pending');
     }
 })
 //complaint for trader
