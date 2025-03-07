@@ -531,7 +531,7 @@ class JobController extends Controller
                     }
                     if($value->status==1 && $value->is_extended==0  && $value->job->status != 6 && $value->extended_status==0){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
-                    }else if($value->status==1 && $value->extended_date && $value->extended_status!=0){
+                    }else if($value->status==1 && $value->extended_date && $value->extended_status==0){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="after_extension" data-bs-toggle="modal" data-bs-target="#afterextensionModal" data-applicationId="'.$value->id.'" data-extensionDate="'.date('d M Y',strtotime($value->extended_date)).'" data-extensionStatus="'.$value->extended_status.'"><i class="fas fa-solid fa-calendar"></i></button>';
                     }
                     if($value->status != 1 && $value->job->status != 6){

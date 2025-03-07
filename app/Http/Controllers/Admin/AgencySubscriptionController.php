@@ -39,10 +39,10 @@ class AgencySubscriptionController extends Controller
                 }else if($_addon->addon_id == 5){
                     $optimisation += $addonsubscription->price;
                 }
-            }
-            $percentage = (($activeSubscription->job_limit - $activeSubscription->used_job_qty)/$activeSubscription->job_limit)*100;
-            $talent_matching = $slot_optimisation = 0;
+            }            
+            $percentage = $talent_matching = $slot_optimisation = 0;
             if($activeSubscription){
+                $percentage = (($activeSubscription->job_limit - $activeSubscription->used_job_qty)/$activeSubscription->job_limit)*100;
                 if(in_array($activeSubscription->plan_id,[1,2])){
                     $talent_matching = 5;
                     if($activeSubscription->plan_id == 2){
@@ -52,7 +52,6 @@ class AgencySubscriptionController extends Controller
                     $talent_matching = 5;
                     $slot_optimisation = 5;
                 }
-            }
                 $activeSubscriptionaddon = AgencySubscription::where('agency_id',$user->id)
                 ->where('payment_status',1)
                 ->whereDate('plan_id','=',6) 
@@ -65,6 +64,8 @@ class AgencySubscriptionController extends Controller
                 }if($slotsubscription){
                     $slot_optimisation += AgencySubscriptionAddon::where('agency_id',$user->id)->where('agency_subscription_id',$activeSubscription->id)->where('addon_id',5)->count();
                 }
+            }
+               
             $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
             $addonplans = PlansAddon::where('status',1)->orderby('id', 'asc')->paginate(10);
             return view('admin.agency.subscription',compact('plans','addonplans','activeSubscription','expiredSubscription','pendingSubscription','jobposting','talentmatching','optimisation','percentage','talent_matching','slot_optimisation'));

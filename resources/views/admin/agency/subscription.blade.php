@@ -79,22 +79,24 @@
             @endif           
         </h2>        
         <div class="sub-plan-btns">
-            @php 
+            @php             
             if($activeSubscription && $activeSubscription->subscription_type==2){
+                $subscription_type = $activeSubscription->subscription_type;
                 $yearlyactiveClass = 'plan-blue-button';
                 $yearlywhiteClass = '';
                 $monthlyactiveClass = '';
                 $monthlywhiteClass =  'plan-white-button';
             }else{
+                $subscription_type = 1;
                 $yearlyactiveClass = 'plan-white-button';
                 $yearlywhiteClass = '';
                 $monthlyactiveClass = '';
                 $monthlywhiteClass =  'plan-blue-button';
             }
             @endphp
-
-                <button class="monthly-button {{$monthlyactiveClass}} {{$monthlywhiteClass}}" id="monthly">Monthly</button>
-                <button class="yearly-button {{$yearlyactiveClass}} {{$yearlywhiteClass}}" id="yearly">Yearly</button>
+            <input type="hidden" id="subscription_type" value="{{$subscription_type}}">
+            <button class="monthly-button {{$monthlyactiveClass}} {{$monthlywhiteClass}}" id="monthly" data-type="1">Monthly</button>
+            <button class="yearly-button {{$yearlyactiveClass}} {{$yearlywhiteClass}}" id="yearly" data-type="2">Yearly</button>
             
         </div>
     </div>
@@ -128,9 +130,7 @@
                         }
                     @endphp
                     <b id="monthly_price" class="{{$monthclass}}">${{number_format($_plan->monthly_price,0)}}</b>
-                    <b id="yearly_price" class="{{$yearlyclass}}">${{number_format($_plan->yearly_price,0)}}</b>
-                    
-
+                    <b id="yearly_price" class="{{$yearlyclass}}">${{number_format($_plan->yearly_price,0)}}</b>    
                     <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
                     @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
                     <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
@@ -203,6 +203,7 @@
                 }
       });  
       $('#monthly').click(function(){
+        $('#subscription_type').val(1);
         $('#monthly').removeClass('plan-white-button').addClass('plan-blue-button');
         $('#yearly').removeClass('plan-blue-button').addClass('plan-white-button');       
         $('.package-bottom-detail #yearly_price').addClass('d-none');
@@ -218,6 +219,7 @@
         }
     });
     $('#yearly').click(function(){
+        $('#subscription_type').val(2);
         $('#yearly').removeClass('plan-white-button').addClass('plan-blue-button');
         $('#monthly').removeClass('plan-blue-button').addClass('plan-white-button');
         $('.unsubscribe_update').removeClass('d-none');
@@ -255,12 +257,8 @@ function SubscribeNow(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) { 
-                $('.loader').show();    
-                let subtype = "{{request()->type}}";    
-                var type = 1;
-                if(subtype=='yearly'){
-                    type = 2;
-                }
+                $('.loader').show();                    
+                var type = $('#subscription_type').val();           
                 window.location.href = "{{route('stripe.checkout')}}"+'?id='+id+'&type='+type;
             }
         });

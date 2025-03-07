@@ -10,8 +10,8 @@
       </div>
       <div class="payment_success pay_failed">
         <h4>Payment Failed</h4>
-        <p>>Your subscription payment was unsuccessful! Please check your payment details and try again</p>
-        <a href="{{ route('dashboard') }}" class="btn btn-primary btn-right-margin">Dashboard</a>
+        <p>Your subscription payment was unsuccessful! Please check your payment details and try again</p>
+        <a href="{{ route('subscription.index') }}" class="btn btn-primary btn-right-margin">Dashboard</a>
       </div>
   </div>
 </div>

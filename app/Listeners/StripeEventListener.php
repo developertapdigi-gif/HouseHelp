@@ -22,6 +22,10 @@ class StripeEventListener
     {
         if ($event->payload['type'] === 'invoice.payment_succeeded') {
             try{
+                 Log::info('Stripe payment_succeeded:', [
+                    'status' => 400,
+                    'body' =>$event->payload,
+                ]);
                 $lineData   = $event->payload['data']['object']['lines']['data'][0];             
                 # start and end date 
                 $start_date = date('Y-m-d H:i:s',$lineData['period']['start']);
@@ -43,8 +47,10 @@ class StripeEventListener
                 if($activeSub){
                     $subscriptions = Subscription::query()->active()->get();
                     if(count($subscriptions)){
+                        $monthId = $plan->stripe_monthly_price_id;
+                        $yearId = $plan->stripe_yearly_price_id;
                         foreach($subscriptions as $_subscription){
-                            if($_subscription->user_id == $user->id){
+                            if($_subscription->user_id == $user->id && ($monthId!=$_subscription->stripe_price && $yearId!=$_subscription->stripe_price)){
                                 $_subscription->cancel();
                             }
                         }
@@ -97,8 +103,10 @@ class StripeEventListener
                 'paid_date'=>date('d-m-Y',strtotime($activeSub->start_date))
             ];
             Mail::to($user->email)->send(new Invoice($data));   
-        }else if ($event->payload['type'] === 'checkout.session.completed') {           
-                preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
+        }else if ($event->payload['type'] === 'checkout.session.completed') {
+                if(!preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches)){
+                    return;
+                }
                 $addonId = $matches[1];
                 $stripeId   = $event->payload['data']['object']['customer'];
                 
@@ -143,8 +151,10 @@ class StripeEventListener
                         'additional_information'=>json_encode($event->payload),
                     ]);
                 }else{
-                    $job_limit = 0;
-                    preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches);
+                    if(!preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches)){
+                        return;
+                    }
+                    $job_limit = 0;                    
                     $addonId = $matches[1];
                     foreach(explode("-",$addonId) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
