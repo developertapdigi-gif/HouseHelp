@@ -541,6 +541,9 @@ class JobController extends Controller
                         <i class="fa fa-star unchecked me-0"></i>
                     </button>';
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark complaintModalbtn" data-bs-toggle="modal" data-bs-target="#complaintModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-flag"></i></button>';
+
+                    $messageUrl = route("home").'/messages/'.$value->bidder_id;                    
+                    $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' .$messageUrl. '" target="_blank"><i class="bi bi-chat-left-text"></i></a>';
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
