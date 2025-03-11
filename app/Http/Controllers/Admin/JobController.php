@@ -310,6 +310,10 @@ class JobController extends Controller
         $model->save();
         $job = Job::find($model->task_id);
         $job->update(['is_hired'=>1]);
+        $today      = date('Y-m-d 00:00:00');
+        if($job->status != 4 && $job->start_date == $today){
+            $job->update(['status'=>4]);
+        }
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
