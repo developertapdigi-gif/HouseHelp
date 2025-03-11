@@ -123,7 +123,7 @@ class JobController extends BaseController
         $acids = $acceptedApplicationsJobIds ? implode(',', $acceptedApplicationsJobIds):  0;       
         $condition  = "created_at>0";
         if(strtolower($request->status)=='ongoing'){
-            $condition .= " and status=4 and id in($acids)";
+            $condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and id in($acids) or status=4";
         }else if(strtolower($request->status)=='upcoming'){
             $condition .= " and ('$today' < DATE(start_date) ) and id in($acids)";
         }else if(strtolower($request->status)=='new' || strtolower($request->status)=='open'){
