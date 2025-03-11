@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Setting;
+use Artisan;
 
 class SettingController extends Controller
 {
@@ -141,6 +142,11 @@ class SettingController extends Controller
         );
         echo json_encode($response);
         exit;
+    }
+
+    public function cacheRemove(){
+        Artisan::call('optimize:clear');
+        return redirect()->back()->with('success', 'Your cache has been removed successful!');
     }
 }
   
