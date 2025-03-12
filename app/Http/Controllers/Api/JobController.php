@@ -177,7 +177,7 @@ class JobController extends BaseController
             $bid->save();
             return $this->responseApi([], true, 'Job completed successfully', 200);
         }else{
-            return $this->responseApi([], false, 'Your application alredy withdraw or does not exists', 400);
+            return $this->responseApi([], false, 'Your application has either been withdrawn or does not exist.', 400);
         }
     }   
     public function withdrawBid(Request $request){
@@ -197,7 +197,7 @@ class JobController extends BaseController
         $added_hours = date('Y-m-d H:i:s', strtotime($today . ' +48 hours'));        
         
         if($bid){
-            if($model->start_date < $added_hours){
+            if($job->start_date < $added_hours){
                 $trader = User::find($bidder->id);
                 if($trader->over_all_rating>1){
                     $trader->over_all_rating = $trader->over_all_rating - 0.5 ;
@@ -209,9 +209,9 @@ class JobController extends BaseController
             $bid->withdraw_reason = $request->reason;
             $bid->withdraw_date = $today;
             $bid->update();
-            return $this->responseApi([], true, 'Your application withdraw successfully', 200);
+            return $this->responseApi([], true, 'Your application withdrawn successfully', 200);
         }else{
-            return $this->responseApi([], false, 'Your application alredy withdraw or does not exists', 400);
+            return $this->responseApi([], false, 'Your application has either been withdrawn or does not exist.', 400);
         }
     }
     public function jobReview(Request $request){
