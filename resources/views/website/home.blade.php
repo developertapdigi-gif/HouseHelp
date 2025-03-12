@@ -6,8 +6,8 @@ Home
   <div class="top-content banner-outer">
     <div class="row mt-5  banner">
       <div class="col-md-6 col-sm-12">
-        <h1>Connecting skilled trades of Australia with opportunities in construction</h1>
-        <h3>Showcase your craft, find jobs and collaborate with Australia’s best tradesmen and companies in construction</h3>
+        <h1>The app built for more visibility, more jobs and more collaborations.</h1>
+        <h3>Showcase your skills, explore tailored job opportunities and collaborate with leading tradies and construction companies across Australia for FREE.</h3>
         <div class="d-md-flex social-ads">
           <a href="#">
             <div class="applestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
@@ -43,20 +43,20 @@ Home
   </div>
   <section class="empower-tools container">
     <h2 class="mid-title">
-    Empowering the trades community with the tools to thrive in today’s competition 
+    Empowering Aussie tradies with innovative tools to thrive in today’s competition  
     </h2>
     <div class="empower-images community justify-content-center desktop-content1 row">
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen_1.png') }}" />
         <p>Showcase your work</p>
       </div>
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-4.png') }}" />
+        <p>Connect with community</p>
+      </div>
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-2.png') }}" />
-        <p>Find jobs effortlessly</p>
+        <p>Smart and direct job matching</p>
       </div>
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-3.png') }}" />
-        <p>Get recognised</p>
-      </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-4.png') }}" />
-        <p>Join the community</p>
+        <p>Automated job Recommendations</p>
       </div>
     </div>
 
@@ -102,10 +102,9 @@ Home
 
  <section class="slider-section">
     <h2 class="mid-title">
-    Explore the platform to connect with skilled tradesmen
+    Explore the platform to connect with skilled tradespeople
     </h2>
-    <p class="slider-sub-detail">Discover top talent, post job listings in minutes and manage jobs
-      seamlessly to hire the best tradesmen.</p>
+    <p class="slider-sub-detail">Tap into a vast network of job ready tradies, hire the right people for your jobs in minutes and manage them well online.</p>
     <div class="container-fluid text-center my-3"> 
 
 
@@ -131,8 +130,8 @@ Home
     <div class="container">
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
-          <h3>Hire with confidence</h3>
-          <p>Explore the platform to connect with tradesmen far or near you and manage the jobs easily.</p>
+          <h3>Post a Job</h3>
+          <p>Start hiring the tradies far or near you with confidence.</p>
         </div>
         <div class="col-xl-3 col-md-4">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img

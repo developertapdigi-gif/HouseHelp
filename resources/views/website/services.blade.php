@@ -30,18 +30,16 @@ professionals.
                     </div>
                 </div>
                 <div class="col-lg-6 col-xl-7 col-md-12 col-sm-12">
-                    <h4> A go-to platform designed for plumbers, electricians, carpenters, or any other
-                    skilled tradesperson.</h4>
+                    <h4> A go-to platform designed for all skilled tradespeople like plumbers, electricians, carpenters and others</h4>
 
                     <div class="about-detail">
-                        <p class="mb-3">Tradehook empowers skilled tradespeople by providing a platform to showcase their expertise and connect with job opportunities that align with their skills. Be it any skilled trade professional, The application equips you with the right tools to grow your career and expand your professional network.</p>
+                        <p class="mb-3">Tradehook empowers skilled tradespeople by providing a platform to showcase their expertise and connect with job opportunities that align with their skills. Be it any skilled tradie. The application equips you with the right tools to grow your career and expand your professional network.</p>
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-link-45deg"></i>
                             <div>
                                 <b class="black-tile-txt">Stay connected </b>
-                                <p>Upload high-quality images of your work to attract potential clients, build your network
-                                and your reputation with client reviews and ratings.</p>
+                                <p>Upload high-quality images of your work to attract potential clients, build your network and your reputation with client reviews and ratings.</p>
 
                             </div>
                         </div>
@@ -50,8 +48,7 @@ professionals.
                             <i class="bi bi-tools"></i>
                             <div>
                                 <b class="black-tile-txt">Automate routine work</b>
-                                <p>Receive tailored job openings based on your skills and location that fit your expertise
-                                while managing your project schedules and timelines on the app.
+                                <p>Receive tailored job openings based on your skills and location that fit your expertise while managing your project schedules and timelines on the app.
                                 </p>
 
                             </div>
@@ -78,13 +75,13 @@ professionals.
                     <h4 class="me-5">Effortless Hiring, Exceptional Talent within minutes.</h4>
 
                     <div class="about-detail me-5">
-                        <p class="mb-3"> Finding the right tradespeople for your projects has never been easier. Tradehook provides construction businesses with access to a skilled workforce, job management tools and streamlined hiring processes.</p>
+                        <p class="mb-3"> Finding the right tradespeople for your projects has never been easier. Tradehook makes the hiring faster by providing access to a job ready skilled workforce, job tracking tools and streamlined hiring processes.</p>
 
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-list-check"></i>
                             <div>
                                 <b class="black-tile-txt">Find your right FIT</b>
-                                <p>Search through a diverse database of skilled tradesmen at your fingertips.</p>
+                                <p>Search through a diverse database of skilled tradies at your fingertips.</p>
 
 
                             </div>
@@ -93,8 +90,8 @@ professionals.
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-gear"></i>
                             <div>
-                                <b class="black-tile-txt">Post Job openings</b>
-                                <p>Easily post job listings and receive applications directly through the platform.</p>
+                                <b class="black-tile-txt">Hire Faster</b>
+                                <p>Easily post jobs and receive applications directly through the platform.</p>
 
                             </div>
                         </div>
@@ -135,7 +132,7 @@ professionals.
     <div class="container">
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 ">
-            <h3>Start your 14-days free trial today and get access </h3>
+            <h3>Start your 14 days free trial today and get access </h3>
             <p>to all the features at no cost!</p>
         </div>
         <div class="col-xl-3 col-md-4">
@@ -149,7 +146,7 @@ professionals.
   </section>
     <div class="mid-content grey-background service-plans">
             <section class="skill-subscriptions"> 
-                <h4>Find Skilled Tradespeople Faster. Manage Jobs Smarter. </h4>
+                <h4>Find Skilled Tradespeople Faster. Manage Jobs Smarter.</h4>
                 <p>Get access to top-rated tradespeople, streamline job management and grow your business with ease.</p>
                 <button class="subscription-btn blue-button" id="monthly">Monthly</button>
                 <button class="subscription-btn white-btn" id="yearly">Yearly</button>

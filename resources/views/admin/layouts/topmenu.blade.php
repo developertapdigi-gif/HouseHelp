@@ -166,6 +166,17 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
               <li>
                  <hr class="dropdown-divider">
               </li>
+              @hasrole('admin')
+              <li>
+                 <a class="dropdown-item d-flex align-items-center" href="{{ route('cacheRemove') }}">
+                  <img src="{{asset('/images/icons/cache.svg')}}" alt="">
+                 <span>Clear Cache</span>
+                 </a>
+              </li>
+              <li>
+                 <hr class="dropdown-divider">
+              </li>
+              @endhasrole
               <li>
                  <a class="dropdown-item d-flex align-items-center" href="/contact" target="_blank">
                  <i class="bi bi-question-circle"></i>

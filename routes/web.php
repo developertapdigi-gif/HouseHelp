@@ -94,6 +94,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('agency',AgencyController::class);
         Route::get('role/fetch-list', [RoleController::class, 'fetchData'])->name('fetch-role');
         Route::resource('role',RoleController::class);
+        Route::get('cache/remove', [SettingController::class, 'cacheRemove'])->name('cacheRemove');
         Route::get('setting/fetch-settings', [SettingController::class, 'fetchData'])->name('fetch.settings');
         Route::resource('setting',SettingController::class);
         Route::get('plans/list', [SubscriptionPlanController::class, 'fetchData'])->name('fetch.plans');

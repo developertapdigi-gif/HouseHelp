@@ -34,20 +34,16 @@ About Us
                     <h4>Welcome to Tradehook</h4>
 
                     <div class="about-detail">
-                        <h5>Your gateway to quality tradesmen services and job opportunities!</h5>
-                        <p>At Tradehook, we believe in the power of skilled tradesmen and the difference they make in our daily lives. From crafting beautiful 
-                            homes to fixing essential utilities, tradesmen are the backbone of our communities. We are dedicated to connecting  these talented
-                         professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs.</p>
+                        <h5>Your gateway to quality tradespeople services and job opportunities!</h5>
+                        <p>At Tradehook, we believe in the power of skilled tradespeople and the difference they make in our daily lives. From crafting beautiful homes to fixing essential utilities, tradies are the backbone of our communities. We are dedicated to connecting these talented professionals with the opportunities they deserve and providing clients with access to the best tradesmen for their needs</p>
 
                         <br>
                          <h5>Our Mission</h5>
-                        <p>Our mission is simple yet profound: to create a seamless, reliable, and efficient platform where tradesmen can find meaningful work and companies can hire the best talent for their projects. 
-                            We aim to bridge the gap between demand and supply in the trades industry, fostering a community of trust, excellence, and mutual benefit.</p>
+                        <p>Our mission is simple yet profound: to create a seamless, reliable, and efficient platform where tradies can find meaningful work and companies can hire the best talent for their projects. We aim to bridge the gap between demand and supply in the trades industry, fostering a community of trust, excellence, and mutual benefit.</p>
 
                             <br>
                          <h5>Our Story</h5>
-                        <p>Tradehook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder
-                             saw a need for a centralised platform that could not only help tradesmen showcase their skills but also streamline the job-finding process. </p>
+                        <p>Tradehook was born out of a passion for supporting skilled workers and recognizing their invaluable contributions. Our founder saw a need for a centralised platform that could not only help tradies showcase their skills but also streamline the job-finding process.</p>
 
                     </div>
 
@@ -58,7 +54,7 @@ About Us
                 <div class="clients-ads">
                 <div class="col-md-12 text-center">
                     <div class="sub-heading-logo">
-                        Trusted by many trades around Australia ….
+                    Building trust around Australia…
                     </div>  
                 </div>
                 <div class="client-logo-section mb-5">
@@ -96,7 +92,7 @@ About Us
                     </div>
                     <div class="col-xl-7 col-lg-8 col-md-12 abt-blue-desc">
                     <h3>Connecting Skilled trades of Australia to their Community</h3>
-                    <p>Share your skills and get paid </p>
+                    <p>We encourage diversity in hiring of women and underrepresented groups </p>
                 
                    
                         <div class="d-md-flex mt-5">

@@ -320,19 +320,17 @@ class JobController extends BaseController
             $user       = $request->user();
             $jobAplication = JobApplication::where('bidder_id',$user->id)->where('task_id',$request->job_id)->first();
             $jobAplication->extended_status = $request->status;
-            $jobAplication->is_extended     = 0;            
+            $jobAplication->is_extended     = 0;
+            $jobAplication->save();
             if($request->status==1){                
                 $job        = Job::find($request->job_id);              
-                $bidEndDate = Carbon::parse($jobAplication->extended_date);
+                $bidEndDate = Carbon::parse($jobAplication->end_date);
                 $jobEndDate = Carbon::parse($job->end_date);
                 if ($bidEndDate->gt($jobEndDate)) {
-                    $jobAplication->end_date     = $jobAplication->extended_date;
-                    $jobAplication->extended_date     = '';
                     $job->end_date = $jobAplication->end_date;
                     $job->save();
                 }
             }
-            $jobAplication->save();
             if($request->status==1){
                 $extenstatus = "accepted";
             }else if($request->status==2){
@@ -348,7 +346,7 @@ class JobController extends BaseController
                 'sender_id'=>$user->id,
                 'receiver_id'=>$jobAplication->agency_id,
                 'reference_id'=>$jobAplication->task_id,
-                'message'=> $user->first_name.' has been '.$extenstatus.' for extended '.date("d-m-Y", strtotime($jobAplication->end_date)).' your job '.$jobAplication->job->title.'.'
+                'message'=> $user->first_name.' has been '.$extenstatus.' for extended '.date("d-m-Y", strtotime($jobAplication->extended_date)).' your job '.$jobAplication->job->title.'.'
             ]);
             $typeText = [
                 1=>'accepted',
