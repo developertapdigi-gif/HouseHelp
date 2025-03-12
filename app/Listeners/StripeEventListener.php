@@ -43,7 +43,11 @@ class StripeEventListener
                             ->where('payment_status',1)
                             ->whereDate('end_date','>=',Carbon::today()) 
                             ->first();
-                 
+                if($subType==1){           
+                       $job_limit = $plan->job_limit;
+                }else{
+                       $job_limit = $plan->job_limit * 12; 
+                }
                 if($activeSub){
                     $subscriptions = Subscription::query()->active()->get();
                     if(count($subscriptions)){
@@ -62,8 +66,10 @@ class StripeEventListener
                     $start_date                     = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
                     if($subType==1){           
                        $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 1 months")); 
+                       $job_limit = $plan->job_limit;
                     }else{
-                       $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months")); 
+                       $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months"));
+                       $job_limit = $plan->job_limit * 12; 
                     }
                     $activeSub->end_date    = $end_date;
                     $activeSub->amount      = ($planData['amount']/100)+$activeSub->amount;
@@ -74,7 +80,7 @@ class StripeEventListener
                         'plan_id'=>$plan->id,
                         'payment_status'=>1,          
                         'tradesman_limit'=>$plan->tradesman_limit,
-                        'job_limit'=>$plan->job_limit,
+                        'job_limit'=>$job_limit,
                         'subscription_type'=>$subType,
                         'amount'=>($planData['amount']/100),
                         'used_job_qty'=>0,
