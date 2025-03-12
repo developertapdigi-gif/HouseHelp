@@ -66,28 +66,28 @@ $model = Setting::setting();
                         @csrf
                         <div class="row">
                             <div class="mb-2 mt-2 col-md-6">
-                                <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="first_nameInput" placeholder="First Name" name="first_name">
+                                <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="first_nameInput" placeholder="First Name *" name="first_name">
                                 <div class="invalid-feedback" id="first_nameError"></div>
                             </div>
                             <div class="mb-2 mt-2 col-md-6">
-                                <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="last_nameInput" placeholder="Last Name" name="last_name">
+                                <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="last_nameInput" placeholder="Last Name *" name="last_name">
                                 <div class="invalid-feedback" id="last_nameError"></div>
                             </div>
                         </div>
                         <div class="mb-3 mt-2 col-md-12">
-                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="emailInput" placeholder="Email" name="email">
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="emailInput" placeholder="Email *" name="email">
                             <div class="invalid-feedback" id="emailError"></div>
                         </div>
                         <div class="mb-3 mt-2 col-md-12">
-                            <input type="phone" class="form-control @error('phone') is-invalid @enderror" id="phoneInput" placeholder="Phone" name="phone">
+                            <input type="phone" class="form-control @error('phone') is-invalid @enderror" id="phoneInput" placeholder="Phone *" name="phone">
                             <div class="invalid-feedback" id="phoneError"></div>
                         </div>
                         <div class="mb-3 mt-3 col-md-12">
-                            <input type="text" class="form-control @error('subject') is-invalid @enderror" id="subjectInput" placeholder="Subject" name="subject">
+                            <input type="text" class="form-control @error('subject') is-invalid @enderror" id="subjectInput" placeholder="Subject *" name="subject">
                             <div class="invalid-feedback" id="subjectError"></div>
                         </div>
                         <div class="mb-3 mt-3 col-md-12">
-                            <textarea type="text" class="form-control @error('message') is-invalid @enderror" id="messageInput" placeholder="Message" col="5" name="message"></textarea>
+                            <textarea type="text" class="form-control @error('message') is-invalid @enderror" id="messageInput" placeholder="Message *" col="5" name="message"></textarea>
                             <div class="invalid-feedback" id="messageError"></div>
                         </div>                        
                         <button type="submit" class="btn btn-primary mt-4 w-100" id="statussubmit">Send Message</button>
