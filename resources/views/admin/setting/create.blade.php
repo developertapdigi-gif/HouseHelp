@@ -74,11 +74,11 @@
                 @enderror
               </div>
               <div class="col-4">
-              <label class="form-label">Twitter Link</label>
+              <label class="form-label">Instagram Link</label>
                 <div class="input-group">
-                  <input id="twitter_link" name="twitter_link" class="form-control @error('twitter_link') is-invalid @enderror" type="twitter_link" value="{{ old('twitter_link') }}">
+                  <input id="instagram_link" name="instagram_link" class="form-control @error('instagram_link') is-invalid @enderror" type="instagram_link" value="{{$model->instagram_link }}">
                 </div>
-                @error('twitter_link')
+                @error('instagram_link')
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>

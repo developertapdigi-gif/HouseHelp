@@ -18,7 +18,7 @@ $model = Setting::setting();
       <tr>
          <td style="padding:0; text-align: center;">
             <a href="#" target="blank">
-            	<img src="{{asset('images/email_header.png')}}" alt="banner" style="display: block; margin: 0 auto;" />
+            	<img src="{{asset('images/email_header.png')}}" alt="banner" style="display: block; margin: 0 auto;height:249;width:749;" />
             </a>
          </td>
       </tr>

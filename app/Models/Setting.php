@@ -28,7 +28,7 @@ class Setting extends Model
             'favicon'=> $thumbnail,
             'website_logo' => $thumbnail_logo,
             'fb_link'=> $model->fb_link??'https://www.facebook.com/',
-            'twitter_link'=> $model->twitter_link??'https://twitter.com/',
+            'instagram_link'=> $model->instagram_link??'https://www.instagram.com/',
             'linkedIn_link'=> $model->linkedIn_link??'https://www.linkedin.com/',
             'phone_number' => '789 756 9546',
             'support_email'=> 'support@tradehook.com.au'

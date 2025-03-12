@@ -82,7 +82,7 @@ $model = Setting::setting();
            <a href="{{$model['fb_link']}}" target="_blank"><i class="bi bi-only-facebook"></i></a>
           </p>
           <p class="twitter-icn">
-            <a href="{{$model['twitter_link']}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
+            <a href="{{$model['instagram_link']}}" target="_blank"><i class="bi bi-instagram"></i></a>
           </p>
           <p class="linkdin-icn">
             <a href="{{$model['linkedIn_link']}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
