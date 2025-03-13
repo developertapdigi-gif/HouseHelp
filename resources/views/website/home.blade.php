@@ -111,13 +111,13 @@ Home
         <!-----------------new slider--------->
         <section class="center_slider slider">
           <div>
-            <img src="{{ asset('images/slider-img-1.png') }}">
+            <img src="{{ asset('images/psd-images/home-slider-img-1.png') }}">
           </div>
           <div>
-            <img src="{{ asset('images/slider-img-2.png') }}">
+            <img src="{{ asset('images/psd-images/home-slider_image_2.png') }}">
           </div>
           <div>
-            <img src="{{ asset('images/slider-img-3.png') }}">
+            <img src="{{ asset('images/psd-images/home-slider-img-3.png') }}">
           </div>
 
         </section>
