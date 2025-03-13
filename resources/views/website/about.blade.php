@@ -59,20 +59,7 @@ About Us
                 </div>
                 <div class="client-logo-section mb-5">
                 <div class="row">
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(3).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(4).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(5).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(6).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(7).png" class="img-fluid"/></div></div>
-                
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(8).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(9).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(10).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(11).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(12).png" class="img-fluid"/></div></div>
-                    <div class="col-md-3 col-lg-2 col-sm-4"> <div class="client-logo-about"><img src="../images/About(2).jpg" class="img-fluid"/></div></div>
-               
+                <div class=""> Collaborations coming soon..</div>
                 </div>
             </div>
             </div>

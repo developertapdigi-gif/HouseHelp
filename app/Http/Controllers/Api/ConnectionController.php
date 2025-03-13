@@ -45,7 +45,7 @@ class ConnectionController extends BaseController
                     'message' => [
                         'token' =>$connectionUser->device_token,
                         'notification' => [
-                            'title' =>'Friend Request Sent',
+                            'title' =>'Friend Request Received',
                             'body'  =>$user->first_name.' sent a friend request.'
                         ],
                         'data'=>[

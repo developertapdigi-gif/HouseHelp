@@ -166,11 +166,11 @@ professionals.
                                 <b id="monthly_price" class="">${{$_plan->monthly_price}}</b>
                                 <b id="yearly_price" class="d-none">${{$_plan->yearly_price}}</b>
                                     @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
-                                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                                    <p class=""><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                                     @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
-                                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                                    <p class=""><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                                     @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
-                                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
+                                    <p class=""><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                                     @endif
                                <a href="/subscription"><button class="btn-primary">Choose Plan</button></a>
 

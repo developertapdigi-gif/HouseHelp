@@ -1092,6 +1092,22 @@ header {
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 
 }
+.social-footer-icons p {
+    padding: 0px !important;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-footer-icons p a {
+      color: #000000;
+}
+
+.social-footer-icons p:hover a {
+    color: #ffffff;
+}
 .applestore:hover,.googlestore:hover{
 	background-color: #004aad !important;
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);

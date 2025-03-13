@@ -134,11 +134,11 @@
                     <b id="yearly_price" class="{{$yearlyclass}}">${{number_format($_plan->yearly_price,0)}}</b>    
                     <p><!-- Annually Save {{ number_format($savingAmount,2) }}% --></p>
                     @if($_plan->name == 'Starter Plan' || $_plan->name == 'starter plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    <p class="yearly_price"><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                     @elseif($_plan->name == 'Growth Plan' || $_plan->name == 'growth plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</p>
+                    <p class="yearly_price"><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                     @elseif($_plan->name == 'Premium Plan' || $_plan->name == 'premium plan')
-                    <p class="yearly_price">Avail all the features of the {{$_plan->name}} for a year at our biggest discounted rate.</p>
+                    <p class="yearly_price"><small>Avail all the features of the {{$_plan->name}} for a year at a discounted rate.</small></p>
                     @endif
 
                     @if($activeSubscription && $_plan->id==$activeSubscription->plan_id && $activeSubscription->subscription_type==$subscriptionType)

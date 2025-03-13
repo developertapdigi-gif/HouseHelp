@@ -273,7 +273,7 @@ class PostController extends BaseController
     	$validator = Validator::make($request->all(), [
             'title' => 'required',
             'content' => 'required',
-            'location' => 'required',
+            'location' => 'nullable',
             'status' => 'required',
             //'skill_id' => ['required','exists:skill_categories,id'],
             'users' => 'nullable',

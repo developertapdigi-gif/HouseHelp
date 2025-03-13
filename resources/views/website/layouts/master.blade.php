@@ -67,7 +67,7 @@ $model = Setting::setting();
 
 
   
-  <section class="skill-sub-footer ">
+  <section class="skill-sub-footer social-footer-icons">
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-4 col-lg-3 footer-logo">
@@ -85,7 +85,7 @@ $model = Setting::setting();
             <a href="{{$model['instagram_link']}}" target="_blank"><i class="bi bi-instagram"></i></a>
           </p>
           <p class="linkdin-icn">
-            <a href="{{$model['linkedIn_link']}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+            <a href="{{$model['linkedIn_link']}}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
           </p>
 
 
