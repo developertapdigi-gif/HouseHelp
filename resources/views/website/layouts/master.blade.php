@@ -78,8 +78,8 @@ $model = Setting::setting();
           </p>
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
-          <p class="blue-circle facebook-icn">
-           <a href="{{$model['fb_link']}}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+          <p class="facebook-icn">
+           <a href="{{$model['fb_link']}}" target="_blank"><i class="fab fa-facebook-f"></i></a>
           </p>
           <p class="twitter-icn">
             <a href="{{$model['instagram_link']}}" target="_blank"><i class="bi bi-instagram"></i></a>

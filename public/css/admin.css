@@ -1103,6 +1103,7 @@ header {
 
 .social-footer-icons p a {
       color: #000000;
+	  line-height: normal;
 }
 
 .social-footer-icons p:hover a {
