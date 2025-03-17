@@ -38,7 +38,7 @@ class ConnectionController extends BaseController
                 'type_text'=>'send_friend_request',
                 'sender_id'=>$user->id,
                 'receiver_id'=>$connectionUser->id,
-                'message'=> 'Friend Request has been sent by '.$user->first_name.'.'
+                'message'=> 'You have received a friend request from '.$user->first_name.'.'
             ]);
             if($connectionUser->device_token){                
                $result_notify = $notification->sendNotification([
@@ -46,7 +46,7 @@ class ConnectionController extends BaseController
                         'token' =>$connectionUser->device_token,
                         'notification' => [
                             'title' =>'Friend Request Received',
-                            'body'  =>$user->first_name.' sent a friend request.'
+                            'body'  =>'You have received a friend request from '.$user->first_name.'.'
                         ],
                         'data'=>[
                             'notification_id'=> (string)$savedNotification->id,
@@ -122,14 +122,14 @@ class ConnectionController extends BaseController
                         'type_text'=>'accept_friend_request',
                         'sender_id'=>$user->id,
                         'receiver_id'=>$secondUser->id,
-                        'message'=> 'Your connection has been accepted by '.$user->first_name.'.'
+                        'message'=> $user->first_name.' has accepted your friend request.'
                     ]);
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$secondUser->device_token,
                             'notification' => [
                                 'title' =>'Connection accepted',
-                                'body'  =>'Your connection has been accepted by '.$user->first_name
+                                'body'  => $user->first_name.' has accepted your friend request.'
                             ],
                             'data'=>[
                                 'notification_id'=> (string)$savedNotification->id,

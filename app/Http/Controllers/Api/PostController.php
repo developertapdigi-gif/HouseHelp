@@ -334,7 +334,7 @@ class PostController extends BaseController
                                 'sender_id'=>$user->id,
                                 'receiver_id'=>$agency->id,
                                 'reference_id'=>$post->id,
-                                'message'=>$user->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
+                                'message'=>$user->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
                             ]);
                         if($agency->device_token){
                             $notification->sendNotification([
@@ -342,7 +342,7 @@ class PostController extends BaseController
                                     'token' =>$agency->device_token,
                                     'notification' => [
                                         'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
+                                        'body'  =>$agency->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
                                     ],
                                     'data'=>[
                                         'notification_id'=>$notification->id,

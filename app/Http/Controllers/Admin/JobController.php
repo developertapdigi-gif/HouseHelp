@@ -330,7 +330,7 @@ class JobController extends Controller
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
-                'message'=> 'Your bid on '.$job->title.' has been accepted by '.Auth::user()->agency_name.'.'
+                'message'=> ucfirst(Auth::user()->agency_name).' has accepted your request for work at '.$job->location.'. You can now message them from the app.'
             ]);
         if($model->trader->device_token){
             $notification->sendNotification([
@@ -338,7 +338,7 @@ class JobController extends Controller
                     'token' =>$model->trader->device_token,
                     'notification' => [
                         'title' =>'Bid Accepted',
-                        'body'  =>'Your bid on '.$job->title.' has been accepted by '.Auth::user()->agency_name
+                        'body'  =>ucfirst(Auth::user()->agency_name).' has accepted your request for work at '.$job->location.'. You can now message them from the app.'
                     ],
                     'data'=>[
                         'notification_id'=> (string)$savedNotification->id,
@@ -378,7 +378,7 @@ class JobController extends Controller
                 'sender_id'=>$model->agency_id,
                 'receiver_id'=>$model->trader->id,
                 'reference_id'=>$job->id,
-                'message'=> 'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name.'.'
+                'message'=> ucfirst(Auth::user()->agency_name).' has rejected your request for work at '.$job->location.'.'
             ]);
         if($model->trader->device_token){
             
@@ -387,7 +387,7 @@ class JobController extends Controller
                     'token' =>$model->trader->device_token,
                     'notification' => [
                         'title' =>'Bid Rejected',
-                        'body'  =>'Your bid on '.$job->title.' has been rejected by '.Auth::user()->agency_name
+                        'body'  => ucfirst(Auth::user()->agency_name).' has rejected your request for work at '.$job->location.'.'
                     ],
                     'data'=>[
                         'notification_id'=>(string)$savedNotification->id,
@@ -613,7 +613,7 @@ class JobController extends Controller
                 'sender_id'=>Auth::user()->id,
                 'receiver_id'=>$job_application->bidder_id,
                 'reference_id'=>$job_application->task_id,
-                'message'=> Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                'message'=> ucfirst(Auth::user()->agency_name).' has been extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
             ]);
             if($job_application->trader->device_token){                
                 $notification->sendNotification([
@@ -621,7 +621,7 @@ class JobController extends Controller
                         'token' =>$job_application->trader->device_token,
                         'notification' => [
                             'title' =>'Job Completed',
-                            'body'  =>Auth::user()->agency_name.' has been extended to '.date("d-m-Y", strtotime($request->extension_date)).' your job '.$job_application->job->title.'.'
+                            'body'  => ucfirst(Auth::user()->agency_name).' has been extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
                         ],
                         'data'=>[
                             'notification_id'=>(string)$savedNotification->id,
@@ -675,7 +675,7 @@ class JobController extends Controller
                         'sender_id'=>$userID,
                         'receiver_id'=>$_trader->bidder_id,
                         'reference_id'=>$request->id,
-                        'message'=> 'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
+                        'message'=> ucfirst(Auth::user()->agency_name).'has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                     ]);
                 if($_trader->device_token){
                     
@@ -684,7 +684,7 @@ class JobController extends Controller
                             'token' =>$_trader->device_token,
                             'notification' => [
                                 'title' =>'Job Completed',
-                                'body'  =>'Your job '.$job->title.' has been completed by '.Auth::user()->agency_name.'.'
+                                'body'  =>ucfirst(Auth::user()->agency_name).'has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                             ],
                             'data'=>[
                                 'notification_id'=>(string)$savedNotification->id,
