@@ -13,6 +13,13 @@ class JobApplication extends Model
     use HasFactory;
     protected $table = 'task_applications';
     protected $guarded = [];
+    CONST STATUS = [
+        0 =>'Pending',
+        1 =>'Accepted',
+        2 =>'Rejected',
+        3 =>'Mark as Completed',
+        4=>'Withdraw Bid'
+    ];
   
     public function trader()
     {

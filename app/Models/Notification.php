@@ -28,7 +28,8 @@ class Notification extends Model
         15=>'Endrosement Accepted',
         16=>'Endrosement Rejected',
         17=>'Post Comment',
-        18=>'Post Like'
+        18=>'Post Like',
+        19=>'WithDraw Bid'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);

@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Models\{JobApplication,User,Notification};
+use App\Models\{JobApplication,User,Notification,Job};
 class JobApplicationObserver
 {
     /**
@@ -41,7 +41,6 @@ class JobApplicationObserver
         $agency = User::find($application->agency_id);
         $agency->hiring_count = $this->getHireCount('agency_id',$agency->id);
         $agency->save();
-
         if($application->status==1){
              Notification::create([
                 'message'=>ucfirst($application->trader->first_name.' your application accepted by '.$agency->agency_name),
@@ -58,6 +57,24 @@ class JobApplicationObserver
                 'receiver_id'=>$application->bidder_id,
                 'reference_id'=>$application->task_id,
                 'type'=>4,
+                'is_viewed'=>0
+            ]);
+        }else if($application->status==3){
+            Notification::create([
+                'message'=>ucfirst($agency->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already. ',
+                'sender_id'=>$application->trader->id,
+                'receiver_id'=>$agency->id,
+                'reference_id'=>$application->task_id,
+                'type'=>8,
+                'is_viewed'=>0
+            ]);
+        }else if($application->status==4){
+            Notification::create([
+                'message'=>ucfirst($application->trader->first_name.' has withdrawn their application from your job posting '.$application->job->title),
+                'sender_id'=>$application->trader->id,
+                'receiver_id'=>$agency->id,
+                'reference_id'=>$application->task_id,
+                'type'=>19,
                 'is_viewed'=>0
             ]);
         }

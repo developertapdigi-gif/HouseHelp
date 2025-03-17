@@ -206,6 +206,7 @@ class JobController extends BaseController
                 }
                 $trader->update();
             }
+            $bid->status =4;
             $bid->withdraw_reason = $request->reason;
             $bid->withdraw_date = $today;
             $bid->update();

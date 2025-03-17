@@ -552,7 +552,7 @@ class JobController extends Controller
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
                     "id" =>$value->id,
-                    "name" =>$value->trader->first_name,
+                    "name" =>'<a href="'.route("trader.show", $value->bidder_id).'">'.$value->trader->first_name."</a>",
                     "start_date" => date('d M Y',strtotime($value->start_date)),
                     "end_date" => date('d M Y',strtotime($value->end_date)),          
                     "payment" =>$value->bid_amount ?? 0,                             
