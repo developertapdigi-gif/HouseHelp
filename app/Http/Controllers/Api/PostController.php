@@ -133,7 +133,7 @@ class PostController extends BaseController
             if($post->author_id != $user->id){
                 $notification = new Notification();
                 $savedNotification = $notification->saveNotification([
-                    'type' => 17,
+                    'type' => 18,
                     'type_text'=>'Post Like',
                     'sender_id'=>$user->id,
                     'receiver_id'=>$post->author->id,

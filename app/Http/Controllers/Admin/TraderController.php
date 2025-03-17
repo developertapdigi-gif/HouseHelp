@@ -106,14 +106,15 @@ class TraderController extends Controller
      */
     public function show(string $id)
     {
-        $model = User::where('id',$id)->with(['agency'])->get();
+        $model = User::where('id',$id)->with(['agency'])->with('userExperienceCertificate')->get();
+        $certificates = $model[0]->userExperienceCertificate;
         if($model[0]->agency)
         $agencyName =$model[0]->agency->first_name.' '.$model[0]->agency->last_name;
         else
         $agencyName = 'NA';
         $completedJobs = JobApplication::with(['jobTraderCompleted'])->whereRaw('bidder_id ='.$id)->orderby('id', 'desc')->get();
         $complaint = JobTradersComplaint::whereRaw('trader_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
-        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs,'complaint'=>$complaint]);
+        return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs,'complaint'=>$complaint,'certificates'=>$certificates]);
     }
 
     /**

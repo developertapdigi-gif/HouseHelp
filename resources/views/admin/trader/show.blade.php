@@ -65,25 +65,34 @@ if($model->profile_picture)
                                             <p>{{($model->badge)?$model->badge->name:'NA'}}</p>
                                         </div>
                                         <div class="col-md-4 col-sm-4">
-                                            <b>Rating</b>
-                                            <!-- <p class="rating_dynamic">
-                                                 <input type="hidden" class="rating" data-filled="symbol fas fa-star" data-empty="symbol far fa-star" value ="{{$model->over_all_rating}}" readonly />
-                                            </p> -->
-                                            
+                                            <b>Rating</b>                                            
                                             <input class="rating trader-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}">
                                             
-                                                
-                                            
                                         </div>
-                                            <div>
-                                               
-
-                                            </div>
+                                    <div>
+                                    <div class="row">
+                                        @if(count($certificates))
+                                        <div class="col-md-4 col-sm-4">
+                                            <b>Certificates</b>
+                                            @foreach($certificates as $key=>$_certificate)
+                                            <p></p>
+                                            <a href="{{asset($_certificate->path)}}" target="_blank">Certificate {{$key+1}}</a>
+                                            @endforeach
+                                        </div>
+                                        @endif
+                                        @if($model->trader_licence)
+                                        
+                                        <div class="col-md-4 col-sm-4">
+                                        <b>Licence</b>
+                                        <p></p>
+                                        <a href="{{asset($model->trader_licence)}}" target="_blank">Licence</a>
+                                        </div>
+                                        @endif
                                     </div>
-                                    
-                                    
                                 </div>
                             </div>
+                        </div>
+                        </div>
                         </div>
 
                         <div class="row">
