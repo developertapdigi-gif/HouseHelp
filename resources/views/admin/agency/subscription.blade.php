@@ -170,7 +170,7 @@
                     <div class="package-detail brown-plan-detail brown_plan">
                     
                     @foreach($addonplans as $_aplans)
-                        <div> <input type="checkbox" name="amount" data-planid="{{$_aplans->id}}" value="    {{$_aplans->price}}">{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                        <div> <input type="checkbox" name="amount" data-planid="{{$_aplans->id}}" value="    {{$_aplans->price}}">{{$_aplans->name}}: ${{$_aplans->price}}</div>
                     @endforeach                    
                     </div>
                     <div class="package-bottom-detail brown-plan-desc">                            

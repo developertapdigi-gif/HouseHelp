@@ -187,7 +187,7 @@ professionals.
                             </div>
                             <div class="package-detail brown-plan-detail">
                                 @foreach($addonplans as $_aplans)
-                                <div> <i class="bi bi-check"></i>{{$_aplans->name}}: ${{$_aplans->price}} per job</div>
+                                <div> <i class="bi bi-check"></i>{{$_aplans->name}}: ${{$_aplans->price}}</div>
                                 @endforeach
                             
                             </div>
