@@ -55,7 +55,7 @@ Home
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-2.png') }}" />
         <p>Smart and direct job matching</p>
       </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-3.png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Mockup-(12).png') }}" />
         <p>Automated job Recommendations</p>
       </div>
     </div>
@@ -71,26 +71,26 @@ Home
       <div class="carousel-inner competition">
         <div class="carousel-item active" >
           <div>
-            <img class="d-block" src="{{ asset('images/ShowcaseYourWork.png') }}"  />
+            <img class="d-block" src="{{ asset('images/Screen_1.png') }}"  />
             <p>Showcase your work</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/FindJobsEffortlessly.png') }}" />
-            <p>Find jobs effortlessly</p>
+            <img class="d-block" src="{{ asset('images/Screen-4.png') }}" />
+            <p>Connect with community</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/GetRecognised.png') }}"/>
-            <p>Get recognised</p>
+            <img class="d-block" src="{{ asset('images/Screen-2.png') }}"/>
+            <p>Smart and direct job matching</p>
           </div>
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/JointheCommunity.png') }}"/>
-            <p>Join the community</p>
+            <img class="d-block" src="{{ asset('images/Screen-3.png') }}"/>
+            <p>Automated job Recommendations</p>
           </div>
         </div>
       </div>

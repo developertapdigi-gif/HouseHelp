@@ -533,9 +533,9 @@ class JobController extends Controller
                     if($value->status != 2){
                     $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="rejectEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-ban"></i></button>';
                     }
-                    if($value->status==1 && $value->is_extended==0  && $value->job->status != 6 && $value->extended_status==0 && $value->job->end_date < $today){
+                    if(($value->status==1 || $value->status==4) && $value->is_extended==0  && $value->job->status != 6 && $value->extended_status==0 && $value->job->end_date > $today){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
-                    }else if($value->status==1 && $value->extended_date && $value->extended_status==0){
+                    }else if(($value->status==1 || $value->status==4) && $value->extended_date){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="after_extension" data-bs-toggle="modal" data-bs-target="#afterextensionModal" data-applicationId="'.$value->id.'" data-extensionDate="'.date('d M Y',strtotime($value->extended_date)).'" data-extensionStatus="'.$value->extended_status.'"><i class="fas fa-solid fa-calendar"></i></button>';
                     }
                     if($value->status != 1 && $value->job->status != 6){
@@ -613,7 +613,15 @@ class JobController extends Controller
                 'sender_id'=>Auth::user()->id,
                 'receiver_id'=>$job_application->bidder_id,
                 'reference_id'=>$job_application->task_id,
-                'message'=> ucfirst(Auth::user()->agency_name).' has been extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
+                'message'=> ucfirst(Auth::user()->agency_name).' has extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
+            ]);
+            $savedNotification = $notification->saveNotification([
+                'type' => 20,
+                'type_text'=>'agency_extend_date_to_agency',
+                'sender_id'=>Auth::user()->id,
+                'receiver_id'=>Auth::user()->id,
+                'reference_id'=>$job_application->task_id,
+                'message'=> 'Notification of extension has been sent to the hiree of the job ..'
             ]);
             if($job_application->trader->device_token){                
                 $notification->sendNotification([
@@ -621,7 +629,7 @@ class JobController extends Controller
                         'token' =>$job_application->trader->device_token,
                         'notification' => [
                             'title' =>'Job Completed',
-                            'body'  => ucfirst(Auth::user()->agency_name).' has been extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
+                            'body'  => ucfirst(Auth::user()->agency_name).' has extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
                         ],
                         'data'=>[
                             'notification_id'=>(string)$savedNotification->id,

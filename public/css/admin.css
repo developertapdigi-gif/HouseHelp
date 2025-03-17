@@ -1150,7 +1150,9 @@ header {
 	border-radius: 15px;
 
 }
-
+.competition .carousel-item img {
+    width: 100%;
+}
 .mobile-content {
 
 	display: none;

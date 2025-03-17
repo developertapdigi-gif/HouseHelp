@@ -20,7 +20,7 @@ class JobApplicationObserver
 
         # Add Notification
         Notification::create([
-            'message'=>ucfirst($application->trader->first_name.' '.$application->job->SkillCategory->name.'has applied for the job. '.$application->job->title).' You can now message them from this web portal.',
+            'message'=>ucfirst($application->trader->first_name.' '.$application->job->SkillCategory->name.' has applied for the job. '.$application->job->title).' You can now message them from this web portal.',
             'sender_id'=>$application->bidder_id,
             'receiver_id'=>$application->agency_id,
             'reference_id'=>$application->task_id,
