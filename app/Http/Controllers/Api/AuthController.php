@@ -588,4 +588,22 @@ class AuthController extends BaseController
         #$userData = $user->getApiData($user);
         return $this->responseApi([], true, 'Status changed successfully', 200);
     }
+
+
+    public function setUserFeedPreferences(Request $request){
+        $user = $request->user();
+        $request->Validator::make($request->all(),[
+            'user_id' => 'required',
+            'skill_id.*' => 'required',
+        ]);
+
+        return $this->responseApi([], true, 'Status changed successfully', 200);
+
+        
+    }
+
+    public function getUserFeedPreferences(){
+        $user = $request->user();
+        return $this->responseApi([], true, 'Status changed successfully', 200);
+    }
 }
