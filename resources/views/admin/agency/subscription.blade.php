@@ -22,14 +22,13 @@
                         
                         <div>
                             <p>Job Posting</p>
-                            <p>Talent Matching</p>
-                            <p>Optimisation of banner slots</p>
+                            <p class="candidate-recommend">Candidate Recommendations</p>
 
                         </div>
                         <div class="sub-top-price">
                             <p>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
                             <p>{{$talent_matching}}</p>
-                            <p>{{$slot_optimisation}}</p>
+                            
                         </div>
                     </div>
                 </div>
@@ -38,7 +37,7 @@
                 <div class="border-sub-block">
                     <b>Current Plan</b>
                     <!-- <p class="mt-2">{{$activeSubscription->plan->name}}</p> -->
-                    <p>Plan Start Date - <b>{{date('d-m-Y',strtotime($activeSubscription->start_date))}}</b></p>
+                    <p class="current-plan">Plan Start Date - <b>{{date('d-m-Y',strtotime($activeSubscription->start_date))}}</b></p>
                     <p>Plan End Date - <b>{{date('d-m-Y',strtotime($activeSubscription->end_date))}}</b></p>
                     <p>Renewal Date - <b>{{date('d-m-Y', strtotime($activeSubscription->end_date . ' +24 hours')); }}</b></p>
                 </div>

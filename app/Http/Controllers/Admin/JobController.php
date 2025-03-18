@@ -749,7 +749,7 @@ class JobController extends Controller
                     'sender_id'=>$userID,
                     'receiver_id'=>$_trader->bidder_id,
                     'reference_id'=>$request->id,
-                    'message'=> 'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
+                    'message'=> 'The job '.$job->title.' is cancelled by '.Auth::user()->agency_name.'.'
                 ]);
                 if($_trader->device_token){
                     $notification->sendNotification([
@@ -757,7 +757,7 @@ class JobController extends Controller
                             'token' =>$_trader->device_token,
                             'notification' => [
                                 'title' =>'Job Canceled',
-                                'body'  =>'Your job '.$job->title.' has been canceled by '.Auth::user()->agency_name.'.'
+                                'body'  =>'The job '.$job->title.' is cancelled by '.Auth::user()->agency_name.'.'
                             ],
                             'data'=>[
                                 'notification_id'=>(string)$savedNotification->id,

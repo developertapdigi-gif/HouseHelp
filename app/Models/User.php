@@ -78,6 +78,9 @@ class User extends Authenticatable
     public function UserExperienceCertificate(){
         return $this->hasMany(UserExperienceCertificate::class,'user_id','id');
     }
+    public function UserFeedPreferences(){
+        return $this->hasMany(UserFeedPreferences::class,'user_id','id');
+    }
     public function getUnReadCountSender(){
         return $this->hasMany(ChMessage::class,'from_id','id')->where('seen',0);
     }

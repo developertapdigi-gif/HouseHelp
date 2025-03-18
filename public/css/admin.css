@@ -2144,6 +2144,9 @@ h2 {
 	background: url('../../images/icons/ongoing-jobs.png') no-repeat;
 }
 
+.current-plan {
+    margin-top: 8px;
+}
 
 .agency-black {
 
@@ -5097,6 +5100,10 @@ select[name="class_name"] option[value="blue"] {
     margin-top: 8px;
     position: relative;
     column-gap: 35px;
+	align-items: center;
+}
+.candidate-recommend {
+    margin-bottom: 0px;
 }
 .empower-images.community p {
     padding-top: 20px;

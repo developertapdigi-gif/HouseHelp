@@ -25,8 +25,8 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('user/report', [AuthController::class, 'flagUser']);   
         Route::get('search/traders', [AuthController::class, 'searchTraders']);      
         Route::post('user/online-status', [AuthController::class, 'setOnlineStatus']);      
-        Route::post('user/set-user-preferences', [AuthController::class, 'setUserFeedPreferences']);      
-        Route::get('user/get-user-preferences', [AuthController::class, 'getUserFeedPreferences']);      
+        Route::post('user/set-preferences', [AuthController::class, 'setUserFeedPreferences']);      
+        Route::get('user/get-preferences', [AuthController::class, 'getUserFeedPreferences']);      
         # Connection APIS
         Route::post('connection/add', [ConnectionController::class, 'addUser']);
         Route::post('connection/remove', [ConnectionController::class, 'removeUser']);

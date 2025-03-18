@@ -20,7 +20,7 @@ class JobApplicationObserver
 
         # Add Notification
         Notification::create([
-            'message'=>ucfirst($application->trader->first_name.' '.$application->job->SkillCategory->name.' has applied for the job. '.$application->job->title).' You can now message them from this web portal.',
+            'message'=>ucfirst($application->trader->first_name.' '.$application->job->SkillCategory->name.' has applied for the job '.$application->job->title).' required in '.$application->job->location.' . You can now message them from this web portal.',
             'sender_id'=>$application->bidder_id,
             'receiver_id'=>$application->agency_id,
             'reference_id'=>$application->task_id,
@@ -61,7 +61,7 @@ class JobApplicationObserver
             ]);
         }else if($application->status==3){
             Notification::create([
-                'message'=>ucfirst($agency->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already. ',
+                'message'=>ucfirst($application->trader->first_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already. ',
                 'sender_id'=>$application->trader->id,
                 'receiver_id'=>$agency->id,
                 'reference_id'=>$application->task_id,

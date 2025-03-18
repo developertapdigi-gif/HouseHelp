@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Chatify\Facades\ChatifyMessenger as Chatify;
 use App\Rules\{MatchOldPassword,AbnExists};
-use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate,Job,Post};
+use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate,Job,Post,UserFeedPreferences};
 use App\Http\Resources\{UserResource,UserCollection};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
@@ -592,18 +592,35 @@ class AuthController extends BaseController
 
     public function setUserFeedPreferences(Request $request){
         $user = $request->user();
-        $request->Validator::make($request->all(),[
-            'user_id' => 'required',
+        $validator = Validator::make($request->all(),[
             'skill_id.*' => 'required',
         ]);
-
-        return $this->responseApi([], true, 'Status changed successfully', 200);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        }else{
+            $skillIds = $request->skill_id;
+            $allpreferences = UserFeedPreferences::where('user_id',$user->id)->pluck('skill_id')->toArray();
+            $addpreferences = array_diff($skillIds, $allpreferences);
+            $deletepreferences = array_diff($allpreferences,$skillIds);
+            if($deletepreferences){
+                UserFeedPreferences::whereIn('skill_id',$deletepreferences)->where('user_id',$user->id)->delete();
+            }
+            if($addpreferences){
+                foreach($addpreferences as $_newpreferences){
+                    UserFeedPreferences::create([
+                        'user_id' => $user->id,
+                        'skill_id'=>$_newpreferences
+                    ]);
+                }
+            }
+            return $this->responseApi([], true, 'Prefereces added successfully', 200);
+        }
 
         
     }
 
-    public function getUserFeedPreferences(Request $request){
-        $user = $request->user();
+    public function getUserFeedPreferences(){
+        $user = request()->user();
         return $this->responseApi([], true, 'Status changed successfully', 200);
     }
 }

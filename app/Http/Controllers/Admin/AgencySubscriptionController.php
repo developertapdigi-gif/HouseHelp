@@ -42,14 +42,16 @@ class AgencySubscriptionController extends Controller
             }            
             $percentage = $talent_matching = $slot_optimisation = 0;
             if($activeSubscription){
+                if($activeSubscription->job_limit){
                 $percentage = (($activeSubscription->job_limit - $activeSubscription->used_job_qty)/$activeSubscription->job_limit)*100;
+                }
                 if(in_array($activeSubscription->plan_id,[1,2])){
-                    $talent_matching = 5;
+                    $talent_matching = 2;
                     if($activeSubscription->plan_id == 2){
                         $slot_optimisation = 1;
                     }
                 }elseif($activeSubscription->plan_id == 3){
-                    $talent_matching = 5;
+                    $talent_matching = 2;
                     $slot_optimisation = 5;
                 }
                 $activeSubscriptionaddon = AgencySubscription::where('agency_id',$user->id)
@@ -59,7 +61,7 @@ class AgencySubscriptionController extends Controller
  
                 $slotsubscription = $activeaddonSubscription = AgencySubscriptionAddon::where('agency_id',$user->id)->where('agency_subscription_id',$activeSubscription->id); 
                 if($activeaddonSubscription){
-                    $talent_matching += $activeaddonSubscription->where('addon_id',4)->count();
+                    $talent_matching += 2*$activeaddonSubscription->where('addon_id',4)->count();
 
                 }if($slotsubscription){
                     $slot_optimisation += AgencySubscriptionAddon::where('agency_id',$user->id)->where('agency_subscription_id',$activeSubscription->id)->where('addon_id',5)->count();

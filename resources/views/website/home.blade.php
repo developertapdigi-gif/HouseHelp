@@ -55,7 +55,7 @@ Home
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen-2.png') }}" />
         <p>Smart and direct job matching</p>
       </div>
-      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Mockup-(12).png') }}" />
+      <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/mobile_screen.png') }}" />
         <p>Automated job Recommendations</p>
       </div>
     </div>
@@ -89,7 +89,7 @@ Home
         </div>
         <div class="carousel-item">
           <div>
-            <img class="d-block" src="{{ asset('images/Screen-3.png') }}"/>
+            <img class="d-block" src="{{ asset('images/mobile_screen.png') }}"/>
             <p>Automated job Recommendations</p>
           </div>
         </div>
