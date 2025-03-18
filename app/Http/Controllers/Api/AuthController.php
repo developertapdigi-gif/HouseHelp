@@ -602,7 +602,7 @@ class AuthController extends BaseController
         
     }
 
-    public function getUserFeedPreferences(){
+    public function getUserFeedPreferences(Request $request){
         $user = $request->user();
         return $this->responseApi([], true, 'Status changed successfully', 200);
     }
