@@ -11,6 +11,7 @@ Route::group(['prefix' => 'v1'], function () {
     Route::post('user/verify/forgot-otp', [AuthController::class, 'forgotOtpVerification']); 
     Route::post('user/set-new-password', [AuthController::class, 'setForgotPassword']); 
     Route::get('settings', [AuthController::class, 'fetchSettings']);
+    Route::post('other-skill-categories', [AuthController::class, 'setOtherSkill']);
 
     Route::group(['middleware' => 'auth:api'], function () { 
         Route::get('user/logout', [AuthController::class, 'logout']);    

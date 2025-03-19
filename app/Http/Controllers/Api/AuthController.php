@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Chatify\Facades\ChatifyMessenger as Chatify;
 use App\Rules\{MatchOldPassword,AbnExists};
 use App\Models\{User,SkillCategory,Badge,EmailOtp,UserFlags,UserConnection,UserExperienceCertificate,Job,Post,UserFeedPreferences};
-use App\Http\Resources\{UserResource,UserCollection};
+use App\Http\Resources\{UserResource,UserCollection,OtherSkillResource};
 use App\Mail\PasswordReset;
 use Carbon\Carbon;
 use App\Mail\Otp;
@@ -141,6 +141,10 @@ class AuthController extends BaseController
                 $user->status = 1;
                 $user->email_verified_at = Carbon::now();
                 $user->save();
+                $user_preferences = new UserFeedPreferences();
+                $user_preferences->user_id = $user->id;
+                $user_preferences->skill_id = $user->$user->skill_category_id;
+                $user_preferences->save();
                 EmailOtp::where('email',$user->email)->delete();
                 $userData = $user->getApiData($user);
                 return $this->responseApi($userData, true, 'Email verified Successfully.', 200);
@@ -186,13 +190,6 @@ class AuthController extends BaseController
         } else {            
             $input        = $request->all();    
             $user->update($input);    
-            $user_preferences = UserFeedPreferences::where('user_id',$user->id)->where('skill_id',$user->skill_category_id);
-            if(!$user_preferences){
-                $user_preferences = new UserFeedPreferences();
-                $user_preferences->user_id = $user->id;
-                $user_preferences->skill_id = $user->$user->skill_category_id;
-                $user_preferences->save();
-            }
             /*Save Licence*/
             if($request->hasfile('experience_certificate')){
                 $certificate    = $request->file('experience_certificate');
@@ -263,7 +260,14 @@ class AuthController extends BaseController
             $input= $request->all();
             unset($input['new_experience_certificate']);
             unset($input['experience_certificate']);
-            $user->update($input);    
+            $user->update($input); 
+            $user_preferences = UserFeedPreferences::where('user_id',$user->id)->where('skill_id',$user->skill_category_id);
+            if(!$user_preferences){
+                $user_preferences = new UserFeedPreferences();
+                $user_preferences->user_id = $user->id;
+                $user_preferences->skill_id = $user->$user->skill_category_id;
+                $user_preferences->save();
+            }   
             /*Save Licence*/
             if($request->file('new_experience_certificate')){
                 $certificate = $request->file('new_experience_certificate');
@@ -629,6 +633,24 @@ class AuthController extends BaseController
     public function getUserFeedPreferences(){
         $user = request()->user();
         $allpreferences = UserFeedPreferences::where('user_id',$user->id)->get();
-        return $this->responseApi($allpreferences, true, 'Prefrences Fetched', 200);
+        $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
+        
+        return $this->responseApi(OtherSkillResource::collection($skills), true, 'Prefrences Fetched', 200);
+    }
+
+    public function setOtherSkill(Request $request){
+        $user = request()->user();
+        $validator = Validator::make($request->all(),[
+            'other_skill' => 'required|unique:skill_categories,name',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        }else{
+            SkillCategory::create([
+                'name' => $request->other_skill,
+                'status'=>1
+            ]);
+            return $this->responseApi([], true, 'Skill Category added successfully', 200);
+        }
     }
 }
