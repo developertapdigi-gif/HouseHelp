@@ -27,7 +27,7 @@
                         </div>
                         <div class="sub-top-price">
                             <p>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
-                            <p>{{$talent_matching}}</p>
+                            <p class="candidate-recommend">{{$talent_matching}}</p>
                             
                         </div>
                     </div>
@@ -46,7 +46,7 @@
             <div class="col-lg-4 col-md-12">         
                 <b>Need More Workers?</b>
                 <p class="mt-2">Upgrade your plan to suit your projects</p>
-                <p>Tradesmen Access: You can view portfolios of up to  {{$activeSubscription->tradesman_limit ?? 5}} tradies </p>
+                <p>Tradesmen Access: You can view portfolios of up to 5 tradies </p>
                 <p><b class="blue-font mt-2">Upgrade Subscription</b></p>                
             </div>
         </div>   
