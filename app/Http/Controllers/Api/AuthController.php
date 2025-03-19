@@ -621,6 +621,7 @@ class AuthController extends BaseController
 
     public function getUserFeedPreferences(){
         $user = request()->user();
-        return $this->responseApi([], true, 'Status changed successfully', 200);
+        $allpreferences = UserFeedPreferences::where('user_id',$user->id)->get();
+        return $this->responseApi($allpreferences, true, 'Prefrences Fetched', 200);
     }
 }
