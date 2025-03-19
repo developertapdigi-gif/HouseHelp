@@ -129,8 +129,12 @@ class StripeEventListener
                         if($pay_plan){
                             $activeSub->plan_id     = $activeSub->plan_id;
                         }
-                        if($checkAddonPlan->name == "Job posting")
-                        $activeSub->job_limit = $activeSub->job_limit+1;
+                            if (str_contains($checkAddonPlan->name, 'Job Post') || str_contains($checkAddonPlan->name, 'job post') || str_contains($checkAddonPlan->name, 'Job post') || str_contains($checkAddonPlan->name, 'job Post')) {
+                            $activeSub->job_limit = $activeSub->job_limit+1;
+                        }
+                        if(str_contains($checkAddonPlan->name, 'Candidate') || str_contains($checkAddonPlan->name, 'candidate')){
+                            $activeSub->tradesman_limit = $activeSub->tradesman_limit+2;
+                        }
                         //$amount = $amount + $checkAddonPlan->price;
                     }
                     $activeSub->addon_id     = $addonId;
@@ -166,6 +170,12 @@ class StripeEventListener
                         $checkAddonPlan =PlansAddon::find($addon_id);
                         if($checkAddonPlan->name == "Job posting")
                         $job_limit = 1;
+                        if (str_contains($checkAddonPlan->name, 'Job Post') || str_contains($checkAddonPlan->name, 'job post') || str_contains($checkAddonPlan->name, 'Job post') || str_contains($checkAddonPlan->name, 'job Post')) {
+                            $job_limit = $pay_plan->job_limit+1;
+                        }
+                        if(str_contains($checkAddonPlan->name, 'Candidate') || str_contains($checkAddonPlan->name, 'candidate')){
+                            $tradesman_limit = $activeSub->tradesman_limit+2;
+                        }
                     }
                     $start_date = date('Y-m-d H:i:s');
                     $end_date   = date('Y-m-d H:i:s',strtotime("+ 1 day")); 
@@ -180,6 +190,7 @@ class StripeEventListener
                         'subscription_type'=>3,
                         'amount'=>($event->payload['data']['object']['amount_total'])/100,
                         'used_job_qty'=>0,
+                        'tradesman_limit'=>$tradesman_limit,
                         'used_tradesman_qty'=>0,
                         'start_date'=>$start_date,
                         'end_date'=>$end_date,

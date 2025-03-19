@@ -101,7 +101,7 @@
                     @enderror
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Tradesman account limit<span class="text-danger">*</span></label>
+                    <label class="form-label">Candidate Recommendations limit<span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input id="tradesman_limit" name="tradesman_limit" min="0" class="form-control @error('tradesman_limit') is-invalid @enderror" type="number" value="{{ old('tradesman_limit') }}">
                     </div>

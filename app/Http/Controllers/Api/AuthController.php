@@ -185,7 +185,14 @@ class AuthController extends BaseController
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         } else {            
             $input        = $request->all();    
-            $user->update($input);            
+            $user->update($input);    
+            $user_preferences = UserFeedPreferences::where('user_id',$user->id)->where('skill_id',$user->skill_category_id);
+            if(!$user_preferences){
+                $user_preferences = new UserFeedPreferences();
+                $user_preferences->user_id = $user->id;
+                $user_preferences->skill_id = $user->$user->skill_category_id;
+                $user_preferences->save();
+            }
             /*Save Licence*/
             if($request->hasfile('experience_certificate')){
                 $certificate    = $request->file('experience_certificate');
