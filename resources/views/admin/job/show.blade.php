@@ -32,7 +32,7 @@ use App\Models\User;
                         <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-check"></i>Complete Job</button>
                         @php
                         }
-                        if($model->status != 6){
+                        if(count($model->applications) < 1){
                         @endphp
                         <a href="{{ route('job.edit',$model->id) }}"><button class="primary-btn blue-button"><i class="fas fa-edit"></i>Edit Job</button></a>
                         @php 

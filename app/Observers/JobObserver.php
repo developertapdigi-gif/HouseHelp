@@ -16,7 +16,7 @@ class JobObserver
         $agency->save();
         $premium = NULL;
         $planName = $agency->activePlan->plan->name;
-        if(str_contains($planName, 'Premium') || str_contains($planName, 'premium') || str_contains($planName, 'Trail') || str_contains($planName, 'trail'))
+        if(str_contains($planName, 'Premium') || str_contains($planName, 'Trail'))
         $premium = 1;
         #add Job in feed
         if(in_array($job->status,[1,2])){

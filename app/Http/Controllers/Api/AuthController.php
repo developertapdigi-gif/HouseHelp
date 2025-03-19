@@ -141,10 +141,6 @@ class AuthController extends BaseController
                 $user->status = 1;
                 $user->email_verified_at = Carbon::now();
                 $user->save();
-                $user_preferences = new UserFeedPreferences();
-                $user_preferences->user_id = $user->id;
-                $user_preferences->skill_id = $user->$user->skill_category_id;
-                $user_preferences->save();
                 EmailOtp::where('email',$user->email)->delete();
                 $userData = $user->getApiData($user);
                 return $this->responseApi($userData, true, 'Email verified Successfully.', 200);
@@ -165,76 +161,6 @@ class AuthController extends BaseController
      * @return [string] message
      * @return [int] status
      */
-    public function profileUpdate(Request $request)
-    {
-        $user = $request->user(); 
-        $validator = Validator::make($request->all(), [
-            'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
-            'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
-            'email' => 'required|email|unique:users,email,'. $user->id,
-            'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
-            'address'=>'required',
-            'skill_category_id'=>'required',
-            'badge_id'=>'required',            
-            'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
-            'trader_licence' => 'nullable|max:5120',
-            'experience_certificate' => 'nullable|max:5120',
-            'new_experience_certificate.*' => 'nullable|max:5120',
-        ],
-        [
-            'trader_licence.image' => 'The type of the uploaded file should be an image.',
-            'trader_licence.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
-        ]);
-        if ($validator->fails()) {
-            return $this->responseApi(false, false,$validator->messages()->first(), 400);
-        } else {            
-            $input        = $request->all();    
-            $user->update($input);    
-            /*Save Licence*/
-            if($request->hasfile('experience_certificate')){
-                $certificate    = $request->file('experience_certificate');
-                $fileName      = strtolower($certificate->getClientOriginalName());
-                $fileName      = explode('.', $fileName)[0];
-                $fileName      = str_replace(' ', '-', $fileName);
-                $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $certificate->getClientOriginalExtension();
-                $certificate->move(public_path() . '/uploads/licence/',$fileName);
-                $image_url = 'uploads/licence/' . $fileName;
-                $user->experience_certificate = $image_url;
-            }
-            if($request->file('new_experience_certificate')){
-                $newcertificate = $request->file('new_experience_certificate');
-                 foreach($newcertificate as $_file){
-                    //print_r($_file->getClientOriginalName());die;
-                    $fileName      = strtolower($_file->getClientOriginalName());
-                    $fileName      = explode('.', $fileName)[0];
-                    $fileName      = str_replace(' ', '-', $fileName);
-                    $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $_file->getClientOriginalExtension();
-                    $_file->move(public_path() . '/uploads/licence/',$fileName);
-                    $image_url = 'uploads/licence/' . $fileName;	
-                    UserExperienceCertificate::create([
-	    		  		'path'=>$image_url,
-	    		  		'type'=>1,
-	    		  		'user_id'=>$user->id,
-	    		  	]);   
-                } 
-            }
-            if($request->hasfile('trader_licence')){
-                $licence    = $request->file('trader_licence');
-                $file_name  = strtolower($licence->getClientOriginalName());
-                $file_name  = explode('.', $file_name)[0];
-                $file_name  = str_replace(' ', '-', $file_name);
-                $filename   = $file_name . '-' . time() . rand(0, 9999) . '.' . $licence->getClientOriginalExtension();
-                $licence->move(public_path() . '/uploads/licence/',$filename);
-                $image_url = 'uploads/licence/' . $filename;
-                $user->trader_licence = $image_url;
-                
-            }
-            $user->save();
-            $userData = $user->getApiData($user);
-            return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
-        }
-    } 
-
     public function editProfile(Request $request){
         $user = $request->user(); 
         $validator = Validator::make($request->all(), [
@@ -622,7 +548,6 @@ class AuthController extends BaseController
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
             $skillIds = explode(",", $request->skill_id);
-            //print_r($skillIds);die;
             $allpreferences = UserFeedPreferences::where('user_id',$user->id)->pluck('skill_id')->toArray();
             $addpreferences = array_diff($skillIds, $allpreferences);
             $deletepreferences = array_diff($allpreferences,$skillIds);
@@ -637,7 +562,7 @@ class AuthController extends BaseController
                     ]);
                 }
             }
-            return $this->responseApi([], true, 'Prefereces added successfully', 200);
+            return $this->responseApi([], true, 'Prefereces saved successfully', 200);
         }
 
         

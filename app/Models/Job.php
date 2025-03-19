@@ -73,8 +73,9 @@ class Job extends Model
     }
     public function applications()
     {
-        return $this->hasMany(JobApplication::class,'task_id','id')->where('task_applications.status',1);
-    } 
+        return $this->hasMany(JobApplication::class,'task_id','id')->whereIn('task_applications.status',[1,3,4]);
+    }
+     
     /* */
     public function bidding()
     {

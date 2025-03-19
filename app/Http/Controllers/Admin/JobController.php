@@ -218,6 +218,9 @@ class JobController extends Controller
     public function edit(string $id)
     {
         $model = Job::find($id);
+        if(count($model->applications) > 0 ){
+            return redirect()->back()->with('error','You are not allowed to edit this job!');
+        }
         $status = Job::STATUS;
         $experience_range = Badge::getAllBadges();
         $categories =SkillCategory::getAllSkillCategory();
