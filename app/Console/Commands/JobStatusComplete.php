@@ -47,7 +47,7 @@ class JobStatusComplete extends Command
         foreach ($results as $_job) {      
             $endDate = strtotime($_job['end_date']);
             $hrsDiff = ((time()-$endDate) / 60)/60;     
-            if( $_job['percentage_completed']=100 || ($_job['percentage_completed']>=50 && $hrsDiff>=48) ){               
+            if( $_job['percentage_completed']==100 || ($_job['percentage_completed']>=50 && $hrsDiff>=48) ){               
                 $model = Job::find($_job['id']);
                 $model->status = 6;
                 $model->update();

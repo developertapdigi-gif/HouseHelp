@@ -244,6 +244,7 @@ class AuthController extends BaseController
             'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
             'address'=>'required',
             'skill_category_id'=>'required',
+            'other_skill'=>'nullable',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
             'trader_licence' => 'nullable|max:5120',
@@ -258,9 +259,20 @@ class AuthController extends BaseController
         } else {            
             $certificate = $request->new_experience_certificate;
             $input= $request->all();
+            $other_skill = $request->other_skill;
+            if($other_skill){
+                $other_id = SkillCategory::create([
+                    'name' => $other_skill,
+                    'status'=>1
+                ]);
+                $input['skill_category_id'] = $other_id->id;
+            }
+            
             unset($input['new_experience_certificate']);
             unset($input['experience_certificate']);
+            unset($input['other_skill']);
             $user->update($input); 
+            
             $user_preferences = UserFeedPreferences::where('user_id',$user->id)->where('skill_id',$user->skill_category_id);
             if(!$user_preferences){
                 $user_preferences = new UserFeedPreferences();
@@ -609,7 +621,8 @@ class AuthController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
-            $skillIds = $request->skill_id;
+            $skillIds = explode(",", $request->skill_id);
+            //print_r($skillIds);die;
             $allpreferences = UserFeedPreferences::where('user_id',$user->id)->pluck('skill_id')->toArray();
             $addpreferences = array_diff($skillIds, $allpreferences);
             $deletepreferences = array_diff($allpreferences,$skillIds);
