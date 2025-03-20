@@ -60,7 +60,7 @@ $model = Setting::setting();
                             <div class="invalid-feedback" id="emailError"></div>
                         </div>
                         <div class="mb-3 mt-2 col-md-12">
-                            <input type="phone" class="form-control @error('phone') is-invalid @enderror" id="phoneInput" placeholder="Phone *" name="phone">
+                            <input type="phone" class="form-control @error('phone') is-invalid @enderror" id="phoneInput" placeholder="Phone" name="phone">
                             <div class="invalid-feedback" id="phoneError"></div>
                         </div>
                         <div class="mb-3 mt-3 col-md-12">

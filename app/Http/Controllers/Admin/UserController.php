@@ -34,7 +34,7 @@ class UserController extends Controller
             'first_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
-            'mobile' =>'required|numeric|unique:users,mobile',
+            'mobile' =>'nullable|numeric|unique:users,mobile',
             'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AcnExists],
         ],[
             'email.required'=>"Please enter valid username",

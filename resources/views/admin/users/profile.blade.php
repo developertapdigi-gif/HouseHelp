@@ -297,9 +297,7 @@ $('.dz-remove').on('click',function(){
             email:{
                 required: true
             },
-            mobile:{
-                required: true
-            },
+            
         },
 
         submitHandler: function(form) {

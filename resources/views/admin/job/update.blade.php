@@ -54,7 +54,7 @@
                     <select name="skill_category" id="skill_category" class="form-control form-select @error('skill_category') is-invalid @enderror" aria-label="skill_category">
                         <option value="">Select Skill Category</option>
                         @foreach ($categories as $_cat)
-                            <option value="{{ $_cat->id}}" @if($_cat->id == $model->skill_category || $_cat->id==old('skill_category')) {{ 'selected' }} @endif>{{ $_cat->name }}</option>
+                            <option value="{{ $_cat['id']}}" @if($_cat['id'] == $model->skill_category || $_cat['id']==old('skill_category')) {{ 'selected' }} @endif>{{ $_cat['name'] }}</option>
                         @endforeach
 
                       </select>
@@ -83,7 +83,12 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
             </div>
-
+            <div class="col-4 d-none" id="other_skill">
+                <label class="form-label">Other Skill</label>
+                <div class="input-group">
+                  <input id="other_skill" name="other_skill" class="form-control @error('other_skill') is-invalid @enderror" type="text" value="{{ old('other_skill') }}">
+                </div>
+                </div>
 
             </div>
             <div class="row">
@@ -394,5 +399,23 @@ try {
            
         }
     });
+    $('#skill_category').on('change', function (e) {
+  var optionSelected = $("option:selected", this);
+  var valueSelected = this.value;
+  if(valueSelected == 2800000){
+    $('#other_skill').removeClass('d-none');
+    createform.validate({
+        ignore: [],
+        rules: {
+            other_skill: {
+                required: true,
+                minlength: 3
+            },
+        }
+    });
+  }else{
+    $('#other_skill').addClass('d-none');
+  }
+});
 </script>
 @endsection
