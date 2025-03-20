@@ -53,7 +53,7 @@ class JobController extends BaseController
        
         $jobsids = Job::select( "tasks.id",DB::raw("(6371 * acos(cos(radians(" . $lat . ")) * cos(radians(latitude)) * cos(radians(longitude) - radians(" . $long . ")) + sin(radians(" . $lat . ")) * sin(radians(latitude)))) AS distance")
             )
-            ->whereRaw("(DATE(end_date) >= '$today') and status in (1,2)")        
+            ->whereRaw("(DATE(start_date) >= '$today') and status in (1,2)")        
             ->having("distance",'<',50)        
             ->pluck('id')
             ->toArray();
@@ -88,7 +88,7 @@ class JobController extends BaseController
         $lat        = $request->latitude;
         $long       = $request->logitude;             
         $today      = date('Y-m-d 00:00:00');        
-        $condition  = "(DATE(end_date) >= '$today')";
+        $condition  = "(DATE(start_date) >= '$today')";
         if($request->skill_id){
             $condition  .="  and skill_category in({$request->skill_id})";
         }
