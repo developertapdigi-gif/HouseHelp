@@ -179,9 +179,6 @@ $model = Setting::setting();
             email:{
                 required: true
             },
-            mobile:{
-                required: true
-            },
             address:{
                 required: true
             },

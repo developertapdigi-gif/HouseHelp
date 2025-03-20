@@ -31,6 +31,12 @@ class SkillCategory extends Model
         return $skillcategory;
     }
 
+    public static function getAllSkillCategoryCreate(){
+        $skillcategory = SkillCategory::where('status','1')->get()->toArray();
+        $skillcategory[] = ['id'=>2800000,'name' => 'Others','status'=>1];
+        return $skillcategory;
+    }
+
     public function JobSkillCategory(){
         return $this->hasOne(Job::class,'skill_category','id')->where('status', 2);
     }

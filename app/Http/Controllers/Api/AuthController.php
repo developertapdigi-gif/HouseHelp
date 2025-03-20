@@ -187,25 +187,25 @@ class AuthController extends BaseController
             $input= $request->all();
             $other_skill = $request->other_skill;
             if($other_skill){
-                $other_id = SkillCategory::create([
-                    'name' => $other_skill,
-                    'status'=>1
-                ]);
-                $input['skill_category_id'] = $other_id->id;
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $input['skill_category_id'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $input['skill_category_id'] = $other_id->id;
+                }
+                
+                
             }
             
             unset($input['new_experience_certificate']);
             unset($input['experience_certificate']);
             unset($input['other_skill']);
             $user->update($input); 
-            
-            $user_preferences = UserFeedPreferences::where('user_id',$user->id)->where('skill_id',$user->skill_category_id);
-            if(!$user_preferences){
-                $user_preferences = new UserFeedPreferences();
-                $user_preferences->user_id = $user->id;
-                $user_preferences->skill_id = $user->$user->skill_category_id;
-                $user_preferences->save();
-            }   
+               
             /*Save Licence*/
             if($request->file('new_experience_certificate')){
                 $certificate = $request->file('new_experience_certificate');
@@ -412,6 +412,7 @@ class AuthController extends BaseController
     {
         $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
         $badges = Badge::where('status',1)->select(['id','name','minimum_range','maximum_range'])->get();
+        $skills[] = ['id'=>2800000,'name' => 'Others','status'=>1];
         $settings = [
             'badges' => $badges,
             'skills' => $skills,

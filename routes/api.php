@@ -39,6 +39,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/comment/add', [PostController::class, 'addPostComment']);
         Route::post('post/like-dislike', [PostController::class, 'postLikeDislike']);
         Route::post('post/update/{id}', [PostController::class, 'updatePost']);
+        Route::post('post/update1/{id}', [PostController::class, 'updatePost1']);
         Route::post('post/add', [PostController::class,'savePost']);
         Route::get('post/view/{id}', [PostController::class,'showPost']);  
         Route::get('post/listing', [PostController::class,'getListing']);  

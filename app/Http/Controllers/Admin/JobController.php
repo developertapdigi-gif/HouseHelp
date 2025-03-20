@@ -82,7 +82,7 @@ class JobController extends Controller
         if($subcription){
             if($subcription->job_limit > $subcription->used_job_qty){
                 $status = Job::STATUS;
-                $categories =SkillCategory::getAllSkillCategory();
+                $categories =SkillCategory::getAllSkillCategoryCreate();
                 $agencies = User::getAgencyList();
                 $company_address = '';
                 if(Auth::user()->user_type == User::ROLE['agency']){
@@ -144,7 +144,8 @@ class JobController extends Controller
             'start_date'=> 'required|date',
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required|gt:minimum_price'
+            'maximum_price'=> 'required|gt:minimum_price',
+            'other_skill'=>'nullable'
         ],
         [
             'start_date.after' => 'Please select current date or greater than current date',
@@ -155,7 +156,23 @@ class JobController extends Controller
         $input['start_date'] = date("Y-m-d H:i:s", strtotime($request->start_date));
         $input['end_date'] = date("Y-m-d H:i:s", strtotime($request->end_date));
         $input['created_by'] =Auth::user()->id;
-        $input['updated_by'] =Auth::user()->id;        
+        $input['updated_by'] =Auth::user()->id; 
+        $other_skill = $request->other_skill;
+            if($other_skill){
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $input['skill_category'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $input['skill_category'] = $other_id->id;
+                }
+                
+                
+            }   
+            unset($input['other_skill']);    
        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
             if(!empty($subscription) && $request->status != 0){
                 $subscription->increment('used_job_qty', 1);
@@ -223,7 +240,7 @@ class JobController extends Controller
         }
         $status = Job::STATUS;
         $experience_range = Badge::getAllBadges();
-        $categories =SkillCategory::getAllSkillCategory();
+        $categories =SkillCategory::getAllSkillCategoryCreate();
         $agencies = User::getAgencyList();
         return view('admin.job.update',
             [
@@ -251,7 +268,8 @@ class JobController extends Controller
             'start_date'=> 'required|date',
             'end_date'=> 'required|date|after:start_date',
             'minimum_price'=> 'required',
-            'maximum_price'=> 'required|gt:minimum_price'
+            'maximum_price'=> 'required|gt:minimum_price',
+            'other_skill'=>'nullable'
         ],
         [            
             'end_date.after' => 'Please select greater than Start Date',
@@ -265,6 +283,22 @@ class JobController extends Controller
             }else if($request->status == 0){
                 $subscription->decrement('used_job_qty', 1);
             }
+            $other_skill = $request->other_skill;
+            if($other_skill){
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $input['skill_category'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $input['skill_category'] = $other_id->id;
+                }
+                
+                
+            }   
+            unset($input['other_skill']);
         $model->update($input);
         if($request->ajax()){
             return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);

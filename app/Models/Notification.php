@@ -46,6 +46,20 @@ class Notification extends Model
         return $data;
     }
 
+    public static function getNotificationsByRecieverIdCount($userid){
+        $user = User::find($userid);
+        $data = [];
+        if($user->user_type == User::ROLE['agency']){
+           $data = Notification::whereRaw('receiver_id = '.$userid.' and is_viewed =0')->orderby('id', 'desc')->count();
+        }elseif($user->user_type == User::ROLE['agency_sub_user']){
+            $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->orderby('id', 'desc')->count();
+        }
+        else{
+           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->count();
+        }       
+        return $data;
+    }
+
     //Recent Activities
     public static function getNotificationsForDashboard($userid){
         $user = User::find($userid);
