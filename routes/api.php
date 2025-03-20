@@ -41,6 +41,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('post/update/{id}', [PostController::class, 'updatePost']);
         Route::post('post/update1/{id}', [PostController::class, 'updatePost1']);
         Route::post('post/add', [PostController::class,'savePost']);
+        Route::post('post/add1', [PostController::class,'savePost1']);
         Route::get('post/view/{id}', [PostController::class,'showPost']);  
         Route::get('post/listing', [PostController::class,'getListing']);  
         Route::post('post/get-media', [PostController::class,'getMedia']);  

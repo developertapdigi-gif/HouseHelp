@@ -16,19 +16,19 @@ class NotificationController extends Controller
     {
         if($request->isviewed == 1){
             $user = User::find(Auth::user()->id);
-        $data = [];
-        if($user->user_type == User::ROLE['agency']){
-           $data = Notification::where('receiver_id',$user->id.' and is_viewed =0')->paginate(4);
-        }elseif($user->user_type == User::ROLE['agency_sub_user']){
-            $data = Notification::whereRaw('receiver_id ='.$user->agency_id.' and is_viewed =0')->paginate(4);
-        }
-        else{
-           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);
-        } 
-        foreach($data as $notify_view){
-            $notify_view->is_viewed = 1;
-            $notify_view->update();
-        }
+            $data = [];
+            if($user->user_type == User::ROLE['agency']){
+            $data = Notification::where('receiver_id',$user->id.' and is_viewed =0')->get();
+            }elseif($user->user_type == User::ROLE['agency_sub_user']){
+                $data = Notification::whereRaw('receiver_id ='.$user->agency_id.' and is_viewed =0')->get();
+            }
+            else{
+            $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->get();
+            } 
+            foreach($data as $notify_view){
+                $notify_view->is_viewed = 1;
+                $notify_view->update();
+            }
         }
         $condition = 'id>0';
         if(Auth::user()->user_type == User::ROLE['agency']){
