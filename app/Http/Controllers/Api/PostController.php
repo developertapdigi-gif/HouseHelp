@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
 use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification,SkillCategory};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -390,18 +390,16 @@ class PostController extends BaseController
             if($other_skill){
                 $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
                 if($skillcategoryfind){
-                    $input['skill_id'] = $skillcategoryfind->id;
+                    $inputs['skill_id'] = $skillcategoryfind->id;
                 }else{
                     $other_id = SkillCategory::create([
                         'name' => $other_skill,
                         'status'=>1
                     ]);
-                    $input['skill_id'] = $other_id->id;
+                    $inputs['skill_id'] = $other_id->id;
                 }
-                
-                
             }
-            unset($input['other_skill']);
+            unset($inputs['other_skill']);
         	$post = Post::create($inputs);     	
         	if($request->file('image')){
         		$images = $request->file('image');
@@ -607,18 +605,18 @@ class PostController extends BaseController
             if($other_skill){
                 $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
                 if($skillcategoryfind){
-                    $input['skill_id'] = $skillcategoryfind->id;
+                    $inputs['skill_id'] = $skillcategoryfind->id;
                 }else{
                     $other_id = SkillCategory::create([
                         'name' => $other_skill,
                         'status'=>1
                     ]);
-                    $input['skill_id'] = $other_id->id;
+                    $inputs['skill_id'] = $other_id->id;
                 }
                 
                 
             }
-            unset($input['other_skill']);
+            unset($inputs['other_skill']);
         	$post->update($inputs);	
         	if($request->file('image')){
         		$images = $request->file('image');
