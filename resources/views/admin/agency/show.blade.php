@@ -37,7 +37,9 @@ use App\Models\User;
                                     </div>
                                 </div>
                                 <div class="row mt-3">
+                                    @if($model->mobile)
                                     <div class="col-md-12  mt-4  mb-3 d-flex center-align"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->mobile}}</div>
+                                    @endif
                                     <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
                                 <div class="skill-sub-footer-icons company-social-icons mt-5">

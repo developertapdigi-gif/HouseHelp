@@ -311,7 +311,7 @@ class UserController extends Controller
         'first_name' => 'required',
         'last_name' => 'required',
         'email' => 'required|email|unique:users,email,'.$model->id,
-        'mobile' => 'required|unique:users,mobile,'.$model->id,
+        'mobile' => 'nullable|unique:users,mobile,'.$model->id,
         //'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
     ]);
     $request->request->set('mobile',str_replace(' ','',$request->mobile));

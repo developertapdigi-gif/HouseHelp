@@ -42,8 +42,10 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                  <div>
                   @php
                   $route = "#";
-                  if($notify->type == 1 || $notify->type == 2 || $notify->type == 3 || $notify->type == 4 || $notify->type == 13){
+                  if(in_array($notify->type,[1,2,3,4,8,9,13,19,20])){
                      $route = route('job.show',$notify->reference_id);
+                  }else if(in_array($notify->type,[7]) && in_array(Auth::user()->user_type,[2,4])){
+                     $route = route('endrosement-post.show',$notify->reference_id);
                   }
                   @endphp
                     <a href="{{$route}}"><h4>{{ $notify->sender ? $notify->sender->first_name : '' }}</h4></a>

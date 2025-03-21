@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Traits\FileUploadTrait;
 use App\Http\Resources\{PostResource,PostCollection,UserResource,GalleryResource,SkillResource,CommentResource,GalleryCollection,CommentCollection,LikeResource};
-use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification};
+use App\Models\{Post,PostGallery,PostComment,PostLike,PostEndorsement,PostCommentLike,User,Notification,SkillCategory};
 class PostController extends BaseController
 {
 	use FileUploadTrait;
@@ -276,6 +276,7 @@ class PostController extends BaseController
             'location' => 'nullable',
             'status' => 'required',
             //'skill_id' => ['required','exists:skill_categories,id'],
+            'other_skill'=>'nullable',
             'users' => 'nullable',
             'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5120',        
             'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:25600',
@@ -294,6 +295,20 @@ class PostController extends BaseController
         	$inputs 	          = $request->all();
             $inputs['author_id']  = $user->id;
         	$inputs['type'] 	  = 1;
+            $other_skill = $request->other_skill;
+            if($other_skill){
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $inputs['skill_id'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $inputs['skill_id'] = $other_id->id;
+                }
+            }
+            unset($inputs['other_skill']);
         	$post = Post::create($inputs);     	
         	if($request->file('image')){
         		$images = $request->file('image');
@@ -372,113 +387,6 @@ class PostController extends BaseController
             'location' => 'nullable',
             'status' => 'required',
             //'skill_id' => ['required','exists:skill_categories,id'],
-            'users' => 'nullable',
-            'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5048',
-            'video' => 'nullable|mimes:mp4,mpeg,mpkg|max:25600',
-        ], 
-        [
-            'skill_id.required' => 'Please select skill',
-            'skill_id.exists' => 'Please select valid skill',
-            'image.*.mimes' => 'Gallery image must be a image',
-            'image.*.max' => 'Image should be 5 MB max.',
-            'video.*.max' => 'Video should be 25 MB max.',
-        ]);
-        if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 417);            
-        } else {
-        	$inputs = $request->all();
-        	$post->update($inputs);	
-        	if($request->file('image')){
-        		$images = $request->file('image');
-        		foreach($images as $_file)
-        		{
-	    		  	$file_path = $this->ImageUpload($_file, 'uploads/uploads/gallery/');	
-	    		  	PostGallery::create([
-	    		  		'path'=>$file_path,
-	    		  		'type'=>1,
-	    		  		'post_id'=>$post->id,
-	    		  	]);           
-            	}
-        	}
-        	if($request->file('video')){
-        		$video 	   = $request->file('video');
-        		$file_path = $this->ImageUpload($video, 'uploads/uploads/gallery/');	
-    		  	PostGallery::create([
-    		  		'path'=>$file_path,
-    		  		'type'=>2,
-    		  		'post_id'=>$post->id,
-    		  	]);  
-        	}
-            if($request->users){
-                $endorseUsers = explode(',', $request->users);
-                $userIds   = PostEndorsement::where('post_id',$id)->pluck('user_id')->toArray();
-                $result    = array_diff($userIds,$endorseUsers);
-                $existingIds = [];
-                foreach($endorseUsers as $user_id){
-                    $endorse = PostEndorsement::where('post_id',$id)
-                                ->where('user_id',$user_id)
-                                ->first();
-                    if(!$endorse){
-                        PostEndorsement::create([
-                            'user_id'=>$user_id,
-                            'post_id'=>$post->id,
-                            'skill_id'=>$post->skill_id,
-                            'status'=>0,
-                        ]);
-                        $agency = User::find($user_id);
-                        $notification = new Notification();
-                            $notification->saveNotification([
-                                'type' => 7,
-                                'type_text'=>'agency_endorsement_post',
-                                'is_sent'=>1,
-                                'sender_id'=>$user->id,
-                                'receiver_id'=>$agency->id,
-                                'reference_id'=>$post->id,
-                                'message'=>$user->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
-                            ]);
-                        if($agency->device_token){
-                            
-                            $notification->sendNotification([
-                                'message' => [
-                                    'token' =>$agency->device_token,
-                                    'notification' => [
-                                        'title' =>'Endorsement Post',
-                                        'body'  =>$agency->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
-                                    ],
-                                    'data'=>[
-                                        'notification_id'=>$notification->id,
-                                        'type'=>'agency_endorsement_post',
-                                        'id'=>$post->id
-                                    ]
-                                ]
-                            ]);
-                            
-                        }
-                    }
-                    array_push($existingIds, $user_id);
-                }
-                if(count($existingIds)){
-                    PostEndorsement::where('post_id',$id)->whereNotIN('user_id',$existingIds)->delete();
-                }  
-            }else{
-                PostEndorsement::where('post_id',$id)->delete();
-            }
-        	return $this->responseApi(PostResource::make($post), true, 'Post updated Successfully', 200);
-        }
-    }
-    public function updatePost1(Request $request,$id)
-    {
-    	$user = $request->user();
-    	$post = Post::where('id',$id)->where('author_id',$user->id)->first();
-        if(!$post){           
-            return $this->responseApi([], false,"Invalid Post", 417);
-        }
-    	$validator = Validator::make($request->all(), [
-            'title' => 'required',
-            'content' => 'required',
-            'location' => 'nullable',
-            'status' => 'required',
-            //'skill_id' => ['required','exists:skill_categories,id'],
             'other_skill'=>'nullable',
             'users' => 'nullable',
             'image.*' => 'nullable|mimes:png,jpeg,jpg|max:5048',
@@ -499,18 +407,18 @@ class PostController extends BaseController
             if($other_skill){
                 $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
                 if($skillcategoryfind){
-                    $input['skill_id'] = $skillcategoryfind->id;
+                    $inputs['skill_id'] = $skillcategoryfind->id;
                 }else{
                     $other_id = SkillCategory::create([
                         'name' => $other_skill,
                         'status'=>1
                     ]);
-                    $input['skill_id'] = $other_id->id;
+                    $inputs['skill_id'] = $other_id->id;
                 }
                 
                 
             }
-            unset($input['other_skill']);
+            unset($inputs['other_skill']);
         	$post->update($inputs);	
         	if($request->file('image')){
         		$images = $request->file('image');
