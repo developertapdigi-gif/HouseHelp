@@ -74,7 +74,7 @@
                 @enderror
               </div>
               <div class="col-6">
-                <label class="form-label">Mobile<span class="text-danger">*</span></label>
+                <label class="form-label">Mobile</label>
                 <div class="input-group">
                   <input id="mobile" name="mobile" class="form-control @error('mobile') is-invalid @enderror" type="text" value="{{ old('mobile') ?? $model->mobile }}">
                 </div>
@@ -114,9 +114,6 @@
             email:{
                 required: true
             },
-            mobile:{
-                required: true
-            }
             
         },
 

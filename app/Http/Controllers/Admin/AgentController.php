@@ -79,7 +79,7 @@ class AgentController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|unique:users',
-            'mobile' => 'required|unique:users',
+            'mobile' => 'nullable',
             'user_type' => 'nullable',
             'address'=>'required',            
         ]); 
@@ -140,7 +140,7 @@ class AgentController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,'.$model->id,
-            'mobile' => 'required|unique:users,mobile,'.$model->id,
+            //'mobile' => 'required|unique:users,mobile,'.$model->id,
             'address'=>'required',
         ]);
         $input       = $request->all();        

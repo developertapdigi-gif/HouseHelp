@@ -128,7 +128,7 @@ class AgencyController extends Controller
             'first_name' => 'required|regex:/^[a-zA-Z ]*$/',
             'last_name' => 'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users,email,'.$model->id,
-            'mobile' => 'nullable|numeric|unique:users,mobile,'.$model->id,
+            //'mobile' => 'nullable|numeric|unique:users,mobile,'.$model->id,
             'address'=>'required',
             //'logo'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);

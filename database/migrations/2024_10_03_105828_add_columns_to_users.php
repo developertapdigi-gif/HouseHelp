@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('facebook_url')->after('over_all_rating')->nullable();
-            $table->string('linkedin_url')->after('facebook_url')->nullable();
-            $table->string('twitter_url')->after('linkedin_url')->nullable();
+            $table->string('instagram_url')->after('facebook_url')->nullable();
+            $table->string('linkedin_url')->after('instagram_url')->nullable();
         });
     }
 

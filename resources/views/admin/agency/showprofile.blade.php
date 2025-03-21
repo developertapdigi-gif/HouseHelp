@@ -38,22 +38,15 @@
                                     @endif
                                     <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
-                                <!-- <div><a class="primary-btn blue-button mt-5 text-white" href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            
-                                    <i class="bi bi-box-arrow-left"></i>Logout</a>
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                                        @csrf
-                                    </form>
-                                </div> -->
                                 <div class="skill-sub-footer-icons company-social-icons mt-5">
                                     @if($model->facebook_url)
                                     <p class="blue-circle facebook-icn me-2">
                                         <a href="{{$model->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
                                     </p>
                                     @endif
-                                    @if($model->twitter_url)
+                                    @if($model->instagram_url)
                                     <p class="twitter-icn me-2">
-                                        <a href="{{$model->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
+                                        <a href="{{$model->instagram_url}}" target="_blank"><i class="bi bi-instagram"></i></a>
                                     </p>
                                     @endif
                                     @if($model->linkedin_url)
@@ -88,7 +81,7 @@
                                     </div>
                                     <div class="row mt-3">
                                         <div class="col-md-12">
-                                            <b>Address</b>
+                                            <b>Company Address</b>
                                             <p>{{$model->address}}</p>
                                         </div>
                                         
@@ -189,7 +182,7 @@
             },
               processing: true,
               serverSide: true,            
-              order: [[0, 'desc']],
+              order: [[1, 'desc']],
               ajax: {
                 url:"{{route('fetch.recentagencyjobs')}}",
               },
@@ -201,7 +194,7 @@
             ],
             columnDefs: [          
             //{ "searchable": false, targets: [1,2,3] },
-            { "orderable": false, "targets": [1,2,3] }
+            { "orderable": false, "targets": [0,2,3] }
         ],
     }); 
     

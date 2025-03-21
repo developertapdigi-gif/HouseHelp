@@ -18,27 +18,6 @@
         <form id="createform" class="regular-form" action="{{ route('agent.store') }}" method="POST" enctype="multipart/form-data">
           @csrf
             
-            <!-- <div class="row">
-                            <div class="col-md-12">
-                                <label for="upload" class="form-label">Upload Picture</label>
-                                <fieldset class="upload_dropZone text-center mb-3 p-4">
-
-                                    <legend class="visually-hidden">Image uploader</legend>
-
-                                    <i class="bi bi-upload bold-upload"></i>
-
-                                    
-                                    <input id="upload_image_background" type="file" class="form-control @error('profile_picture') is-invalid @enderror position-absolute invisible " name="profile_picture" accept="image/*">
-
-                                    <label class="btn btn-upload mb-3" for="upload_image_background">Drag &amp; Drop or click to upload image
-                                        </label>
-
-                                    <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-            </div> -->
             <div class="row">  
             <div class="col-md-12">        
                             <label>Upload Picture</label>                         
@@ -96,7 +75,7 @@
                 @enderror
               </div>
               <div class="col-6">
-                <label class="form-label">Mobile<span class="text-danger">*</span></label>
+                <label class="form-label">Mobile</label>
                 <div class="input-group">
                   <input id="mobile" name="mobile" class="form-control @error('mobile') is-invalid @enderror" type="text" value="{{ old('mobile') }}">
                 </div>
@@ -154,9 +133,6 @@
               required:true
             },
             email:{
-                required: true
-            },
-            mobile:{
                 required: true
             },
             status:{

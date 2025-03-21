@@ -134,7 +134,7 @@ class UserController extends Controller
     public function updateAgency(Request $request){
         $model = User::findOrFail(Auth::id());       
         $request->validate([
-        'agency_name' => 'required|unique:users,agency_name',
+        'agency_name' => 'required|unique:users,agency_name,'.$model->id,
         'address'=>'required',
         //'logo' => ['nullable'],
         'facebook_url'=>'nullable',

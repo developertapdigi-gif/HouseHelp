@@ -141,8 +141,8 @@
             <input type="url" name="linkedin_url" id="linkedin_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->linkedin_url }}"/>
           </div>
           <div class="col-md-4">
-            <label for="twitter_url">Twitter Url</label>
-            <input type="url" name="twitter_url" id="twitter_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->twitter_url }}"/>
+          <label for="instagram_url">Instagram Url</label>
+          <input type="url" name="instagram_url" id="instagram_url" class="form-control" pattern="https://.*" size="30" value="{{ $model->instagram_url }}"/>
           </div>
         </div>
        
