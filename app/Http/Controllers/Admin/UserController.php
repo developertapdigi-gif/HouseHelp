@@ -356,9 +356,9 @@ class UserController extends Controller
         foreach ($collection as $key => $value) { 
             $url = '';
             if($value->agency->logo && (File::exists(public_path($value->agency->logo)))){
-                $url .= '<img src="'.asset($value->agency->logo).'" height="30px" class="profile-image">';
+                $url .= '<img src="'.asset($value->agency->logo).'" height="30px" class="profile-image profile-image1">';
             }else{
-                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px" class="profile-image">';
+                $url .= '<img src="'.asset('images/icons/brand-logo2.png').'" height="30px" class="profile-image profile-image1">';
             }          
             $data_arr[] = array(
                 "id"=>$value->id,

@@ -38,10 +38,10 @@
                                     @endif
                                     <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
                                 </div>
-                                <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                <div class="skill-sub-footer-icons company-social-icons mt-5 social-footer-icons">
                                     @if($model->facebook_url)
-                                    <p class="blue-circle facebook-icn me-2">
-                                        <a href="{{$model->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+                                    <p class="facebook-icn me-2">
+                                        <a href="{{$model->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
                                     </p>
                                     @endif
                                     @if($model->instagram_url)
@@ -51,7 +51,7 @@
                                     @endif
                                     @if($model->linkedin_url)
                                     <p class="linkdin-icn">
-                                       <a href="{{$model->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+                                       <a href="{{$model->linkedin_url}}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                                         
                                     </p>
                                     @endif

@@ -5479,6 +5479,9 @@ a.grey-button:hover{
 	max-width: 100%;
 	object-fit: cover;
 }
+.profile-image1{
+	max-width: 40px;
+}
 .search-grid{
 	display: flex;
     justify-content: space-between;
