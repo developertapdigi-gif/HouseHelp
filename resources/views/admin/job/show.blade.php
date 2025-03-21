@@ -104,7 +104,7 @@ use App\Models\User;
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-6">
-                                        <b>Address</b>
+                                        <b>Location</b>
                                         <p>{{$model->location}}</p>
                                     </div>
                                     <div class="col-md-6">
