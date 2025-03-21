@@ -119,18 +119,18 @@ class JobController extends BaseController
                 ]);
             }
         }    
-        $lat = $request->latitude;
-        $long = $request->logitude;       
+        $lat = $request->latitude ?? $user->latitude;
+        $long = $request->logitude ?? $user->longitude;       
         $today = Carbon::today()->toDateString(); 
         $maxDistance = 50;    
         $jobsQuery = Job::select('id')
         ->whereDate('end_date', '>=', $today)
-        ->where(function ($query) use ($request) { 
-            if ($request->has('skill_id')) {
+        ->where(function ($query) use ($request) {           
+            if ($request->has('skill_id') && !empty($request->input('skill_id'))) {
                 $skillIdExplode  = explode(',',$request->input('skill_id'));
                 $query->whereIn('skill_category',$skillIdExplode);
             }                
-            if ($request->has('address')) {
+            if ($request->has('address') && !empty($request->input('address'))) {
                 $address = '%' . $request->input('address') . '%';
                 $query->where(function ($q) use ($address) {
                     $q->where('title', 'like', $address)
