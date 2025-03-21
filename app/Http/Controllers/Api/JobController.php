@@ -67,15 +67,14 @@ class JobController extends BaseController
             ->toArray(); 
         
         $jobsids = Job::select('id')
-        ->where('status', 'in', [1, 2]) 
-        ->whereDate('start_date', '>=', $today)
+        ->whereIn('status',[1, 2]) 
+        ->whereDate('end_date', '>=', $today)
         ->whereRaw("6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude))) < ?",[$lat, $long, $lat, $maxDistance])
         ->pluck('id')
         ->toArray();
         // Combine job IDs and post IDs efficiently
         $allJobIds = array_unique(array_merge($pendingApplicationsJobIds, $jobsids));
-        $postIds = array_unique($postIds);
-       
+        $postIds = array_unique($postIds);      
         $query = HomeFeed::query();      
         if (!empty($allJobIds)) {
             $query->orWhere(function ($q) use ($allJobIds) {
@@ -109,10 +108,10 @@ class JobController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi([], false,$validator->messages()->first(), 400);
         }
-        $user       = $request->user();             
-        if ($request->has('latitude') && $request->has('longitude')) {
+        $user       = $request->user();                    
+        if ($request->has('latitude') && $request->has('logitude')) {
             $latitude = $request->input('latitude');
-            $longitude = $request->input('longitude');
+            $longitude = $request->input('logitude');
             if ($user->latitude !== $latitude || $user->longitude !== $longitude) {
                 $user->update([
                     'latitude' => $latitude,
@@ -120,15 +119,16 @@ class JobController extends BaseController
                 ]);
             }
         }    
-        $lat = $request->input('latitude');
-        $long = $request->input('longitude');
+        $lat = $request->latitude;
+        $long = $request->logitude;       
         $today = Carbon::today()->toDateString(); 
         $maxDistance = 50;    
         $jobsQuery = Job::select('id')
-        ->whereDate('start_date', '>=', $today)
-        ->where(function ($query) use ($request) {             
+        ->whereDate('end_date', '>=', $today)
+        ->where(function ($query) use ($request) { 
             if ($request->has('skill_id')) {
-                $query->whereIn('skill_category', (array)$request->input('skill_id'));
+                $skillIdExplode  = explode(',',$request->input('skill_id'));
+                $query->whereIn('skill_category',$skillIdExplode);
             }                
             if ($request->has('address')) {
                 $address = '%' . $request->input('address') . '%';
@@ -138,7 +138,7 @@ class JobController extends BaseController
                 });
             }
         })
-        ->when($lat && $long, function ($query) use ($lat, $long, $maxDistance) {                
+        ->when($lat && $long, function ($query) use ($lat, $long, $maxDistance) {
             $boundingBox = [
                 'minLat' => $lat - ($maxDistance / 111),
                 'maxLat' => $lat + ($maxDistance / 111),
@@ -148,7 +148,7 @@ class JobController extends BaseController
             $query->whereBetween('latitude', [$boundingBox['minLat'], $boundingBox['maxLat']])
                   ->whereBetween('longitude', [$boundingBox['minLong'], $boundingBox['maxLong']]);
             $query->selectRaw(
-                "*, (6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance",
+                "(6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance",
                 [$lat, $long, $lat]
             )->having('distance', '<', $maxDistance);
         });      
@@ -171,34 +171,35 @@ class JobController extends BaseController
        $user = $request->user();
         $today = Carbon::today()->toDateString();
         $applicationStatuses = JobApplication::where('bidder_id', $user->id)
-            ->whereIn('status', [0, 1]) 
+            ->whereIn('status', [0, 1,3]) 
             ->select('task_id', 'status')
             ->get()
             ->groupBy('status'); 
-        $pendingApplicationsJobIds = $applicationStatuses->get(0, collect())->pluck('task_id')->toArray();
-        $acceptedApplicationsJobIds = $applicationStatuses->get(1, collect())->pluck('task_id')->toArray();
+        $pendingApplicationsJobIds    = $applicationStatuses->get(0, collect())->pluck('task_id')->toArray();
+        $acceptedApplicationsJobIds   = $applicationStatuses->get(1, collect())->pluck('task_id')->toArray();
+        $completedApplicationsJobIds  = $applicationStatuses->get(3, collect())->pluck('task_id')->toArray();
+        $allJobIds = array_unique(array_merge($acceptedApplicationsJobIds, $completedApplicationsJobIds));
         $jobsQuery = Job::query();    
         switch (strtolower($request->status)) {
             case 'ongoing':
                 $jobsQuery->whereIn('id', $acceptedApplicationsJobIds)
-                          ->where('status', 4);
+                    ->where('status', 4);
                 break;
 
             case 'upcoming':
                 $jobsQuery->whereIn('id', $acceptedApplicationsJobIds)
-                          ->whereDate('start_date', '>', $today);
+                    ->whereDate('start_date', '>', $today);
                 break;
 
             case 'new':
             case 'open':
                 $jobsQuery->whereIn('id', $pendingApplicationsJobIds)
-                          ->whereDate('end_date', '>=', $today);
+                    ->whereDate('end_date', '>=', $today);
                 break;
 
             default: // Completed
-                $jobsQuery->whereIn('id', $acceptedApplicationsJobIds)
-                          ->where('status', 6)
-                          ->whereDate('end_date', '<', $today);
+                $jobsQuery->whereIn('id', $allJobIds)
+                      ->where('status', 6);
                 break;
         }
         $pageSize = $request->input('page_size', config('app.default_page_size', 10));
