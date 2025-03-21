@@ -72,7 +72,7 @@ Endrosement Post Detail
                         <div class="col-md-8">
                             <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8 image_size">
                                 @foreach($model->gallery as $_gallery)
-                                <div data-swg data-swg-page class="col-md-3 gap-4 m-auto mt-2">
+                                <div data-swg data-swg-page class="col-md-3 gap-4 m-auto">
                                     @php 
                                     if($_gallery->type == 2){
                                     @endphp
@@ -82,7 +82,7 @@ Endrosement Post Detail
                                     @php 
                                     }else{
                                     @endphp
-                                    <img class="aspect-square object-cover w-full cursor-pointer" style="width:100%; padding:40px;"src="{{asset($_gallery->path)}}" />
+                                    <img class="aspect-square object-cover w-full cursor-pointer" style="width:100%;"src="{{asset($_gallery->path)}}" />
                                     @php
                                     }
                                     @endphp

@@ -6250,6 +6250,9 @@ table.job_completed tbody td:last-child {
 .image_size div img, .image_size div video{
     height: 187.47px;
 }
+.object-position {
+    object-position: top;
+}
 @media (min-width: 992px) {
 .frst-banner-img {
     left: 50% !important;
