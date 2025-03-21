@@ -592,4 +592,20 @@ class AuthController extends BaseController
             return $this->responseApi([], true, 'Skill Category added successfully', 200);
         }
     }
+
+    public function updateDeviceToken(Request $request){
+        $user = request()->user();
+        $validator = Validator::make($request->all(),[
+            'device_token' => 'required',
+            'device_name'=>'required'
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        }else{
+            $user->device_token = $request->device_token;
+            $user->os = $request->device_name;;
+            $user->save();
+            return $this->responseApi([], true, 'Device Token updates successfully', 200);
+        }
+    }
 }

@@ -512,7 +512,15 @@ class PostController extends BaseController
             return $this->responseApi([], false,$validator->messages()->first(), 417);
         } else {           
             $user       = $request->user();
-            Post::where('author_id',$user->id)->where('id',$request->post_id)->first()->delete();    
+            $model = Post::where('author_id',$user->id)->where('id',$request->post_id)->first();
+            if($model){
+                PostComment::where('post_id',$model->id)->delete();
+                PostLike::where('post_id',$model->id)->delete();
+                PostEndorsement::where('post_id',$model->id)->delete();
+                PostGallery::where('post_id',$model->id)->delete();
+                Notification::where('reference_id',$model->id)->wherein('type',[7,14,15,16,17,18])->delete();
+                $model->delete();
+            }    
             return $this->responseApi([], true, 'Post Deleted', 200);
         }
     }
