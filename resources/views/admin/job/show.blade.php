@@ -27,7 +27,7 @@ use App\Models\User;
                         @endphp
                         <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
                         @php 
-                        }elseif($model->is_hired == 1 && $model->start_date <= $today && $model->end_date >= $today && $model->status != 6){
+                        }elseif($model->is_hired == 1 && $model->end_date <= $today && $model->status != 6){
                         @endphp
                         <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-check"></i>Complete Job</button>
                         @php

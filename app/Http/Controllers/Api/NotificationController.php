@@ -49,7 +49,7 @@ class NotificationController extends BaseController
 
 	public function unreadCount(Request $request){
 		$user = $request->user(); 
-		$count = Notification::where('receiver_id',$user->id)->where('is_viewed',0)->count();
+		$count = Notification::where('receiver_id',$user->id)->whereNotNull('type_text')->where('is_viewed',0)->count();
 		return $this->responseApi(['count'=>$count], true,'Notification fetched', 200);
 	}
 

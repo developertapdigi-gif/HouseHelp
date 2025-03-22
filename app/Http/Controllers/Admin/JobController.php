@@ -720,7 +720,7 @@ class JobController extends Controller
                         'sender_id'=>$userID,
                         'receiver_id'=>$_trader->bidder_id,
                         'reference_id'=>$request->id,
-                        'message'=> ucfirst(Auth::user()->agency_name).'has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
+                        'message'=> ucfirst(Auth::user()->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                     ]);
                 if($_trader->device_token){
                     
@@ -729,7 +729,7 @@ class JobController extends Controller
                             'token' =>$_trader->device_token,
                             'notification' => [
                                 'title' =>'Job Completed',
-                                'body'  =>ucfirst(Auth::user()->agency_name).'has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
+                                'body'  =>ucfirst(Auth::user()->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                             ],
                             'data'=>[
                                 'notification_id'=>(string)$savedNotification->id,
