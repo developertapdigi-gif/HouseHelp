@@ -16,20 +16,23 @@ class PostResource extends JsonResource
     {
         $user        = $request->user();  
         $postLike    = PostLike::where('post_id',$this->id)->where('user_id',$user->id)->first();       
-        $hasEndorse  = PostEndorsement::where('post_id',$this->id)
-                        ->where('user_id',$user->id)->first(); 
-        $isTagged = $isEndorse = false; 
+        $hasEndorse  = PostEndorsement::where('post_id',$this->id)->where('user_id',$user->id)->first(); 
+        $comments   = $this->comments;
+        $likes      = $this->likes; 
+        
+        $isFriend = $isOwner = $isTagged = $isEndorse = false; 
         if($hasEndorse && $hasEndorse->status==1){
             $isEndorse = true;
         }
         if($hasEndorse){
             $isTagged = true;
         }
-        $comments   = $this->comments;
-        $likes      = $this->likes;
-        $isOwner    = false;
+                 
         if($user->id==$this->author_id){
             $isOwner    = true;
+        }
+        if($user->id!=$this->author_id && $user->isFriend($this->author_id,$user->id)){
+            $isFriend    = true;
         }
         $endorsements = $this->endorsements;
         $taggedUsers = null;
@@ -45,6 +48,7 @@ class PostResource extends JsonResource
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
+            'is_connection'=>$isFriend,
             'is_endorsement'=>$isEndorse,
             'is_tagged'=>$isTagged,
             'is_editable'=>$isEditable,

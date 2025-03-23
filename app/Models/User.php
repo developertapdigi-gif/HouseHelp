@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Support\Facades\DB;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Cashier\Billable;
 use App\Http\Resources\{BadgeResource,SkillResource,ExperienceCertificateResource};
@@ -94,7 +95,21 @@ class User extends Authenticatable
     {
         return $this->hasOne(AgencySubscription::class,'agency_id','id')->where('payment_status',1);
     }
+    public function isFriend($currentUserId, $targetUserId) {      
+        $isFriend = DB::table('user_connections')
+            ->where(function ($query) use ($currentUserId, $targetUserId) {
+                $query->where('user_id', $currentUserId)
+                      ->where('connection_id', $targetUserId);
+            })
+            ->orWhere(function ($query) use ($currentUserId, $targetUserId) {
+                $query->where('user_id', $targetUserId)
+                      ->where('connection_id', $currentUserId);
+            })
+            ->where('status', 1) 
+            ->exists();
 
+        return $isFriend;
+    }
     public function getApiData($user){
         $isonline = false;
         if($user->active_status == 1){
