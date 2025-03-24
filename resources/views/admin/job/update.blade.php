@@ -83,14 +83,15 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
             </div>
+            
+
+            </div>
             <div class="col-4 d-none" id="other_skill">
                 <label class="form-label">Other Skill</label>
                 <div class="input-group">
                   <input id="other_skill" name="other_skill" class="form-control @error('other_skill') is-invalid @enderror" type="text" value="{{ old('other_skill') }}">
                 </div>
                 </div>
-
-            </div>
             <div class="row">
                 <div class="col-4">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
@@ -326,6 +327,30 @@ try {
     return false;
 }
 }, "End date must be greater than start date."); 
+$.validator.addMethod("otherSkill", function(value,element, params){
+        var select = document.getElementById("skill_category");
+        var selectedIndex = select.selectedIndex;
+        var options = select.options;
+        var selectedValue = options[selectedIndex].value;
+        if(selectedValue == '2800000'){
+            if(value){
+                return true;
+            }else{
+                return false;
+            }
+        }else{
+            return true;
+        }
+    }, "Other Skill is required.");
+$('#skill_category').on('change', function (e) {
+  var optionSelected = $("option:selected", this);
+  var valueSelected = this.value;
+  if(valueSelected == 2800000){
+    $('#other_skill').removeClass('d-none');
+  }else{
+    $('#other_skill').addClass('d-none');
+  }
+});
  var createform = $('#createform');
     createform.validate({
         ignore: [],
@@ -371,6 +396,9 @@ try {
             maximum_price:{
                 required:true,
                 payment_range : true
+            },
+            other_skill:{
+                otherSkill : true
             }
         },
         submitHandler: function(form) {
@@ -399,23 +427,6 @@ try {
            
         }
     });
-    $('#skill_category').on('change', function (e) {
-  var optionSelected = $("option:selected", this);
-  var valueSelected = this.value;
-  if(valueSelected == 2800000){
-    $('#other_skill').removeClass('d-none');
-    createform.validate({
-        ignore: [],
-        rules: {
-            other_skill: {
-                required: true,
-                minlength: 3
-            },
-        }
-    });
-  }else{
-    $('#other_skill').addClass('d-none');
-  }
-});
+
 </script>
 @endsection
