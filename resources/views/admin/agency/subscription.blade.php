@@ -26,7 +26,7 @@
 
                         </div>
                         <div class="sub-top-price">
-                            <p>{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
+                            <p class="job_posting">{{$activeSubscription->job_limit - $activeSubscription->used_job_qty}}</p>
                             <p class="candidate-recommend">{{$talent_matching}}</p>
                             
                         </div>

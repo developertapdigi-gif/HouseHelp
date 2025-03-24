@@ -45,8 +45,10 @@ class StripeEventListener
                             ->first();
                 if($subType==1){           
                        $job_limit = $plan->job_limit;
+                       $tradesman_limit = $plan->tradesman_limit;
                 }else{
                        $job_limit = $plan->job_limit * 12; 
+                       $tradesman_limit = $plan->tradesman_limit*12;
                 }
                 if($activeSub){
                     $subscriptions = Subscription::query()->active()->get();
@@ -59,14 +61,15 @@ class StripeEventListener
                             }
                         }
                     }
-                    $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$plan->tradesman_limit;
-                    $activeSub->job_limit           = $activeSub->job_limit+$plan->job_limit;
+                    $activeSub->tradesman_limit     = $activeSub->tradesman_limit+$tradesman_limit;
+                    $activeSub->job_limit           = $activeSub->job_limit+$job_limit;
                     $activeSub->subscription_type   = $subType;
                     $activeSub->plan_id             = $plan->id;
                     $start_date                     = date('Y-m-d H:i:s',strtotime($activeSub->end_date.' 1 day'));
                     if($subType==1){           
                        $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 1 months")); 
                        $job_limit = $plan->job_limit;
+                       
                     }else{
                        $end_date   = date('Y-m-d H:i:s',strtotime("$start_date + 12 months"));
                        $job_limit = $plan->job_limit * 12; 
@@ -79,7 +82,7 @@ class StripeEventListener
                         'agency_id'=>$user->id,
                         'plan_id'=>$plan->id,
                         'payment_status'=>1,          
-                        'tradesman_limit'=>$plan->tradesman_limit,
+                        'tradesman_limit'=>$tradesman_limit,
                         'job_limit'=>$job_limit,
                         'subscription_type'=>$subType,
                         'amount'=>($planData['amount']/100),
@@ -164,17 +167,18 @@ class StripeEventListener
                     if(!preg_match('/addon=([^&]+)/', $event->payload['data']['object']['success_url'], $matches)){
                         return;
                     }
-                    $job_limit = 0;                    
+                    $tradesman_limit = $job_limit = 0;                    
                     $addonId = $matches[1];
+                    $pay_plan = SubscriptionPlans::find(6);
                     foreach(explode("-",$addonId) as $addon_id){
                         $checkAddonPlan =PlansAddon::find($addon_id);
                         if($checkAddonPlan->name == "Job posting")
-                        $job_limit = 1;
-                        if (str_contains($checkAddonPlan->name, 'Job Post') || str_contains($checkAddonPlan->name, 'job post') || str_contains($checkAddonPlan->name, 'Job post') || str_contains($checkAddonPlan->name, 'job Post')) {
-                            $job_limit = $pay_plan->job_limit+1;
+                        //$job_limit = 1;
+                        if (str_contains($checkAddonPlan->name, 'Job Post')) {
+                            $job_limit = 1;
                         }
-                        if(str_contains($checkAddonPlan->name, 'Candidate') || str_contains($checkAddonPlan->name, 'candidate')){
-                            $tradesman_limit = $activeSub->tradesman_limit+2;
+                        if(str_contains($checkAddonPlan->name, 'Candidate')){
+                            $tradesman_limit = 2;
                         }
                     }
                     $start_date = date('Y-m-d H:i:s');
