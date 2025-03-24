@@ -1056,6 +1056,9 @@ header {
 .mt-5{
     margin-top: 3rem !important;
 }
+.mt-5.profile_logout {
+    margin-bottom: 35px;
+}
 
 .skill-sub-footer-icons p {
 
@@ -5348,6 +5351,9 @@ a.grey-button:hover{
 	display: flex;
 	min-width: 300px;
   }
+  .comment-buttons.endorsement_posts{
+    min-width: fit-content;
+}
   .red-border-btn {
     border: 1px solid #e50808 !important;
     background-color: #fff;

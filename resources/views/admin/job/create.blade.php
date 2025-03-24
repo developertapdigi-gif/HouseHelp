@@ -324,6 +324,31 @@ try {
 }
 }, "End date must be greater than start date."); 
 
+$.validator.addMethod("otherSkill", function(value,element, params){
+        var select = document.getElementById("skill_category");
+        var selectedIndex = select.selectedIndex;
+        var options = select.options;
+        var selectedValue = options[selectedIndex].value;
+        if(selectedValue == '2800000'){
+            if(value){
+                return true;
+            }else{
+                return false;
+            }
+        }else{
+            return true;
+        }
+    }, "Other Skill is required.");
+$('#skill_category').on('change', function (e) {
+  var optionSelected = $("option:selected", this);
+  var valueSelected = this.value;
+  if(valueSelected == 2800000){
+    $('#other_skill').removeClass('d-none');
+  }else{
+    $('#other_skill').addClass('d-none');
+  }
+});
+
  var createform = $('#createform');
     createform.validate({
         ignore: [],
@@ -372,6 +397,9 @@ try {
             maximum_price:{
                 required:true,
                 payment_range : true
+            },
+            other_skill:{
+                otherSkill : true
             }
         },
         submitHandler: function(form) {
@@ -402,23 +430,6 @@ try {
         }
     });
  
-$('#skill_category').on('change', function (e) {
-  var optionSelected = $("option:selected", this);
-  var valueSelected = this.value;
-  if(valueSelected == 2800000){
-    $('#other_skill').removeClass('d-none');
-    createform.validate({
-        ignore: [],
-        rules: {
-            other_skill: {
-                required: true,
-                minlength: 3
-            },
-        }
-    });
-  }else{
-    $('#other_skill').addClass('d-none');
-  }
-});
+
 </script>
 @endsection

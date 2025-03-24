@@ -17,7 +17,7 @@
                                 <p> {{$_postendrose->post->location}}</p>
                                 <p>{{date("d-m-Y",strtotime($_postendrose->post->updated_at))}}</p>
                             </div> 
-                            <div class="not-time comment-buttons">
+                            <div class="not-time comment-buttons endorsement_posts">
                             <a href="{{route('endrosement-post.show',$_postendrose->post_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
                                 @if($_postendrose->like && $_postendrose->like->user_id == Auth::user()->id)
                                     @if($_postendrose->like->endorsement_id == $_postendrose->id)

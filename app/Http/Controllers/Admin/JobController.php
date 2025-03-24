@@ -172,12 +172,12 @@ class JobController extends Controller
                 
                 
             }   
-            unset($input['other_skill']);    
+            unset($input['other_skill']);   
        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
             if(!empty($subscription) && $request->status != 0){
                 $subscription->increment('used_job_qty', 1);
             }
-        $model = Job::create($input);
+       // $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
 

@@ -55,6 +55,7 @@ class AuthController extends BaseController
                 if($user->status==0){    
                    $this->sendOtp($user);
                 }
+                $update = User::where('device_tone', $request->device_token)->update(['device_token' => null]);;
                 $user->os = $request->os;
                 $user->device_token = $request->device_token;
                 $user->is_logged_in = 1;
@@ -602,9 +603,11 @@ class AuthController extends BaseController
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
         }else{
-            $user->device_token = $request->device_token;
-            $user->os = $request->device_name;;
-            $user->save();
+            if($user->device_token != $request->device_token){
+                $user->device_token = $request->device_token;
+                $user->os = $request->device_name;;
+                $user->save();                
+            }
             return $this->responseApi([], true, 'Device Token updates successfully', 200);
         }
     }
