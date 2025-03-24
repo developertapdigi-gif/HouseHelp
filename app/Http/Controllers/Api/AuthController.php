@@ -455,7 +455,8 @@ class AuthController extends BaseController
             ->toArray();
         $allUserIds = array_merge($sentFriedIds, $recievedFriedIds);
         $friendsIds    = $allUserIds ? implode(',', $allUserIds):  0;      
-        $condition = "id!={$user->id} and user_type=3 and id not in($friendsIds)";         
+        //$condition = "id!={$user->id} and user_type=3 and id not in($friendsIds)";         
+        $condition = "id!={$user->id} and user_type=3";         
         if($request->term){
             $query = $request->term;
             $condition .= " and (first_name like '%$query%' or last_name like '%$query%' or email like '%$query%' or address like '%$query%')";
