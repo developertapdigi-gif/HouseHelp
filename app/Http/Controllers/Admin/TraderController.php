@@ -123,7 +123,7 @@ class TraderController extends Controller
     public function edit(string $id)
     {
         $model = User::find($id);
-        $skill_categories =SkillCategory::getAllSkillCategory();
+        $skill_categories =SkillCategory::getAllSkillCategoryCreate();
         $badges =Badge::getAllBadges();
         return view('admin.trader.update',
             [
@@ -149,9 +149,26 @@ class TraderController extends Controller
             'address'=>'required',
             'badge_id'=>'required',
             'skill_category_id'=>'required',
+            'other_skill'=>'nullable'
             //'profile_picture'=> ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
         ]);
-        $input       = $request->all();     
+        $input       = $request->all();   
+        $other_skill = $request->other_skill;
+            if($other_skill){
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $input['skill_category_id'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $input['skill_category_id'] = $other_id->id;
+                }
+                
+                
+            }   
+            unset($input['other_skill']);  
         $model->update($input);
         
         return redirect('trader')->with('success', 'Trader has been updated successfully!');

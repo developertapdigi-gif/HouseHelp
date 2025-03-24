@@ -91,10 +91,10 @@
                 <label class="form-label">Skill Category<span class="text-danger">*</span></label>
                 <div class="input-group">
 
-                    <select name="skill_category_id" class="form-control form-select" aria-label="Default select example">
+                    <select name="skill_category_id" id="skill_category" class="form-control form-select" aria-label="Default select example">
                         <option value="">Select Skill Category</option>
                         @foreach ($skill_categories as $skillcategory)
-                            <option value="{{ $skillcategory->id}}" {{ ($skillcategory->id == $model->skill_category_id)?'selected':''}}>{{ $skillcategory->name }}</option>
+                            <option value="{{ $skillcategory['id']}}" {{ ($skillcategory['id'] == $model->skill_category_id)?"selected":""}}>{{ $skillcategory['name'] }}</option>
                         @endforeach
 
                       </select>
@@ -120,6 +120,12 @@
                   @enderror
               </div>
             </div>
+            <div class="col-6 d-none" id="other_skill">
+                <label class="form-label">Other Skill</label>
+                <div class="input-group">
+                  <input id="other_skill" name="other_skill" class="form-control @error('other_skill') is-invalid @enderror" type="text" value="{{ old('other_skill') }}">
+                </div>
+                </div>
             <div class="row mt-3">
               
               <div class="col-6">
@@ -154,6 +160,30 @@
 @endsection
 @section('script')
 <script type="text/javascript">
+  $.validator.addMethod("otherSkill", function(value,element, params){
+        var select = document.getElementById("skill_category");
+        var selectedIndex = select.selectedIndex;
+        var options = select.options;
+        var selectedValue = options[selectedIndex].value;
+        if(selectedValue == '2800000'){
+            if(value){
+                return true;
+            }else{
+                return false;
+            }
+        }else{
+            return true;
+        }
+    }, "Other Skill is required.");
+$('#skill_category').on('change', function (e) {
+  var optionSelected = $("option:selected", this);
+  var valueSelected = this.value;
+  if(valueSelected == 2800000){
+    $('#other_skill').removeClass('d-none');
+  }else{
+    $('#other_skill').addClass('d-none');
+  }
+});
     var createform = $('#createform');
     createform.validate({
         ignore: [],
@@ -179,6 +209,9 @@
             },
             badge_id:{
                 required:true,
+            },
+            other_skill:{
+                otherSkill : true
             }
         },
 
