@@ -723,13 +723,14 @@ class JobController extends Controller
                         'reference_id'=>$request->id,
                         'message'=> ucfirst(Auth::user()->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                     ]);
-                if($_trader->device_token){
+                    $trader_user = User::find($_trader->bidder_id);
+                if($trader_user->device_token){
                     
                     $notification->sendNotification([
                         'message' => [
-                            'token' =>$_trader->device_token,
+                            'token' =>$trader_user->device_token,
                             'notification' => [
-                                'title' =>'Job Completed',
+                                'title' =>'Completed Job',
                                 'body'  =>ucfirst(Auth::user()->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                             ],
                             'data'=>[
@@ -744,8 +745,9 @@ class JobController extends Controller
                 $trader_email = $_trader->trader->email;
                 $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
                 Mail::to($trader_email)->send(new CompleteJob($data));
-                return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
+                
             }
+            return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
         }
     }
     public function cancelJob(Request $request){

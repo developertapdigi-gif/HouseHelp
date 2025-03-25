@@ -138,8 +138,19 @@ class JobController extends BaseController
                 });
             }
         })
-        ->when($lat && $long, function ($query) use ($lat, $long, $maxDistance) {   
-            $query->whereRaw("6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude))) < ?",[$lat, $long, $lat, $maxDistance]);
+        ->when($lat && $long, function ($query) use ($lat, $long, $maxDistance) {
+            $boundingBox = [
+                'minLat' => $lat - ($maxDistance / 111),
+                'maxLat' => $lat + ($maxDistance / 111),
+                'minLong' => $long - ($maxDistance / (111 * cos(deg2rad($lat)))),
+                'maxLong' => $long + ($maxDistance / (111 * cos(deg2rad($lat)))),
+            ];
+            $query->whereBetween('latitude', [$boundingBox['minLat'], $boundingBox['maxLat']])
+                  ->whereBetween('longitude', [$boundingBox['minLong'], $boundingBox['maxLong']]);
+            $query->selectRaw(
+                "(6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance",
+                [$lat, $long, $lat]
+            )->having('distance', '<', $maxDistance);
         });      
         $jobIds = $jobsQuery->pluck('id');       
         $pageSize = $request->input('page_size', config('app.default_page_size', 10));
