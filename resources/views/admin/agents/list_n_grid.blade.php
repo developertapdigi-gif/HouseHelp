@@ -195,6 +195,7 @@ function activateRecord(id,status){
                 cancelButton: "btn fw-bold btn-secondary",
             },
         }).then((result) => {
+            $('.loader').show();
             if (result.isConfirmed) {
                 var url = "{{ route('agent.changestatus', ':id') }}";
                 url = url.replace(':id', id);
@@ -208,6 +209,7 @@ function activateRecord(id,status){
                                 $('.approve-'+id).addClass('d-none');
                                 $('.decline-'+id).removeClass('d-none');
                             }
+                            $('.loader').hide();
                         ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Changed Successfully.", "success");
@@ -239,6 +241,7 @@ function deleteRecord(id) {
             },
         }).then((result) => {
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('agent.destroy', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
@@ -248,6 +251,7 @@ function deleteRecord(id) {
                     url: url,
                     type: "DELETE",
                     success: function(response) {
+                        $('.loader').hide();
                         ajax_table.ajax.reload();
                         if (response.data) {
                             Swal.fire("Done!", "Deleted Successfully.", "success");

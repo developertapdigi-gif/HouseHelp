@@ -428,6 +428,7 @@ $('#filter_form').submit(function(e){
     e.preventDefault();
     var name = $('.rating').prop('value');
     var comment = $('#comment').val();
+    $('.loader').show();
     $.ajax({
         type: "POST",
         url: "{{route('job.rating')}}",
@@ -438,6 +439,7 @@ $('#filter_form').submit(function(e){
             "comment": comment
         }
     }).done(function( response ) {
+        $('.loader').hide();
         location.reload();
         if (response.status==true) {
             Swal.fire("Done!", "Rating added Successfully.", "success");
@@ -524,6 +526,7 @@ $('#complaint_form').submit(function(e){
     e.preventDefault();
     var name = $('.complaint').prop('value');
     var description = $('#description').val();
+    $('.loader').show();
     $.ajax({
         type: "POST",
         url: "{{route('job.complaint')}}",
@@ -533,6 +536,7 @@ $('#complaint_form').submit(function(e){
             "description": description
         }
     }).done(function( response ) {
+        $('.loader').hide();
         if (response.status==true) {
                         Swal.fire("Done!", "Report added Successfully.", "success");
                         window.location.reload();
@@ -558,8 +562,8 @@ function approveEmployee(id,status) {
                 cancelButton: "btn fw-bold btn-secondary",
             },
         }).then((result) => {
+            $('.loader').show();
             if (result.isConfirmed) {
-                $('.loader').show();
                 var url = "{{ route('job.approveemployee') }}";               
                 $.ajax({
                     headers: {
@@ -603,8 +607,8 @@ function rejectEmployee(id,status) {
                 cancelButton: "btn fw-bold btn-secondary",
             },
         }).then((result) => {
+            $('.loader').show();
             if (result.isConfirmed) {
-                $('.loader').show();
                 var url = "{{ route('job.rejectEmployee') }}";               
                 $.ajax({
                     headers: {
@@ -648,8 +652,8 @@ function completeJob(id) {
                 cancelButton: "btn fw-bold btn-secondary",
             },
         }).then((result) => {
+            $('.loader').show();
             if (result.isConfirmed) {
-                $('.loader').show();
                 var url = "{{ route('job.completeJob') }}";               
                 $.ajax({
                     headers: {
@@ -694,8 +698,8 @@ function cancelJob(id) {
                 cancelButton: "btn fw-bold btn-secondary",
             },
         }).then((result) => {
+            $('.loader').show();
             if (result.isConfirmed) {
-                $('.loader').show();
                 var url = "{{ route('job.cancelJob') }}";               
                 $.ajax({
                     headers: {
