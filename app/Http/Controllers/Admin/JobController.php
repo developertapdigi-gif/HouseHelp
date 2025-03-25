@@ -666,7 +666,7 @@ class JobController extends Controller
                     'message' => [
                         'token' =>$job_application->trader->device_token,
                         'notification' => [
-                            'title' =>'Job Completed',
+                            'title' =>'Job Extended',
                             'body'  => ucfirst(Auth::user()->agency_name).' has extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
                         ],
                         'data'=>[
