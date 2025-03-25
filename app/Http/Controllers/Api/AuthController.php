@@ -55,7 +55,7 @@ class AuthController extends BaseController
                 if($user->status==0){    
                    $this->sendOtp($user);
                 }
-                $update = User::where('device_tone', $request->device_token)->update(['device_token' => null]);;
+                $update = User::where('device_token', $request->device_token)->update(['device_token' => null]);;
                 $user->os = $request->os;
                 $user->device_token = $request->device_token;
                 $user->is_logged_in = 1;
