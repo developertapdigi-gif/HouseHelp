@@ -177,7 +177,7 @@ class JobController extends Controller
             if(!empty($subscription) && $request->status != 0){
                 $subscription->increment('used_job_qty', 1);
             }
-       // $model = Job::create($input);
+        $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
 
@@ -374,7 +374,7 @@ class JobController extends Controller
                 'message' => [
                     'token' =>$model->trader->device_token,
                     'notification' => [
-                        'title' =>'Bid Accepted',
+                        'title' =>'Application Accepted',
                         'body'  =>ucfirst(Auth::user()->agency_name).' has accepted your request for work at '.$job->location.'. You can now message them from the app.'
                     ],
                     'data'=>[
