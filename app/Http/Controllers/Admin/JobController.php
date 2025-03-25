@@ -348,9 +348,10 @@ class JobController extends Controller
         $job = Job::find($model->task_id);
         $job->update(['is_hired'=>1]);
         $today      = date('Y-m-d 00:00:00');
-        /* if($job->status != 4 && $job->start_date == $today){
+        $count = JobApplication::where('task_id',$model->task_id)->where('status',1)->count();
+        if($job->status != 4 && $job->start_date == $today && $count == $job->number_of_employees){
             $job->update(['status'=>4]);
-        } */
+        } 
         /* Send email to Trader*/
         $name = $model->trader->first_name;
         $trader_email = $model->trader->email;
@@ -423,7 +424,7 @@ class JobController extends Controller
                 'message' => [
                     'token' =>$model->trader->device_token,
                     'notification' => [
-                        'title' =>'Bid Rejected',
+                        'title' =>'Application Rejected',
                         'body'  => ucfirst(Auth::user()->agency_name).' has rejected your request for work at '.$job->location.'.'
                     ],
                     'data'=>[
@@ -809,8 +810,9 @@ class JobController extends Controller
                 $trader_email = $_trader->trader->email;
                 $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
                 Mail::to($trader_email)->send(new CancelJob($data));
-                return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
+                
             }
+            return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
         }else{
             return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
         }
