@@ -356,13 +356,13 @@ class PostController extends BaseController
                                 'message' => [
                                     'token' =>$agency->device_token,
                                     'notification' => [
-                                        'title' =>'Endorsement Post',
+                                        'title' =>'Endorsement Received',
                                         'body'  =>$agency->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
                                     ],
                                     'data'=>[
-                                        'notification_id'=>$notification->id,
+                                        'notification_id'=>(string)$notification->id,
                                         'type'=>'agency_endorsement_post',
-                                        'id'=>$post->id
+                                        'id'=>(string)$post->id
                                     ]
                                 ]
                             ]);
@@ -474,13 +474,13 @@ class PostController extends BaseController
                                 'message' => [
                                     'token' =>$agency->device_token,
                                     'notification' => [
-                                        'title' =>'Endorsement Post',
+                                        'title' =>'Endorsement Received',
                                         'body'  =>$agency->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
                                     ],
                                     'data'=>[
-                                        'notification_id'=>$notification->id,
+                                        'notification_id'=>(string)$notification->id,
                                         'type'=>'agency_endorsement_post',
-                                        'id'=>$post->id
+                                        'id'=>(string)$post->id
                                     ]
                                 ]
                             ]);

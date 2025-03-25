@@ -60,14 +60,28 @@ class AgentController extends Controller
      */
     public function create()
     {
-        $status = User::STATUS;;
-        $skill_categories =SkillCategory::getAllSkillCategory();
-        $badges =Badge::getAllBadges();
-        return view('admin.agents.create',[
-            'status'=>$status,
-            'skill_categories'=>$skill_categories,
-            'badges'=>$badges
-        ]);
+        $user = Auth::user(); 
+        $sub_user = 0;
+        if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->id;
+        }else if($user->user_type == User::ROLE['agency']){
+            $agency_id = $user->agency_id;
+            $sub_user = 1;
+        }
+        $sub_users = User::where('agency_id',$agency_id)->count();
+        if( $sub_users < 5){
+            $status = User::STATUS;;
+            $skill_categories =SkillCategory::getAllSkillCategory();
+            $badges =Badge::getAllBadges();
+            return view('admin.agents.create',[
+                'status'=>$status,
+                'skill_categories'=>$skill_categories,
+                'badges'=>$badges
+            ]);
+        }else{
+            return redirect('dashboard')->with('error', "Your limit has been completed!");
+        }
+        
     }
 
     /**

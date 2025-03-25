@@ -666,7 +666,7 @@ class JobController extends Controller
                     'message' => [
                         'token' =>$job_application->trader->device_token,
                         'notification' => [
-                            'title' =>'Job Extended',
+                            'title' =>'Extended Job Date',
                             'body'  => ucfirst(Auth::user()->agency_name).' has extended the work at '.$job_application->job->location.' to '.date("d-m-Y", strtotime($request->extension_date)).'.'
                         ],
                         'data'=>[
@@ -789,12 +789,13 @@ class JobController extends Controller
                     'reference_id'=>$request->id,
                     'message'=> 'The job '.$job->title.' is cancelled by '.Auth::user()->agency_name.'.'
                 ]);
-                if($_trader->device_token){
+                $trader_user = User::find($_trader->bidder_id);
+                if($trader_user->device_token){
                     $notification->sendNotification([
                         'message' => [
-                            'token' =>$_trader->device_token,
+                            'token' =>$trader_user->device_token,
                             'notification' => [
-                                'title' =>'Job Canceled',
+                                'title' =>'Cancel Job',
                                 'body'  =>'The job '.$job->title.' is cancelled by '.Auth::user()->agency_name.'.'
                             ],
                             'data'=>[

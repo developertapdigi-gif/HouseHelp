@@ -16,6 +16,8 @@ use App\Models\User;
                     <div class="right-title me-0">
                         @php
                         $style= "";
+                        $endDate = strtotime($model['end_date']);
+                        $hrsDiff = ((time()-$endDate) / 60)/60;
                         if(strtotime($model->end_date) >= strtotime(date('Y-m-d'))){
                             $style= "";
                         }else{
@@ -27,7 +29,7 @@ use App\Models\User;
                         @endphp
                         <button class="primary-btn blue-button" onclick="cancelJob({{$model->id}})"><i class="fas fa-times"></i>Cancel Job</button>
                         @php 
-                        }elseif($model->is_hired == 1 && $model->end_date <= $today && $model->status != 6){
+                        }elseif($model->is_hired == 1 && $hrsDiff>=48 && $model->status == 4){
                         @endphp
                         <button class="primary-btn blue-button" onclick="completeJob({{$model->id}})"><i class="fas fa-check"></i>Complete Job</button>
                         @php
