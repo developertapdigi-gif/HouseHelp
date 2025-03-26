@@ -102,7 +102,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                   if($_message->sender->logo && (File::exists(public_path($_message->sender->logo)))){
                      $url = asset($_message->sender->logo);
                   }else if($_message->sender->profile_picture && (File::exists(public_path($_message->sender->profile_picture)))){
-                        $url = asset($_message->receiver->profile_picture);
+                        $url = asset($_message->sender->profile_picture);
                   }else{
                      $url = url('/').'/images/icons/Profile.svg';}
                }

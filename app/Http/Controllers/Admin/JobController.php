@@ -28,11 +28,11 @@ class JobController extends Controller
         $currentDate = date('Y-m-d'); 
         $user = Auth::user();
         if($user->user_type == User::ROLE['agency']){
-            $condition = "agency_id = '$user->id'";
+            $condition = 'agency_id = '.$user->id;;
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
         }else{
-            $condition = "agency_id = '$user->agency_id'";
+            $condition = 'agency_id = '.$user->agency_id;
         }
         if(!empty($request->all())){
             $query = $request->query('title');
@@ -49,7 +49,7 @@ class JobController extends Controller
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->type==$text[4]){ // complete
-            $condition .= " and status = 6 or DATE(end_date) < '$today'";
+            $condition .= " and (status = 6 or DATE(end_date) < '$today')";
         }else if($request->type==$text[1]){ // open
             $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{ // draft

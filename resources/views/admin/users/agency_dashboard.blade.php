@@ -191,36 +191,65 @@ Dashboard
 @section('script')
 <script src="{{ asset('js/apexcharts.min.js') }}"></script> 
 <script>
-  var options = {
-          series: [{{$ongoingJobs->total()}}, {{$upcomingJobs->total()}}, {{$completedJobs->total()}}, {{$asignedJobs->total()}}],
-          chart: {
-          type: 'donut',
-        },
-        labels: ['Ongoing', 'Upcoming', 'Completed', 'Open'],
-        dataLabels: {
-          enabled: false
-        },
-        responsive: [{
-          breakpoint: 320,
-          options: {
-            chart: {
-              width: 200
-            },
-            colors: ['#004aad','#e2e5ec'],
-            legend: {
-              position: 'bottom'
-            }
-          }
-        }],
-        legend: {
-          position: 'bottom',
-          offsetY: 0,
-          height: 100,
-        },
-        colors: ['#034bad', '#0ab39c', '#f6b84b', '#f06548'],
-        };
+  // Calculate series data
+  var seriesData = [{{$ongoingJobs->total()}}, {{$upcomingJobs->total()}}, {{$completedJobs->total()}}, {{$asignedJobs->total()}}];
+  
+  // Check if all values are zero
+  var isChartEmpty = seriesData.every(value => value === 0);
 
-        var chart = new ApexCharts(document.querySelector("#myChart"), options);
-        chart.render();
+  // Set data for empty chart
+  if (isChartEmpty) {
+    seriesData = [1]; // Placeholder value for empty chart
+  }
+
+  var options = {
+    series: seriesData,
+    chart: {
+      type: 'donut',
+    },
+    labels: isChartEmpty ? ['No Data Available'] : ['Ongoing', 'Upcoming', 'Completed', 'Open'],
+    dataLabels: {
+      enabled: false
+    },
+    responsive: [{
+      breakpoint: 320,
+      options: {
+        chart: {
+          width: 200
+        },
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }],
+    legend: {
+      position: 'bottom',
+      offsetY: 0,
+      height: 100,
+    },
+    colors: isChartEmpty ? ['#e2e5ec'] : ['#034bad', '#0ab39c', '#f6b84b', '#f06548'],
+    states: {
+      hover: {
+        filter: {
+          type: 'lighten',
+          value: 0.35,
+        }
+      }
+    },
+    tooltip: {
+      enabled: true,
+      y: {
+        formatter: function (value, { seriesIndex, w }) {
+          if (isChartEmpty) {
+            return 'N/A';
+          }
+          return value;
+        }
+      }
+    }
+  };
+
+  var chart = new ApexCharts(document.querySelector("#myChart"), options);
+  chart.render();
 </script>
 @endsection
