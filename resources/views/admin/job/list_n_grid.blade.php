@@ -39,6 +39,7 @@
     @if(request()->mode=='grid')
     <div class="row">
     <form method="GET" action="{{ request()->fullUrl() }}" id="form_grid">
+    <input type="hidden" name="type" value="{{request()->type}}">
     <input type="hidden" name="mode" value="grid">
     <div class="form-check filter-block filter-grid search-grid">
         <div class="col-md-3">

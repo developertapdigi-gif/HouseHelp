@@ -25,7 +25,6 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
-       // print_r($request->all());die;
         $currentDate = date('Y-m-d'); 
         $user = Auth::user();
         if($user->user_type == User::ROLE['agency']){
