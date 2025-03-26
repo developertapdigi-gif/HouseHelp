@@ -177,7 +177,7 @@ class MessagesController extends Controller
                         ],
                         'data'=>[
                             'type'=>'friend_message_sent',
-                            
+                            'id'=>(string)$sender->id
                         ]
                     ]
                 ]);

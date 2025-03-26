@@ -43,7 +43,10 @@ class AuthController extends BaseController
                 }   
                 if($user->status == 0){ // user block
                     return $this->responseApi([], false, __('Your account has been blocked by Tradehook. Please contact us.'), 400);
-                }  
+                } 
+                if($user->status == 2){ // Deactivate block
+                    return $this->responseApi([], false, __('Your account has been deactivated. Please contact us.'), 400);
+                }   
                 #DB::table('oauth_access_tokens')->where('user_id',$user->id)->delete();         
                 $tokenResult = $user->createToken('authToken');
                 $token = $tokenResult->token;
