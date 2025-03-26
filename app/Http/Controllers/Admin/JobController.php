@@ -458,11 +458,11 @@ class JobController extends Controller
         $today  = date('Y-m-d 00:00:00');
         $text   = Job::JOBLABEL;
         if($user->user_type == User::ROLE['agency']){
-            $condition = "agency_id = '$user->id'";
+            $condition = 'agency_id = '.$user->id;
         }elseif($user->user_type == User::ROLE['admin']){     
             $condition = 'id>0';
         }else{
-            $condition = "agency_id = '$user->agency_id'";
+            $condition = 'agency_id = '.$user->agency_id;
         }
 
         if($searchValue){
@@ -476,7 +476,7 @@ class JobController extends Controller
             $condition .= " and DATE(start_date) > '$today' and is_hired=1";
         
         }else if($request->job_status==$text[4]){ //completed
-            $condition .= " and status = 6 or DATE(end_date) < '$today'";
+            $condition .= " and (status = 6 or DATE(end_date) < '$today')";
         }else if($request->job_status==$text[1]){ //open
             $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
         }else{
