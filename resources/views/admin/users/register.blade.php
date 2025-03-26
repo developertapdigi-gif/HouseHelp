@@ -33,6 +33,7 @@ $model = Setting::setting();
 
                 </div>
                 <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
+                @include('flash-message')
                     <div class="right-login-section register-right-section">
                         <a href="/">
                             <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
