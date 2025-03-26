@@ -28,7 +28,7 @@ class AgentController extends Controller
             $condition .= " and (name agency_name '%$query%' or location like '%$query%') ";
         }
         $condition .= ' and user_type='.User::ROLE['agency_sub_user']; 
-        if(User::ROLE['agency'] == Auth::user()->role_id){
+        if(User::ROLE['agency'] == Auth::user()->user_type){
             $condition .= ' and agency_id = '.Auth::user()->id;
         }
         $agents = User::whereRaw($condition)->orderby('id', 'desc')->paginate(10)->withQueryString();       
