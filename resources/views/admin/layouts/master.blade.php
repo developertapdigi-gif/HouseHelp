@@ -21,6 +21,7 @@ $model = Setting::setting();
     @yield('css')
 </head>
 <body class="index-page">
+ <div class="loader" style="display: none;"></div>   
 <div class="wrapper d-flex align-items-stretch">
     <nav id="sidebar">
         @include('admin.layouts.leftmenu')
@@ -43,9 +44,7 @@ $model = Setting::setting();
 <script src="{{ asset('js/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('js/custom.js') }}"></script>
 <script src="{{asset('js/jquery.validate.min.js')}}"></script>
-@yield('script')
-<div class="loader" style="display: none;"></div>
-<style type="text/css">
+@yield('script')<style type="text/css">
     #search-results {
     border: 1px solid #eee;
     max-height: 200px;

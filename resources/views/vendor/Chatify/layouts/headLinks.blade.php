@@ -1,6 +1,7 @@
 <title>{{ config('chatify.name') }}</title>
 
 {{-- Meta tags --}}
+ <link href="/uploads/favicon/1732769638.png" rel="icon" type="image/x-icon">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="id" content="{{ $id }}">
 <meta name="messenger-color" content="{{ $messengerColor }}">

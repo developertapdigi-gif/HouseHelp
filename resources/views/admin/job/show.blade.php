@@ -540,12 +540,12 @@ $('#complaint_form').submit(function(e){
     }).done(function( response ) {
         $('.loader').hide();
         if (response.status==true) {
-                        Swal.fire("Done!", "Report added Successfully.", "success");
-                        window.location.reload();
-                    }else {
-                        Swal.fire("Error!", "Report cannot be added",
-                            "error");
-                    }
+            Swal.fire("Done!", "Report added Successfully.", "success");
+            window.location.reload();
+        }else {
+            Swal.fire("Error!", "Report cannot be added",
+                "error");
+        }
                     
     });
 });
@@ -563,9 +563,9 @@ function approveEmployee(id,status) {
                 confirmButton: "btn fw-bold btn-danger",
                 cancelButton: "btn fw-bold btn-secondary",
             },
-        }).then((result) => {
-            $('.loader').show();
+        }).then((result) => {            
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('job.approveemployee') }}";               
                 $.ajax({
                     headers: {
@@ -608,9 +608,9 @@ function rejectEmployee(id,status) {
                 confirmButton: "btn fw-bold btn-danger",
                 cancelButton: "btn fw-bold btn-secondary",
             },
-        }).then((result) => {
-            $('.loader').show();
+        }).then((result) => {          
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('job.rejectEmployee') }}";               
                 $.ajax({
                     headers: {
@@ -653,9 +653,9 @@ function completeJob(id) {
                 confirmButton: "btn fw-bold btn-danger",
                 cancelButton: "btn fw-bold btn-secondary",
             },
-        }).then((result) => {
-            $('.loader').show();
+        }).then((result) => {          
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('job.completeJob') }}";               
                 $.ajax({
                     headers: {
@@ -699,9 +699,9 @@ function cancelJob(id) {
                 confirmButton: "btn fw-bold btn-danger",
                 cancelButton: "btn fw-bold btn-secondary",
             },
-        }).then((result) => {
-            $('.loader').show();
+        }).then((result) => {           
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('job.cancelJob') }}";               
                 $.ajax({
                     headers: {

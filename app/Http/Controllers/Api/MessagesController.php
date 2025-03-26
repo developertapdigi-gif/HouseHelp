@@ -153,27 +153,26 @@ class MessagesController extends Controller
         if (!$error->status) {
             // send to database
             $touser = User::find($request['id']);
-            DB::table('ch_messages')->where('from_id',$request['id'])->where('to_id', Auth::user()->id)->update(['seen'=>1]);
+            $sender = Auth::user();
+            DB::table('ch_messages')->where('from_id',$touser->id)->where('to_id', $sender->id)->update(['seen'=>1]);
             $message = Chatify::newMessage([
                 'type' => $request['type'],
-                'from_id' => Auth::user()->id,
-                'to_id' => $request['id'],
+                'from_id' => $sender->id,
+                'to_id' =>$touser->id,
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
                 'attachment' => ($attachment) ? json_encode((object)[
                     'new_name' => $attachment,
                     'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
                 ]) : null,
-            ]);
-            if($touser->active_status == 1){
-                DB::table('ch_messages')->where('id',$message->id)->update(['seen'=>1]);
-            }
-            if($touser->device_token && $touser->active_status == 1){
+            ]);            
+            if($touser->device_token && $touser->active_status != 1){
+                $title = ucfirst($sender->first_name) .' sent you a message';
                 $notification = new Notification();
                 $notification->sendNotification([
                     'message' => [
                         'token' =>$touser->device_token,
                         'notification' => [
-                            'title' =>'Message',
+                            'title' =>$title,
                             'body'  =>$request['message']
                         ],
                         'data'=>[
@@ -182,15 +181,25 @@ class MessagesController extends Controller
                         ]
                     ]
                 ]);
+            }else{
+                DB::table('ch_messages')->where('to_id',$sender->id)->where('from_id',$touser->id)->update(['seen'=>1]);
             }
 
             // fetch message to send it with the response
             $messageData = Chatify::parseMessage($message);
             $data = new MessageResource($message);
             // send to user using pusher
-            if (Auth::user()->id != $request['id']) {
-                Chatify::push("tapdigi-tradehook.".$request['id'],'messaging',$data);
-                Chatify::push('tapdigi-tradehook.'.$request['id'],'new_contact_update',[]);
+            if (Auth::user()->id != $touser->id) {
+                if($touser->user_type==3){
+                    Chatify::push("tapdigi-tradehook.".$touser->id,'messaging',$data);
+                    Chatify::push('tapdigi-tradehook.'.$request['id'],'new_contact_update',[]);
+                }else{
+                    Chatify::push("tapdigi-tradehook.".$touser->id, 'messaging', [
+                        'from_id' => $sender->id,
+                        'to_id' => $request['id'],
+                        'message' => Chatify::messageCard($messageData, true)
+                    ]);
+                }
             }
         }
         $isAttachment = false;

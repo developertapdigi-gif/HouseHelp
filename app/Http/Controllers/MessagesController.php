@@ -6,7 +6,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Response;
-use App\Models\{User,UserConnection};
+use App\Models\{User,UserConnection,Notification};
 use App\Models\ChMessage as Message;
 use App\Models\ChFavorite as Favorite;
 use Chatify\Facades\ChatifyMessenger as Chatify;
@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Request as FacadesRequest;
 use Illuminate\Support\Str;
+use App\Http\Resources\{MessageResource,MessageCollection};
 class MessagesController extends Controller
 {
     protected $perPage = 30;
@@ -116,13 +117,10 @@ class MessagesController extends Controller
             $allowed_files  = Chatify::getAllowedFiles();
             $allowed        = array_merge($allowed_images, $allowed_files);
 
-            $file = $request->file('file');
-            // check file size
+            $file = $request->file('file');          
             if ($file->getSize() < Chatify::getMaxUploadSize()) {
-                if (in_array(strtolower($file->extension()), $allowed)) {
-                    // get attachment name
-                    $attachment_title = $file->getClientOriginalName();
-                    // upload attachment and store the new name
+                if (in_array(strtolower($file->extension()), $allowed)) {                 
+                    $attachment_title = $file->getClientOriginalName();                
                     $attachment = Str::uuid() . "." . $file->extension();
                     $file->storeAs(config('chatify.attachments.folder'), $attachment, config('chatify.storage_disk_name'));
                 } else {
@@ -136,9 +134,12 @@ class MessagesController extends Controller
         }
 
         if (!$error->status) {
+            $sender = Auth::user();
+            $touser = User::find($request['id']);
+            DB::table('ch_messages')->where('from_id',$touser->id)->where('to_id',$sender->id)->update(['seen'=>1]);
             $message = Chatify::newMessage([
-                'from_id' => Auth::user()->id,
-                'to_id' => $request['id'],
+                'from_id' => $sender->id,
+                'to_id' => $touser->id,
                 'body' => htmlentities(trim($request['message']), ENT_QUOTES, 'UTF-8'),
                 'attachment' => ($attachment) ? json_encode((object)[
                     'new_name' => $attachment,
@@ -146,12 +147,38 @@ class MessagesController extends Controller
                 ]) : null,
             ]);
             $messageData = Chatify::parseMessage($message);
-            if (Auth::user()->id != $request['id']) {
-                Chatify::push("tapdigi-tradehook.".$request['id'], 'messaging', [
-                    'from_id' => Auth::user()->id,
-                    'to_id' => $request['id'],
-                    'message' => Chatify::messageCard($messageData, true)
+            $data = new MessageResource($message);
+            // send to user using pusher
+            if ($sender->id != $touser->id) {
+                if($touser->user_type==3){
+                    Chatify::push("tapdigi-tradehook.".$touser->id,'messaging',$data);
+                    Chatify::push('tapdigi-tradehook.'.$touser->id,'new_contact_update',[]);
+                }else{
+                    Chatify::push("tapdigi-tradehook.".$touser->id, 'messaging', [
+                        'from_id' => $sender->id,
+                        'to_id' => $request['id'],
+                        'message' => Chatify::messageCard($messageData, true)
+                    ]);
+                }
+            }            
+            if($touser->device_token && $touser->active_status != 1){
+                $title = ucfirst($sender->first_name) .' sent you a message';
+                $notification = new Notification();
+                $notification->sendNotification([
+                    'message' => [
+                        'token' =>$touser->device_token,
+                        'notification' => [
+                            'title' =>$title,
+                            'body'  =>$request['message']
+                        ],
+                        'data'=>[
+                            'type'=>'friend_message_sent',
+                            
+                        ]
+                    ]
                 ]);
+            }else{
+                DB::table('ch_messages')->where('to_id',$sender->id)->where('from_id',$touser->id)->update(['seen'=>1]);
             }
         }
 
