@@ -370,7 +370,7 @@ class JobController extends Controller
                 'reference_id'=>$job->id,
                 'message'=> ucfirst(Auth::user()->agency_name).' has accepted your request for work at '.$job->location.'. You can now message them from the app.'
             ]);
-        if($model->trader->device_token){
+        if($model->trader->device_token && $model->trader->notification == 1){
             $notification->sendNotification([
                 'message' => [
                     'token' =>$model->trader->device_token,
@@ -418,7 +418,7 @@ class JobController extends Controller
                 'reference_id'=>$job->id,
                 'message'=> ucfirst(Auth::user()->agency_name).' has rejected your request for work at '.$job->location.'.'
             ]);
-        if($model->trader->device_token){
+        if($model->trader->device_token && $model->trader->notification == 1){
             
             $notification->sendNotification([
                 'message' => [
@@ -661,7 +661,7 @@ class JobController extends Controller
                 'reference_id'=>$job_application->task_id,
                 'message'=> 'Notification of extension has been sent to the hiree of the job ..'
             ]);
-            if($job_application->trader->device_token){                
+            if($job_application->trader->device_token && $job_application->trader->notification == 1){                
                 $notification->sendNotification([
                     'message' => [
                         'token' =>$job_application->trader->device_token,
@@ -724,7 +724,7 @@ class JobController extends Controller
                         'message'=> ucfirst(Auth::user()->agency_name).' has marked the job as completed. Please mark the job as completed from your side to continue applying for work, if not done already.'
                     ]);
                     $trader_user = User::find($_trader->bidder_id);
-                if($trader_user->device_token){
+                if($trader_user->device_token && $trader_user->notification == 1){
                     
                     $notification->sendNotification([
                         'message' => [
@@ -792,7 +792,7 @@ class JobController extends Controller
                     'message'=> 'The job '.$job->title.' is cancelled by '.Auth::user()->agency_name.'.'
                 ]);
                 $trader_user = User::find($_trader->bidder_id);
-                if($trader_user->device_token){
+                if($trader_user->device_token && $trader_user->notification == 1){
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$trader_user->device_token,

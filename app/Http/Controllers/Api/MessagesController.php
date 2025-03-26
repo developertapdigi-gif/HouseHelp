@@ -165,7 +165,7 @@ class MessagesController extends Controller
                     'old_name' => htmlentities(trim($attachment_title), ENT_QUOTES, 'UTF-8'),
                 ]) : null,
             ]);            
-            if($touser->device_token && $touser->active_status != 1){
+            if($touser->device_token && $touser->active_status != 1 && $touser->notification == 1){
                 $title = ucfirst($sender->first_name) .' sent you a message';
                 $notification = new Notification();
                 $notification->sendNotification([

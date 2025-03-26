@@ -40,7 +40,7 @@ class ConnectionController extends BaseController
                 'receiver_id'=>$connectionUser->id,
                 'message'=> 'You have received a friend request from '.$user->first_name.'.'
             ]);
-            if($connectionUser->device_token){                
+            if($connectionUser->device_token && $connectionUser->notification == 1){                
                $result_notify = $notification->sendNotification([
                     'message' => [
                         'token' =>$connectionUser->device_token,
@@ -124,20 +124,22 @@ class ConnectionController extends BaseController
                         'receiver_id'=>$secondUser->id,
                         'message'=> $user->first_name.' has accepted your friend request.'
                     ]);
-                    $notification->sendNotification([
-                        'message' => [
-                            'token' =>$secondUser->device_token,
-                            'notification' => [
-                                'title' =>'Connection accepted',
-                                'body'  => $user->first_name.' has accepted your friend request.'
-                            ],
-                            'data'=>[
-                                'notification_id'=> (string)$savedNotification->id,
-                                'type'=>'accept_friend_request',
-                                'id'=>(string)$user->id
+                    if($secondUser->device_token && $secondUser->notification == 1){
+                        $notification->sendNotification([
+                            'message' => [
+                                'token' =>$secondUser->device_token,
+                                'notification' => [
+                                    'title' =>'Connection accepted',
+                                    'body'  => $user->first_name.' has accepted your friend request.'
+                                ],
+                                'data'=>[
+                                    'notification_id'=> (string)$savedNotification->id,
+                                    'type'=>'accept_friend_request',
+                                    'id'=>(string)$user->id
+                                ]
                             ]
-                        ]
-                    ]);
+                        ]);
+                    }
                     
                 }
             }   

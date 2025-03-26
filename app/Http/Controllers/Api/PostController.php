@@ -74,7 +74,7 @@ class PostController extends BaseController
                     'reference_id'=>$post->id,
                     'message'=> 'Comment has been added on your post by '.$user->first_name.'.'
                 ]);
-                if($post->author->device_token){
+                if($post->author->device_token && $post->author->notification == 1){
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$post->author->device_token,
@@ -140,7 +140,7 @@ class PostController extends BaseController
                     'reference_id'=>$post->id,
                     'message'=> 'Your post liked by '.$user->first_name.'.'
                 ]);
-                if($post->author->device_token){
+                if($post->author->device_token  && $post->author->notification == 1){
                     $notification->sendNotification([
                         'message' => [
                             'token' =>$post->author->device_token,
@@ -205,7 +205,7 @@ class PostController extends BaseController
                         'reference_id'=>$post->id,
                         'message'=> 'Your comment liked by '.$user->first_name.'.'
                     ]);
-                    if($comment->user->device_token){
+                    if($comment->user->device_token && $comment->user->notification == 1){
                         $notification->sendNotification([
                             'message' => [
                                 'token' =>$comment->user->device_token,
@@ -351,7 +351,7 @@ class PostController extends BaseController
                                 'reference_id'=>$post->id,
                                 'message'=>$user->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
                             ]);
-                        if($agency->device_token){
+                        if($agency->device_token && $agency->notification == 1){
                             $notification->sendNotification([
                                 'message' => [
                                     'token' =>$agency->device_token,
@@ -468,7 +468,7 @@ class PostController extends BaseController
                                 'reference_id'=>$post->id,
                                 'message'=>$user->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
                             ]);
-                        if($agency->device_token){
+                        if($agency->device_token && $agency->notification == 1){
                             
                             $notification->sendNotification([
                                 'message' => [
@@ -589,7 +589,7 @@ class PostController extends BaseController
                         'reference_id'=>$post->id,
                         'message'=> $body
                     ]);
-                    if($post->author->device_token){
+                    if($post->author->device_token && $post->author->notification == 1){
                         $notification->sendNotification([
                             'message' => [
                                 'token' =>$post->author->device_token,
