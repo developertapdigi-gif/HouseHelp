@@ -277,12 +277,7 @@ class JobController extends Controller
         ]);      
         $input['updated_by'] =Auth::user()->id;
         $input       = $request->all();
-        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
-            if(!empty($subscription) && $request->status != 0){
-                $subscription->increment('used_job_qty', 1);
-            }else if($request->status == 0){
-                $subscription->decrement('used_job_qty', 1);
-            }
+        
             $other_skill = $request->other_skill;
             if($other_skill){
                 $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
@@ -300,6 +295,14 @@ class JobController extends Controller
             }   
             unset($input['other_skill']);
         $model->update($input);
+        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+        if($model->wasChanged('status')){
+            if(!empty($subscription) && $request->status != 0){
+                $subscription->increment('used_job_qty', 1);
+            }else if($request->status == 0){
+                $subscription->decrement('used_job_qty', 1);
+            }
+        }   
         if($request->ajax()){
             return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
         }else{

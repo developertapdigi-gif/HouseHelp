@@ -231,8 +231,8 @@ Dashboard
     states: {
       hover: {
         filter: {
-          type: 'lighten',
-          value: 0.35,
+          type: isChartEmpty ? 'darken' : 'lighten',
+          value: isChartEmpty ? 0.4 : 0.35, // Apply a light hover effect even for empty chart
         }
       }
     },
@@ -241,7 +241,7 @@ Dashboard
       y: {
         formatter: function (value, { seriesIndex, w }) {
           if (isChartEmpty) {
-            return 'N/A';
+            return 'No Data Available';
           }
           return value;
         }
