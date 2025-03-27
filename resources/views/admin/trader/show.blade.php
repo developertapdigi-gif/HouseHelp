@@ -5,6 +5,8 @@
 @endsection
 @section('content')
 @php   
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 $thumbnail = url('/').'/images/company-name.png';
 if($model->profile_picture)            
     if($model->profile_picture && (File::exists(public_path($model->profile_picture)))){
@@ -20,8 +22,9 @@ if($model->profile_picture)
 
                     <h2 class="mobile-content"><i class="profile-black"></i>Tradies Profile</h2>
                     <div class="right-title me-0">
+                        @if(Auth::user()->user_type == User::ROLE['admin'])
                         <a href="{{route('trader.edit',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye bi bi-pencil-square"></i>Edit Profile</button></a>
-
+                        @endif
                     </div>
                 </div>
                 <div class="post-job">
@@ -100,7 +103,7 @@ if($model->profile_picture)
                                 <div class="table-responsive dashboard-table">
 
                                     <div class="table-title">
-                                        <b> Recent Job Posts</b>
+                                        <b> Recent Jobs</b>
                                         <a class = "ms-auto" href="{{route('job.index')}}"><button class="transparent-button">View All</button></a>
                                     </div>
                                     <table class="table skill-table-list" id="ajax_table">
@@ -143,7 +146,7 @@ if($model->profile_picture)
                                 </div>
                             </div>
                         </div>
-                        @if(count($complaint))
+                        @if(count($complaint) && Auth::user()->user_type == User::ROLE['admin'])
                         <div class="row" id = "report_complaint">
                                 <div class="col-md-12 col-lg-12 col-xl-12 p-0">
                                     <div class="dashboard-listing report_complaint">

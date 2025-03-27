@@ -314,7 +314,10 @@ class UserController extends Controller
         'mobile' => 'nullable|unique:users,mobile,'.$model->id,
         //'profile_picture' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048']
     ]);
-    $request->request->set('mobile',str_replace(' ','',$request->mobile));
+    if($request->mobile){
+        $request->request->set('mobile',str_replace(' ','',$request->mobile));
+    }
+    
     $model->update($request->all());
     
     return redirect()
