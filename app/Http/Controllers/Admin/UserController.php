@@ -47,6 +47,9 @@ class UserController extends Controller
             'abn_acn.min'=>"Please enter 9 to 11 digit in the ACN/ABN field.",            
             'abn_acn.max'=>"Please enter 9 to 11 digit in the ACN/ABN field.",            
         ]);
+        if($request->mobile){
+            $request->request->set('mobile',str_replace(' ','',$request->mobile));
+        }
         $input  = $request->all();
         $input['user_type'] = User::ROLE['agency'];
         $input['status']    = 1;
