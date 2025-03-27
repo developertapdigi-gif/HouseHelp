@@ -5102,13 +5102,13 @@ select[name="class_name"] option[value="blue"] {
     display: flex;
     margin-top: 8px;
     position: relative;
-    column-gap: 35px;
+    column-gap: 20px;
     align-items: center;
     padding-right: 10px;
 }
 .job_posting {
     word-break: break-all;
-    width: 28px;
+    width: 50px;
 }
 .candidate-recommend {
     margin-bottom: 0px;
@@ -5127,7 +5127,7 @@ select[name="class_name"] option[value="blue"] {
 	position: unset;
 } */
 .sub-top-price{
-    margin-left: 20px;
+    margin-left: 15px;
     font-weight: bold;
 }
 .switch {

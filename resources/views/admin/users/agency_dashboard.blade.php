@@ -241,7 +241,7 @@ Dashboard
       y: {
         formatter: function (value, { seriesIndex, w }) {
           if (isChartEmpty) {
-            return 'No Data Available';
+            return 'N/A';
           }
           return value;
         }
