@@ -122,7 +122,7 @@ class JobController extends BaseController
         $lat = $request->latitude ?? $user->latitude;
         $long = $request->logitude ?? $user->longitude;       
         $today = Carbon::today()->toDateString(); 
-        $maxDistance =100;    
+        $maxDistance =50;    
         $jobsQuery = Job::select('id')
         ->whereDate('end_date', '>=', $today)
         ->where(function ($query) use ($request) {           
