@@ -28,8 +28,8 @@ class JobController extends BaseController
             $user->latitude = $lat;
             $user->save();
         }
-
-        if($user->feedPreferences){   
+        $skillIds       = $user->feedPreferences->pluck('skill_id')->toArray(); 
+        if(count($skillIds)){     
             $friends = UserConnection::where('status', 1)
             ->where(function ($query) use ($user) {
                 $query->where('user_id', $user->id)
@@ -349,19 +349,21 @@ class JobController extends BaseController
         
     }
     public function needToComplete(Request $request){
-        $user     = $request->user();
-        $today     = date('Y-m-d 00:00:00');
-        $jobsIds  = JobApplication::where('bidder_id',$user->id)
-                        ->where('status',1)
-                        ->pluck('task_id')
-                        ->toArray();
-        $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();   
-        if($job && $job->end_date == $today){                       
-            $data = new JobResource($job);
-            return $this->responseApi($data, true,'Job fetched Successfully', 200); 
-        }else{
-            return $this->responseApi([],false,'Job not found',400);   
+        $time      =  date('Hi'); 
+        if($time>=1800){        
+            $user      = $request->user();
+            $today     = date('Y-m-d 00:00:00');
+            $jobsIds   = JobApplication::where('bidder_id',$user->id)
+                            ->where('status',1)
+                            ->pluck('task_id')
+                            ->toArray();
+            $job = Job::whereIn('id',$jobsIds)->whereNot('status',6)->first();   
+            if($job && $job->end_date == $today){                       
+                $data = new JobResource($job);
+                return $this->responseApi($data, true,'Job fetched Successfully ', 200); 
+            }
         }
+        return $this->responseApi([],false,'Job not found ',400);          
     }
 
     public function extendedJobDate(Request $request){
