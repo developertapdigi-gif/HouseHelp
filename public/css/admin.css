@@ -400,7 +400,89 @@ header {
 .scrolled .header {
 	box-shadow: 0 0 30px 10px rgba(0, 0, 0, 0.1);
 }
+/* Trader Post --------------------- */
+.info_post {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
+.company-detail-1 .info_post h4 {
+    margin: 0px;
+}
+.info_post .blue-button {
+    margin: 0px;
+}
+.company-detail-1.profile-detail-1 {
+    padding: 20px 25px;
+}
+.company-detail-1.profile-detail-1 div.row {
+    border: 0px;
+}
+.post-content .date {
+    font-size: 14px;
+    color: #979797;
+}
+.post-content h6 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 5px 0px 8px 0px;
+}
+.post-content p {
+    font-size: 14px;
+    margin: 0px;
+}
+.post-content {
+    background-color: #fff;
+    padding: 15px 20px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.post-create {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+}
+.post-create img{
+    width: 30px;
+    height: 30px;
+    border-radius: 50px;
+    margin-right: 8px;
+}
+.post-create span{
+    font-size: 14px;
+    color: #4B4B4B;
+}
+.image_carousel {
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+}
+.arrows_button .carousel-control-prev, .arrows_button .carousel-control-next {
+    height: fit-content;
+    top: 50%;
+}
+#carouselIndicators:hover .arrows_button .carousel-control-next {
+    background-color: #333;
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+    opacity: unset;
+    filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
+    transition-duration: .5s;
+}
+#carouselIndicators:hover .arrows_button .carousel-control-prev {
+    background-color: #333;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    opacity: unset;
+    filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
+    transition-duration: .5s;
+}
+#carouselIndicators .arrows_button .carousel-control-prev, #carouselIndicators .arrows_button .carousel-control-next {
+    padding: 12px 2px;
+    width: 38px;
+}
+
+/* End Trader Post ---------------- */
 /* Index Page Header
     ------------------------------*/
 .index-page .header {

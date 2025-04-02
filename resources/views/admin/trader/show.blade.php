@@ -56,8 +56,10 @@ if($model->profile_picture)
                         <div class="row profile-detail-desc">
                             <div class="col-md-12 white-background">
                                 <div class="company-detail-1 profile-detail-1">
-                                    <h4> Info</h4>
-
+                                    <div class=" info_post">
+                                        <h4> Info</h4>
+                                        <a href="{{route('get.post',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye"></i>View Post</button></a>
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-4 col-sm-4">
                                             <b>Skill Category</b>

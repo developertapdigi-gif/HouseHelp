@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{Badge,SkillCategory,User,JobApplication,JobTradersComplaint};
+use App\Models\{Badge,SkillCategory,User,JobApplication,JobTradersComplaint,Post};
 use App\Mail\{PasswordReset,UnBlock};
 use File;
 class TraderController extends Controller
@@ -115,6 +115,17 @@ class TraderController extends Controller
         $completedJobs = JobApplication::with(['jobTraderCompleted'])->whereRaw('bidder_id ='.$id)->orderby('id', 'desc')->get();
         $complaint = JobTradersComplaint::whereRaw('trader_id ='.$id)->orderby('id', 'desc')->paginate(5)->withQueryString();
         return view('admin.trader.show')->with(['model'=>$model[0],'agency_name'=>$agencyName,'completedJobs'=>$completedJobs,'complaint'=>$complaint,'certificates'=>$certificates]);
+    }
+
+    public function showPost(string $id)
+    {
+        $model  = Post::where('author_id',$id)->orderby('created_at', 'desc')->paginate(9);
+        return view('admin.trader.show_post')->with(['model'=>$model]);
+    }
+    public function showPostDetail(string $id)
+    {
+        $model = Post::find($id);
+        return view('admin.trader.show_post_detail')->with(['model'=>$model]);
     }
 
     /**
