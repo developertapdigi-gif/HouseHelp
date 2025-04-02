@@ -3,14 +3,14 @@
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
     <div class="page-title">
-        <h2 class="mobile-hide"><i class="bi bi-bell-title"></i>View Post</h2>
+        <h2 class="mobile-hide all_post"><img src="{{(asset('/images/icons/svg/view-post.svg'))}}"> All Posts</h2>
 
     </div>
     <div class="current-notifications">
-<div class = "row">
+<div class = "row g-md-5 g-4">
 @foreach($model as $_postwall)
             
-    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide col-lg-4 col-md-4 col-12">
+    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-4 col-md-4 col-12">
     @if($_postwall)
             <div class="carousel-inner image_carousel">
                 
@@ -46,9 +46,9 @@
                 
             </div>
             <div class ="post-content">
-                <span class ="date">{{date('M, d Y' ,strtotime($_postwall->created_at))}}</span>
-                <a href="{{route('get.post.detail',$_postwall->id)}}"><h6>{{$_postwall->title}}</h6></a>
-                <p>{{$_postwall->content ? ucfirst($_postwall->content) : ucfirst($_postwall->title)}} </p>
+                <span class ="date">{{date('M d, Y' ,strtotime($_postwall->created_at))}}</span>
+                <a href="{{route('get.post.detail',$_postwall->id)}}"><h6>{{mb_strimwidth(ucfirst($_postwall->title),0,40,'...')}}</h6></a>
+                <p>{{$_postwall->content ? mb_strimwidth(ucfirst($_postwall->content),0,100,'...') : mb_strimwidth(ucfirst($_postwall->title),0,170,'...')}} </p>
                     <div class ="post-create">
                     @php   
                         if($_postwall->author->logo && (File::exists(public_path($_postwall->author->logo)))){

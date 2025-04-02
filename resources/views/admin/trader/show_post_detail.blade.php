@@ -6,9 +6,7 @@
 
 <div class="container-fluid middle-content dashboard-content">
                 <div class="page-title">
-                    <h2 class="desktop-content"><i class="newjob-black"></i>Post Detail</h2>
-
-                    <h2 class="mobile-content"><i class="newjob-black"></i>Post Detail</h2>
+                <h2 class="mobile-hide all_post"><img src="{{(asset('/images/icons/svg/view-post.svg'))}}"> Post Detail</h2>
                     
                 </div>
                 <div class="post-job">
@@ -36,11 +34,9 @@
                                         <b>Post Title</b>
                                         <p>{{ $model->title }}</p>
                                     </div>
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Job Address</b>
-                                        <p>{{$model->location}}</p>
-                                    </div>
+                                    
                                 </div>
+                                @if($model->location)
                                 <div class="row mt-3">
                                     
                                     <div class="col-md-12">
@@ -48,7 +44,7 @@
                                     <p>{{$model->location}}</p>
                                     </div>
                                 </div>
-                                
+                                @endif
                             </div>
                             </div>
                         </div>

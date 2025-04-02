@@ -427,10 +427,12 @@ header {
     font-size: 18px;
     font-weight: 600;
     margin: 5px 0px 8px 0px;
+    color: #000;
 }
 .post-content p {
     font-size: 14px;
     margin: 0px;
+    height: 42px;
 }
 .post-content {
     background-color: #fff;
@@ -460,8 +462,9 @@ header {
 .arrows_button .carousel-control-prev, .arrows_button .carousel-control-next {
     height: fit-content;
     top: 50%;
+	transform: translate(0px, -50%);
 }
-#carouselIndicators:hover .arrows_button .carousel-control-next {
+.carousel_img:hover .arrows_button .carousel-control-next {
     background-color: #333;
     border-bottom-left-radius: 10px;
     border-top-left-radius: 10px;
@@ -469,7 +472,7 @@ header {
     filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
     transition-duration: .5s;
 }
-#carouselIndicators:hover .arrows_button .carousel-control-prev {
+.carousel_img:hover .arrows_button .carousel-control-prev {
     background-color: #333;
     border-bottom-right-radius: 10px;
     border-top-right-radius: 10px;
@@ -477,11 +480,34 @@ header {
     filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
     transition-duration: .5s;
 }
-#carouselIndicators .arrows_button .carousel-control-prev, #carouselIndicators .arrows_button .carousel-control-next {
+.carousel_img .arrows_button .carousel-control-prev, .carousel_img .arrows_button .carousel-control-next {
     padding: 12px 2px;
     width: 38px;
 }
-
+.carousel_img .carousel-item img {
+    aspect-ratio: 1/0.6;
+    object-fit: cover;
+}
+.carousel_img .carousel-item video {
+	width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 0.6;
+    padding: 0;
+    display: block;
+}
+.arrows_button .carousel-control-prev-icon, .arrows_button .carousel-control-next-icon {
+    filter: brightness(0.6);
+}
+.carousel_img:hover .arrows_button .carousel-control-prev-icon, .carousel_img:hover .arrows_button .carousel-control-next-icon {
+    filter: unset;
+}
+.all_post {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: unset;
+    display: flex;
+    column-gap: 15px;
+}
 /* End Trader Post ---------------- */
 /* Index Page Header
     ------------------------------*/
