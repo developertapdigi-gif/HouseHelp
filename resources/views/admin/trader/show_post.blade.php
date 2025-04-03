@@ -10,7 +10,7 @@
 <div class = "row g-md-5 g-4">
 @foreach($model as $_postwall)
             
-    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-4 col-md-4 col-12">
+    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-4 col-md-6 col-12">
     @if($_postwall)
             <div class="carousel-inner image_carousel">
                 
