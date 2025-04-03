@@ -10,45 +10,58 @@
 <div class = "row g-md-5 g-4">
 @foreach($model as $_postwall)
             
-    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-4 col-md-6 col-12">
+    <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-3 col-md-6 col-12">
     @if($_postwall)
             <div class="carousel-inner image_carousel">
                 
-            @if(count($_postwall->gallery))
-                @foreach($_postwall->gallery as $key=>$gallery)
-                    <div class="carousel-item {{($key == 0) ? 'active':''}}">
-                        @if($gallery->type == 1)
-                        <img src="{{(asset($gallery->path))}}" class="w-100">
-                        @elseif($gallery->type == 2)
-                        <video width="320" height="240" controls>
-                        <source src="{{(asset($gallery->path))}}" type="video/mp4">
-                        </video>
-                        @endif
-                    </div>
-                @endforeach
-                @if(count($_postwall->gallery)>1)
-                <div class = "arrows_button">
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                     </button>
-                </div>
-                @endif
-                @else
-                    <div class="carousel-item active">
-                            <img src="{{(asset('/images/person1.png'))}}"
-                                class="w-100">
+                @if(count($_postwall->gallery))
+                    @foreach($_postwall->gallery as $key=>$gallery)
+                        <div class="carousel-item {{($key == 0) ? 'active':''}}">
+                        <a href="{{route('get.post.detail',$_postwall->id)}}">
+                            @if($gallery->type == 1)
+                            <img src="{{(asset($gallery->path))}}" class="w-100">
+                            @elseif($gallery->type == 2)
+                            <video width="320" height="240" controls>
+                            <source src="{{(asset($gallery->path))}}" type="video/mp4">
+                            </video>
+                            @endif
+                        </a>
                         </div>
-                @endif
+                        
+                    @endforeach
+                    @if(count($_postwall->gallery)>1)
+                    <div class = "arrows_button">
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <div class="carousel-indicators">
+                    @foreach($_postwall->gallery as $key=>$gallery)
+                    
+                            <button type="button" data-bs-target="#carouselIndicators__{{$_postwall->id}}" data-bs-slide-to="{{$key}}" class="{{($key == 0) ? 'active':''}}" aria-label="Slide 1" aria-current="true"></button>
+                            
+                         
+                        @endforeach
+                        </div>
+                    @endif
+                    @else
+                        <div class="carousel-item active">
+                            <a href="{{route('get.post.detail',$_postwall->id)}}">
+                                <img src="{{(asset('/images/person1.png'))}}"
+                                    class="w-100">
+                            </a>
+                        </div>
+                    @endif
                 
-                
+                        
             </div>
             <div class ="post-content">
                 <span class ="date">{{date('M d, Y' ,strtotime($_postwall->created_at))}}</span>
                 <a href="{{route('get.post.detail',$_postwall->id)}}"><h6>{{mb_strimwidth(ucfirst($_postwall->title),0,40,'...')}}</h6></a>
-                <p>{{$_postwall->content ? mb_strimwidth(ucfirst($_postwall->content),0,100,'...') : mb_strimwidth(ucfirst($_postwall->title),0,170,'...')}} </p>
+                <p>{{$_postwall->content ? ucfirst($_postwall->content) : ucfirst($_postwall->title)}} </p>
                     <div class ="post-create">
                     @php   
                         if($_postwall->author->logo && (File::exists(public_path($_postwall->author->logo)))){

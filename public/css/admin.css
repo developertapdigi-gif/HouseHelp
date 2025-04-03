@@ -433,6 +433,10 @@ header {
     font-size: 14px;
     margin: 0px;
     height: 42px;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
 }
 .post-content {
     background-color: #fff;
