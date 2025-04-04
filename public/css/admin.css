@@ -424,10 +424,17 @@ header {
     color: #979797;
 }
 .post-content h6 {
-    font-size: 18px;
+	font-size: 18px;
     font-weight: 600;
     margin: 5px 0px 8px 0px;
     color: #000;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+.post_row .carousel-indicators button {
+	background-color: #ffffff;
 }
 .post-content p {
     font-size: 14px;
@@ -463,31 +470,34 @@ header {
     border-top-right-radius: 10px;
     border-top-left-radius: 10px;
 }
-.arrows_button .carousel-control-prev, .arrows_button .carousel-control-next {
+/* .arrows_button .carousel-control-prev, .arrows_button .carousel-control-next {
     height: fit-content;
     top: 50%;
 	transform: translate(0px, -50%);
-}
-.carousel_img:hover .arrows_button .carousel-control-next {
-    background-color: #333;
+} */
+/* .carousel_img:hover .arrows_button .carousel-control-next {
+	background-color: #333;
     border-bottom-left-radius: 10px;
     border-top-left-radius: 10px;
     opacity: unset;
     filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
     transition-duration: .5s;
-}
-.carousel_img:hover .arrows_button .carousel-control-prev {
+    display: block;
+} */
+/* .carousel_img:hover .arrows_button .carousel-control-prev {
     background-color: #333;
     border-bottom-right-radius: 10px;
     border-top-right-radius: 10px;
     opacity: unset;
     filter: drop-shadow(0 0 2px hsl(0, 0%, 10%));
     transition-duration: .5s;
-}
-.carousel_img .arrows_button .carousel-control-prev, .carousel_img .arrows_button .carousel-control-next {
+    display: block;
+} */
+/* .carousel_img .arrows_button .carousel-control-prev, .carousel_img .arrows_button .carousel-control-next {
     padding: 12px 2px;
     width: 38px;
-}
+    display: none;
+} */
 .carousel_img .carousel-item img {
     aspect-ratio: 1/0.6;
     object-fit: cover;
@@ -511,6 +521,12 @@ header {
     line-height: unset;
     display: flex;
     column-gap: 15px;
+}
+.post_row {
+    row-gap: 25px;
+}
+.tradies_profile_text {
+    margin-right: 20px;
 }
 /* End Trader Post ---------------- */
 /* Index Page Header
@@ -1241,10 +1257,11 @@ header {
 
 .carousel-indicators {
 
-	bottom: -55px;
-
 	margin-top: 1rem;
 
+}
+.post_row .carousel-indicators {
+    bottom: 0px;
 }
 
 .carousel-indicators [data-bs-target] {
