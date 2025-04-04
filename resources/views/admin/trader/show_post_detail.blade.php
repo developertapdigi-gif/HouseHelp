@@ -56,19 +56,21 @@
                     <div class="row white-background">
 
    <!-- Slides with indicators -->
-    <div class="row" style="margin-top:10px; border-top:1px #f2f3f8 solid; padding-top:20px;">
+    <div class="row" style="margin: 10px 0px;
+    border-top: 1px #f2f3f8 solid;
+    padding: 20px 0px;">
     
         <div class="col-md-8 mx-auto">
             <div class="row bg-white border border-neutral-200 rounded-lg lg:rounded-2xl p-4 mb-8 image_size">
                 
                         @foreach($model->gallery as $_gallery)
-                            <div class="col-md-3 col-sm-4">
+                            <div class="col-lg-3 col-md-4 col-sm-4">
                                 <div class="spacer">
                                     @if($_gallery->type == 2)
-                                        <a href="{{asset($_gallery->path)}}" data-fancybox="video-gallery"><img alt="" width="200" src="{{asset('/images/play-button.png')}}"></a>
+                                        <a href="{{asset($_gallery->path)}}" data-fancybox="video-gallery"><img alt="" width="100%" src="{{asset('/images/play-button.png')}}"></a>
                                         
                                     @else
-                                    <a href="{{asset($_gallery->path)}}" data-fancybox="video-gallery"><img alt="" width="200" src="{{asset($_gallery->path)}}"></a>
+                                    <a href="{{asset($_gallery->path)}}" data-fancybox="video-gallery"><img alt="" width="100%" src="{{asset($_gallery->path)}}"></a>
                                     @endif
                                 </div>
                             </div>

@@ -240,10 +240,18 @@ class PostController extends BaseController
             $isOwner    = true;
         }
         $endorsements = $post->endorsements;
-        $taggedUsers = null;
+        $is_endorsement = $taggedUsers = null;
+        $is_tagged = false;
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
+            $is_endorsement = PostEndorsement::where('post_id',$id)->where('user_id',$user->id)->first();
+            $is_tagged = true;
+            if($is_endorsement){
+                $is_endorsement_status = $is_endorsement->status?true:false;
+            }else{
+                $is_endorsement_status = false;
+            }
         }
         $postDetail = [
             'id'=>$post->id,
@@ -254,6 +262,8 @@ class PostController extends BaseController
             'skill_id'=>$post->skill_id>0 ? new SkillResource($post->SkillCategory) : null,
             'post_type'=>$post->post_type,
             'status'=>$post->status,
+            'is_endorsement'=>$is_endorsement_status,
+            'is_tagged'=>$is_tagged,
             'created_at'=>$post->created_at,
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),
