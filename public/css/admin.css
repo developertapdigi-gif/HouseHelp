@@ -6391,7 +6391,8 @@ table.job_completed tbody td:last-child {
 	padding: 0;	
 }
 .image_size div img, .image_size div video{
-    aspect-ratio: 1/1;
+    height: 180px;
+    object-fit: cover;
 }
 .object-position {
     object-position: top;

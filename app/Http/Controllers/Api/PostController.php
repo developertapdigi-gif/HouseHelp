@@ -242,9 +242,12 @@ class PostController extends BaseController
         $endorsements = $post->endorsements;
         $is_endorsement = $taggedUsers = null;
         $is_tagged = false;
+        $acceptedUsers = [];
         if($endorsements){
             $userIDs      = $endorsements->pluck('user_id')->toArray();
             $taggedUsers  = UserResource::collection(User::whereIn('id',$userIDs)->get());
+            $acceptedIDs  = $endorsements->where('status',1)->pluck('user_id')->toArray();
+            $acceptedUsers= UserResource::collection(User::whereIn('id',$acceptedIDs)->get());
             $is_endorsement = PostEndorsement::where('post_id',$id)->where('user_id',$user->id)->first();
             $is_tagged = true;
             if($is_endorsement){
@@ -272,6 +275,7 @@ class PostController extends BaseController
             'author'=>new UserResource($post->author),
             'galleries'=>GalleryResource::collection($post->gallery),            
             'comments'=>CommentResource::collection($comments),
+            'accepted_users'=>$acceptedUsers,
         ];;
         return $this->responseApi($postDetail, true,'Post fetched Successfully', 200);
      }   
