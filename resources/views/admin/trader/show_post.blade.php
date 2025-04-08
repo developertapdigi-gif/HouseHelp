@@ -8,6 +8,10 @@
     </div>
     <div class="current-notifications">
 <div class = "row post_row">
+    
+    @if(count($model) == 0)
+        No Result Found
+    @endif
 @foreach($model as $_postwall)
             
     <div id="carouselIndicators_{{$_postwall->id}}" class="carousel slide carousel_img col-lg-3 col-md-6 col-12">
@@ -33,14 +37,7 @@
                         
                     @endforeach
                     @if(count($_postwall->gallery)>1)
-                    <!-- <div class = "arrows_button">
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators_{{$_postwall->id}}" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        </button>
-                    </div> -->
+                    
                     <div class="carousel-indicators">
                         @foreach($_postwall->gallery as $key=>$gallery)
                             @if($key< 5)    

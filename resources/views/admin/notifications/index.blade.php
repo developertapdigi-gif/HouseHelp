@@ -31,7 +31,7 @@
                      {{floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60)}} hour ago
                      @elseif(floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60) > 1)
                      {{floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60)}} hours ago
-                     @elseif(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) == 1)
+                     @elseif(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) <= 1)
                      {{round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60)}}
                      min ago
 					 @else
