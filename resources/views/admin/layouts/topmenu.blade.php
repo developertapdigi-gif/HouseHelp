@@ -52,10 +52,17 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                     
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
                     <p>@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))
+                     
+                     @if(floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60) == 1)
+                     {{floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60)}} hour ago
+                     @elseif(floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60) > 1)
+                     {{floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60)}} hours ago
+                     @else
                      {{round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60)}}
                      min ago
+                     @endif
                      @else
-                        {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} days ago
+                        {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
                      @endif</p>
                  </div>
               </li>
@@ -115,10 +122,16 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                        <p>{{$_message->body}}
                        </p>
                        <p>@if(date('Y-m-d') == Carbon\Carbon::parse($_message->created_at)->format('Y-m-d'))
-                           {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 3600)}}
-                           hour ago
-                        @else
-                           {{$days = round(floor(floor((strtotime(now())-strtotime($_message->created_at)) / 60) / 60) / 24)}} days ago
+                       @if(floor(round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60) / 60) == 1)
+                     {{floor(round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60) / 60)}} hour ago
+                     @elseif(floor(round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60) / 60) > 1)
+                     {{floor(round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60) / 60)}} hours ago
+                     @else
+                     {{round(abs(strtotime(now()) - strtotime($_message->created_at)) / 60)}}
+                     min ago
+                     @endif
+                     @else
+                        {{$days = round(floor(floor((strtotime(now())-strtotime($_message->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
                         @endif
                        </p>
                     </div>
