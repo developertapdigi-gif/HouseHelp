@@ -595,7 +595,7 @@ function approveEmployee(id,status) {
 
 function rejectEmployee(id,status) {
     if (id) {
-            message = 'Are you sure you want to block ?';
+            message = 'Are you sure you want to reject ?';
     
         Swal.fire({
             text: message,

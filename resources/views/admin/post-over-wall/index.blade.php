@@ -17,7 +17,13 @@
                             <div>
                                 <b>{{ucfirst($_postwall->job->agency->agency_name)}} Agency posted a job opening for {{$_postwall->job->number_of_employees}} {{$_postwall->job->skill_category>0 ? $_postwall->job->SkillCategory->name : ''}} with experience range from {{$_postwall->job->badge->minimum_range}} to {{$_postwall->job->badge->maximum_range}} years.</b>
                                 <p> {{$_postwall->job->location}}</p>
-                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
+                                <p>
+                                @if(date('Y-m-d') == Carbon\Carbon::parse($_postwall->created_at)->format('Y-m-d'))
+                                Today
+                                @elseif(round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24) > 0)
+                                {{$days = round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
+                                @endif    
+                            </p>
                             </div> 
                             <div class="not-time">
                             <a href="{{route('job.show',$_postwall->job_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
@@ -45,7 +51,13 @@
                                 <div>
                                 <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} {{$_postwall->post->author->last_name??''}} sent a endorsement request to {{$_postwall->post->endorsements[0]->agency->agency_name?$_postwall->post->endorsements[0]->agency->agency_name:($_postwall->post->endorsements[0]->agency->first_name??'')}} {{$count?'and '. $count.' others':''}}. Please review and consider his request. Thank you!</b>
                                 <p> {{$_postwall->post->location}}</p>
-                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
+                                <p>
+                                @if(date('Y-m-d') == Carbon\Carbon::parse($_postwall->created_at)->format('Y-m-d'))
+                                Today
+                                @elseif(round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24) > 0)
+                                {{$days = round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
+                                @endif    
+                            </p>
                                 </div>
                                 <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>
@@ -59,8 +71,13 @@
                             <div>
                                 <b>{{($_postwall->post->author)?($_postwall->post->author->first_name??''):''}} added showcasing his skills on his post wall. Please take a look!</b>
                                 <p> {{$_postwall->post->location}}</p>
-                                <p>{{date("d-m-Y",strtotime($_postwall->created_at))}}</p>
-                                
+                                <p>
+                                @if(date('Y-m-d') == Carbon\Carbon::parse($_postwall->created_at)->format('Y-m-d'))
+                                Today
+                                @elseif(round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24) > 0)
+                                {{$days = round(floor(floor((strtotime(now())-strtotime($_postwall->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
+                                @endif    
+                            </p>
                             </div> 
                             <div class="not-time">
                             <a href="{{route('post-over-wall.show',$_postwall->post->id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>

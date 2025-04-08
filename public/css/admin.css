@@ -3136,9 +3136,9 @@ a[data-toggle=collapse] {
     vertical-align: middle;
 }
 
-.dashboard-table table {
+/* .dashboard-table table {
 	padding: 0px 20px;
-}
+} */
 
 .view-entry {
 	padding: 6px;

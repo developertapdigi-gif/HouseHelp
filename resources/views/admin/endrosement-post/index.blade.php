@@ -15,7 +15,13 @@
                             <div>                               
                                  <b>{{$_postendrose->post->author->first_name}} {{$_postendrose->post->author->last_name}} sent a endorsement request to {{ ucwords(Auth::user()->agency_name ?? Auth::user()->first_name)}}. Please review the request. Thank you!</b>
                                 <p> {{$_postendrose->post->location}}</p>
-                                <p>{{date("d-m-Y",strtotime($_postendrose->post->updated_at))}}</p>
+                                <p>
+                                @if(date('Y-m-d') == Carbon\Carbon::parse($_postendrose->post->updated_at)->format('Y-m-d'))
+                                Today
+                                @elseif(round(floor(floor((strtotime(now())-strtotime($_postendrose->post->updated_at)) / 60) / 60) / 24) > 0)
+                                {{$days = round(floor(floor((strtotime(now())-strtotime($_postendrose->post->updated_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
+                                @endif    
+                            </p>
                             </div> 
                             <div class="not-time comment-buttons endorsement_posts">
                             <a href="{{route('endrosement-post.show',$_postendrose->post_id)}}"><button class="blue-border-btn primary-btn"><i class="bi bi-eye-fill"></i>View</button></a>

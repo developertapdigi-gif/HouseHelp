@@ -93,7 +93,7 @@ Dashboard
                 </tbody>
              </table>
 
-        <div class="skill-table-pagintion grid-pagintion  d-flex">
+             <p class="no-result">
          @php
          $text = '';
          if($ongoingJobs->total() == 0)
