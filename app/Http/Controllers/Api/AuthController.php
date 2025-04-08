@@ -200,9 +200,7 @@ class AuthController extends BaseController
                         'status'=>1
                     ]);
                     $input['skill_category_id'] = $other_id->id;
-                }
-                
-                
+                }               
             }
             
             unset($input['new_experience_certificate']);
@@ -226,8 +224,7 @@ class AuthController extends BaseController
 	    		  		'type'=>1,
 	    		  		'user_id'=>$user->id,
 	    		  	]);   
-                } 
-                //$user->experience_certificate = '';
+                }                 
             }
             if($request->hasfile('trader_licence')){
                 $licence    = $request->file('trader_licence');

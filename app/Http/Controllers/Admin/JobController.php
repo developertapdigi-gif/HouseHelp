@@ -45,7 +45,7 @@ class JobController extends Controller
         $today  = date('Y-m-d 00:00:00');
         if($request->type==$text[3]){ // ongoing
             //$condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
-            $condition .= "is_hired=1 and status=4";
+            $condition .= " and is_hired=1 and status=4";
         }else if($request->type==$text[2]){ //upcoming 
             $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4";
         
@@ -337,7 +337,9 @@ class JobController extends Controller
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
-            Mail::to($agency_email)->send(new ApproveJobPost($name));
+            try{
+                Mail::to($agency_email)->send(new ApproveJobPost($name));
+            }catch(\Exception $e){}            
         }else{
             $model->update(['status'=>1]);
         }
