@@ -706,7 +706,7 @@ header {
 	  .navmenu a,
 	  .navmenu a:focus {
 		color:#202124;
-		padding: 10px 20px;
+		padding: 10px 0px;
 		font-size: 17px;
 		font-weight: 500;
 		display: flex;
@@ -715,7 +715,12 @@ header {
 		white-space: nowrap;
 		transition: 0.3s;
 	  }
-	
+	  .navmenu ul  {
+	  	padding: 10px 20px;
+	  }
+	.navmenu li.mobile-content a{
+		justify-content: center;
+	}
 	  .navmenu a i,
 	  .navmenu a:focus i {
 		font-size: 12px;
@@ -885,7 +890,7 @@ header {
 	margin-bottom: auto;
 	align-items: center;
 	padding: 0px 20px;
-	background: url('../../images/banner1.png') no-repeat;
+	background: url('../../images/banner-1.jpeg') no-repeat;
 	background-size: contain;
 	min-height: 645px;
 	background-position: right;
@@ -1121,6 +1126,7 @@ header {
 	border: 1px solid #636364;
 
 	margin-right: 5px;
+	margin-bottom: 0px;
 
 }
 
@@ -1199,7 +1205,8 @@ header {
 
 	border: 1px solid #636364;
 
-	margin-right: 5px;
+	margin-left: 8px;
+    margin-right: 0px;
     max-width: 34px;
 }
 .skill-sub-footer  .footer-logo{
@@ -1866,8 +1873,21 @@ scale:1.2
 	bottom: -30px;
 
 }
+.about_skilled_trades {
+	position: relative;
+}
 .about-mobile-background .about-left-banner .overlap-image{
 	left:91px;
+	width: 100%;
+    max-width: 370px;
+}
+.about-mobile-background .about-left-banner .overlap-image.scnd-banner-img {
+    width: 100%;
+    max-width: 100%;
+}
+.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+	width: 100%;
+    max-width: 345px;
 }
 @media (max-width: 1399px) {
 	.about-mobile-background .about-left-banner .overlap-image{
@@ -1990,11 +2010,14 @@ scale:1.2
 
 		left: 52px;
 
-		bottom: -107px;
+		bottom: -45px;
 
 		scale: 0.93;
 
 	}
+	.about-mobile-background .about-left-banner .overlap-image {
+    max-width: 350px;
+}
 
 }
 	@media (max-width: 1200px) {
@@ -5579,7 +5602,8 @@ a.grey-button:hover{
     overflow: hidden;
     padding-bottom: 0px;
     position: absolute;
-    margin-top: -36px;
+/*    margin-top: -36px;*/
+    bottom: 0px; 
 
 }
 .abt-arrow-img{
@@ -5707,7 +5731,7 @@ i.person-gear::before{
     overflow: hidden;
     padding-bottom: 0px;
     position: absolute;
-    margin-top: -37px;
+/*    margin-top: -37px;*/
 }
 
 }
@@ -5964,11 +5988,14 @@ i.person-gear::before{
     .service-right-sec .overlap-image {
         left:0%;
     }
-
+.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+    max-width: 280px;
+}
 }
 
 @media (max-width :991.9px) {
-	.service-right-sec .overlap-image {
+
+.about-mobile-background .about-left-banner.service-right-sec .overlap-image {
 		scale: 1.2 !important;
 		bottom: 17% !important;
 		margin-left: auto;
@@ -6069,6 +6096,9 @@ i.person-gear::before{
 	.slick-slide img {
 		width: 60% !important;
 		margin: 0 auto;
+	}
+		.about-blue-footer{
+		padding-right: 0px;
 	}
 }
 
@@ -6415,6 +6445,11 @@ table.job_completed tbody td:last-child {
 		left: -6%;
 	}
 }
+@media only screen and (max-width: 1440px)  {
+.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+    max-width: 320px;
+}
+}
 @media (max-width :1400px) {
 #scnd-banner-img {
 		left: -2%;
@@ -6432,13 +6467,17 @@ table.job_completed tbody td:last-child {
 }
 @media (min-width: 1200px) {
 	.frst-banner-img{
-		bottom:-85px;
+		bottom:-45px;
 	}
 }
-@media (max-width: 1294px) {
+@media only screen and (max-width: 1294px) {
 	.frst-banner-img{
 		width:84% !important ;
 		scale:1 !important;
+	}
+	.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+        max-width: 285px;
+        bottom: -40px;
 	}
 }
 @media (max-width: 1200px) {
@@ -6450,7 +6489,7 @@ table.job_completed tbody td:last-child {
 @media (max-width: 992px) {
 	.frst-banner-img{
 		width:35%  !important ;
-		scale:1 !important;
+		scale:0.79 !important;
 	}
 	.empower-images.community img {
 		max-width: 92%;
@@ -6474,3 +6513,14 @@ table.job_completed tbody td:last-child {
 			padding-top: 15px;
 	}
 	}
+@media only screen and (max-width: 580px) {
+	.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+    max-width: 350px;
+    bottom: -40px;
+    width: 100% !important;
+}
+.skill-about-content.no-side-padding {
+	padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+}
