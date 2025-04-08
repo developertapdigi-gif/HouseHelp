@@ -100,7 +100,7 @@ Dashboard
          $text = 'No Result Found';
          @endphp   
          {{$text}}   
-         </div>   
+         </p>   
     </div>
           </div>
        </div>

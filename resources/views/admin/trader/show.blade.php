@@ -142,7 +142,12 @@ if($model->profile_picture)
                                     @endif
                                     
                                     @endforeach
-                                    
+                                    @php
+                                    $text = '';
+                                    if(count($completedJobs) == 0)
+                                    $text = 'No Result Found';
+                                    @endphp   
+                                    <p class="no-result">{{$text}}</p>
 
 
                                 </div>

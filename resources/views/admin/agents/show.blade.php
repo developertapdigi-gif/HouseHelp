@@ -30,14 +30,14 @@
                                 <!-- <p><a href="#">{{ ($model->user_type == 1)?'Super Admin': 'Construction Company' }}</a></p> -->
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4 d-flex center-align">
-                                        <i class="bi bi-geo-alt-fill me-1 border-icon "></i> {{$model->address}}
+                                        <i class="bi bi-geo-alt-fill me-1 border-icon "></i> <div class="tradies_profile_text">{{$model->address}}</div>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     @if($model->mobile)
-                                    <div class="col-md-12  mt-4  mb-3 d-flex center-align"><i class="bi bi-telephone-fill me-1 border-icon "></i> {{$model->mobile}}</div>
+                                    <div class="col-md-12  mt-4  mb-3 d-flex center-align"><i class="bi bi-telephone-fill me-1 border-icon "></i> <div class="tradies_profile_text">{{$model->mobile}}</div></div>
                                     @endif
-                                    <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i>{{ $model->email }}</div>
+                                    <div class="col-md-12  mt-4  mb-4 d-flex center-align"><i class="bi bi-envelope-fill me-1 border-icon "></i><div class="tradies_profile_text">{{ $model->email }}</div></div>
                                 </div>
                                 
                             </div>

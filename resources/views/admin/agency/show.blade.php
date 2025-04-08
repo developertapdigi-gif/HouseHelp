@@ -153,7 +153,7 @@ use App\Models\User;
                                     if($completedJobs->total() == 0)
                                     $text = 'No Result Found';
                                     @endphp   
-                                    {{$text}}
+                                    <p class="no-result">{{$text}}</p>
 
                                 </div>
                             </div>
