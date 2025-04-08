@@ -214,7 +214,9 @@ class UserController extends Controller
         ]);
         #send email
         $name = $user->first_name.' '.$user->last_name;
-        Mail::to($user->email)->send(new PasswordReset($name,$token));
+        try{
+            Mail::to($user->email)->send(new PasswordReset($name,$token));
+        }catch(\Exception $e){}        
         return redirect('user/password/reset')
               ->with('success',__("Please check your email for password reset link."));
     }
