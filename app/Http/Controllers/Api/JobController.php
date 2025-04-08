@@ -62,23 +62,22 @@ class JobController extends BaseController
         
         /**** Find job with same skill *************/
         $pendingApplicationsJobIds  = JobApplication::where('bidder_id',$user->id)
-            ->where('status',0)
             ->pluck('task_id')
             ->toArray(); 
         
         $jobsids = Job::select('id')
+        ->whereNotIn('id', $pendingApplicationsJobIds)
         ->whereIn('status',[1, 2]) 
         ->whereDate('end_date', '>=', $today)
         ->whereRaw("6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude))) < ?",[$lat, $long, $lat, $maxDistance])
         ->pluck('id')
         ->toArray();
         // Combine job IDs and post IDs efficiently
-        $allJobIds = array_unique(array_merge($pendingApplicationsJobIds, $jobsids));
         $postIds = array_unique($postIds);      
         $query = HomeFeed::query();      
-        if (!empty($allJobIds)) {
-            $query->orWhere(function ($q) use ($allJobIds) {
-                $q->whereIn('job_id', $allJobIds)
+        if (!empty($jobsids)) {
+            $query->orWhere(function ($q) use ($jobsids) {
+                $q->whereIn('job_id', $jobsids)
                   ->where('type', 1);
             });
         }
@@ -123,6 +122,9 @@ class JobController extends BaseController
         $long = $request->logitude ?? $user->longitude;       
         $today = Carbon::today()->toDateString(); 
         $maxDistance =100;    
+        $applicationsJobIds  = JobApplication::where('bidder_id',$user->id)
+            ->pluck('task_id')
+            ->toArray(); 
         $jobsQuery = Job::select('id')
         ->whereDate('end_date', '>=', $today)
         ->where(function ($query) use ($request) {           
@@ -137,6 +139,9 @@ class JobController extends BaseController
                       ->orWhere('location', 'like', $address);
                 });
             }
+        })
+        ->when($applicationsJobIds, function ($query) use ($applicationsJobIds) {
+            $query->whereNotIn('id', $applicationsJobIds);
         })
         ->when($lat && $long, function ($query) use ($lat, $long, $maxDistance) {
             $query->whereRaw("6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude))) < ?",[$lat, $long, $lat, $maxDistance]);

@@ -97,7 +97,9 @@ class TraderController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        try{
+            Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        }catch(\Exception $e){}
         return redirect('trader')->with('success', 'Trader has been created successfully!');
     }
 
@@ -316,7 +318,9 @@ class TraderController extends Controller
             }else{
                 if($model->status == 2){
                     $data = ['name'=>$model->first_name,'email' => $model->email];
-                    Mail::to($model->email)->send(new UnBlock($data));
+                    try{
+                        Mail::to($model->email)->send(new UnBlock($data));
+                    }catch(\Exception $e){}
                 }
                 $model->status = 1;
             }

@@ -60,12 +60,13 @@ Dashboard
           </div>
        </div>
        <div class="col-lg-5  col-sm-12 white-backgound">
-          <div class="table-responsive dashboard-table fix-height-table">
+          <div class="dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Registered Companies</b>
                 <a class="ms-auto" href="{{ route('agency.index') }}"><button class="transparent-button">View All</button></a>
              </div>
-             <table class="table ">
+             <div class="table-responsive">
+             <table class="table table-no-wrap">
                 <thead>
                    <tr>
                       <th scope="col"></th>
@@ -101,6 +102,7 @@ Dashboard
                   @endforeach
                 </tbody>
              </table>
+             </div>
           </div>
        </div>
     </div>
@@ -117,12 +119,13 @@ Dashboard
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="table-responsive dashboard-table">
+                  <div class="dashboard-table">
                      <div class="table-title">
                         <b> Registered Tradies</b>
                         <a class="ms-auto" href="{{ route('trader.index') }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <table class="table">
+                     <div class="table-responsive">
+                     <table class="table table-no-wrap">
                         <thead>
                            <tr>
                               <th scope="col"></th>
@@ -155,6 +158,7 @@ Dashboard
                            
                         </tbody>
                      </table>
+                        </div>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">

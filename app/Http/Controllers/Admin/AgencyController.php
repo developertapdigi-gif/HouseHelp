@@ -87,7 +87,9 @@ class AgencyController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
-        Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        try{
+            Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+        }catch(\Exception $e){}
         return redirect('agency')->with('success', 'Agency has been created successfully!');
     }
 
@@ -262,15 +264,23 @@ class AgencyController extends Controller
                 $model->status = 2;
                 $model->active_status=2;
                 $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'blocked'];
-                Mail::to($model->email)->send(new BlockUser($data));
+                try{
+                    Mail::to($model->email)->send(new PasswordReset($model->first_name,$token));
+                    Mail::to($model->email)->send(new BlockUser($data));
+                }catch(\Exception $e){}   
             }elseif($status == 2){
                 $model->status = 1;
                 $data = ['name'=>$model->first_name,'email' => $model->email];
-                Mail::to($model->email)->send(new UnBlock($data));
+                try{
+                    Mail::to($model->email)->send(new UnBlock($data));
+                }catch(\Exception $e){} 
+                
             }else{
             $model->status = 1;
             $data = ['name'=>$model->first_name,'agency' => $model->agency_name,'text' => 'approved'];
+            try{
                 Mail::to($model->email)->send(new ApproveUser($data));
+            }catch(\Exception $e){}   
             }
         $model->save();
         }

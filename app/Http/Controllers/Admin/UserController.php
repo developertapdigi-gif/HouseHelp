@@ -81,7 +81,9 @@ class UserController extends Controller
             'end_date'=>$end_date,
         ]);
         $name = $user->first_name.' '.$user->last_name;
-        Mail::to($user->email)->send(new AgencyRegister($name,$token)); 
+        try{
+            Mail::to($user->email)->send(new AgencyRegister($name,$token)); 
+        }catch(\Exception $e){}
         return redirect('user/register')->with('success', 'Please check your email to set password.');
     }
 
@@ -160,7 +162,9 @@ class UserController extends Controller
         $model->email_verified_at = date('Y-m-d H:i:s');
         $model->save();
         $name = $model->first_name.' '.$model->last_name;
-        Mail::to($model->email)->send(new Welcome($name));
+        try{
+            Mail::to($model->email)->send(new Welcome($name)); 
+        }catch(\Exception $e){}
         return redirect(route('user.login'))->with('success', 'Page has been verified successfully!');
     }
     public function logout(Request $request){

@@ -395,7 +395,9 @@ class JobController extends Controller
             ]);
            
         }
-        Mail::to($trader_email)->send(new ApproveJobPost($data));
+        try{
+            Mail::to($trader_email)->send(new ApproveJobPost($data));
+        }catch(\Exception $e){}
         return response()->json(['status' => true]);
     }
 
@@ -444,7 +446,9 @@ class JobController extends Controller
             ]);
             
         }
-        Mail::to($trader_email)->send(new RejectJobPost($data));
+        try{
+            Mail::to($trader_email)->send(new RejectJobPost($data));
+        }catch(\Exception $e){}
         return response()->json(['status' => true]);
     }
 
@@ -755,8 +759,9 @@ class JobController extends Controller
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
                 $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
-                Mail::to($trader_email)->send(new CompleteJob($data));
-                
+                try{
+                    Mail::to($trader_email)->send(new CompleteJob($data));
+                }catch(\Exception $e){}
             }
             return response()->json(['status' => 200,'message'=>'Job Completetd Successfully.']);
         }
@@ -823,8 +828,9 @@ class JobController extends Controller
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
                 $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
-                Mail::to($trader_email)->send(new CancelJob($data));
-                
+                try{
+                    Mail::to($trader_email)->send(new CancelJob($data));
+                }catch(\Exception $e){}
             }
             return response()->json(['status' => 200,'message'=>'Job cancel Successfully.']);
         }else{

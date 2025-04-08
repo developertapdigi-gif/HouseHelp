@@ -64,12 +64,13 @@ Dashboard
           </div>
        </div>
        <div class="col-lg-5  col-sm-12 white-backgound">
-          <div class="table-responsive dashboard-table fix-height-table">
+          <div class="dashboard-table fix-height-table">
              <div class="table-title">
                 <b> Ongoing Jobs</b>
                 <a class="ms-auto" href="{{ route('job.index',['status' =>4,'type' => 'Ongoing']) }}"><button  class="transparent-button">View All</button></a>
              </div>
-             <table class="table ">
+             <div class="table-responsive">
+             <table class="table table-no-wrap">
                 <thead>
                    <tr>
                       <th scope="col">Job Name</th>
@@ -91,13 +92,15 @@ Dashboard
                   
                 </tbody>
              </table>
+
         <div class="skill-table-pagintion grid-pagintion  d-flex">
          @php
          $text = '';
          if($ongoingJobs->total() == 0)
          $text = 'No Result Found';
          @endphp   
-         {{$text}}      
+         {{$text}}   
+         </div>   
     </div>
           </div>
        </div>
@@ -116,12 +119,13 @@ Dashboard
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-                  <div class="table-responsive dashboard-table">
+                  <div class="dashboard-table">
                      <div class="table-title">
                         <b> Upcoming Jobs</b>
                         <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Upcoming']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <table class="table ">
+                     <div class="table-responsive">
+                     <table class="table table-no-wrap">
                 <thead>
                    <tr>
                       <th scope="col">Job Name</th>
@@ -147,16 +151,18 @@ Dashboard
          if($upcomingJobs->total() == 0)
          $text = 'No Result Found';
          @endphp   
-         <p class="ms-2">{{$text}}  </p>
+         <p class="no-result">{{$text}}  </p>
+         </div>
                   </div>
                </div>
                <div class="col-lg-4 col-sm-12">
-               <div class="table-responsive dashboard-table">
+               <div class="dashboard-table">
                      <div class="table-title">
                         <b> Completed Jobs</b>
                         <a class="ms-auto" href="{{ route('job.index',['status' =>5,'type' => 'Completed']) }}"><button class="transparent-button">View All</button></a>
                      </div>
-                     <table class="table ">
+                     <div class="table-responsive">
+                     <table class="table table-no-wrap">
                 <thead>
                    <tr>
                       <th scope="col">Job Name</th>
@@ -177,12 +183,14 @@ Dashboard
                    
                 </tbody>
              </table>
+            
              @php
          $text = '';
          if($completedJobs->total() == 0)
          $text = 'No Result Found';
          @endphp   
-         <p class="ms-2">{{$text}}  </p>
+         <p class="no-result">{{$text}}  </p>
+         </div>
                   </div>
                </div>
             </div>

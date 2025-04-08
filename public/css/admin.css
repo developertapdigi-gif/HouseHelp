@@ -3128,7 +3128,12 @@ a[data-toggle=collapse] {
 	font-size: 14px;
 	color: #202124;
 	font-family: proximaNovaBold;
-	padding: 0.8rem .5rem 0.8rem .5rem;
+	padding: 12px 20px;
+    vertical-align: middle;
+}
+.dashboard-table table tbody td {
+    padding: 12px 20px;
+    vertical-align: middle;
 }
 
 .dashboard-table table {
@@ -4699,12 +4704,15 @@ table.dataTable.no-footer{
 	border-bottom-right-radius: 5px;
 }
  .dataTables_paginate{
-	padding: 14px !important;
+	padding: 12px 8px !important;
 	color: #636364 !important;
+}
+.no-result {
+    margin: 8px 20px;
 }
 .dataTables_info{
 	padding-top:16px !important;
-	padding-left:14px !important;
+	padding-left: 20px !important;
 	color: #636364 !important;
 }
 .paginate_button{
@@ -5997,7 +6005,7 @@ i.person-gear::before{
 
 .about-mobile-background .about-left-banner.service-right-sec .overlap-image {
 		scale: 1.2 !important;
-		bottom: 17% !important;
+		bottom: 26% !important;
 		margin-left: auto;
 		margin-right: auto;
 		left: unset !important;

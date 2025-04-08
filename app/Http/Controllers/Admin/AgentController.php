@@ -113,7 +113,9 @@ class AgentController extends Controller
         if($model->status==1){
             $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
             $data = ['agency' => $agency_name,'name' => $model->first_name];
-            Mail::to($model->email)->send(new AgentRegister($data,$token)); 
+            try{
+                Mail::to($model->email)->send(new AgentRegister($data,$token));
+                }catch(\Exception $e){} 
         }        
         return redirect('agent')->with('success', 'Sub User has been created successfully!');
     }
@@ -273,7 +275,9 @@ class AgentController extends Controller
             }else{
                 if($model->status == 2){
                     $data = ['name'=>$model->first_name,'email' => $model->email];
-                    Mail::to($model->email)->send(new UnBlock($data));
+                    try{
+                        Mail::to($model->email)->send(new UnBlock($data));
+                    }catch(\Exception $e){}
                 }else{
                     if($model->email_verified_at){}else{
                         $password_token = DB::table('password_reset_tokens')->select(['token'])->where('email',$model->email)->first();
@@ -289,7 +293,9 @@ class AgentController extends Controller
                         }
                         $agency_name = ($model->agency->agency_name)?$model->agency->agency_name:$model->agency->first_name;
                         $data = ['agency' => $agency_name,'name' => $model->first_name];
+                        try{
                         Mail::to($model->email)->send(new AgentRegister($data,$token));
+                        }catch(\Exception $e){}
                     }
                 }
                 $model->status = 1;
