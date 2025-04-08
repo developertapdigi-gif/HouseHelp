@@ -125,8 +125,8 @@ if($model->profile_picture)
                             </div>
 
                             <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-md-0 pe-lg-0">
-                                <div class="dashboard-listing p-3">
-                                    <div class="listing-title list_title">
+                                <div class="dashboard-listing">
+                                    <div class="listing-title">
                                         <b>Completed Jobs</b>
                                         <a class = "ms-auto" href="{{route('job.index',['type' => 'Completed'])}}"><button class="transparent-button">View All</button></a>
                                     </div>
