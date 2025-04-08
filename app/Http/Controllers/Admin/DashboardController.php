@@ -17,7 +17,7 @@ class DashboardController extends Controller
         if(Auth::user()->hasRole('admin')){ 
             $agencies = User::where(['user_type'=>User::ROLE['agency']])->orderby('id', 'desc')->paginate(5)->withQueryString();
             $traders = User::where(['user_type'=>User::ROLE['trader']])->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $upcomingJobs = Job::whereRaw(" DATE(start_date) > '$today' and is_hired=1")->count();
+            $upcomingJobs = Job::whereRaw(" DATE(start_date) >= '$today' and is_hired=1 and status!=4")->count();
             $asignedJobs = Job::whereRaw("DATE(end_date) >= '$today' and is_hired!=1 and status>0")->count();
             $completedJobs = Job::whereRaw('status = 6')->orderby('id', 'desc')->count();
             $ongoingJobs = Job::whereRaw("is_hired=1 and status=4")->count();
@@ -33,7 +33,7 @@ class DashboardController extends Controller
             return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers','totalEarnings'));
         }else{
             $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
-                $upcomingJobs = Job::whereRaw(" agency_id ='$user_id' and DATE(start_date) > '$today' and is_hired=1")->orderby('id', 'desc')->paginate(5)->withQueryString();
+                $upcomingJobs = Job::whereRaw(" agency_id ='$user_id' and DATE(start_date) >= '$today' and is_hired=1 and status!=4")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1 and status>0")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and is_hired=1 and status=4")->orderby('created_at', 'desc')->paginate(5)->withQueryString();

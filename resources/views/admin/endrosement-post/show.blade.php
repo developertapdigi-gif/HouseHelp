@@ -131,7 +131,7 @@ Endrosement Post Detail
                     success: function(response) {
                         location.reload();
                         if (response.status==true) {
-                            Swal.fire("Done!", "Endrosed Successfully.", "success");
+                            Swal.fire("Done!", "Endrosed status changed successfully.", "success");
                            
                         } else {
                             Swal.fire("Error!", "This cannot be Endrosed",
