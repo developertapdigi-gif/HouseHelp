@@ -337,7 +337,9 @@ class JobController extends Controller
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
-            Mail::to($agency_email)->send(new ApproveJobPost($name));
+            try{
+                Mail::to($agency_email)->send(new ApproveJobPost($name));
+            }catch(\Exception $e){}            
         }else{
             $model->update(['status'=>1]);
         }

@@ -106,7 +106,7 @@
               <div class="col-4">
               <label class="form-label">LinkedIn Link</label>
                 <div class="input-group">
-                  <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->instagram_link }}">
+                  <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->linkedIn_link }}">
                 </div>
                 @error('linkedIn_link')
                     <div class="alert alert-danger">{{ $message }}</div>
