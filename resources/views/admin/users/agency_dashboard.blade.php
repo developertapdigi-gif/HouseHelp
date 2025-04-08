@@ -20,14 +20,14 @@ Dashboard
        <div class="col-lg-7 col-sm-12">
           <div class="row">
              <div class="col-lg-4 col-sm-12">
-                <div class="stat-card blue-card">
+                <div class="stat-card black-card">
                    <i class="totaljob-grey"></i>
                    <div class="stat-card-text">Total Jobs</div>
                    <div class="stat-card-number">{{$totaljobs}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="stat-card orange-card">
+                <div class="stat-card blue-card">
                    <i class="ongoingjob-grey"></i>
                    <div class="stat-card-text">Ongoing Jobs</div>
                    <div class="stat-card-number">{{$ongoingJobs->total()}}</div>
@@ -41,21 +41,21 @@ Dashboard
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="stat-card black-card">
+                <div class="stat-card rust-card">
                    <i class="newjob-grey"></i>
                    <div class="stat-card-text">Opened Jobs</div>
                    <div class="stat-card-number">{{$asignedJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="stat-card grey-card">
+                <div class="stat-card orange-card">
                    <i class="jobs-grey"></i>
                    <div class="stat-card-text">Completed Jobs</div>
                    <div class="stat-card-number">{{$completedJobs->total()}}</div>
                 </div>
              </div>
              <div class="col-lg-4 col-sm-12">
-                <div class="stat-card rust-card">
+                <div class="stat-card grey-card">
                    <i class="endorsment-grey"></i>
                    <div class="stat-card-text">Endrosement Posts</div>
                    <div class="stat-card-number">{{count($endrosementposts)}}</div>
