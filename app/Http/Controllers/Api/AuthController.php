@@ -565,7 +565,7 @@ class AuthController extends BaseController
                     ]);
                 }
             }
-            return $this->responseApi([], true, 'Prefereces saved successfully', 200);
+            return $this->responseApi([], true, 'Preferences saved successfully', 200);
         }
 
         
@@ -576,7 +576,7 @@ class AuthController extends BaseController
         $allpreferences = UserFeedPreferences::where('user_id',$user->id)->get();
         $skills = SkillCategory::where('status',1)->select(['id','name'])->get();
         
-        return $this->responseApi(OtherSkillResource::collection($skills), true, 'Prefrences Fetched', 200);
+        return $this->responseApi(OtherSkillResource::collection($skills), true, 'Preferences Fetched', 200);
     }
 
     public function setOtherSkill(Request $request){

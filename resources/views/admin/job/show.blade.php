@@ -578,7 +578,7 @@ function approveEmployee(id,status) {
                         $('.loader').hide();
                         ajax_table.ajax.reload();
                         if (response.status==true) {
-                            Swal.fire("Done!", "Hired Employee changed status Successfully.", "success");
+                            Swal.fire("Done!", "Employee status changed Successfully.", "success");
                         } else {
                             Swal.fire("Error!", "Error, Please Try Again",
                                 "error");
