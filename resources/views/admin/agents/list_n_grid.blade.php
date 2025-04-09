@@ -194,9 +194,9 @@ function activateRecord(id,status){
                 confirmButton: "btn fw-bold btn-danger",
                 cancelButton: "btn fw-bold btn-secondary",
             },
-        }).then((result) => {
-            $('.loader').show();
+        }).then((result) => {            
             if (result.isConfirmed) {
+                $('.loader').show();
                 var url = "{{ route('agent.changestatus', ':id') }}";
                 url = url.replace(':id', id);
                 $.ajax({
