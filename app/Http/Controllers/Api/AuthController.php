@@ -202,12 +202,15 @@ class AuthController extends BaseController
                     $input['skill_category_id'] = $other_id->id;
                 }               
             }
-            
-            unset($input['new_experience_certificate']);
-            unset($input['experience_certificate']);
-            unset($input['other_skill']);
-            $user->update($input); 
-               
+            /* Delete file if value is empty*/
+            if($request->trader_licence==''){
+                $user->trader_licence = '';
+            }
+            if($request->new_experience_certificate==''){
+                DB::table('user_experience_certificates')->where('user_id',$user->id)->delete();
+            }           
+            unset($input['other_skill'],$input['experience_certificate'],$input['new_experience_certificate'],$input['new_experience_certificate[]']);
+            $user->update($input);          
             /*Save Licence*/
             if($request->file('new_experience_certificate')){
                 $certificate = $request->file('new_experience_certificate');
@@ -236,7 +239,7 @@ class AuthController extends BaseController
                 $image_url = 'uploads/licence/' . $filename;
                 $user->trader_licence = $image_url;
                 
-            }
+            }           
             $user->save();
             $userData = $user->getApiData($user);
             return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
