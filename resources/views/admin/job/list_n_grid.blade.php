@@ -31,7 +31,7 @@
             <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
             <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
         </div>
-            | <span id="job_count">&nbsp; Showing {{$jobs->total()}} Jobs Results</span>
+            | <span id="job_count">&nbsp; Showing <span id="job_count_value">{{$jobs->total()}}</span> Jobs Results</span>
 
             
         </div>
@@ -156,7 +156,14 @@
 var ajax_table;
 var token = "{{ csrf_token() }}";
 $(document).ready(function() {
-    ajax_table = $('#ajax_table').DataTable({
+    ajax_table = $('#ajax_table').on('xhr.dt', function (e, settings, json, xhr) {
+        settings.json = {
+        data: json
+    };
+    settings.json.recordsTotal = settings.json.recordsFiltered = xhr.getResponseHeader("X-Records-Total");
+         $('#job_count_value').html('');
+        $('#job_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
+    }).DataTable({
         language: {
             'paginate': {
                 'previous': '<i class="bi bi-arrow-left"></i>',
@@ -201,7 +208,6 @@ $(document).ready(function() {
     $(".mode_radio").change(function(){
         $('#form_check').submit();
     }); 
- 
     const parsedUrl = new URLSearchParams(window.location.search);
 if(parsedUrl.has('type')){
     let jobClass = parsedUrl.get('type');

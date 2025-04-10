@@ -28,7 +28,7 @@ $userrole = User::ROLE['agency'];
         <div class="d-flex justify-content-end pb-2">
         <div class="page-view">
           
-        </div> Showing {{$agents->total()}} Sub Users Results
+        </div> <span id="job_count">&nbsp; Showing <span id="agent_count_value"> {{$agents->total()}}</span> Sub Users Results </span>
             
         </div>
    
@@ -129,7 +129,10 @@ $userrole = User::ROLE['agency'];
 <script type="text/javascript">
     var ajax_table;
 $(document).ready(function() {
-    ajax_table = $('#ajax_table').DataTable({
+    ajax_table = $('#ajax_table').on('xhr.dt', function (e, settings, json, xhr) {
+         $('#agent_count_value').html('');
+        $('#agent_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
+    }).DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [6,7]},
                 {"targets": [1,6,7],"orderable": false},

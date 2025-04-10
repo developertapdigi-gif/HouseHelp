@@ -15,7 +15,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div> &nbsp;  | &nbsp; Showing {{$traders->total()}} Tradies Results
+      </div> &nbsp;  | &nbsp; <span id="job_count">Showing <span id="trader_count_value">{{$traders->total()}}</span> Tradies Results</span>
    
 </div>
 @if(!request()->mode || request()->mode=='list')
@@ -215,7 +215,10 @@ function activateRecord(id,status){
 }
 var ajax_table;
 $(document).ready(function() {
-    ajax_table = $('#ajax_table').DataTable({
+    ajax_table = $('#ajax_table').on('xhr.dt', function (e, settings, json, xhr) {
+         $('#trader_count_value').html('');
+        $('#trader_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
+    }).DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [3,5,6,7]},
                 {"targets": 7,"orderable": false}

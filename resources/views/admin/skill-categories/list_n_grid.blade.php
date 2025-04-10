@@ -20,7 +20,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div> &nbsp; | &nbsp; Showing {{$skill_categories->total()}} Skill Categories Results
+      </div> &nbsp; | &nbsp; <span id="job_count">Showing <span id="skill_count_value">{{$skill_categories->total()}}</span> Skill Categories Results</span>
             
     </div>        
     @if(!request()->mode || request()->mode=='list')
@@ -90,7 +90,10 @@
 <script type="text/javascript">
         var ajax_table;
 $(document).ready(function() {
-    ajax_table = $('#ajax_table').DataTable({
+    ajax_table = $('#ajax_table').on('xhr.dt', function (e, settings, json, xhr) {
+         $('#skill_count_value').html('');
+        $('#skill_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
+    }).DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [4]},
                 {"targets": 4,"orderable": false},

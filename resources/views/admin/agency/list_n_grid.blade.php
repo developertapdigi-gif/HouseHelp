@@ -16,7 +16,7 @@
           
           <a href="{{request()->fullUrlWithQuery(['mode' => 'list'])}}"><i class="fa fa-list  @if(!request()->mode || request()->mode=='list') view-active @else  @endif"></i></a>
           <a href="{{request()->fullUrlWithQuery(['mode' => 'grid'])}}"><i class="fa fa-th-large @if(request()->mode=='grid') view-active @endif"></i></a>
-      </div>  &nbsp;  | &nbsp; Showing {{$agencies->total()}} for Companies Results
+      </div>  &nbsp;  | <span id="job_count">&nbsp; Showing <span id="company_count_value"> {{$agencies->total()}} </span> for Companies Results</span>
             
            
     </div>        
@@ -137,7 +137,10 @@
 <script type="text/javascript">
      var ajax_table;
     $(document).ready(function() {
-        ajax_table = $('#ajax_table').DataTable({
+        ajax_table = $('#ajax_table').on('xhr.dt', function (e, settings, json, xhr) {
+         $('#company_count_value').html('');
+        $('#company_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
+    }).DataTable({
             "columnDefs": [
                 {"className": "text-center", "targets": [3,4,5,6]},
                 {"targets": [1,8],"orderable": false},
