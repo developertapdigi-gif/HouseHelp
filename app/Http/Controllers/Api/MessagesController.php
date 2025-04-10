@@ -351,7 +351,7 @@ class MessagesController extends Controller
        
         $delete = Chatify::deleteConversation($request->user_id);
         Chatify::push('tapdigi-tradehook.'.$request->user_id,'client-deleteConversation',[]);
-        return $this->responseApi([], true, 'Deleted conversation successfully', 200);
+        return $this->responseApi([], true, 'Conversation deleted successfully', 200);
     }
 
     public function updateSettings(Request $request)
