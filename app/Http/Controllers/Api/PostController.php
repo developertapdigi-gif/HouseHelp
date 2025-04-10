@@ -555,11 +555,19 @@ class PostController extends BaseController
             if($request->user_id){
                 $user = User::find($request->user_id);
             }
-            $pageSize  = $request->page_size ?? $this->pageSize;  
-            $videoes = PostGallery::where('type',$request->type)->whereHas("post", function ($q) use ($user) {
+            $pageSize  = $request->page_size ?? $this->pageSize;   
+            $type = $request->type;      
+            
+            $galleries = PostGallery::whereHas("post", function ($q) use ($user) {
                     $q->where('author_id', $user->id);
-            })->orderBy('id','desc')->paginate($pageSize);
-            return new GalleryCollection($videoes);
+            })            
+            ->whereIn('id', function ($query) use($type) {
+                $query->from('post_galleries')->where('type',$type)->selectRaw('MIN(id)')->groupBy('post_id');
+            })
+            ->orderBy('post_id','desc')
+            ->paginate($pageSize);
+
+            return new GalleryCollection($galleries);
         }
     }
     public  function endorsementStatus(Request $request){
