@@ -75,7 +75,6 @@ $model = Setting::setting();
         </div>
         <div class="col-md-5 col-lg-7 text-center">
           Need Support? - <b>{{$model['support_email']}}</b>
-          </p>
         </div>
         <div class="col-md-3 col-lg-2 skill-sub-footer-icons">
           <p class="facebook-icn">
@@ -95,7 +94,7 @@ $model = Setting::setting();
   </section>
   <footer class="skill-website-footer">
     <div class="container">
-      <p class="footer-text-left">© 2024 {{$model['name_of_website']}}. <a href="{{route('privacyPolicy')}}"> Privacy Policay.</a></p>
+      <p class="footer-text-left">© 2024 {{$model['name_of_website']}} | <a href="{{route('privacyPolicy')}}"> Privacy Policy</a></p>
       <p class="footer-text-right"><a href="{{route('termsCondition')}}">Community Guidelines</a></p>
     </div>
   </footer>

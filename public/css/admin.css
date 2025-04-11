@@ -117,8 +117,8 @@ a {
 
 .right-login-section {
 	background: #fff;
-	padding: 80px;
-	height: calc(100% - 75px);
+    padding: 80px 80px 40px 80px;
+    height: calc(100% - 75px);
 }
 
 .login-logo {
@@ -270,12 +270,12 @@ a {
 }
 
 .reserved {
-	bottom: 20px;
 	text-align: center;
+    width: 98%;
+    font-size: 16px;
+    color: #636364;
 	position: absolute;
-	width: 98%;
-	font-size: 16px;
-	color: #636364;
+    bottom: 20px;
 }
 
 .form-check .form-check-input {
@@ -5687,7 +5687,8 @@ i.person-gear::before{
 }
 
 .register-right-section{
-    height: calc(100% - 190px);
+   /*  height: calc(100% - 190px); */
+	padding: 80px 80px 125px 80px;
 }
 .bi-list::before {
     content: "\f479";
@@ -6438,6 +6439,10 @@ table.job_completed tbody td:last-child {
 .object-position {
     object-position: top;
 }
+.skill-about-content .privacy-border {
+    width: 84%;
+    height: 2px;
+}
 @media (min-width: 992px) {
 .frst-banner-img {
     left: 50% !important;
@@ -6520,6 +6525,9 @@ table.job_completed tbody td:last-child {
 	#carouselExampleControls .carousel-inner .carousel-item p {
 			padding-top: 15px;
 	}
+	.mid-content.skill-about-content {
+		text-align: left;
+	}
 	}
 @media only screen and (max-width: 580px) {
 	.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
@@ -6530,5 +6538,8 @@ table.job_completed tbody td:last-child {
 .skill-about-content.no-side-padding {
 	padding-left: 0px !important;
     padding-right: 0px !important;
+}
+.skill-about-content .privacy-border {
+    width: 100%;
 }
 }

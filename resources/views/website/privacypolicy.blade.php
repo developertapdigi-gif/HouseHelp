@@ -24,6 +24,7 @@ Privacy Policy
             <div class="row">
                 <div class="about-detail">
                 <h4>Introduction </h4>
+                <hr class="privacy-border">
                         <p>This Privacy Policy applies to all personal information collected by Tradehook 
                         (“we” or “our”). By accessing Tradehook’s websites or apps or using 
                         Tradehook’s products or services, including beta versions of those products and 
@@ -34,6 +35,7 @@ Privacy Policy
                 </div>
                 <div class="about-detail">
                     <h4>What information do we collect? </h4>
+                    <hr class="privacy-border">
                         <p>The kind of Personal Information that we collect from you will depend on how 
                         you use the products of Tradehook. The Personal Information which we collect 
                         and hold about you may include:</p>
@@ -51,6 +53,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>How we collect and hold your personal information </h4>
+                    <hr class="privacy-border">
                         <p>Personal information about you may be collected by us in a number of ways, 
                         including over the phone and via email, from devices or browsers which you 
                         use to access our apps and webpages, other webpages, where we keep a record 
@@ -73,6 +76,7 @@ Privacy Policy
                     <div class="about-detail">
                     <h4>Why we collect, hold, use and disclose your personal 
                     information </h4>
+                    <hr class="privacy-border">
                         <ul>
                             <li> To perform and manage our business functions or activities, including 
                             providing our products or services to you; </li>
@@ -110,6 +114,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Who we disclose your personal information to </h4>
+                    <hr class="privacy-border">
                         <p>Your information may be disclosed to persons within Tradehook or any of its 
                         related bodies corporate for the purposes noted in the ‘Why we collect hold, use 
                         and disclose your personal information” section above.</p><p>
@@ -143,6 +148,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Security and storage </h4>
+                    <hr class="privacy-border">
                         <p>Tradehook places a great importance on the security of all information 
                         associated with our customers and contractors. We have security measures in 
                         place to protect against the misuse, interference, loss and unauthorised access, 
@@ -163,6 +169,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Access to and correction of personal information</h4>
+                    <hr class="privacy-border">
                         <p>Tradehook is committed to maintaining accurate, timely, relevant, and 
                         appropriate information about our customers and web-site users.</p>
                         <p>To obtain access or seek correction of your personal information that we hold, 
@@ -178,6 +185,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Complaints </h4>
+                    <hr class="privacy-border">
                         <p> If you have a complaint about our Privacy Policy or the collection, use or safe 
                         disposal or destruction of your personal information, your complaint should be 
                         directed in the first instance to us at E-mail: support@tradehook.com.au .</p>
@@ -190,6 +198,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Changes to Privacy Policy </h4>
+                    <hr class="privacy-border">
                         <p> If Tradehook changes its Privacy Policy, it will post changes on this Privacy 
                         Policy page so that users are always aware of what information is collected, 
                         how it is used and the way in which information may be disclosed. As a result, 
@@ -198,6 +207,7 @@ Privacy Policy
                     </div>
                     <div class="about-detail">
                     <h4>Contacting us </h4>
+                    <hr class="privacy-border">
                         <p> If you require further information regarding our Privacy Policy, please contact 
                         us through the following means: Email us at support@tradehook.com.au. </p>
                     </div>
