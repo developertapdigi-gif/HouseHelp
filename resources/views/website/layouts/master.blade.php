@@ -95,8 +95,8 @@ $model = Setting::setting();
   </section>
   <footer class="skill-website-footer">
     <div class="container">
-      <p class="footer-text-left">© 2024 {{$model['name_of_website']}}. All Right Reserved.</p>
-      <p class="footer-text-right">Community Guidelines</p>
+      <p class="footer-text-left">© 2024 {{$model['name_of_website']}}. <a href="{{route('privacyPolicy')}}"> Privacy Policay.</a></p>
+      <p class="footer-text-right"><a href="{{route('termsCondition')}}">Community Guidelines</a></p>
     </div>
   </footer>
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>

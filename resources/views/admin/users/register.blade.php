@@ -121,7 +121,7 @@ $model = Setting::setting();
                         </div>
                     </div>
                     <div class="reserved">  
-                    <p>Terms and Conditions </p>
+                    <p><a href="{{route('termsCondition')}}">Terms and Conditions</a> </p>
                     <p>All Rights Reserved by {{$model['name_of_website']}} </p></div>
                 </div>
               </div>

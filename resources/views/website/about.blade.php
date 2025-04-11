@@ -68,7 +68,7 @@ About Us
    
 
   
-    <section class="about-blue-footer mt-3">
+    <section class="about-blue-footer about_skilled_trades mt-3">
         <div class="container">
         <div class="row about-blue-footer-right">
                 <div class="col-xl-5 col-lg-4  col-md-0">

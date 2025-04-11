@@ -26,6 +26,9 @@ class HomeController  extends Controller
     public function terms(){
         return view('website.terms');
     }
+    public function termsCondition(){
+        return view('website.terms-condition');
+    }
     public function contact(){
         return view('website.contact');
     }
@@ -34,6 +37,9 @@ class HomeController  extends Controller
      }
      public function privacy(){
         return view('website.privacy');
+     }
+     public function privacyPolicy(){
+        return view('website.privacypolicy');
      }
     public function services(){    
         $plans = Plan::where('status',1)->orderby('id', 'asc')->paginate(10);
