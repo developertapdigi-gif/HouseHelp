@@ -67,7 +67,7 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
     'date_format' => 'd-m-Y h:i A',
-    'places_key' => 'AIzaSyCrmh8yLjd1qXmwHaN-v9UKNoZ3mtRB6W8',
+    'places_key' => 'AIzaSyB9R7-Gg1vJ9Cvg7GoaNjbKVgxo1iOuACM',
 
     /*
     |--------------------------------------------------------------------------
