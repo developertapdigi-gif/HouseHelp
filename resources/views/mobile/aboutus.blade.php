@@ -26,23 +26,13 @@ $model = Setting::setting();
 
 <body class="index-page">
  
-
-
-
 <div class="top-content">
-        <div class="row skill-title text-center">
-            <h1>
+        <div class="row skill-title text-center mb-4">
+            <h1 class="mb-4">
                 About Us
             </h1>
-            
-
-            <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
-                <li>About Us</li>
-            </ul>
         </div>
     </div>
-
     <div class="container">
         <div class="mid-content skill-about-content no-side-padding">
             <div class="row">

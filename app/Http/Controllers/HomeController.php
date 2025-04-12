@@ -18,26 +18,14 @@ class HomeController  extends Controller
 
     public function about(){
         return view('website.about');
-    }
-
-    public function aboutUs(){
-        return view('website.aboutus');
-    }
-    public function terms(){
-        return view('website.terms');
-    }
+    }    
     public function termsCondition(){
         return view('website.terms-condition');
     }
     public function contact(){
         return view('website.contact');
     }
-     public function contactUs(){
-        return view('website.contactus');
-     }
-     public function privacy(){
-        return view('website.privacy');
-     }
+     
      public function privacyPolicy(){
         return view('website.privacypolicy');
      }
@@ -68,5 +56,20 @@ class HomeController  extends Controller
        }
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']);       
     }
+
+    public function contactUs(){
+        return view('mobile.contactus');
+    }
+
+    public function privacy(){
+        return view('mobile.privacy');
+    }
+    public function aboutUs(){
+        return view('mobile.aboutus');
+    }
+    public function terms(){
+        return view('mobile.terms');
+    }
+
 }
 ?>

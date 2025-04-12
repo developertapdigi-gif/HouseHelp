@@ -10,8 +10,7 @@ $model = Setting::setting();
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
   <title>Contact Us | {{$model['name_of_website']}}</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
@@ -27,16 +26,11 @@ $model = Setting::setting();
 <body class="index-page">
 
 <div class="top-content">
-        <div class="row skill-title text-center">
+        <div class="row skill-title text-center mb-4">
             <h1>
                 Contact
             </h1>
-            <h3> Connect with us</h3>
-
-            <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
-                <li>Contact</li>
-            </ul>
+            <h3 class="mb-4"> Connect with us</h3>
         </div>
     </div>
 

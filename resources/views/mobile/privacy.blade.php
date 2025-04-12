@@ -27,26 +27,16 @@ $model = Setting::setting();
 <body class="index-page">
  
 <div class="top-content">
-        <div class="row skill-title text-center">
-            <h1>
-                Privacy Policy
-            </h1>
-            
-
-            <ul class="skill-breadcrumbs d-flex justify-content-center">
-                <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
-                <li>Privacy Policy</li>
-            </ul>
-        </div>
+    <div class="row skill-title text-center pb-4">
+        <h1>
+            Privacy Policy
+        </h1>
     </div>
-
-    <div class="container">
+</div>
+<div class="container">
         <div class="mid-content skill-about-content no-side-padding">
-            <div class="row">
-                <div class="col-md-12">
-                <div class="col-md-12">
-                    
-                    
+            <div class="row">              
+                <div class="col-md-12">   
                     <div class="about-detail">
                     <h4>Introduction </h4>
                         <p>This Privacy Policy applies to all personal information collected by Tradehook 
@@ -227,17 +217,10 @@ $model = Setting::setting();
                         <p> If you require further information regarding our Privacy Policy, please contact 
                         us through the following means: Email us at support@tradehook.com.au. </p>
                     </div>
-                </div>
-
-            </div>
-
-          
-              
-                
+                </div>   
             </div>
         </div>
-    </div>
-
+</div>
  
 <script src="{{ asset('js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('js/main.js') }}"></script>
