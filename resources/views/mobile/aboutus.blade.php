@@ -10,8 +10,7 @@ $model = Setting::setting();
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
   <title>About Us | {{$model['name_of_website']}}</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
