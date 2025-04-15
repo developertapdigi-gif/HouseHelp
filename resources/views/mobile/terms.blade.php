@@ -50,12 +50,12 @@ $model = Setting::setting();
                     
                     <div class="about-detail">
                     <h4>1. Services </h4>
-                                <h5>I. Tradehook provides a digital platform where trade professionals ("tradies") can: </h5>
+                                <p>I. Tradehook provides a digital platform where trade professionals ("tradies") can: </p>
                                 <p>A. create and showcase a digital portfolio,</p>
                                 <p>B. discover job opportunities,</p>
                                 <p>C. connect with other tradies and construction companies,</p>
                                 <p>D. be featured or promoted via paid branding tools.</p>
-                                <h5>II. Employers can subscribe to : </h5>
+                                <p>II. Employers can subscribe to : </p>
                                 <p>A. view tradie profiles, </p>
                                 <p>B. post jobs and connect directly with skilled professionals, </p>
                                 <p>A. get access to features on website based on subscription models. </p>
@@ -84,7 +84,7 @@ $model = Setting::setting();
                     <div class="about-detail">
                             <h4>4. User Conduct</h4>
                             <div class="service_content">
-                                <h5>I. You agree to :</h5>
+                                <p>I. You agree to :</p>
                                 <p>A. provide us with an active email address for us to direct emails to and for you to 
                                 receive emails;</p>
                                 <p>B. provide us with the current, valid ABN/ACN for your business;</p>
@@ -108,7 +108,7 @@ $model = Setting::setting();
                                 and carry out all Jobs with due skill and care.</p>
                                 <p>I. post job ads only that are true and carried on;</p>
                                 <p>J. post photos on profile that are authentic and true.</p>
-                                <h5>II. You agree not to:</h5>
+                                <p>II. You agree not to:</pgit>
                                 <p>A. make any statement or representation to any person, or advertise, post or publish 
                                 any content that is false, misleading or likely to mislead, or is otherwise illegal, 
                                 offensive, vulgar or unacceptable, or which could expose us or a third party to 
@@ -186,7 +186,7 @@ $model = Setting::setting();
                         claim associated with any adverse consequences relating to our feedback system.</p>
                     </div>
                     <div class="about-detail">
-                        <h4>11. Assignmen</h4>
+                        <h4>11. Assignment</h4>
                         <p>You must not transfer or assign any of your rights or obligations under the Agreement 
                         to a third party without our written approval, and any such purported transaction is 
                         void.</p>
