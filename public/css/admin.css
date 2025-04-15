@@ -62,6 +62,15 @@ a {
     border-radius: 10px;
     animation: slideflash 0.5s forwards;     
 }
+.reserved a {
+	font-size: 17px;
+}
+footer.skill-website-footer a,.reserved a {
+    color: #636364;
+}
+footer.skill-website-footer a:hover,.reserved a:hover {
+    color: #004aad;
+}
 @keyframes slideflash { 
     100% { top: 30px; }    
 }
