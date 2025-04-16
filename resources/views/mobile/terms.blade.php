@@ -39,158 +39,180 @@ $model = Setting::setting();
                 <div class="col-md-12">
                 <div class="col-md-12">
                     <p></p>
-                    <p>The service may offer subscriptions that automatically renew. Please 
-                        read these Terms and Conditions of Use carefully before starting a trial  
-                        of 14 days or completing a purchase for auto-renewing subscription 
-                        service. To avoid being charged you must affirmatively cancel a 
-                        subscription or a trial at least 24 hours before the end of the trial or the 
-                        current subscription period. </p>
+                    <div class="about-detail">
+                            <h4>Welcome to Tradehook ! </h4>
+                                <p>The terms apply to Tradehook.com.au, Tradehook apps, and web portal services that 
+                                state that they are offered under this Contract (“Services”), including the offsite 
+                                collection of data for those services operated by Tradehook (“we,” “us,” or “our”). By 
+                                using the App, you agree to these Terms. If you do not agree, do not create an account 
+                                or access or otherwise use any of our services. </p>
+                    </div>
                     
                     <div class="about-detail">
-                    <h4>1. Definitions </h4>
-                        <h5>• "Platform": </h5>
-                        <p>Refers to the Tradehook website, mobile application, 
-                        and all associated services. </p>
-                         <h5>• "User": </h5>
-                        <p>Refers to anyone using the platform, including 
-                        tradespeople, construction companies, and job seekers. </p>
-                         <h5>• "Services": </h5>
-                        <p>Includes job posting, job searching, matching, and 
-                        communication features offered by Tradehook. </p>
-                         <h5>• "Content": </h5>
-                        <p>Refers to text, images, and other materials uploaded or 
-                        shared on the platform. </p>
-                    </div>
-                    <p>IF YOU DO NOT AGREE WITH ANY PART OF THESE TERMS, OR IF 
-                    YOU ARE NOT ELIGIBLE OR AUTHORISED TO BE BOUND BY 
-                    THESE TERMS, THEN DO NOT ACCESS OR USE THE WEBSITE 
-                    AND THE SERVICE.</p> 
-                    
+                    <h4>1. Services </h4>
+                                <p>I. Tradehook provides a digital platform where trade professionals ("tradies") can: </p>
+                                <p>A. create and showcase a digital portfolio,</p>
+                                <p>B. discover job opportunities,</p>
+                                <p>C. connect with other tradies and construction companies,</p>
+                                <p>D. be featured or promoted via paid branding tools.</p>
+                                <p>II. Employers can subscribe to : </p>
+                                <p>A. view tradie profiles, </p>
+                                <p>B. post jobs and connect directly with skilled professionals, </p>
+                                <p>A. get access to features on website based on subscription models. </p>
+                    </div>                    
                     <div class="about-detail">
-                    <h4>2. Acceptance of Terms </h4>
-                        <p>By registering on Tradehook, you confirm that: </p>
-                        <p>2.1 You are at least 18 years old. </p>
-                        <p>2.2 You will provide accurate and truthful information. </p>
-                        <p>2.3 You will comply with these terms and all applicable laws. </p>
+                            <h4>2. Eligibility </h4>
+                            <p>The Services are not for use by anyone under the age of 18. </p>
+                            <p>To use the Services, you agree that: </p>
+                            <p>I. you must be the "Minimum Age" (described below) or older;</p>
+                            <p>II. you will only have one Tradehook account, which must be in your real name; </p>
+                            <p>III. you are not already restricted by Tradehook from using the Services.</p>
+                            <p>Creating an account with false information is a violation of our terms, including 
+                            accounts registered on behalf of others or persons under the age of 18.</p>
+                            <p>“Minimum Age” means 18 years old.</p>
                     </div>
                     <div class="about-detail">
-                    <h4>3. User Responsibilities </h4>
-                        <p>Users agree to: </p>
-                        <p>3.1&nbsp Provide accurate and complete registration information.</p>
-                        <p>3.2&nbsp Maintain the confidentiality of their account credentials.</p>
-                        <p>3.3&nbsp Use the platform responsibly and not for illegal purposes. </p>
-                        <p>3.4&nbsp Prohibited actions include, but are not limited to:</p>
-                        <p>&nbsp&nbsp&nbsp&nbsp • Posting false or misleading job information. </p>
-                        <p>&nbsp&nbsp&nbsp&nbsp • Harassing or discriminating against other users. </p>
-                        <p>&nbsp&nbsp&nbsp&nbsp • Attempting to hack or disrupt the platform. </p>
+                            <h4>3. User Accounts </h4>
+                            <p>Members are account holders. You agree to:</p>
+                            <p>I. protect against wrongful access to your account (e.g., use a strong password and 
+                            keep it confidential);</p>
+                            <p>II. not share or transfer your account or any part of it (e.g., sell or transfer the 
+                            personal data of others by transferring your connections).</p>
+                            <p>You are responsible for anything that happens through your account unless you close 
+                            it or report misuse. </p>
                     </div>
                     <div class="about-detail">
-                    <h4>4. Service</h4>
-                        <div class="service_content">
-                            <p>4.1. When you use the Service, you represent and warrant to the 
-                            Company that:</p>
-                            <p> (i) all required information you submit is truthful and 
-                            accurate; </p><p>(ii) your use of the Service does not violate any applicable law 
-                            or regulation or these Terms. </p>
-                        </div>
-                        <p>4.2. The Company reserves the right to suspend or terminate your use 
-                        of Service, or your access to the Service, in the event that you breach 
-                        these Terms.</p>
-                        <p>4.3. The Service may be modified, updated, interrupted or suspended at 
-                        any time without notice to you or our liability.  
-                        </p>
-                        <p>4.4. You are solely responsible for obtaining the equipment and 
-                        telecommunication services necessary to access the Service, and all 
-                        fees associated therewith (such as computing devices and Internet 
-                        service provider and airtime charges).  
-                        </p>
-                        <p>4.5. We retain the right to implement any changes to the Service 
-                        (whether to free or paid features) at any time, with or without notice. You 
-                        acknowledge that a variety of Company’s actions may impair or prevent 
-                        you from accessing the Service at certain times and/or in the same way, 
-                        for limited periods or permanently, and agree that the Company has no 
-                        responsibility or liability as a result of any such actions or results, 
-                        including, without limitation, for the deletion of, or failure to make 
-                        available to you, any content or services.  
-                        </p>
-                        <p>4.6. Your access to and use of the Service is at your own risk. To the 
-                        extent permitted by law, the Company will have no responsibility for any 
-                        harm to your computing system, loss of data, or other harm to you or 
-                        any third party, including, without limitation, any bodily harm, that results 
-                        from your access to or use of the Service, or reliance on any information 
-                        or advice.  
-                        </p>
-                        <p>4.7. The Company has no obligation to provide you with customer 
-                        support of any kind. However, the Company may provide you with 
-                        customer support from time to time, at the Company’s sole discretion.  
-                        </p>
+                            <h4>4. User Conduct</h4>
+                            <div class="service_content">
+                                <p>I. You agree to :</p>
+                                <p>A. provide us with an active email address for us to direct emails to and for you to 
+                                receive emails;</p>
+                                <p>B. provide us with the current, valid ABN/ACN for your business;</p>
+                                <p>C. provide us with details of all licences or qualifications you hold that are required for 
+                                you to accept and perform Jobs in your selected Lead categories;</p>
+                                <p>D. provide us with accurate and current details for the bank account or credit card you 
+                                have selected to use to make all payments required to be made by you in 
+                                accordance with the Agreement and ensure that you maintain sufficient funds and/
+                                or credit in that account/on that credit card to enable you to do so;</p>
+                                <p>E. promptly notify us of any relevant changes to your contact details including your 
+                                Enquiry Email, Enquiry Number, or of any changes to your ABN, licensing status, 
+                                bank account or credit card details and any other information you are required to 
+                                maintain with us. You can notify us by contacting us directly or updating the 
+                                relevant details via the App where applicable;</p>
+                                <p>F. only accept or perform Jobs that you are licensed and qualified to carry out (where 
+                                any such licences or qualifications apply);</p>
+                                <p>G. maintain all licences or qualifications required for you to accept and/or perform 
+                                Jobs in the categories you have selected to accept Leads, and promptly notify us of 
+                                any changes to, or expiry of your current licences or qualifications; and</p>
+                                <p>H. make contact with employers in response to a job ad promptly and professionally 
+                                and carry out all Jobs with due skill and care.</p>
+                                <p>I. post job ads only that are true and carried on;</p>
+                                <p>J. post photos on profile that are authentic and true.</p>
+                                <p>II. You agree not to:</pgit>
+                                <p>A. make any statement or representation to any person, or advertise, post or publish 
+                                any content that is false, misleading or likely to mislead, or is otherwise illegal, 
+                                offensive, vulgar or unacceptable, or which could expose us or a third party to 
+                                liability of any kind;</p>
+                                <p>B. engage in any unlawful, offensive or unacceptable conduct, or behave in an 
+                                unprofessional or negligent manner;</p>
+                                <p>C. reproduce without lawful authority in any manner or form any copyright material or 
+                                other intellectual property; or</p>
+                                <p>D. violate trade licensing or employment laws.</p>
+                                <p>We reserve the right to suspend or delete accounts that violate these Terms.</p>
+                            </div>
                     </div>
                     <div class="about-detail">
-                    <h4>5. Intellectual, Property, User Content</h4>
-                        <p>• Employers (construction companies) are responsible for the 
-                        accuracy and legality of their job postings. </p>
-                        <p>• Tradespeople are responsible for ensuring their qualifications and 
-                        licenses are valid for the job.</p>
-                        <p>• Tradehook is not liable for disputes arising between users 
-                        regarding job postings, applications, or work performance.  
-                        </p>
-                        <p>The information you submit to us and any data, text and other material 
-                        that you may submit to the Service (“User Content”) remain your 
-                        intellectual property, and the Company does not claim any ownership of 
-                        the copyright or other proprietary rights in such registration information 
-                        and the User Content. Notwithstanding the foregoing, you agree that the 
-                        Company may retain copies of the User Content and use it as 
-                        reasonably necessary for or incidental to its operation of the Service and 
-                        as described in these Terms and the Privacy Policy.</p>
-                        <p>You grant the Company the non-exclusive, worldwide, transferable, 
-                        perpetual, irrevocable right to publish, distribute, publicly display and 
-                        perform the User Content in connection with the Service.</p>
+                        <h4>5. Content Ownership</h4>
+                        <p>You retain ownership of your uploaded content (e.g., portfolios, photos). </p>
+                        <p>By posting, you grant us a license to display and promote your content within the App 
+                        and related marketing materials.</p>
                     </div>
                     <div class="about-detail">
-                    <h4>6. Subscription Plans and Payments</h4>
-                        <p>• <b>Construction Companies:</b> Access to advanced features requires 
-                        a subscription. </p>
-                        <p>• Payment is processed via third-party gateways, and users agree to 
-                        the terms of the payment provider.</p>
-                        <p>To the maximum extent permitted by applicable laws, we may change 
-                        the Purchase fee at any time. We will give you reasonable notice of any 
-                        such pricing changes by posting the new prices on or through the 
-                        Service and/or by sending you an email notification.</p>
-                        <p>To the maximum extent permitted by applicable laws, we may change 
-                        the Purchase fee at any time. We will give you reasonable notice of any 
-                        such pricing changes by posting the new prices on or through the 
-                        Service and/or by sending you an email notification.</p>
-                        <p>Our Service may offer subscriptions that automatically renew. Unless 
-                        you cancel your subscription before the end of the subscription period, 
-                        you authorise us to charge you for the renewal term. The terms of auto 
-                        renewal and cancellation procedure will be disclosed to you on the 
-                        Service.</p>
-                        <p>Refunds: To the extent permitted by applicable law, Purchases made via 
-                        our website are non-refundable and/or non-exchangeable, unless 
-                        otherwise is stated herein or is required by applicable law.</p>
+                        <h4>6. Service Fees</h4>
+                        <p>I. For Tradespeople, Tradehook charges fees for branding of individual profiles, if 
+                        opted;</p>
+                        <p>II. For employers, Tradehook charges for the subscriptions to get individual web 
+                        portals and avail features.</p>
+                        <p>A. once you subscribe, Tradehook will automatically process your Monthly 
+                        Subscription fee in the next billing cycle.</p>
+                        <p>B. Tradehook will continue to automatically process your Monthly Subscription fee 
+                        each month at the then- current Monthly Subscription rate, until you cancel your 
+                        subscription. We will notify you before the renewal fee is billed.</p>
+                        <p>C. by purchasing an Annual Subscription, you agree to an initial pre-payment for one 
+                        full year of service. After one year and annually thereafter, you will be billed a 
+                        recurring Annual Subscription renewal fee at the then-current Annual Subscription 
+                        rate. We will notify you before the renewal fee is billed. You may cancel your 
+                        Annual Subscription anytime before the next billing cycle, subject to the terms.</p>
+                        <p>All fees will be clearly stated before purchase and are non-refundable unless otherwise 
+                        stated. All the payments are securely processed via third party.</p>
+                        <p>Unless otherwise specified, charges for our Products are payable in advance for the 
+                        agreed billing period or, if not specified, monthly in advance.</p>
+                        <p>In addition to any other amounts payable by you, we may recover all fees and charges 
+                        reasonably incurred in recovering overdue payments from you, including legal and 
+                        debt recovery charges.</p>
+                        <p>If you accept a job and you acknowledge that you waive your right to cancel the jobs 
+                        after accepting it, you will be not be entitled to any refund of fees you have paid in 
+                        respect of that Term of the Agreement.</p>
                     </div>
                     <div class="about-detail">
-                    <h4>7. Ratings and Reviews</h4>
-                        <p>7.1 Users can leave reviews and ratings based on their experiences. </p>
-                        <p>7.2 Tradehook moderates reviews but is not responsible for their 
-                        accuracy or the consequences of relying on them.</p>
-                        <p>7.3 Users agree not to post defamatory, false, or inappropriate reviews.  
-                        </p>
+                        <h4>7. Privacy</h4>
+                        <p>Your privacy is important to us. Please review our Privacy policy to understand how we 
+                        collect and use your information.</p>
                     </div>
                     <div class="about-detail">
-                    <h4>8. Privacy </h4>
-                        <p>Your use of the platform is subject to our Privacy Policy, which explains 
-                        how we collect, use, and protect your data.</p>
+                    <h4>8. Termination </h4>
+                        <p>We reserve the right to terminate or suspend your access to the App at our discretion, 
+                        with or without notice, if you violate these Terms or engage in behaviour we deem 
+                        harmful to the platform or its users.</p>
                     </div>
                     <div class="about-detail">
-                    <h4>9. Contact</h4>
-                        <p>If you want to send any notice under these Terms or have any 
-                        questions regarding the Service, you may contact us at: 
-                        support@tradehook.com.au </p>
+                    <h4>9. Limitation of Liability</h4>
+                        <p>Tradehook is provided “as is” without warranties of any kind. We are not responsible 
+                        for any loss, injury, or damage resulting from your use of the App, including job 
+                        outcomes or financial transactions. </p>
                     </div>
                     <div class="about-detail">
-                        <p>I HAVE READ THESE TERMS AND AGREE TO ALL OF THE 
-                        PROVISIONS CONTAINED ABOVE.</p>
+                        <h4>10. Feedback</h4>
+                        <p>I. We may, from time to time, allow users who engage with a tradie to provide 
+                        feedback about their experience with that tradie, which feedback may be made 
+                        public. You consent to that and acknowledge that we may make that feedback 
+                        public.</p>
+                        <p>II. You agree not to do anything which might damage the integrity of or manipulate our 
+                        feedback process, including without limitation, contributing or soliciting any other 
+                        person to contribute false, misleading or inauthentic content.</p>
+                        <p>You acknowledge that the way we gather and publish feedback may have negative 
+                        consequences for your business, including by publication of statements or the 
+                        publication of a rating score and you indemnify us and hold us harmless against any 
+                        claim associated with any adverse consequences relating to our feedback system.</p>
+                    </div>
+                    <div class="about-detail">
+                        <h4>11. Assignment</h4>
+                        <p>You must not transfer or assign any of your rights or obligations under the Agreement 
+                        to a third party without our written approval, and any such purported transaction is 
+                        void.</p>
+                    </div>
+                    <div class="about-detail">
+                        <h4>12. Payment Facilitator</h4>
+                        <p>We use Stripe (Stripe Payment Australia Pty Ltd) as a third party service provider for 
+                        internet based payment services to facilitate payments for subscriptions and all other 
+                        mentioned services. If we have offered to make payment services available to you, and 
+                        you have accepted our offer, you agree to be bound by Stripe which is located at 
+                        https://stripe.com/au/privacy and hereby consent and authorise us and Stripe to share 
+                        any information and payment instructions you provide to the extent required to 
+                        complete your transactions with us. You also agree to be bound by Assembly 
+                        Payments User Terms which are located at https://stripe.com/au/legal/ssa.</p>
+                    </div>
+                    <div class="about-detail">
+                        <h4>13. Changes to Terms</h4>
+                        <p>We may update these Terms occasionally. Continued use of the App after changes 
+                        means you agree to the new Terms.</p>
+                    </div>
+                    <div class="about-detail">
+                        <h4>14. Contact Us</h4>
+                        <p>If you have any questions about these Terms, please contact us at:</p>
+                        <p>Email: support@tradehook.com.au</p>
+                        <p>Company: Tradehook</p>
+                        <p>Location: Australia</p>
                     </div>
                 </div>
 
