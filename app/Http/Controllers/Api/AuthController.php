@@ -512,7 +512,7 @@ class AuthController extends BaseController
         $user->save();
         $user->token()->revoke();
         Chatify::push('tapdigi-tradehook.'.$user->id,'user_status_offline',[]);
-        return $this->responseApi([], true, 'Account deactivate successfully', 200);
+        return $this->responseApi([], true, 'Your account deleted successfully', 200);
     }   
     public function setOnlineStatus(Request $request){
         $user                   = $request->user();
