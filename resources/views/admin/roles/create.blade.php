@@ -7,12 +7,12 @@
     $hidecheck_arr = [];
     $rp_arr = [];
 @endphp
-<div class="page_content">
+<div class="page_content container-fluid">
    <form action="{{ route('role.store') }}" method="POST" enctype="multipart/form-data">
       <div class="row">
          <div class="col-md-12">
             <div class="card">
-               <div class="card-body">
+               <div class="card-body text-list">
                   <div class="form-group col-md-12 search-bar">
                      <label for="name">Name<span class="text-red">*</span></label>
                      <input name="name" id="name"
@@ -40,7 +40,7 @@
                                             $this_str .= '<label class="'.( !$hide_maincheck ? 'custom-control-label ' : '' ).'" for="prev_'.$group_name.'_manage">'.$group_heading.'</label>
                                         </div>
                                     </div>
-                                    <div class="card-body">
+                                    <div class="card-body text-list">
                                         <div class="row">';
                                             foreach($val as $tpk=>$tpr){
                                                 $permission_name = $tpk;
@@ -93,6 +93,7 @@ $(function(){
 <style>
     .job-header {
         background-color: #e2f0ff;
+        padding: 20px 16px;
     }
     .job-text {
         position: relative;
@@ -113,6 +114,8 @@ $(function(){
         height: 16px;
         left: 0px;
         top: 4px;
+        box-shadow: 0 4px 6px #32325d1c;
+        border-radius: .25rem;
     }
     .search-bar {
         margin-bottom: 24px;
@@ -123,6 +126,13 @@ $(function(){
     .box-outer {
         box-shadow: 0px 0px 2rem #8898aa30;
         border-radius: 0.375rem;
+    }
+    .box-outer .text-list {
+    padding: 24px 16px;
+    }
+    .save-btn .btn-secondary, .btn-primary {
+        padding: 8px 30px;
+        margin-right: 15px;
     }
 </style>
 

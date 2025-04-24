@@ -628,7 +628,7 @@ class PostController extends BaseController
                         ]);
                     }
                 }
-                return $this->responseApi([], true,'Endorsement '.$typeText[$request->status].' successfully', 200);
+                return $this->responseApi([], true,'Endorsement '.lcfirst($typeText[$request->status]).' Successfully', 200);
             }else{
                 return $this->responseApi([], false,'Invalid endorsement', 400);
             }
