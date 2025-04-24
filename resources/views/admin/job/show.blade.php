@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 @endphp
 @section('content')
-<div class="container-fluid middle-content dashboard-content">
+<div class="container-fluid dashboard-content">
                 <input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
@@ -44,97 +44,99 @@ use App\Models\User;
                     </div>
                 </div>
                 <div class="post-job">
-                    <div class="row white-background">
-                        <div class="col-md-12 col-lg-7 border-right">
-                            <div class="row">
-                                <div class="col-md-12 col-lg-5 border-right company-detail">
-                                @php   
-                                    if($model->image){
-                                        $thumbnail = asset($model->image);
-                                    }elseif($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
-                                        $thumbnail = asset($model->agency->logo);
-                                    }else{
-                                        $thumbnail = url('/').'/images/company-name.png';
-                                    }                       
-                                @endphp
-                                    <img src="{{$thumbnail}}" />
-                                    <h4>{{$model->agency->agency_name}}</h4>
-                                    <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
-                                    <p><input class="rating left-right-auto"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
-                                    
-                                    <div class="skill-sub-footer-icons company-social-icons mt-5">
-                                    @if($model->agency->facebook_url)
-                                    <p class="blue-circle facebook-icn me-2">
-                                        <a href="{{$model->agency->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
-                                    </p>
-                                    @endif
-                                    @if($model->agency->twitter_url)
-                                    <p class="twitter-icn">
-                                        <a href="{{$model->agency->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
-                                    </p>
-                                    @endif
-                                    @if($model->agency->linkedin_url)
-                                    <p class="linkdin-icn">
-                                       <a href="{{$model->agency->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
-                                        
-                                    </p>
-                                    @endif
-                                </div>
-                                </div>
-                                <div class="col-md-12 col-lg-7 company-detail-1">
-                                    <h4> Job Detail</h4>
-
+                    <div class="white-background">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-7 border-right">
                                 <div class="row">
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Job Name</b>
-                                        <p>{{ $model->title }}</p>
+                                    <div class="col-md-12 col-lg-5 border-right company-detail">
+                                    @php   
+                                        if($model->image){
+                                            $thumbnail = asset($model->image);
+                                        }elseif($model->agency->logo && (File::exists(public_path($model->agency->logo)))){
+                                            $thumbnail = asset($model->agency->logo);
+                                        }else{
+                                            $thumbnail = url('/').'/images/company-name.png';
+                                        }                       
+                                    @endphp
+                                        <img src="{{$thumbnail}}" />
+                                        <h4>{{$model->agency->agency_name}}</h4>
+                                        <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
+                                        <p><input class="rating left-right-auto"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
+                                        
+                                        <div class="skill-sub-footer-icons company-social-icons mt-5">
+                                        @if($model->agency->facebook_url)
+                                        <p class="blue-circle facebook-icn me-2">
+                                            <a href="{{$model->agency->facebook_url }}" target="_blank"><i class="bi bi-only-facebook"></i></a>
+                                        </p>
+                                        @endif
+                                        @if($model->agency->twitter_url)
+                                        <p class="twitter-icn">
+                                            <a href="{{$model->agency->twitter_url}}" target="_blank"><i class="bi bi-only-twitter"></i></a>
+                                        </p>
+                                        @endif
+                                        @if($model->agency->linkedin_url)
+                                        <p class="linkdin-icn">
+                                        <a href="{{$model->agency->linkedin_url}}" target="_blank"><i class="bi bi-only-linkdin"></i></a>
+                                            
+                                        </p>
+                                        @endif
                                     </div>
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Job Status</b>
-                                        <p>{{ $model->getStatusValue($model->status)}}</p>
+                                    </div>
+                                    <div class="col-md-12 col-lg-7 company-detail-1">
+                                        <h4> Job Detail</h4>
+
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>Job Name</b>
+                                            <p>{{ $model->title }}</p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>Job Status</b>
+                                            <p>{{ $model->getStatusValue($model->status)}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>Start Date</b>
+                                            <p>{{date('d M Y',strtotime($model->start_date))}}</p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>End Date</b>
+                                            <p>{{date('d M Y',strtotime($model->end_date))}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <b>Location</b>
+                                            <p>{{$model->location}}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <b>Skill Category</b>
+                                            <p>{{$model->SkillCategory?$model->SkillCategory->name:'NA'}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3 no-border">
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>Tradies on Job</b>
+                                            <p>{{$model->number_of_employees}}</p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <b>Payment </b>
+                                            <p>${{$model->minimum_price}} - ${{$model->maximum_price}}</p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="row mt-3">
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Start Date</b>
-                                        <p>{{date('d M Y',strtotime($model->start_date))}}</p>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>End Date</b>
-                                        <p>{{date('d M Y',strtotime($model->end_date))}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mt-3">
-                                    <div class="col-md-6">
-                                        <b>Location</b>
-                                        <p>{{$model->location}}</p>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <b>Skill Category</b>
-                                        <p>{{$model->SkillCategory?$model->SkillCategory->name:'NA'}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mt-3 no-border">
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Tradies on Job</b>
-                                        <p>{{$model->number_of_employees}}</p>
-                                    </div>
-                                    <div class="col-md-6 col-sm-6">
-                                        <b>Payment </b>
-                                        <p>${{$model->minimum_price}} - ${{$model->maximum_price}}</p>
-                                    </div>
                                 </div>
                             </div>
+                            <div class="col-md-12 col-lg-5 job-desc">
+                                <h4> Job Description</h4>
+                                <p>{{$model->note}}</p>
+                                <div><i class="bi bi-map-fill"></i><a href="http://maps.google.com/maps?q={{urlencode($model->location)}}" target="_blank"> View Map</a></div>
                             </div>
-                        </div>
-                        <div class="col-md-12 col-lg-5 job-desc">
-                            <h4> Job Description</h4>
-                            <p>{{$model->note}}</p>
-                            <div><i class="bi bi-map-fill"></i><a href="http://maps.google.com/maps?q={{urlencode($model->location)}}" target="_blank"> View Map</a></div>
                         </div>
                     </div>
                     <div class="row mt-3 job-detail-second-section">
-                        <div class="col-md-12 col-lg-7 col-xl-8 ps-0 mt-3">
+                        <div class="col-md-12 col-lg-7 col-xl-8 mt-3">
                             <div class="table-responsive dashboard-table">
 
                                 <div class="table-title">
@@ -163,7 +165,7 @@ use App\Models\User;
                             </div>
                         </div>
 
-                        <div class="col-md-12 col-lg-5 col-xl-4 mt-3 pe-0">
+                        <div class="col-md-12 col-lg-5 col-xl-4 mt-3">
                             <div class="dashboard-listing job-listing pt-0">
                                 <div class="listing-title">
                                     <b> Recent Activities</b>
