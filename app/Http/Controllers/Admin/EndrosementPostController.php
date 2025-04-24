@@ -79,7 +79,7 @@ class EndrosementPostController extends Controller
             $agency_id = $user->agency_id;
         }
         $model = LikeEndorsement::where(['user_id'=>$agency_id,'endorsement_id'=>$id])->delete();
-        return redirect('endrosement-post')->with('success', 'Endrosement Post has been Dislike successfully!');
+        return redirect('endrosement-post')->with('success', 'Endorsement Post has been Dislike successfully!');
     }
 
     public function likeEndorse($id){
@@ -97,7 +97,7 @@ class EndrosementPostController extends Controller
                 $notification = new Notification();
                 $savedNotification = $notification->saveNotification([
                     'type' => 14,
-                    'type_text'=>'Endrosement Post Like',
+                    'type_text'=>'Endorsement Post Like',
                     'sender_id'=>$agency_id,
                     'receiver_id'=>$post->author->id,
                     'reference_id'=>$post->id,
@@ -108,7 +108,7 @@ class EndrosementPostController extends Controller
                         'message' => [
                             'token' =>$post->author->device_token,
                             'notification' => [
-                                'title' =>'Endrosement Post Like',
+                                'title' =>'Endorsement Post Like',
                                 'body'  =>'Your post has been liked by '.$endorse->agency->agency_name.'.'
                             ],
                             'data'=>[
@@ -121,7 +121,7 @@ class EndrosementPostController extends Controller
                 }
             }
         }
-        return redirect('endrosement-post')->with('success', 'Endrosement Post has been Liked successfully!');
+        return redirect('endrosement-post')->with('success', 'Endorsement Post has been Liked successfully!');
     }
 
     public function comment($post_id){
@@ -166,14 +166,14 @@ class EndrosementPostController extends Controller
         $model->update(['status'=>$request->status]);
         if($request->status == 1){
             $type = 15;
-            $title_text = "Endrosement Accepted";
+            $title_text = "Endorsement Accepted";
             $notify_type_text = "endrosement_accepted";
-            $body = 'Your endrosement post has been accepeted by '.$agency_name.'.';
+            $body = 'Your endorsement post request has been accepted by '.$agency_name.'.';
         }elseif($request->status == 2){
             $type = 16;
-            $title_text = "Endrosement Rejected";
+            $title_text = "Endorsement Rejected";
             $notify_type_text = "endrosement_rejected";
-            $body = 'Your endrosement post has been rejected by '.$agency_name.'.';
+            $body = 'Your endorsement post request has been rejected by '.$agency_name.'.';
         }
         $post = Post::find($request->id);
         if($post){

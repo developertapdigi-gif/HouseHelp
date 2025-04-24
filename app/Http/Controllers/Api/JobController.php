@@ -227,7 +227,7 @@ class JobController extends BaseController
             'agency_id'=>$job->agency_id,           
             'status'=>0,
         ]);
-        return $this->responseApi([], true, 'Your application accepted successfully', 200);
+        return $this->responseApi([], true, 'Your application submitted successfully', 200);
 
     }   
     public function markJobComplete($id){

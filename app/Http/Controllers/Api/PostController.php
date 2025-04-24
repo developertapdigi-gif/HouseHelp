@@ -138,7 +138,7 @@ class PostController extends BaseController
                     'sender_id'=>$user->id,
                     'receiver_id'=>$post->author->id,
                     'reference_id'=>$post->id,
-                    'message'=> 'Your post liked by '.$user->first_name.'.'
+                    'message'=> 'Your post has been liked by '.$user->first_name.'.'
                 ]);
                 if($post->author->device_token  && $post->author->notification == 1){
                     $notification->sendNotification([
@@ -146,7 +146,7 @@ class PostController extends BaseController
                             'token' =>$post->author->device_token,
                             'notification' => [
                                 'title' =>'Post Like',
-                                'body'  =>'Your post liked by '.$user->first_name.'.'
+                                'body'  =>'Your post has been liked by '.$user->first_name.'.'
                             ],
                             'data'=>[
                                 'notification_id'=>(string)$savedNotification->id,
@@ -371,7 +371,7 @@ class PostController extends BaseController
                                     'token' =>$agency->device_token,
                                     'notification' => [
                                         'title' =>'Endorsement Received',
-                                        'body'  =>$agency->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
+                                        'body'  =>$user->first_name.' has sent you a request for endorsement. Please review and consider the request. Thank you!'
                                     ],
                                     'data'=>[
                                         'notification_id'=>(string)$notification->id,
@@ -480,7 +480,7 @@ class PostController extends BaseController
                                 'sender_id'=>$user->id,
                                 'receiver_id'=>$agency->id,
                                 'reference_id'=>$post->id,
-                                'message'=>$user->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
+                                'message'=>$user->first_name.' sent a endorsement request to you. Please review and consider the request. Thank you!'
                             ]);
                         if($agency->device_token && $agency->notification == 1){
                             
@@ -489,7 +489,7 @@ class PostController extends BaseController
                                     'token' =>$agency->device_token,
                                     'notification' => [
                                         'title' =>'Endorsement Received',
-                                        'body'  =>$agency->first_name.' sent a endrosement request to you. Please review and consider his request. Thank you!'
+                                        'body'  =>$user->first_name.' sent a endorsement request to you. Please review and consider the request. Thank you!'
                                     ],
                                     'data'=>[
                                         'notification_id'=>(string)$notification->id,
@@ -591,14 +591,14 @@ class PostController extends BaseController
                 ];
                 if($request->status == 1){
                     $type = 15;
-                    $title_text = "Endrosement Accepted";
+                    $title_text = "Endorsement Accepted";
                     $notify_type_text = "endrosement_accepted";
-                    $body = 'Your endrosement post has been accepeted by '.$user->first_name.'.';
+                    $body = 'Your endorsement post request has been accepted by '.$user->first_name.'.';
                 }elseif($request->status == 2){
                     $type = 16;
-                    $title_text = "Endrosement Rejected";
+                    $title_text = "Endorsement Rejected";
                     $notify_type_text = "endrosement_rejected";
-                    $body = 'Your endrosement post has been rejected by '.$user->first_name.'.';
+                    $body = 'Your endorsement post request has been rejected by '.$user->first_name.'.';
                 }
                 $post = Post::find($request->post_id);
                 if($post){
