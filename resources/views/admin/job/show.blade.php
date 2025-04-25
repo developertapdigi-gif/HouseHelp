@@ -187,7 +187,7 @@ use App\Models\User;
                                 <div class="listing-item  clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">{{$notify->message}}</a></h4>
+                                    <h4 class="job_agency_name"><a href="#">{{$notify->message}}</a></h4>
                                     <!-- <p>40 E 7th St, New York, NY 10003, USA.</p> -->
                                     </div>
                                     <small>{{date('d M',strtotime($notify->created_at))}}</small>

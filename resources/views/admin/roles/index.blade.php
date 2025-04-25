@@ -3,7 +3,7 @@
    {{$page_heading}}
 @endsection
 @section('content')
-    <div class="container-fluid">
+    <div class="container-fluid middle-content">
         <div class="card">
             @can('admin-role-create')
             <div class="card-header">               
@@ -15,7 +15,7 @@
             </div>
              @endcan
             <div class="card-body">
-                <div class="table-responsive">
+                <div class="table-responsive admin-table">
                 <table class="table align-middle table-row-dashed fs-6 gy-5" id="ajax_table">
                     <thead>                        
                         <tr class="text-start text-dark fw-bolder fs-7 text-uppercase gs-0">
@@ -88,4 +88,9 @@ function removeFunc(id) {
     }
 }
 </script>
+<style>
+    .admin-table .dataTable {
+    width: 100% !important;
+    }
+</style>
 @endsection

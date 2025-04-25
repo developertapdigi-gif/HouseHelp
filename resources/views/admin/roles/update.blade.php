@@ -11,7 +11,7 @@ foreach($role_has_permissions as $rp){
     $assignedPermissions[] = $rp->permission_id;
 }
 @endphp
-<div class="page_content container-fluid">
+<div class="page_content container-fluid middle-content">
    <form action="{{ route('role.update',$model->id) }}" method="POST" enctype="multipart/form-data">
        @csrf
         @method('PUT')
@@ -110,6 +110,7 @@ $(function(){
         width: 16px;
         height: 16px;
         top: 4px;
+        z-index: -1;
     }
     .job-text input:checked~label:before {
         content: "";
@@ -139,5 +140,18 @@ $(function(){
         padding: 8px 30px;
         margin-right: 15px;
     }
+    .job-text label:before {
+    content: "";
+    position: absolute;
+    background-color: #ffffff;
+    width: 16px;
+    height: 16px;
+    left: 0px;
+    top: 4px;
+    box-shadow: 0 1px 3px rgba(50, 50, 93, .15);
+    border-radius: .25rem;
+    border: 0px;
+    transition: all .15s cubic-bezier(.68,-.55,.265,1.55);
+}
 </style>
 @endsection

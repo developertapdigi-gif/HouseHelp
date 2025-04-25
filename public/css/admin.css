@@ -4413,6 +4413,7 @@ a[data-tooltip]:hover::after {
     -webkit-line-clamp: 1;
     display: -webkit-box;
     -webkit-box-orient: vertical;
+    white-space: unset;
 }
 
 .job-listing .listing-title {

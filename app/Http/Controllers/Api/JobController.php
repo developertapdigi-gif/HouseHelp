@@ -287,6 +287,12 @@ class JobController extends BaseController
             return $this->responseApi([], false,$validator->messages()->first(), 400);
         } 
         $trader = $request->user();
+        $job = Job::find($request->job_id);
+        $user = User::find($job->agency_id);
+        $cal_agency_rating = $user->over_all_rating?(($user->over_all_rating + $request->over_all_rating)/2) : $request->over_all_rating ;
+        $user->update([              
+            'over_all_rating'=>$cal_agency_rating,
+        ]);
         $review = JobReviews::where('user_id',$trader->id)->where('job_id',$request->job_id)->first();
         if($review){
             $review->update([              
