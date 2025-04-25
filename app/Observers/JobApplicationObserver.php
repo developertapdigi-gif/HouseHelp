@@ -70,7 +70,7 @@ class JobApplicationObserver
             ]);
         }else if($application->status==4){
             Notification::create([
-                'message'=>ucfirst($application->trader->first_name.' has withdrawn their application from your job posting '.$application->job->title),
+                'message'=>ucfirst($application->trader->first_name.' has withdrawn their application from the job '.$application->job->title).'.',
                 'sender_id'=>$application->trader->id,
                 'receiver_id'=>$agency->id,
                 'reference_id'=>$application->task_id,

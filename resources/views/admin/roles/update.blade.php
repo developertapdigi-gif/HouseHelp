@@ -11,15 +11,15 @@ foreach($role_has_permissions as $rp){
     $assignedPermissions[] = $rp->permission_id;
 }
 @endphp
-<div class="page_content">
+<div class="page_content container-fluid">
    <form action="{{ route('role.update',$model->id) }}" method="POST" enctype="multipart/form-data">
        @csrf
         @method('PUT')
       <div class="row">
          <div class="col-md-12">
             <div class="card">
-               <div class="card-body">
-                  <div class="form-group col-md-12">
+               <div class="card-body text-list">
+                  <div class="form-group col-md-12 search-bar">
                      <label for="name">Name<span class="text-red">*</span></label>
                      <input name="name" id="name"
                         class="form-control @error('name') is-invalid @enderror" type="text" value="{{ old('name') ?? $model->name }}" >
@@ -36,15 +36,15 @@ foreach($role_has_permissions as $rp){
                                 if(in_array($group_name, $hidecheck_arr)) $hide_maincheck = true;
 
                                 $group_id = (!$hide_maincheck) ? $val['manage'] : '';                               
-                                $this_str = '<div class="col-md-6">
-                                    <div class="card card-closest elevation-5 border">
-                                    <div class="card-header bg-default">
-                                        <div class="custom-control custom-control-alternative custom-checkbox">';
+                                $this_str = '<div class="col-md-6 job-list">
+                                    <div class="card card-closest elevation-5 border box-outer">
+                                    <div class="card-header bg-default job-header">
+                                        <div class="custom-control custom-control-alternative custom-checkbox job-text">';
                                             if(!$hide_maincheck) $this_str .= '<input type="checkbox" class="custom-control-input" name="prev['.$group_name.'.manage]" id="prev_'.$group_name.'_manage" value="'.$group_id.'"'.( in_array($group_id, $assignedPermissions) ? ' checked' : '' ).' />';
                                             $this_str .= '<label class="'.( !$hide_maincheck ? 'custom-control-label ' : '' ).'text-white" for="prev_'.$group_name.'_manage">'.$group_heading.'</label>
                                         </div>
                                     </div>
-                                    <div class="card-body">
+                                    <div class="card-body text-list">
                                         <div class="row">';
                                             foreach($val as $tpk=>$tpr){
                                                 $permission_name = $tpk;
@@ -52,7 +52,7 @@ foreach($role_has_permissions as $rp){
                                                 $permission_id = $tpr;
                                                 if($permission_name!='manage'){
                                                     $this_str .= '<div class="col-lg-3 col-sm-6 my-2">
-                                                        <div class="custom-control custom-control-alternative custom-checkbox">
+                                                        <div class="custom-control custom-control-alternative custom-checkbox job-text">
                                                             <input type="checkbox" class="custom-control-input" id="prev_'.$group_name.'_'.$permission_name.'" name="prev['.$group_name.'.'.$permission_name.']" value="'.$permission_id.'"'.( in_array($permission_id, $assignedPermissions) ? ' checked' : '' ).' />
                             
                                                             <label class="custom-control-label" for="prev_'.$group_name.'_'.$permission_name.'">'.$permission_heading.'</label>
@@ -72,7 +72,7 @@ foreach($role_has_permissions as $rp){
                         
                     </div>          
                   <div class="button-bottom float-right mt-3">
-                     <a href="{{route('role.index')}}" class="btn btn-secondary">Cancel</a>
+                     <a href="{{route('role.index')}}" class="btn btn-secondary btn-primary">Cancel</a>
                      <button type="submit" class="btn btn-primary">save</button>
                   </div>
                </div>
@@ -95,4 +95,49 @@ $(function(){
     });
 });
 </script>
+<style>
+    .job-header {
+        background-color: #e2f0ff;
+        padding: 20px 16px;
+    }
+    .job-text {
+        position: relative;
+        padding-left: 28px;
+    }
+    .job-text input {
+        position: absolute;
+        left: 0px;
+        width: 16px;
+        height: 16px;
+        top: 4px;
+    }
+    .job-text input:checked~label:before {
+        content: "";
+        position: absolute;
+        background-color: #034bad;
+        width: 16px;
+        height: 16px;
+        left: 0px;
+        top: 4px;
+        box-shadow: 0 4px 6px #32325d1c;
+        border-radius: .25rem;
+    }
+    .search-bar {
+        margin-bottom: 24px;
+    }
+    .job-list {
+        margin-bottom: 30px;
+    }
+    .box-outer {
+        box-shadow: 0px 0px 2rem #8898aa30;
+        border-radius: 0.375rem;
+    }
+    .box-outer .text-list {
+    padding: 24px 16px;
+    }
+    .save-btn .btn-secondary, .btn-primary {
+        padding: 8px 30px;
+        margin-right: 15px;
+    }
+</style>
 @endsection

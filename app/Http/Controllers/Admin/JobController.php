@@ -674,7 +674,7 @@ class JobController extends Controller
                 'sender_id'=>Auth::user()->id,
                 'receiver_id'=>Auth::user()->id,
                 'reference_id'=>$job_application->task_id,
-                'message'=> 'Notification of extension has been sent to the hiree of the job ..'
+                'message'=> 'Notification of extension has been sent to the hiree of the job .'
             ]);
             if($job_application->trader->device_token && $job_application->trader->notification == 1){                
                 $notification->sendNotification([

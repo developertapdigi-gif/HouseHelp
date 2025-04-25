@@ -52,6 +52,10 @@ class JobResource extends JsonResource
         if($applied && $applied->is_extended == 1){
             $extended_status = 1;
         }
+        $marked_complete = 0;
+        if($applied && $applied->status == 3){
+            $marked_complete = 1;
+        }
         return [
             'id'=>$this->id,
             'is_owner'=>$isOwner,
@@ -68,6 +72,7 @@ class JobResource extends JsonResource
             'status'=>$status,
             'is_applied'=>$is_applied,
             'is_job_extended'=>$extended_status,
+            'is_marked_complete'=>$marked_complete,
             'note'=>$this->note,      
             'like_count'=>$likes->count(),
             'has_rated'=>$hasRated,
