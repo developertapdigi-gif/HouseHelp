@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 @endphp
 @section('content')
-<div class="container-fluid dashboard-content">
+<div class="container-fluid middle-content dashboard-content">
                 <input type="hidden" name="job_id" id="job_id" value="{{$model->id}}">
                 <div class="page-title">
                     <h2 class="desktop-content"><i class="jobs-black"></i>Job Detail</h2>
@@ -59,7 +59,7 @@ use App\Models\User;
                                         }                       
                                     @endphp
                                         <img src="{{$thumbnail}}" />
-                                        <h4>{{$model->agency->agency_name}}</h4>
+                                        <h4 class="job_agency_name">{{$model->agency->agency_name}}</h4>
                                         <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->agency->address}}</p>
                                         <p><input class="rating left-right-auto"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->agency->over_all_rating??0}}" type="range" value="{{$model->agency->over_all_rating??0}}"></p>
                                         

@@ -4406,6 +4406,13 @@ a[data-tooltip]:hover::after {
 	text-overflow: ellipsis;
 	overflow: hidden;
 
+}.job-listing .listing-item .job_agency_name {
+	margin-left: 35px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
 }
 
 .job-listing .listing-title {
