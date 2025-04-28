@@ -47,7 +47,7 @@ class JobController extends Controller
             //$condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
             $condition .= " and is_hired=1 and status=4";
         }else if($request->type==$text[2]){ //upcoming 
-            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4";
+            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3";
         
         }else if($request->type==$text[4]){ // complete
            // $condition .= " and status = 6 or DATE(end_date) < '$today')";
@@ -486,7 +486,7 @@ class JobController extends Controller
             //$condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6 and status!=3";
             $condition .= " and is_hired=1 and status=4";
         }else if($request->job_status==$text[2] ){ //upcoming
-            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4";
+            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4 and status!=3";
         
         }else if($request->job_status==$text[4]){ //completed
             //$condition .= " and (status = 6 or DATE(end_date) < '$today')";
