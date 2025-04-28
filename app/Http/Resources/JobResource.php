@@ -44,8 +44,10 @@ class JobResource extends JsonResource
             $status = 'Ongoing';
         }else if($this->status==6){
             $status = 'Completed';
+        }else if($this->status==3){
+            $status = 'Cancelled';
         }
-        if($applied && $applied->status==1 && $this->start_date>=$today && $this->status != 4){
+        if($applied && $applied->status==1 && $this->start_date>=$today && $this->status != 4 && $this->status != 3){
             $status = 'Upcoming';            
         }
         $extended_status = 0;

@@ -183,7 +183,8 @@ class JobController extends BaseController
             case 'upcoming':
                 $jobsQuery->whereIn('id', $acceptedApplicationsJobIds)
                     ->whereDate('start_date', '>=', $today)
-                    ->whereNot('status', 4);
+                    ->whereNot('status', 4)
+                    ->whereNot('status', 3);
                 break;
 
             case 'new':
