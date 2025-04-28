@@ -367,7 +367,7 @@ class JobController extends Controller
             'agency' => Auth::user()->agency_name,
             'name' => $name,
             'job_name'=>$job->title,
-            'start_date'=>date('Y-m-d',strtotime($job->start_date))
+            'start_date'=>date('d-m-Y',strtotime($job->start_date))
         ];
         $notification = new Notification();
             $savedNotification = $notification->saveNotification([
@@ -417,7 +417,8 @@ class JobController extends Controller
         $trader_email = $model->trader->email;
         $data = [
             'agency' => Auth::user()->agency_name,
-            'name' => $name
+            'name' => $name,
+            'job_name' => $job->title,
         ];
         $notification = new Notification();
             $savedNotification = $notification->saveNotification([
@@ -758,7 +759,7 @@ class JobController extends Controller
                 }
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('d-m-Y',strtotime($job->start_date))];
                 try{
                     Mail::to($trader_email)->send(new CompleteJob($data));
                 }catch(\Exception $e){}
@@ -827,7 +828,7 @@ class JobController extends Controller
                     
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('d-m-Y',strtotime($job->start_date))];
                 try{
                     Mail::to($trader_email)->send(new CancelJob($data));
                 }catch(\Exception $e){}
