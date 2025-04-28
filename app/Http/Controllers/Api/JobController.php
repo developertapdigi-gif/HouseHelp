@@ -396,11 +396,13 @@ class JobController extends BaseController
             $jobAplication->save();
             if($request->status==1){                
                 $job        = Job::find($request->job_id);              
-                $bidEndDate = Carbon::parse($jobAplication->end_date);
+                $bidEndDate = Carbon::parse($jobAplication->extended_date);
                 $jobEndDate = Carbon::parse($job->end_date);
                 if ($bidEndDate->gt($jobEndDate)) {
-                    $job->end_date = $jobAplication->end_date;
+                    $job->end_date = $jobAplication->extended_date;
                     $job->save();
+                    $jobAplication->end_date = $jobAplication->extended_date;
+                    $jobAplication->save();
                 }
             }
             if($request->status==1){
