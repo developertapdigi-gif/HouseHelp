@@ -51,8 +51,10 @@ class JobResource extends JsonResource
             $status = 'Upcoming';            
         }
         $extended_status = 0;
+        $entended_date = "";
         if($applied && $applied->is_extended == 1){
             $extended_status = 1;
+            $entended_date = $applied->extended_date;
         }
         $marked_complete = 0;
         if($applied && $applied->status == 3){
@@ -74,6 +76,7 @@ class JobResource extends JsonResource
             'status'=>$status,
             'is_applied'=>$is_applied,
             'is_job_extended'=>$extended_status,
+            'entended_date' => $entended_date,
             'is_marked_complete'=>$marked_complete,
             'note'=>$this->note,      
             'like_count'=>$likes->count(),
