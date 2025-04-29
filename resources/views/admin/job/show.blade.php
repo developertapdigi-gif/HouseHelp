@@ -386,7 +386,7 @@ use App\Models\User;
                         <p id="withdraw_date"></p>
                     </div>
                 </div>
-                <div class="row p-4"> 
+                <div class="row"> 
                 <div class="col-12 text-center">
                     <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Ok</button>
                 </div>

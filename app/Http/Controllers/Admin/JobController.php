@@ -603,7 +603,8 @@ class JobController extends Controller
                     $messageUrl = route("home").'/messages/'.$value->bidder_id;                    
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' .$messageUrl. '" target="_blank"><i class="bi bi-chat-left-text"></i></a>';
                     if($value->withdraw_reason){
-                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark withdrawModalbtn" data-bs-toggle="modal" data-bs-target="#withdrawModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-cloud-download"></i></button>';
+                        $iconurl = asset('images/icons/withdraw-1.svg');
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark withdrawModalbtn skill-table-action" data-bs-toggle="modal" data-bs-target="#withdrawModal" data-applicationId="'.$value->id.'"><img class=" withdrawl-img" src='.$iconurl.'></button>';
                     }
                 }
                 $job = Job::find($request->job_id);           
