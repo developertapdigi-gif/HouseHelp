@@ -2,7 +2,7 @@
 
 <head>
 <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
-    <title> Invoice</title>
+    <title> Your Tradehook Invoice</title>
 </head>
 
 <body style="margin: 0px; background-color: #f3f3f3;padding: 80px 0px 30px 0px;">

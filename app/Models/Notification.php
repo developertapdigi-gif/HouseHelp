@@ -31,6 +31,7 @@ class Notification extends Model
         18=>'Post Like',
         19=>'WithDraw Bid',
         20=>'agency extend date to agency',
+        21=>'Endorsement Comment'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
@@ -111,6 +112,7 @@ class Notification extends Model
             18=>'Post Like',
             19=>'WithDraw Bid',
             20=>'agency extend date to agency',
+            21=>'Endorsement Comment'
         ];
         return $type[$typeid];
     }

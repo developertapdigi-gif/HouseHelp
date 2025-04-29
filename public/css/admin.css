@@ -4413,6 +4413,7 @@ a[data-tooltip]:hover::after {
     -webkit-line-clamp: 1;
     display: -webkit-box;
     -webkit-box-orient: vertical;
+    white-space: unset;
 }
 
 .job-listing .listing-title {
@@ -4680,6 +4681,20 @@ ul.leftnav-deepmenu>li>a {
 	display:block !important;
 
 }
+.withdrawModalbtn {
+    width: 34px;
+    height: 34px;
+    line-height: normal;
+    padding: 0px;
+    margin-left: 12px;
+    margin-right: 0px;
+}
+.withdrawl-img {
+	max-width: 15px;
+}
+.skill-table-action:hover .withdrawl-img {
+    filter: invert(100%) sepia(6%) saturate(0%) hue-rotate(115deg) brightness(150%) contrast(150%);
+}
 /*****************************************/
 .slick-slide{
   height: auto !important;
@@ -4764,7 +4779,7 @@ table.dataTable.no-footer{
 }
 .skill-table-list{
 	width: 100% !important;
-    min-width: unset !important;
+    /* min-width: unset !important; */
 }
 #filter-collapse{
 	top: 30px !important;

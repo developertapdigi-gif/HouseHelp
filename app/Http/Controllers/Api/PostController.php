@@ -203,7 +203,7 @@ class PostController extends BaseController
                         'sender_id'=>$user->id,
                         'receiver_id'=>$comment->user_id,
                         'reference_id'=>$post->id,
-                        'message'=> 'Your comment liked by '.$user->first_name.'.'
+                        'message'=> 'Your comment is liked by '.$user->first_name.'.'
                     ]);
                     if($comment->user->device_token && $comment->user->notification == 1){
                         $notification->sendNotification([
@@ -211,7 +211,7 @@ class PostController extends BaseController
                                 'token' =>$comment->user->device_token,
                                 'notification' => [
                                     'title' =>'Post Like',
-                                    'body'  =>'Your comment liked by '.$user->first_name.'.'
+                                    'body'  =>'Your comment is liked by '.$user->first_name.'.'
                                 ],
                                 'data'=>[
                                     'notification_id'=>(string)$savedNotification->id,

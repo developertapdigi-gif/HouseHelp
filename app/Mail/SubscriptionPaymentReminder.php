@@ -36,7 +36,7 @@ class SubscriptionPaymentReminder extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Upcoming subscription payment notification',
+            subject: 'Your account renews in 5 days',
         );
     }
 

@@ -32,7 +32,7 @@ class CompleteJob extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Complete Job',
+            subject: 'Job Completion',
         );
     }
 

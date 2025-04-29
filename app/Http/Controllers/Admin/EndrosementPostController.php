@@ -150,6 +150,36 @@ class EndrosementPostController extends Controller
         }
         $input['user_id'] = $agency_id;
         $model = PostComment::create($input);
+        $post = Post::find($model->post_id);
+        if($post){
+            if($post->author_id){
+                $notification = new Notification();
+                $savedNotification = $notification->saveNotification([
+                    'type' => 21,
+                    'type_text'=>'Endorsement Comment',
+                    'sender_id'=>$agency_id,
+                    'receiver_id'=>$post->author->id,
+                    'reference_id'=>$post->id,
+                    'message'=> 'Comment has been added on your post by '.$model->user->agency_name.'.'
+                ]);
+                if($post->author->device_token){
+                    $notification->sendNotification([
+                        'message' => [
+                            'token' =>$post->author->device_token,
+                            'notification' => [
+                                'title' =>'Endorsement Comment',
+                                'body'  =>'Comment has been added on your post by '.$model->user->agency_name.'.'
+                            ],
+                            'data'=>[
+                                'notification_id'=>(string)$savedNotification->id,
+                                'type'=>'endrosement_comment',
+                                'id'=>(string)$post->id
+                            ]
+                        ]
+                    ]);
+                }
+            }
+        }
         return redirect('endrosement-post')->with('success', 'Comment has been added successfully!');
     }
 

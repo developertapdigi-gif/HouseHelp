@@ -47,7 +47,7 @@ class JobController extends Controller
             //$condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6";
             $condition .= " and is_hired=1 and status=4";
         }else if($request->type==$text[2]){ //upcoming 
-            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4";
+            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3";
         
         }else if($request->type==$text[4]){ // complete
            // $condition .= " and status = 6 or DATE(end_date) < '$today')";
@@ -367,7 +367,7 @@ class JobController extends Controller
             'agency' => Auth::user()->agency_name,
             'name' => $name,
             'job_name'=>$job->title,
-            'start_date'=>date('Y-m-d',strtotime($job->start_date))
+            'start_date'=>date('d-m-Y',strtotime($job->start_date))
         ];
         $notification = new Notification();
             $savedNotification = $notification->saveNotification([
@@ -417,7 +417,8 @@ class JobController extends Controller
         $trader_email = $model->trader->email;
         $data = [
             'agency' => Auth::user()->agency_name,
-            'name' => $name
+            'name' => $name,
+            'job_name' => $job->title,
         ];
         $notification = new Notification();
             $savedNotification = $notification->saveNotification([
@@ -486,7 +487,7 @@ class JobController extends Controller
             //$condition .= " and DATE(start_date) <= '$today' and DATE(end_date) >= '$today' and is_hired=1 and status!=6 and status!=3";
             $condition .= " and is_hired=1 and status=4";
         }else if($request->job_status==$text[2] ){ //upcoming
-            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4";
+            $condition .= " and DATE(start_date) >= '$today' and is_hired=1 and status!=4 and status!=3";
         
         }else if($request->job_status==$text[4]){ //completed
             //$condition .= " and (status = 6 or DATE(end_date) < '$today')";
@@ -589,7 +590,7 @@ class JobController extends Controller
                     if(($value->status==1 || $value->status==4) && $value->is_extended==0  && $value->job->status != 6 && $value->extended_status==0 && $value->job->end_date > $today){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="for_extension" data-bs-toggle="modal" data-bs-target="#extensionModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-calendar-check"></i></button>';
                     }else if(($value->status==1 || $value->status==4) && $value->extended_date){
-                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="after_extension" data-bs-toggle="modal" data-bs-target="#afterextensionModal" data-applicationId="'.$value->id.'" data-extensionDate="'.date('d M Y',strtotime($value->extended_date)).'" data-extensionStatus="'.$value->extended_status.'"><i class="fas fa-solid fa-calendar"></i></button>';
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" id="after_extension" data-bs-toggle="modal" data-bs-target="#afterextensionModal" data-applicationId="'.$value->id.'" data-extensionDate="'.date('d M Y',strtotime($value->extended_date)).'" data-extensionStatus="'.$value->extended_status.'"><i class="skill-table-action fas fa-solid fa-calendar"></i></button>';
                     }
                     if($value->status != 1 && $value->job->status != 6){
                         $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark" onclick="approveEmployee(' . $value->id . ','.$value->status.')"><i class="skill-table-action fas fa-check"></i></button>';
@@ -601,6 +602,10 @@ class JobController extends Controller
 
                     $messageUrl = route("home").'/messages/'.$value->bidder_id;                    
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' .$messageUrl. '" target="_blank"><i class="bi bi-chat-left-text"></i></a>';
+                    if($value->withdraw_reason){
+                        $iconurl = asset('images/icons/withdraw-1.svg');
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark withdrawModalbtn skill-table-action" data-bs-toggle="modal" data-bs-target="#withdrawModal" data-applicationId="'.$value->id.'"><img class=" withdrawl-img" src='.$iconurl.'></button>';
+                    }
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
@@ -758,7 +763,7 @@ class JobController extends Controller
                 }
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('d-m-Y',strtotime($job->start_date))];
                 try{
                     Mail::to($trader_email)->send(new CompleteJob($data));
                 }catch(\Exception $e){}
@@ -827,7 +832,7 @@ class JobController extends Controller
                     
                 $name = $_trader->trader->first_name;
                 $trader_email = $_trader->trader->email;
-                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('Y-m-d',strtotime($job->start_date))];
+                $data = ['agency' => $agency_name,'name' => $name,'job_name'=>$job->title,'start_date'=>date('d-m-Y',strtotime($job->start_date))];
                 try{
                     Mail::to($trader_email)->send(new CancelJob($data));
                 }catch(\Exception $e){}
@@ -843,6 +848,21 @@ class JobController extends Controller
         $data = [
             'rating'=>$job_application->rating,
             'comment'=> $job_application->comment,
+        ];
+        if(empty($data)){
+            $data = '';
+        }
+            return response()->json([
+                'status' => 'success',
+                'data' => $data
+            ]);
+    }
+
+    public function getWithdraw($id){
+        $job_application = JobApplication::find($id);
+        $data = [
+            'withdraw_reason' => $job_application->withdraw_reason,
+            'withdraw_date' => date('d-m-Y',strtotime($job_application->withdraw_date)),
         ];
         if(empty($data)){
             $data = '';

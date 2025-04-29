@@ -32,7 +32,7 @@ class RejectJobPost extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Reject Job Application',
+            subject: 'Job Rejection',
         );
     }
 

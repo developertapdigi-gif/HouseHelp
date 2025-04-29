@@ -183,7 +183,8 @@ class JobController extends BaseController
             case 'upcoming':
                 $jobsQuery->whereIn('id', $acceptedApplicationsJobIds)
                     ->whereDate('start_date', '>=', $today)
-                    ->whereNot('status', 4);
+                    ->whereNot('status', 4)
+                    ->whereNot('status', 3);
                 break;
 
             case 'new':
@@ -287,6 +288,12 @@ class JobController extends BaseController
             return $this->responseApi([], false,$validator->messages()->first(), 400);
         } 
         $trader = $request->user();
+        $job = Job::find($request->job_id);
+        $user = User::find($job->agency_id);
+        $cal_agency_rating = $user->over_all_rating?(($user->over_all_rating + $request->over_all_rating)/2) : $request->over_all_rating ;
+        $user->update([              
+            'over_all_rating'=>$cal_agency_rating,
+        ]);
         $review = JobReviews::where('user_id',$trader->id)->where('job_id',$request->job_id)->first();
         if($review){
             $review->update([              
@@ -389,11 +396,13 @@ class JobController extends BaseController
             $jobAplication->save();
             if($request->status==1){                
                 $job        = Job::find($request->job_id);              
-                $bidEndDate = Carbon::parse($jobAplication->end_date);
+                $bidEndDate = Carbon::parse($jobAplication->extended_date);
                 $jobEndDate = Carbon::parse($job->end_date);
                 if ($bidEndDate->gt($jobEndDate)) {
-                    $job->end_date = $jobAplication->end_date;
+                    $job->end_date = $jobAplication->extended_date;
                     $job->save();
+                    $jobAplication->end_date = $jobAplication->extended_date;
+                    $jobAplication->save();
                 }
             }
             if($request->status==1){

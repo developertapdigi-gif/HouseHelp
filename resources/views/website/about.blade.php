@@ -83,7 +83,7 @@ About Us
                 
                    
                         <div class="d-md-flex mt-5">
-                            <a href="#">
+                            <a href="https://apps.apple.com/us/app/tradehook/id6739918480?platform=iphone">
                               <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
                                 <i class="bi bi-apple blue-icn"></i>
                                 <div>

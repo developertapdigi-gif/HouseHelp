@@ -187,7 +187,7 @@ use App\Models\User;
                                 <div class="listing-item  clearfix {{$class}}">
                                     <img src="../images/icons/brand-logo3.png" alt="">
                                     <div style="width:80%">
-                                    <h4><a href="#">{{$notify->message}}</a></h4>
+                                    <h4 class="job_agency_name"><a href="#">{{$notify->message}}</a></h4>
                                     <!-- <p>40 E 7th St, New York, NY 10003, USA.</p> -->
                                     </div>
                                     <small>{{date('d M',strtotime($notify->created_at))}}</small>
@@ -213,53 +213,53 @@ use App\Models\User;
 
 <!-- Rating Modals -->
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="client_popupLabel">Feedback</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-          <!-- <span aria-hidden="true">&times;</span> -->
-        </button>
-      </div>
-      <div class="modal-body">
-        <form id="filter_form">   
-            @csrf
-            <div class="row">                   
-                <div class="col-md-8 mb-3">                       
-                    <div class="input-group">
-                    <label for="rating" class="form-label">Rating</label>
-                    <input
-                    class="rating"
-                    max="5"
-                    oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
-                    step="0.5"
-                    style="--value:0"
-                    type="range"
-                    name="rating"
-                    id="rating"
-                    required
-                    > 
-                    </div>                    
-                </div> 
-                <input type="hidden" id="userId" />       
-            </div>
-            <div class="row">
-                <div class="col-md-10">
-                    <label for="comment" class="form-label">Comment</label>
-                    <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
-                    <div class="invalid-feedback" id="commentError"></div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="client_popupLabel">Feedback</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+            <!-- <span aria-hidden="true">&times;</span> -->
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="filter_form">   
+                @csrf
+                <div class="row">                   
+                    <div class="col-md-8 mb-3">                       
+                        <div class="input-group">
+                        <label for="rating" class="form-label">Rating</label>
+                        <input
+                        class="rating"
+                        max="5"
+                        oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
+                        step="0.5"
+                        style="--value:0"
+                        type="range"
+                        name="rating"
+                        id="rating"
+                        required
+                        > 
+                        </div>                    
+                    </div> 
+                    <input type="hidden" id="userId" />       
                 </div>
-            </div>
-            <div class="row mt-4">    
-                <div class="col-12 text-center">
-                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
-                    <button type="submit" class="btn bg-primary text-white">Submit</button>
-                </div> 
-            </div>
-        </form>
-      </div>   
+                <div class="row">
+                    <div class="col-md-10">
+                        <label for="comment" class="form-label">Comment</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
+                        <div class="invalid-feedback" id="commentError"></div>
+                    </div>
+                </div>
+                <div class="row mt-4">    
+                    <div class="col-12 text-center">
+                        <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                        <button type="submit" class="btn bg-primary text-white">Submit</button>
+                    </div> 
+                </div>
+            </form>
+        </div>   
+        </div>
     </div>
-  </div>
 </div>
 
 <!-- Extension Modals -->
@@ -341,30 +341,59 @@ use App\Models\User;
           <!-- <span aria-hidden="true">&times;</span> -->
         </button>
       </div>
-      <div class="modal-body">
-        <form id="complaint_form">   
-            @csrf
-            <div class="row">                   
-                <label for="payment" class="form-label">Description</label>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="input-group">
-                            <textarea class="form-control" id="description" name="description" rows="6\4" required>{{ old('description') }}</textarea>
+        <div class="modal-body">
+            <form id="complaint_form">   
+                @csrf
+                <div class="row">                   
+                    <label for="payment" class="form-label">Description</label>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="input-group">
+                                <textarea class="form-control" id="description" name="description" rows="6\4" required>{{ old('description') }}</textarea>
+                                </div>
                             </div>
                         </div>
-                <input type="hidden" id="jobapplicationId" />       
-            </div>
-            
-            <div class="row mt-4">    
-                <div class="col-12 text-center">
-                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
-                    <button type="submit" class="btn bg-primary text-white">Submit</button>
-                </div> 
-            </div>
-        </form>
-      </div>   
+                    <input type="hidden" id="jobapplicationId" />       
+                </div>
+                
+                <div class="row mt-4">    
+                    <div class="col-12 text-center">
+                        <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button>
+                        <button type="submit" class="btn bg-primary text-white">Submit</button>
+                    </div> 
+                </div>
+            </form>
+        </div>   
     </div>
   </div>
+</div>
+<!-- Withdraw Modals -->
+<div class="modal fade" id="withdrawModal" tabindex="-1" role="dialog" aria-labelledby="withdrawModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="client_popupLabel">Withdraw Reason</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body p-4">
+                <input type="hidden" id="withdrawapplicationId" value='' />
+                <div class="row">
+                    <div class="col-6">
+                        <p id="withdraw_reason"></p>
+                    </div>
+                    <div class="col-6">
+                        <p id="withdraw_date"></p>
+                    </div>
+                </div>
+                <div class="row"> 
+                <div class="col-12 text-center">
+                    <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Ok</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <script type="text/javascript">
 var ajax_table;
@@ -521,6 +550,7 @@ $(document).on('click', '#after_extension', function () {
         $("#extension_date_status").html('Pending');
     }
 })
+
 //complaint for trader
 $(document).on('click', '.complaintModalbtn', function () {
     var id = $(this).attr('data-applicationid');
@@ -549,6 +579,23 @@ $('#complaint_form').submit(function(e){
                 "error");
         }
                     
+    });
+});
+$(document).on('click', '.withdrawModalbtn', function () {
+    var id = $(this).attr('data-applicationid');
+    $('#withdrawapplicationId').val(id);
+    $.ajax({
+        method:'GET',
+        url: 'get-withdraw/'+id,
+        data: id,
+        success: function(response){
+            
+            $('#withdraw_reason').html(response.data.withdraw_reason);
+            $('#withdraw_date').html(response.data.withdraw_date); 
+        },
+        error: function(xhr, status, error) {
+            console.log('Error fetching withdraw reason:', error);
+        }
     });
 });
 function approveEmployee(id,status) {

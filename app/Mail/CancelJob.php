@@ -32,7 +32,7 @@ class CancelJob extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Cancel Job',
+            subject: 'Job Cancellation',
         );
     }
 
