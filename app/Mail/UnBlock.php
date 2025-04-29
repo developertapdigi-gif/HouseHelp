@@ -32,7 +32,7 @@ class UnBlock extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Your Tradehook Account Has Been Unblocked',
+            subject: 'Your Tradehook account has been unblocked',
         );
     }
 

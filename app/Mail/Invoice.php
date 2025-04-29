@@ -32,7 +32,7 @@ class Invoice extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Tradehook Invoice',
+            subject: 'Your Tradehook Invoice',
         );
     }
 

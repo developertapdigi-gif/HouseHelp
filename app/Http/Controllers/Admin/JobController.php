@@ -602,6 +602,9 @@ class JobController extends Controller
 
                     $messageUrl = route("home").'/messages/'.$value->bidder_id;                    
                     $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' .$messageUrl. '" target="_blank"><i class="bi bi-chat-left-text"></i></a>';
+                    if($value->withdraw_reason){
+                        $buttons .= '<button type="button" class="btn btn-icon btn-sm btn-color-dark withdrawModalbtn" data-bs-toggle="modal" data-bs-target="#withdrawModal" data-applicationId="'.$value->id.'"><i class="skill-table-action fas fa-cloud-download"></i></button>';
+                    }
                 }
                 $job = Job::find($request->job_id);           
                 $data_arr[] = array(
@@ -844,6 +847,21 @@ class JobController extends Controller
         $data = [
             'rating'=>$job_application->rating,
             'comment'=> $job_application->comment,
+        ];
+        if(empty($data)){
+            $data = '';
+        }
+            return response()->json([
+                'status' => 'success',
+                'data' => $data
+            ]);
+    }
+
+    public function getWithdraw($id){
+        $job_application = JobApplication::find($id);
+        $data = [
+            'withdraw_reason' => $job_application->withdraw_reason,
+            'withdraw_date' => date('d-m-Y',strtotime($job_application->withdraw_date)),
         ];
         if(empty($data)){
             $data = '';

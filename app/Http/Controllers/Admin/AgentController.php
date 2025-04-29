@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\SkillCategory;
 use App\Models\Badge;
-use App\Mail\{AgentRegister,UnBlock};
+use App\Mail\{AgentRegister,UnBlock,BlockUser};
 use File;
 class AgentController extends Controller
 {
@@ -272,6 +272,10 @@ class AgentController extends Controller
             if($model->status == 1){
                 $model->status = 2;
                 $model->active_status=2;
+                $data = ['name'=>$model->first_name,'email' => $model->email];
+                    try{
+                        Mail::to($model->email)->send(new BlockUser($data));
+                    }catch(\Exception $e){}
             }else{
                 if($model->status == 2){
                     $data = ['name'=>$model->first_name,'email' => $model->email];
