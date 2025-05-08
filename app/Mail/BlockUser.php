@@ -32,7 +32,7 @@ class BlockUser extends Mailable
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
             ],
-            subject: 'Block Profile',
+            subject: 'About your Profile',
         );
     }
 
