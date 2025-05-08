@@ -3,10 +3,13 @@ use App\Models\{Setting,User};
 use Illuminate\Support\Facades\Auth;
 $condition = 'id>0';
 $setting = Setting::whereRaw($condition)->orderby('id', 'desc')->paginate(1); 
-if(count($setting))
-$setting_link = route("setting.edit", $setting[0]->id);
-else
-$setting_link = route('setting.create');
+if(count($setting)){
+    $setting_link = route("setting.edit", $setting[0]->id);
+    $mail_setting_link = route("setting.mailedit", $setting[0]->id);
+}
+else{
+    $mail_setting_link = $setting_link = route('setting.create');
+}
 $model = Setting::setting();
 @endphp
 <h1><a href="{{url('/')}}" class="logo">
@@ -75,12 +78,18 @@ $model = Setting::setting();
              Badges
         </a>
     </li>
-    <li class="{{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
-        <a href="{{ $setting_link }}">
+    <div class="leftnav navmenu">
+        <li class="dropdown" class="pb-0 {{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
+        <a class="mt-0 mb-0"  href="#">
             <i class="setting-icon"></i>
              Settings
         </a>
-    </li>
+        <ul class="dropdown-menu leftnav-deepmenu">
+            <li><a href="{{ $setting_link }}">Web</a></li>
+            <li><a href="{{ $mail_setting_link }}">Mail</a></li>
+          </ul>
+        </li>
+    </div>
     @else
     @if(Auth::user()->user_type == User::ROLE['agency'])
     <li class="{{Str::contains(url()->current(), 'dashboard') ? 'active' : '' }}">
