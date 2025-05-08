@@ -148,5 +148,28 @@ class SettingController extends Controller
         Artisan::call('optimize:clear');
         return redirect()->back()->with('success', 'Your cache has been removed successful!');
     }
+
+    public function mailEdit($id){
+        $model = Setting::find($id);
+        return view('admin.setting.mail-edit',
+            [
+            'model'=>$model,
+            ]);
+    }
+
+    public function mailEditPost(Request $request, string $id){
+        $model  = Setting::find($id);
+        $request->validate([
+            'mail_host' => 'required',
+            'mail_port'=>'required|numeric',
+            'mail_username' => 'required',
+            'mail_password' => 'required',
+            'mail_encryption' => 'required',
+        ]);
+        $input       = $request->all();
+        //print_r($input);die;
+        $model->update($input);
+        return redirect()->route('setting.mailedit',[$model->id])->with('success', 'Mail Setting has been updated successfully!');
+    }
 }
   

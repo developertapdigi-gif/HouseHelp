@@ -1,14 +1,14 @@
 @extends('admin.layouts.master')
 @section('title')
-   Settings
+   Web Settings
 @endsection
 @section('content')
 
     <div class="container-fluid middle-content dashboard-content">
         <div class="page-title">
-            <h2 class="desktop-content"><i class="setting-black"></i>Settings</h2>
+            <h2 class="desktop-content"><i class="setting-black"></i>Web Settings</h2>
 
-            <h2 class="mobile-content"><i class="setting-black"></i>Settings</h2>
+            <h2 class="mobile-content"><i class="setting-black"></i>Web Settings</h2>
         </div>
       <div class="skill-reg-form">
         <form id="createform" class="regular-form" action="{{ route('setting.store') }}" method="POST" enctype="multipart/form-data">
