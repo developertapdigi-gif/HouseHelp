@@ -15,8 +15,7 @@ class SettingController extends Controller
     public function create(){
        return view('admin.setting.create');
     }
-    public function store (Request $request){
-       // echo'<pre>';print_r($request->all());die;
+    public function store (Request $request){       
         $request->validate([
             'site_logo' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'favicon' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
@@ -71,9 +70,7 @@ class SettingController extends Controller
             'fb_link'=>'nullable',
             'twitter_link'=>'nullable',
             'linkedIn_link'=>'nullable'
-        ]);
-        //echo'<pre>';print_r($request->all());die;
-
+        ]);       
         $input       = $request->all();
         if($request->hasfile('site_logo'))
         {
@@ -122,9 +119,7 @@ class SettingController extends Controller
            ->get();
         foreach ($collection as $key => $value) {
             
-            $buttons = '';
-
-           // $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.show", $value->id) . '"><i class="skill-table-action fas fa-eye"></i></a>';
+            $buttons = '';       
             $buttons .= ' <a class="btn btn-icon btn-sm btn-color-dark" href="' . route("setting.edit", $value->id) . '"><i class="skill-table-action fas fa-edit"></i></a>';
             
             $data_arr[] = array(
@@ -160,14 +155,14 @@ class SettingController extends Controller
     public function mailEditPost(Request $request, string $id){
         $model  = Setting::find($id);
         $request->validate([
-            'mail_host' => 'required',
-            'mail_port'=>'required|numeric',
-            'mail_username' => 'required',
-            'mail_password' => 'required',
-            'mail_encryption' => 'required',
+            'smtp_host' => 'required',
+            'smtp_port'=>'required|numeric',
+            'smtp_username' => 'required|email',
+            'smtp_password' => 'required',
+            'smtp_encryption' => 'required',
+            'smtp_from_address' => 'required|email',
         ]);
         $input       = $request->all();
-        //print_r($input);die;
         $model->update($input);
         return redirect()->route('setting.mailedit',[$model->id])->with('success', 'Mail Setting has been updated successfully!');
     }

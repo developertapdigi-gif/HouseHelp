@@ -12,11 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('settings', function (Blueprint $table) {
-            $table->string('mail_host')->nullable()->after('emails');
-            $table->integer('mail_port')->nullable()->after('mail_host');
-            $table->string('mail_username')->nullable()->after('mail_port');
-            $table->string('mail_password')->nullable()->after('mail_username');
-            $table->string('mail_encryption')->nullable()->after('mail_password');
+            $table->string('smtp_host')->nullable()->after('emails');
+            $table->integer('smtp_port')->nullable()->after('emails');
+            $table->string('smtp_username')->nullable()->after('emails');
+            $table->string('smtp_password')->nullable()->after('emails');
+            $table->string('smtp_encryption')->nullable()->after('emails');
+            $table->string('smtp_from_address')->nullable()->after('emails');
+            $table->string('stripe_key')->nullable()->after('emails');      
+            $table->string('stripe_secret')->nullable()->after('emails');
+            $table->string('stripe_webhook_secret')->nullable()->after('emails');
+            $table->string('stripe_currency')->nullable()->after('emails');
         });
     }
 

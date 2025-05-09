@@ -85,8 +85,8 @@ $model = Setting::setting();
              Settings
         </a>
         <ul class="dropdown-menu leftnav-deepmenu">
-            <li><a href="{{ $setting_link }}">Web</a></li>
-            <li><a href="{{ $mail_setting_link }}">Mail</a></li>
+            <li><a href="{{ $setting_link }}">General</a></li>
+            <li><a href="{{ $mail_setting_link }}">SMTP</a></li>
           </ul>
         </li>
     </div>
