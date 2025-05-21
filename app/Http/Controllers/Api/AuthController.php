@@ -368,8 +368,8 @@ class AuthController extends BaseController
                 'regex:/[0-9]/',
                 'regex:/^\S+$/',
             ],
-            'token'=>'required|exists:password_reset_tokens',
             'confirm_password' => ['same:password'],
+            'token'=>'required|exists:password_reset_tokens',            
         ],[
             'token.exists'=>'Please re-verify your email',
             'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',

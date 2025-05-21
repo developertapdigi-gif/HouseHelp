@@ -182,8 +182,17 @@ class UserController extends Controller
     {
         $request->validate([
             'current_password' => ['required', new MatchOldPassword],
-            'new_password' => ['required'],
-            'new_confirm_password' => ['same:new_password'],
+            'new_password' => [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],
+            'new_confirm_password' =>'required|same:new_password',
+        ],[
+            'new_password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',
         ]);
 
         User::find(Auth::id())->update(['password'=> Hash::make($request->new_password)]);
