@@ -96,14 +96,22 @@ class AuthController extends BaseController
             'os' => 'nullable',
             'pincode' => 'nullable',
             'device_token' => 'nullable',
-            'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
+            'password' =>  [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],
             'abn_acn' => ['required','min:11','max:11','unique:users,abn_acn',new AbnExists],
         ],
         [
             'abn_acn.required'=>"The ABN field is required",
             'abn_acn.unique'=>"This ABN already exists",            
             'abn_acn.min'=>"Please enter 11 digit in the ABN field.",            
-            'abn_acn.max'=>"Please enter 11 digit in the ABN field.",      
+            'abn_acn.max'=>"Please enter 11 digit in the ABN field.", 
+            'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',     
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
@@ -352,11 +360,19 @@ class AuthController extends BaseController
     public function setForgotPassword(Request $request){
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email,user_type,3',
-            'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
+            'password' =>  [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],
             'token'=>'required|exists:password_reset_tokens',
             'confirm_password' => ['same:password'],
         ],[
-            'token.exists'=>'Please re-verify your email'
+            'token.exists'=>'Please re-verify your email',
+            'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);

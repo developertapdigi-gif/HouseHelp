@@ -238,9 +238,18 @@ class UserController extends Controller
 
     public function setNewPass(Request $request){
         $request->validate([
-            'token'=>'nullable',
-            'password_confirmation' => 'required',
-            'password' => 'required|confirmed|min:6',
+            'token'=>'nullable',            
+            'password' =>  [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],           
+            'password_confirmation' => 'required|same:password',
+        ],[
+            'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',
         ]);
        $token = DB::table('password_reset_tokens')
                 ->where('token','=',$request->token)
