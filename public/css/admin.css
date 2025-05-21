@@ -6574,3 +6574,44 @@ table.job_completed tbody td:last-child {
     width: 100%;
 }
 }
+@media only screen and (max-width: 950px) {
+html .tooltip.bs-tooltip-auto {
+    --bs-tooltip-max-width: 231px;
+}
+html .tooltip-arrow {
+    transform: translate3d(0px, 32px, 0px) !important;
+}
+}
+@media only screen and (max-width: 360px) {
+    html .tooltip.bs-tooltip-auto {
+        --bs-tooltip-max-width: 194px;
+    }
+html .tooltip-arrow {
+    transform: translate3d(0px, 42px, 0px)!important;
+}
+}
+.password-tooltip {
+    max-width: 20px;
+    height: fit-content;
+    position: absolute;
+    top: 1px;
+    left: 80px;
+	line-height: normal;
+}
+.password-tooltip svg {
+    max-width: 20px;
+    height: fit-content;
+}
+.tooltip_text{
+	position: relative;
+}
+.tooltip-arrow {
+    transform: translate3d(0px, 22px, 0px) !important;
+}
+html .tooltip-inner {
+    text-align: left;
+    margin-top: 6px;
+}
+.tooltip.bs-tooltip-auto {
+    --bs-tooltip-max-width: 351px;
+}

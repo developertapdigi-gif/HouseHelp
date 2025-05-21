@@ -287,8 +287,17 @@ class AuthController extends BaseController
     public function passwordUpdate(Request $request){       
         $validator = Validator::make($request->all(), [
             'current_password' => ['required', new MatchOldPassword],
-            'password' => 'required|min:8|max:25|regex:/^.*(?=.{8,})(?=.*[a-z])(?=.*[\W]).*$/',
+            'password' =>  [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],
             'confirm_password' => ['same:password'],
+        ],[
+            'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',
         ]);
         if ($validator->fails()) {
             return $this->responseApi(false, false,$validator->messages()->first(), 400);
