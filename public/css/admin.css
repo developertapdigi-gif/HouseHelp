@@ -236,8 +236,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	border-radius: 0 !important;
 }
 
-.skill-login-form .btn-primary,
-.btn-primary {
+.skill-login-form .btn-primary, .btn-primary, button.btn-primary {
 	background-color: #004aad;
 	padding: 10px 30px;
 	border-radius: 9px;
