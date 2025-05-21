@@ -182,8 +182,13 @@
         @error('current_password')
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
-        <label class="form-label">New password</label>
-        <div class="form-group">
+        
+        <div class="form-group tooltip_text">
+          <label class="form-label">New password</label>
+          <div class="password-tooltip1" data-bs-toggle="tooltip" data-bs-placement="right" title="Password must be 8-20 characters and include at least one uppercase letter and one number. No spaces.">
+            <!-- <span>Password must be 8-20 characters and include at least one uppercase letter and one number. No spaces.</span> -->
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M256 426.846c-94.205 0-170.845-76.641-170.845-170.846S161.795 85.154 256 85.154 426.845 161.795 426.845 256 350.205 426.846 256 426.846zm0-321.692c-83.176 0-150.845 67.669-150.845 150.846S172.824 406.846 256 406.846 406.845 339.177 406.845 256 339.176 105.154 256 105.154z" fill="#000000" opacity="1" data-original="#000000"></path><path d="M256.507 169.769a9.941 9.941 0 0 1-1.96-.191 10.1 10.1 0 0 1-1.87-.569 10.31 10.31 0 0 1-1.73-.92 10.684 10.684 0 0 1-1.52-1.24 10.048 10.048 0 0 1-1.24-1.521 10.666 10.666 0 0 1-.92-1.729 10.145 10.145 0 0 1-.57-1.87 9.66 9.66 0 0 1 0-3.911 10.145 10.145 0 0 1 .57-1.87 10.666 10.666 0 0 1 .92-1.729 9.977 9.977 0 0 1 16.63 0 10.666 10.666 0 0 1 .92 1.729 10.145 10.145 0 0 1 .57 1.87 9.66 9.66 0 0 1 0 3.911 10.145 10.145 0 0 1-.57 1.87 10.666 10.666 0 0 1-.92 1.729 10.048 10.048 0 0 1-1.24 1.521 10.042 10.042 0 0 1-3.25 2.16 10.1 10.1 0 0 1-1.87.569 9.915 9.915 0 0 1-1.95.191zM256.5 363.228a10 10 0 0 1-10-10v-138.4h-13.431a10 10 0 1 1 0-20H256.5a10 10 0 0 1 10 10v148.4a10 10 0 0 1-10 10z" fill="#000000" opacity="1" data-original="#000000"></path></g></svg>
+          </div>
            <input class="form-control @error('new_password') is-invalid @enderror" name="new_password" type="password" placeholder="New password">
         </div>
         @error('new_password')
@@ -336,4 +341,14 @@ $('.dz-remove').on('click',function(){
         });
     }
 </script>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script> 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>  
+        <!-- <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script> -->
+        <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+        </script>
 @endsection

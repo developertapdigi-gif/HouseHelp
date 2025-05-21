@@ -6582,7 +6582,7 @@ html .tooltip-arrow {
     transform: translate3d(0px, 32px, 0px) !important;
 }
 }
-@media only screen and (max-width: 360px) {
+@media only screen and (max-width: 395px) {
     html .tooltip.bs-tooltip-auto {
         --bs-tooltip-max-width: 194px;
     }
@@ -6614,4 +6614,18 @@ html .tooltip-inner {
 }
 .tooltip.bs-tooltip-auto {
     --bs-tooltip-max-width: 351px;
+	--bs-tooltip-bg: #004aad;
+	padding: 0px;
+}
+.password-tooltip1 {
+    max-width: 20px;
+    height: fit-content;
+    position: absolute;
+    top: 22px;
+    left: 120px;
+    line-height: normal;
+}
+.password-tooltip1 svg {
+    max-width: 20px;
+    height: fit-content;
 }
