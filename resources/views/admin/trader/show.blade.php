@@ -58,26 +58,35 @@ if($model->profile_picture)
                                 <div class="company-detail-1 profile-detail-1">
                                     <div class=" info_post">
                                         <h4> Info</h4>
+                                        <div class="button_details_trader">
                                         <a href="{{route('get.post',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-eye"></i>View Post</button></a>
+                                        @if($feedback)
+                                        <a href="{{route('get.feedback',$model->id)}}"><button class="primary-btn blue-button"><i class="bi bi-person-vcard"></i>Feedback</button></a>
+                                        @endif
+                                        </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-xl-3 col-lg-3 col-md-3">
                                             <b>Skill Category</b>
                                             <p>{{($model->skillCategory)?$model->skillCategory->name:'NA'}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-xl-3 col-lg-3 col-md-3">
                                             <b>Badge</b>
                                             <p>{{($model->badge)?$model->badge->name:'NA'}}</p>
                                         </div>
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-xl-4 col-lg-6 col-md-6 p-auto p-md-0">
+                                            <b>ABN (Australian Business number)</b>
+                                            <p>{{($model->abn_acn)?$model->abn_acn:'NA'}}</p>
+                                        </div>
+                                        <div class="col-xl-2 col-lg-3 col-md-3">
                                             <b>Rating</b>                                            
-                                            <input class="rating trader-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}">
+                                            <p><input class="rating trader-rating trader_star-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$model->over_all_rating??0}}" type="range" value="{{$model->over_all_rating??0}}"></p>
                                             
                                         </div>
                                     <div>
-                                    <div class="row">
+                                    <div class="row certificate_gap">
                                         @if(count($certificates))
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-3 col-sm-4">
                                             <b>Certificates</b>
                                             @foreach($certificates as $key=>$_certificate)
                                             <p></p>
@@ -87,7 +96,7 @@ if($model->profile_picture)
                                         @endif
                                         @if($model->trader_licence)
                                         
-                                        <div class="col-md-4 col-sm-4">
+                                        <div class="col-md-3 col-sm-4">
                                         <b>Licence</b>
                                         <p></p>
                                         <a href="{{asset($model->trader_licence)}}" target="_blank">Licence</a>

@@ -9,4 +9,9 @@ class JobReviews extends Model
 {
     use HasFactory;
     protected $guarded = [];
+
+    public function job()
+    {
+        return $this->hasOne(Job::class, 'id', 'job_id');
+    }
 }

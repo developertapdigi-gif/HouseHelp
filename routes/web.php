@@ -52,6 +52,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('profile/changepassword', [UserController::class, 'changePassword'])->name('changepassword');
     Route::post('profile/updateagency', [UserController::class, 'updateAgency'])->name('updateagency');
     Route::get('trader/show-post/{id}', [TraderController::class, 'showPost'])->name('get.post');
+    Route::get('trader/show-feedback/{id}', [TraderController::class, 'showFeedback'])->name('get.feedback');
     Route::get('trader/post-detail/{id}', [TraderController::class, 'showPostDetail'])->name('get.post.detail');
     Route::get('trader/fetch-traders', [TraderController::class, 'fetchData'])->name('fetch.traders');
     Route::get('trader/fetch-recentjobs', [TraderController::class, 'fetchRecentData'])->name('fetch.recentjobs');
