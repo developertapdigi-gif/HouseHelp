@@ -15,11 +15,9 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $user       = $request->user();  
-        $isFRqSent  = UserConnection::where('status',0)
-                    ->where('user_id',$user->id)->where('connection_id', $this->id)
+        $isFRqSent  = UserConnection::where('user_id',$user->id)->where('connection_id', $this->id)
                     ->orWhere('user_id',$this->id)
-                    ->where('connection_id',$user->id)
-                    ->exists(); 
+                    ->where('connection_id',$user->id); 
         $isonline = false;
         if($this->active_status == 1){
             $isonline = true;
@@ -44,7 +42,8 @@ class UserResource extends JsonResource
             'skill_id' => $this->skill_category_id ? new SkillResource($this->SkillCategory) : null,
             'badge_id' =>$this->badge ? new BadgeResource($this->badge) : null,
             'profile_picture'=>$this->profile_picture  ? url($this->profile_picture ): '',
-            'is_request_sent'=>$isFRqSent
+            'is_request_sent'=>$isFRqSent->where('status',0)->exists(),
+            'is_friend'=>$isFRqSent->where('status',1)->exists()
         ];
     }
 }

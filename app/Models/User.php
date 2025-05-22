@@ -1,13 +1,12 @@
 <?php
-
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Cashier\Billable;
 use App\Http\Resources\{BadgeResource,SkillResource,ExperienceCertificateResource};
@@ -115,6 +114,10 @@ class User extends Authenticatable
         if($user->active_status == 1){
             $isonline = true;
         }
+        $loggedUserId = Auth::user()->id;
+        $isFRqSent  = UserConnection::where('user_id',$user->id)->where('connection_id',$loggedUserId)
+                    ->orWhere('user_id',$loggedUserId)
+                    ->where('connection_id',$user->id); 
         return [            
             'id' => $user->id,
             'first_name' => $user->first_name,
@@ -136,6 +139,8 @@ class User extends Authenticatable
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
             'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
             'new_experience_certificate' => ExperienceCertificateResource::collection($this->UserExperienceCertificate),  
+            'is_request_sent'=>$isFRqSent->where('status',0)->exists(),
+            'is_friend'=>$isFRqSent->where('status',1)->exists()
         ];
     }
 }
