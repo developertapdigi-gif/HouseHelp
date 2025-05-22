@@ -115,9 +115,21 @@ class User extends Authenticatable
             $isonline = true;
         }
         $loggedUserId = Auth::user()->id;
-        $isFRqSent  = UserConnection::where('user_id',$user->id)->where('connection_id',$loggedUserId)
-                    ->orWhere('user_id',$loggedUserId)
-                    ->where('connection_id',$user->id); 
+        $user1Id = $user->id;
+         $user2Id = $loggedUserId; 
+        $connection = UserConnection::where(function ($query) use ($user1Id, $user2Id) {
+            $query->where('user_id', $user1Id)
+                  ->where('connection_id', $user2Id);
+        })->orWhere(function ($query) use ($user1Id, $user2Id) {
+            $query->where('user_id', $user2Id)
+                  ->where('connection_id', $user1Id);
+        })->first();
+        $isFriend = $isFRqSent = false;      
+        if($connection && $connection->status==1) {
+            $isFriend = true;           
+        }else if($connection && $connection->status == 0){
+            $isFRqSent = true;
+        }
         return [            
             'id' => $user->id,
             'first_name' => $user->first_name,
@@ -139,8 +151,8 @@ class User extends Authenticatable
             'trader_licence' => $user->trader_licence ? url($user->trader_licence): '',  
             'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
             'new_experience_certificate' => ExperienceCertificateResource::collection($this->UserExperienceCertificate),  
-            'is_request_sent'=>$isFRqSent->where('status',0)->exists(),
-            'is_friend'=>$isFRqSent->where('status',1)->exists()
+            'is_request_sent' => $isFRqSent,
+            'is_friend' => $isFriend
         ];
     }
 }
