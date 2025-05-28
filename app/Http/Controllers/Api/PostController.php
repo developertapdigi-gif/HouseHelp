@@ -270,7 +270,7 @@ class PostController extends BaseController
             'created_at'=>$post->created_at,
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),
-            'likes'=>LikeResource::collection($post->likes),
+            'user_like'=>LikeResource::collection($post->likes),
             'users'=>$taggedUsers,
             'author'=>new UserResource($post->author),
             'galleries'=>GalleryResource::collection($post->gallery),            
