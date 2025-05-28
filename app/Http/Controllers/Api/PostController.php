@@ -235,6 +235,7 @@ class PostController extends BaseController
         $post       = Post::findOrFail($id);
         $comments   = $post->comments;
         $likes      = $post->likes;
+        $postLike    = PostLike::where('post_id',$id)->where('user_id',$user->id)->first(); 
         $isOwner    = false;
         if($user->id==$post->author_id){
             $isOwner    = true;
@@ -270,7 +271,8 @@ class PostController extends BaseController
             'created_at'=>$post->created_at,
             'comment_count'=>$comments->count(),
             'like_count'=>$likes->count(),
-            'user_like'=>LikeResource::collection($post->likes),
+            'likes'=>LikeResource::collection($post->likes),
+            'user_like'=>$postLike ? new LikeResource($postLike) : null,
             'users'=>$taggedUsers,
             'author'=>new UserResource($post->author),
             'galleries'=>GalleryResource::collection($post->gallery),            
