@@ -31,6 +31,16 @@ class PostController extends BaseController
         return new CommentCollection($comments); 
         
     }
+
+    public function getLikes(Request $request,$id){      
+        $pageSize  = $request->page_size ?? $this->pageSize;   
+        $likes   = PostLike::where('post_id',$id)->orderBy('id','asc')
+                    ->paginate($pageSize);  
+                   
+        return LikeResource::collection($likes); 
+        
+    }
+
     public function getListing(Request $request)
     { 
         $user      = $request->user(); 

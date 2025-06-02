@@ -36,6 +36,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('connection/listing', [ConnectionController::class, 'listUser']);
         # Post APIS
         Route::get('post/comments/{id}', [PostController::class,'getComments']);  
+        Route::get('post/likes/{id}', [PostController::class,'getLikes']);  
         Route::post('comment/like-dislike', [PostController::class, 'commentsLikeDislike']);
         Route::post('post/comment/add', [PostController::class, 'addPostComment']);
         Route::post('post/like-dislike', [PostController::class, 'postLikeDislike']);
