@@ -94,7 +94,7 @@ About Us
                   
                             </a>
                   
-                            <a href="#">
+                            <a href="https://play.google.com/store/apps/details?id=au.com.tradehook.tradehookapp">
                               <div class="googlestore social-media-banners d-flex">
                                 <i class="bi bi-google-play white-icn"></i>
                                 <div>
