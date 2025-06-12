@@ -114,22 +114,24 @@ class User extends Authenticatable
         if($user->active_status == 1){
             $isonline = true;
         }
-        $loggedUserId = Auth::user()->id;
-        $user1Id = $user->id;
-         $user2Id = $loggedUserId; 
-        $connection = UserConnection::where(function ($query) use ($user1Id, $user2Id) {
-            $query->where('user_id', $user1Id)
-                  ->where('connection_id', $user2Id);
-        })->orWhere(function ($query) use ($user1Id, $user2Id) {
-            $query->where('user_id', $user2Id)
-                  ->where('connection_id', $user1Id);
-        })->first();
         $isFriend = $isFRqSent = false;      
-        if($connection && $connection->status==1) {
-            $isFriend = true;           
-        }else if($connection && $connection->status == 0){
-            $isFRqSent = true;
-        }
+        if(Auth::user()){
+            $loggedUserId = Auth::user()->id;
+            $user1Id = $user->id;
+            $user2Id = $loggedUserId; 
+            $connection = UserConnection::where(function ($query) use ($user1Id, $user2Id) {
+                $query->where('user_id', $user1Id)
+                    ->where('connection_id', $user2Id);
+            })->orWhere(function ($query) use ($user1Id, $user2Id) {
+                $query->where('user_id', $user2Id)
+                    ->where('connection_id', $user1Id);
+            })->first();            
+            if($connection && $connection->status==1) {
+                $isFriend = true;           
+            }else if($connection && $connection->status == 0){
+                $isFRqSent = true;
+            }
+        }        
         return [            
             'id' => $user->id,
             'first_name' => $user->first_name,
