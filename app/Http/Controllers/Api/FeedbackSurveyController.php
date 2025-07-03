@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Models\UserFeedbackSurvey;
 
-class FeedbackSurveyController extends Controller
+class FeedbackSurveyController extends BaseController
 {
     public function feedbackSurveySave(Request $request){
         $user = request()->user();
@@ -16,10 +16,7 @@ class FeedbackSurveyController extends Controller
             'comment'=>'required'
         ]);
         if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'message' => $validator->messages()->first(),
-            ]);
+            return $this->responseApi([], false,$validator->messages()->first(), 400);
         } else{
             $model = UserFeedbackSurvey::where('user_id',$user->id)->first();
             if($model){
@@ -33,11 +30,8 @@ class FeedbackSurveyController extends Controller
                 'comment'=>$request->comment
             ]);
             }
-            return response()->json([
-                'status' => 200,
-                'message' => 'Feedback Survey added successfully',
-                'data' => $model
-            ]);
+            return $this->responseApi([], true,"Feedback Survey added successfully", 200);
+            
         }
     }
 }
