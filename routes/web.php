@@ -42,6 +42,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/global-search', [DashboardController::class, 'search'])->name('global.search');
     Route::get('/earnings-data', [DashboardController::class, 'getEarningsData']);
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/feedback-survey', [DashboardController::class, 'feedbackSurvey'])->name('feedbacksurvey');
     // profile
     Route::post('user/media', [UserController::class, 'storeMedia'])->name('user.storeMedia');
     Route::post('user/medialogo', [UserController::class, 'storeLogoMedia'])->name('user.storeLogoMedia');

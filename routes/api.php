@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController,ConnectionController};
+use App\Http\Controllers\Api\{AuthController,JobController,PostController,NotificationController,ConnectionController,FeedbackSurveyController};
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
@@ -28,7 +28,9 @@ Route::group(['prefix' => 'v1'], function () {
         Route::post('user/online-status', [AuthController::class, 'setOnlineStatus']);      
         Route::post('user/set-preferences', [AuthController::class, 'setUserFeedPreferences']);      
         Route::get('user/get-preferences', [AuthController::class, 'getUserFeedPreferences']);  
-        Route::post('user/update-device-token', [AuthController::class, 'updateDeviceToken']);    
+        Route::post('user/update-device-token', [AuthController::class, 'updateDeviceToken']);
+        #feedback survey    
+        Route::post('feedback/feedback_survey_save', [FeedbackSurveyController::class, 'feedbackSurveySave']);    
         # Connection APIS
         Route::post('connection/add', [ConnectionController::class, 'addUser']);
         Route::post('connection/remove', [ConnectionController::class, 'removeUser']);

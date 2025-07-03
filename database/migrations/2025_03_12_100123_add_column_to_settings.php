@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('settings', function (Blueprint $table) {
             $table->dropColumn('twitter_link');
-            $table->string('instagram_link')->nullable()->after('fb_link');
+            $table->string('linkedIn_link')->nullable()->after('instagram_link');
         });
     }
 

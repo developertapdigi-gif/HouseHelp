@@ -35,4 +35,14 @@ class Setting extends Model
         ];
         return $values;
     }
+
+    public static function settingFeedback(){
+      $model = self::find(1);
+      $values = [
+            'survey_days' => $model->survey_days,
+            'survey_status'=> $model->survey_status,
+            
+        ];
+        return $values;
+    }
 }

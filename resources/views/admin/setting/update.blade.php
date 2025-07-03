@@ -85,36 +85,63 @@
             </div>
             
             <div class="row">
-              <div class="col-4">
-                <label class="form-label">Facebook Link</label>
-                <div class="input-group">
-                  <input id="fb_link" name="fb_link" class="form-control @error('fb_link') is-invalid @enderror" type="fb_link" value="{{ $model->fb_link }}">
+                <div class="col-4">
+                  <label class="form-label">Facebook Link</label>
+                  <div class="input-group">
+                    <input id="fb_link" name="fb_link" class="form-control @error('fb_link') is-invalid @enderror" type="fb_link" value="{{ $model->fb_link }}">
+                  </div>
+                  @error('fb_link')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
                 </div>
-                @error('fb_link')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-              <div class="col-4">
-              <label class="form-label">Instagram Link</label>
-                <div class="input-group">
-                  <input id="instagram_link" name="instagram_link" class="form-control @error('instagram_link') is-invalid @enderror" type="instagram_link" value="{{$model->instagram_link }}">
+                <div class="col-4">
+                <label class="form-label">Instagram Link</label>
+                  <div class="input-group">
+                    <input id="instagram_link" name="instagram_link" class="form-control @error('instagram_link') is-invalid @enderror" type="instagram_link" value="{{$model->instagram_link }}">
+                  </div>
+                  @error('instagram_link')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
                 </div>
-                @error('instagram_link')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
-              <div class="col-4">
-              <label class="form-label">LinkedIn Link</label>
-                <div class="input-group">
-                  <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->linkedIn_link }}">
+                <div class="col-4">
+                  <label class="form-label">LinkedIn Link</label>
+                    <div class="input-group">
+                      <input id="linkedIn_link" name="linkedIn_link" class="form-control @error('linkedIn_link') is-invalid @enderror" type="linkedIn_link" value="{{ $model->linkedIn_link }}">
+                    </div>
+                    @error('linkedIn_link')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
                 </div>
-                @error('linkedIn_link')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                @enderror
-              </div>
 
               </div>
 
+              <div class="row">
+                
+                        <label for="payment" class="col-form-label">Feedback Survey</label>
+                        <div class="row">
+                             <div class="col-md-6"> 
+                                <label class="form-label">No of Days</label>
+                                <div class="input-group">
+                                  <input id="survey_days" name="survey_days" min="1" class="form-control @error('survey_days') is-invalid @enderror" type="number" value="{{ $model->survey_days }}">
+                                </div>
+                             </div> 
+                           
+                            <div class="col-md-6">
+                                <label class="form-label">Status</label>
+                                <div class="input-group">
+                                    <select name="survey_status" class="form-control form-select @error('survey_status') is-invalid @enderror" aria-label="survey_status" id="survey_status">                       
+                                    <option value="-1">Select Status</option>
+                                        @foreach ([0=>'Disable',1=>'Enable'] as $key=> $_status)
+                                            <option value="{{ $key }}" @if($key == $model->survey_status) {{ 'selected' }} @endif>{{ $_status }}</option>
+                                        @endforeach
+                                      </select>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+                    
+              </div>
             
             <div class="mt-5">
                 <button class="btn btn-primary" type="submit">Save Changes</button>

@@ -195,10 +195,76 @@ Dashboard
                </div>
             </div>
 </div>
+<button type="button" id="feedback_survey_id" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Feedback Survey
+</button>
 @endsection
 @section('script')
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Feedback Survey</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+         <form id="filter_form">   
+                @csrf
+                <div class="row">                   
+                    <div class="col-md-8 mb-3">                       
+                        <div class="input-group">
+                        <label for="rating" class="form-label">Share Your Experience With Us!</label>
+                        <input
+                        class="rating"
+                        max="5"
+                        oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
+                        step="0.5"
+                        style="--value:0"
+                        type="range"
+                        name="rating"
+                        id="rating"
+                        required
+                        > 
+                        </div>                    
+                    </div> 
+                    <input type="hidden" id="userId" />       
+                </div>
+                <div class="row">
+                    <div class="col-md-10">
+                        <label for="comment" class="form-label">Got suggestion? We'd love to hear them!</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
+                        <div class="invalid-feedback" id="commentError"></div>
+                    </div>
+                </div>
+                <div class="row mt-4">    
+                    <div class="col-12 text-center">
+                        <!-- <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button> -->
+                        <button type="submit" class="btn bg-primary text-white">Submit</button>
+                    </div> 
+                </div>
+         </form>
+      </div>
+      <div class="modal-footer">
+        <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button> -->
+      </div>
+    </div>
+  </div>
+</div>
 <script src="{{ asset('js/apexcharts.min.js') }}"></script> 
 <script>
+   var feedback_survey = <?php echo json_encode($feedback_survey_value); ?>;
+   $(window).on('load',function(){
+      if (feedback_survey) {
+         $('#feedback_survey_id').trigger('click');
+      }
+        
+    }); 
   // Calculate series data
   var seriesData = [{{$ongoingJobs->total()}}, {{$upcomingJobs->total()}}, {{$completedJobs->total()}}, {{$asignedJobs->total()}}];
   
@@ -259,5 +325,40 @@ Dashboard
 
   var chart = new ApexCharts(document.querySelector("#myChart"), options);
   chart.render();
+
+  
+  //submit rating
+  $('#filter_form').submit(function(e){
+    e.preventDefault();
+    var name = $('.rating').prop('value');
+    var comment = $('#comment').val();
+    $('.loader').show();
+    $.ajax({
+        type: "POST",
+        url: "{{route('feedbacksurvey')}}",
+        data:{
+            "_token": "{{ csrf_token() }}",
+            "rating": $('#rating').val(),
+            "comment": comment
+        }
+    }).done(function( response ) {
+        $('.loader').hide();
+       $('#feedback_survey_id').trigger('click');
+        if (response.status==true) {
+            Swal.fire("Done!", "Feedback added Successfully.", "success");
+           // window.reload();
+        }else {
+            Swal.fire("Error!", "Feedback cannot be added","error");
+        }
+        if(response.status === 422) {
+            var errors = $.parseJSON(response.responseText).errors;
+            Object.keys(errors).forEach(function (key) {                
+                $("#" + key + "Input").addClass("is-invalid");
+                $("#" + key + "Error").text(errors[key][0]);
+            });
+        }
+                    
+    });
+});
 </script>
 @endsection

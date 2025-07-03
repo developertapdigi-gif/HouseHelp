@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement};
+use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement,UserFeedbackSurvey,Setting};
 class DashboardController extends Controller
 {
 
@@ -37,9 +37,22 @@ class DashboardController extends Controller
                 $asignedJobs = Job::whereRaw("agency_id ='$user_id' and DATE(end_date) > '$today' and is_hired!=1 and status>0")->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $completedJobs = Job::whereRaw('agency_id ='.$user_id.' and status = 6')->orderby('id', 'desc')->paginate(5)->withQueryString();
                 $ongoingJobs = Job::whereRaw("agency_id ='$user_id' and is_hired=1 and status=4")->orderby('created_at', 'desc')->paginate(5)->withQueryString();
+               
                 $endrosementposts = PostEndorsement::whereRaw('user_id='.$user_id)->orderby('created_at', 'desc')->get();
                 $totaljobs = $upcomingJobs->total() + $asignedJobs->total() + $completedJobs->total() + $ongoingJobs->total();
-                return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts'));
+                
+                $feedback_survey = UserFeedbackSurvey::where('user_id',$user_id)->first();
+                $setting_feedback = Setting::settingFeedback();
+                $user_created_at = Auth::user()->created_at;
+                $surveystart = date('Y-m-d H:i:s', strtotime(Auth::user()->created_at . ' + ' . $setting_feedback["survey_days"] . ' days'));
+                $surveyend = date('Y-m-d H:i:s',strtotime($user_created_at.' 30 days'));
+                if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend /* && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60) */){
+                    $feedback_survey_value = 1;
+                    session(['feedback_survey' => now()]);
+                }else{
+                    $feedback_survey_value = 0;
+                }
+                return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts','feedback_survey_value'));
             
         }
     } 
@@ -92,6 +105,32 @@ class DashboardController extends Controller
             'skills'=> $skill_result,
             'subscription_plan'=> $plans_result
         ]);
+    }
+
+     public function feedbackSurvey(Request $request){        
+        $request->validate([
+            'rating' => 'required',
+            'comment' => 'required',       
+        ],[
+          'rating.required'=>'Please enter rating',
+          'comment.required'=>'Please enter comment',
+      ]); 
+        $user = Auth::user();
+       // echo'<pre>';print_r($request->all());die;
+        $model = UserFeedbackSurvey::where('user_id',$user->id)->first();
+        if($model){
+            $model->rating = $request->rating;
+            $model->comment = $request->comment;
+            $model->user_id = $user->id;
+        }else{
+            $model = new UserFeedbackSurvey;
+            $model->rating = $request->rating;
+            $model->comment = $request->comment;
+            $model->user_id = $user->id;
+        }
+        
+        $model->save();
+        return response()->json(['status' => true]);
     }
     
 }
