@@ -16,7 +16,10 @@ class FeedbackSurveyController extends Controller
             'comment'=>'required'
         ]);
         if ($validator->fails()) {
-            return $this->responseApi([], false,$validator->messages()->first(), 400);
+            return response()->json([
+                'status' => 400,
+                'message' => $validator->messages()->first(),
+            ]);
         } else{
             $model = UserFeedbackSurvey::where('user_id',$user->id)->first();
             if($model){
