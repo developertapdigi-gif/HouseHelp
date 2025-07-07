@@ -207,7 +207,7 @@ Dashboard
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Feedback Survey</h5>
+        <h5 class="modal-title feedback-header" id="exampleModalLabel">Feedback Survey</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -217,10 +217,10 @@ Dashboard
                 @csrf
                 <div class="row">                   
                     <div class="col-md-8 mb-3">                       
-                        <div class="input-group">
+                        <div class="input-group survey">
                         <label for="rating" class="form-label">Share Your Experience With Us!</label>
                         <input
-                        class="rating"
+                        class="rating feedback_survey"
                         max="5"
                         oninput="this.style.setProperty('--value', `${this.valueAsNumber}`)"
                         step="0.5"
@@ -235,23 +235,23 @@ Dashboard
                     <input type="hidden" id="userId" />       
                 </div>
                 <div class="row">
-                    <div class="col-md-10">
+                    <div class="col-md-12 survey">
                         <label for="comment" class="form-label">Got suggestion? We'd love to hear them!</label>
                         <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
                         <div class="invalid-feedback" id="commentError"></div>
                     </div>
                 </div>
-                <div class="row mt-4">    
-                    <div class="col-12 text-center">
+      </div>
+      <div class="modal-footer border-0">
+        <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button> -->
+         <div class="row m-0">    
+                    <div class="col-12 text-end px-0 pb-2">
                         <!-- <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">Cancel</button> -->
                         <button type="submit" class="btn bg-primary text-white">Submit</button>
                     </div> 
                 </div>
          </form>
-      </div>
-      <div class="modal-footer">
-        <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button> -->
       </div>
     </div>
   </div>

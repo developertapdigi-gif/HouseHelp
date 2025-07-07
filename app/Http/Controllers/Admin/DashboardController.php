@@ -45,8 +45,8 @@ class DashboardController extends Controller
                 $setting_feedback = Setting::settingFeedback();
                 $user_created_at = Auth::user()->created_at;
                 $surveystart = date('Y-m-d H:i:s', strtotime(Auth::user()->created_at . ' + ' . $setting_feedback["survey_days"] . ' days'));
-                $surveyend = date('Y-m-d H:i:s',strtotime($user_created_at.' 30 days'));
-                if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend /* && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60) */){
+                $surveyend = date('Y-m-d H:i:s',strtotime($user_created_at.' 3 days'));
+                if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend  && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60)){
                     $feedback_survey_value = 1;
                     session(['feedback_survey' => now()]);
                 }else{

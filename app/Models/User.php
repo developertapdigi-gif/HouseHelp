@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Cashier\Billable;
+use Illuminate\Support\Carbon;
 use App\Http\Resources\{BadgeResource,SkillResource,ExperienceCertificateResource};
 class User extends Authenticatable
 {
@@ -131,6 +132,18 @@ class User extends Authenticatable
             }else if($connection && $connection->status == 0){
                 $isFRqSent = true;
             }
+            $setting_feedback = Setting::settingFeedback();
+            $feedback_survey = UserFeedbackSurvey::where('user_id',Auth::user()->id)->first();
+            $user_created_at = Auth::user()->created_at;
+            $surveystart = date('Y-m-d H:i:s', strtotime(Auth::user()->created_at . ' + ' . $setting_feedback["survey_days"] . ' days'));
+            $surveyend = date('Y-m-d H:i:s',strtotime($surveystart.' 3 days'));
+            $surveytoday = Carbon::now();
+            //print_r($surveytoday);die;
+            if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend && $surveytoday < $surveyend ){
+                $feedback_survey_value = 1;
+            }else{
+                $feedback_survey_value = 0;
+            }
         }        
         return [            
             'id' => $user->id,
@@ -154,7 +167,8 @@ class User extends Authenticatable
             'experience_certificate' => $user->experience_certificate ? url($user->experience_certificate): '',  
             'new_experience_certificate' => ExperienceCertificateResource::collection($this->UserExperienceCertificate),  
             'is_request_sent' => $isFRqSent,
-            'is_friend' => $isFriend
+            'is_friend' => $isFriend,
+            'isFeedbackSurvey' => $feedback_survey_value,
         ];
     }
 }
