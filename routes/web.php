@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AgencyStatus;
 use App\Http\Controllers\{HomeController,CkeditorController,CheckoutController};
-use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController,PreviewPostJobController,AddonPlansController};
+use App\Http\Controllers\Admin\{AgencySubscriptionController,UserController,DashboardController,ProfileController,AgencyController,TraderController,SkillCategoriesController,JobController,RoleController,SettingController,AgentController,NotificationController,SubscriptionPlanController,BadgesController,PostOverWallController,EndrosementPostController,CmsController,PreviewPostJobController,AddonPlansController,FeedbackSurveysController};
 /* Common Routes*/
 Route::post('ckeditor/upload', [CkeditorController::class, 'upload'])->name('ckeditor.image-upload');
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -115,6 +115,9 @@ Route::group(['middleware' => ['auth']], function() {
         Route::resource('addon-plans',AddonPlansController::class); 
         Route::get('badges/changestatus/{id}',[BadgesController::class, 'changeStatus'])->name('badges.changestatus');
         Route::resource('badges',BadgesController::class);
+        Route::get('feedback-survey/get-feedback/{id}', [FeedbackSurveysController::class, 'getFeedback'])->name('get.feedback');
+        Route::get('feedback-survey/fetch-rating', [FeedbackSurveysController::class, 'fetchData'])->name('fetch.feedback-surveys');
+        Route::resource('feedback-survey',FeedbackSurveysController::class);
         Route::get('post-over-wall/changestatus/{id}',[PostOverWallController::class, 'changeStatus'])->name('post-over-wall.changestatus');
         Route::resource('post-over-wall',PostOverWallController::class);
         Route::get('cms/list', [CmsController::class, 'fetchData'])->name('fetch.cms');

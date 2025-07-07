@@ -78,6 +78,12 @@ $model = Setting::setting();
              Badges
         </a>
     </li>
+    <li class="{{Str::contains(url()->current(), 'feedback') ? 'active' : '' }}">
+        <a href="{{ route('feedback-survey.index') }}">
+            <img src="{{ asset('images/icons/feedback1.svg')}}" alt="">
+             Feedback
+        </a>
+    </li>
     <div class="leftnav navmenu">
         <li class="dropdown" class="pb-0 {{Str::contains(url()->current(), 'setting') ? 'active' : '' }}">
         <a class="mt-0 mb-0"  href="#">
