@@ -85,7 +85,7 @@ class FeedbackSurveysController extends Controller
               "id" => $value->id,
               "name" => $value->user->first_name,
               "rating" => $rating,
-              "message" => $value->comment,
+              "message" => mb_strimwidth($value->comment,0,30,'...'),
               "buttons"=>$buttons
             );
         }

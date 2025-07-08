@@ -115,7 +115,7 @@ class User extends Authenticatable
         if($user->active_status == 1){
             $isonline = true;
         }
-        $isFriend = $isFRqSent = false;      
+        $feedback_survey_value = $isFriend = $isFRqSent = false;      
         if(Auth::user()){
             $loggedUserId = Auth::user()->id;
             $user1Id = $user->id;
@@ -135,15 +135,13 @@ class User extends Authenticatable
             $setting_feedback = Setting::settingFeedback();
             $feedback_survey = UserFeedbackSurvey::where('user_id',Auth::user()->id)->first();
             $user_created_at = Auth::user()->created_at;
-            $surveystart = date('Y-m-d H:i:s', strtotime(Auth::user()->created_at . ' + ' . $setting_feedback["survey_days"] . ' days'));
-            $surveyend = date('Y-m-d H:i:s',strtotime($surveystart.' 3 days'));
-            $surveytoday = Carbon::now();
-            //print_r($surveytoday);die;
-            if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend && $surveytoday < $surveyend ){
-                $feedback_survey_value = 1;
-            }else{
-                $feedback_survey_value = 0;
+            $createdAt = Carbon::parse($user_created_at)->startOfDay()->addDays($setting_feedback["survey_days"]);
+            $currentDate = Carbon::now()->startOfDay(); 
+            $daysDifference = $createdAt->diffInDays($currentDate);
+            if($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[3,4,5]) && $currentDate->greaterThanOrEqualTo($createdAt) ){
+                $feedback_survey_value = true;
             }
+                
         }        
         return [            
             'id' => $user->id,

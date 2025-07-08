@@ -61,7 +61,7 @@
                 <div class="row">                   
                     <div class="col-md-8 mb-3">                       
                         <div class="input-group">
-                        <label for="rating" class="form-label">Rating:  </label>
+                        <label for="rating" class="form-label"><b>Rating :</b>  &nbsp</label>
                         <input
                         class="rating"
                         max="5"
@@ -76,15 +76,15 @@
                     </div>     
                 </div>
                 <div class="row">
-                    <div class="col-md-10">
-                        <label for="comment" class="form-label">Comment:</label>
+                    <div class="col-md-12">
+                        <label for="comment" class="form-label"><b>Comment :</b> </label>
                         <span id="comment"></span>
                         <div class="invalid-feedback" id="commentError"></div>
                     </div>
                 </div>
                 <div class="row mt-4">    
                     <div class="col-12 text-center">
-                        <button type="button" class="btn bg-secondary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn">OK</button>
+                        <button type="button" class="btn bg-primary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn"> &nbsp OK &nbsp</button>
                     </div> 
                 </div>
             

@@ -30,7 +30,7 @@ class FeedbackSurveyController extends BaseController
                 'comment'=>$request->comment
             ]);
             }
-            return $this->responseApi([], true,"Feedback Survey added successfully", 200);
+            return $this->responseApi([], true,"Thanks for sharing your experience with us!", 200);
             
         }
     }

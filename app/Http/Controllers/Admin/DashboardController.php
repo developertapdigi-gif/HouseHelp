@@ -44,14 +44,18 @@ class DashboardController extends Controller
                 $feedback_survey = UserFeedbackSurvey::where('user_id',$user_id)->first();
                 $setting_feedback = Setting::settingFeedback();
                 $user_created_at = Auth::user()->created_at;
-                $surveystart = date('Y-m-d H:i:s', strtotime(Auth::user()->created_at . ' + ' . $setting_feedback["survey_days"] . ' days'));
-                $surveyend = date('Y-m-d H:i:s',strtotime($user_created_at.' 3 days'));
-                if(empty($feedback_survey) && $setting_feedback['survey_status'] == 1 && $surveystart < $surveyend  && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60)){
+                $createdAt = Carbon::parse($user_created_at)->startOfDay()->addDays($setting_feedback["survey_days"]);
+                $currentDate = Carbon::now()->startOfDay(); 
+                $daysDifference = $createdAt->diffInDays($currentDate);
+                //echo $currentDate->greaterThanOrEqualTo($createdAt);
+                //echo ($daysDifference);
+                if ($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[3,4,5]) && $currentDate->greaterThanOrEqualTo($createdAt)  && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60) ) {
                     $feedback_survey_value = 1;
                     session(['feedback_survey' => now()]);
                 }else{
                     $feedback_survey_value = 0;
                 }
+                   
                 return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts','feedback_survey_value'));
             
         }
