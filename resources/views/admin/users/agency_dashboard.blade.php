@@ -335,7 +335,7 @@ Dashboard
     $('.loader').show();
     $.ajax({
         type: "POST",
-        url: "{{route('feedbacksurvey')}}",
+        url: "feedback-survey",
         data:{
             "_token": "{{ csrf_token() }}",
             "rating": $('#rating').val(),

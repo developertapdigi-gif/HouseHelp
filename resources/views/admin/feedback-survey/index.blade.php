@@ -47,7 +47,7 @@
 @endsection
 @section('script')
 <!-- Modal -->
-<div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="filterModalLabel" aria-hidden="true" data-easein="slideDownBigIn">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
         <div class="modal-header">
@@ -61,7 +61,7 @@
                 <div class="row">                   
                     <div class="col-md-8 mb-3">                       
                         <div class="input-group">
-                        <label for="rating" class="form-label">Rating</label>
+                        <label for="rating" class="form-label">Rating:  </label>
                         <input
                         class="rating"
                         max="5"
@@ -77,7 +77,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-10">
-                        <label for="comment" class="form-label">Comment</label>
+                        <label for="comment" class="form-label">Comment:</label>
                         <span id="comment"></span>
                         <div class="invalid-feedback" id="commentError"></div>
                     </div>
