@@ -2890,11 +2890,15 @@ a[data-toggle=collapse] {
 .bg-primary {
 	background-color: #034bad !important;
 }
-
+.edit-profile-color.bg-primary {
+	background-color: #034bad !important;
+}
 .bg-success {
 	background-color: #202124 !important;
 }
-
+.edit-profile-color.bg-success {
+	background-color: #202124 !important;
+}
 .header-nav .notifications .notification-item {
 	display: flex;
 	align-items: center;

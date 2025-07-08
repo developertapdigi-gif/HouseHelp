@@ -77,14 +77,14 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label for="comment" class="form-label"><b>Comment :</b> </label>
+                        <label for="comment" class="form-label m-0"><b>Comment :</b> </label>
                         <span id="comment"></span>
                         <div class="invalid-feedback" id="commentError"></div>
                     </div>
                 </div>
                 <div class="row mt-4">    
-                    <div class="col-12 text-center">
-                        <button type="button" class="btn bg-primary text-white me-4" data-bs-dismiss="modal" id="filterCloseBtn"> &nbsp OK &nbsp</button>
+                    <div class="col-12 text-end">
+                        <button type="button" class="btn bg-primary text-white" data-bs-dismiss="modal" id="filterCloseBtn"> &nbsp OK &nbsp</button>
                     </div> 
                 </div>
             

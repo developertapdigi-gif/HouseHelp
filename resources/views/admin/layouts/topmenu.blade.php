@@ -24,7 +24,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
         <li class="nav-item dropdown">
            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
            <i class="bi bi-bell bell-icon"></i>
-           <span class="badge bg-primary badge-number">{{$count}}</span>
+           <span class="badge edit-profile-color bg-primary badge-number">{{$count}}</span>
            </a><!-- End Notification Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
               <li class="dropdown-header">
@@ -85,7 +85,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
         <li class="nav-item dropdown">
            <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
            <i class="bi bi-chat-left-text"></i>
-           <span class="badge bg-success badge-number">{{$unread}}</span>
+           <span class="badge edit-profile-color bg-success badge-number">{{$unread}}</span>
            </a><!-- End Messages Icon -->
            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
               <li class="dropdown-header">
