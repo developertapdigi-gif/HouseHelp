@@ -90,6 +90,9 @@ class SettingController extends Controller
         }else{
             $input['favicon'] = $model->favicon;
         }
+        if(empty($request->survey_days)){
+            $input['survey_status']=0;
+        }
         $model->update($input);
         return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');
     }
