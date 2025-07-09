@@ -138,7 +138,7 @@ class User extends Authenticatable
             $createdAt = Carbon::parse($user_created_at)->startOfDay()->addDays($setting_feedback["survey_days"]);
             $currentDate = Carbon::now()->startOfDay(); 
             $daysDifference = $createdAt->diffInDays($currentDate);
-            if($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[3,4,5]) && $currentDate->greaterThanOrEqualTo($createdAt) ){
+            if($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[0,1,2]) && $currentDate->greaterThanOrEqualTo($createdAt) ){
                 $feedback_survey_value = true;
             }
                 
