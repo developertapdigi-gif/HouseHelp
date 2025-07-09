@@ -15,8 +15,9 @@ class FeedbackSurveysController extends Controller
      */
     public function index()
     {
+        $text = [1=>'All',2=>'Companies',3=>'Tradies'];
         $skill_categories = $feedbacksurvey = UserFeedbackSurvey::orderby('id', 'desc')->paginate(10);
-        return view('admin.feedback-survey.index',compact('skill_categories'));
+        return view('admin.feedback-survey.index',compact('skill_categories','text'));
     }
 
     
@@ -41,10 +42,38 @@ class FeedbackSurveysController extends Controller
         $columnIndex = $columnIndex_arr[0]['column']; // Column index
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
+        $text = [1=>'All',2=>'Companies',3=>'Tradies'];
         $searchValue = $search_arr['value']; // Search value
         $condition ='';
-        if($searchValue){
-             $condition = " (name like '%$searchValue%')";
+        $userIds = [];
+        $feedbackUserIds = UserFeedbackSurvey::distinct()->pluck('user_id')->toArray();
+
+        $userQuery = User::whereIn('id', $feedbackUserIds);
+
+        if ($request->job_status == $text[2]) {
+            $userQuery->where('user_type', '2');
+        } elseif ($request->job_status == $text[3]) {
+            $userQuery->where('user_type', '3');
+        }
+
+        if (!empty($searchValue)) {
+            $userQuery->where('first_name', 'like', "%{$searchValue}%");
+        }
+        $userIds = $userQuery->pluck('id')->toArray();
+        //print_r($userIds);die;
+
+        if (!empty($userIds)) {
+            $condition = "user_id IN (" . implode(',', $userIds) . ")";
+        } else {
+            // No users match job status + search + feedback — return empty result
+            $response = [
+                "draw" => intval($draw),
+                "iTotalRecords" => 0,
+                "iTotalDisplayRecords" => 0,
+                "aaData" => []
+            ];
+            echo json_encode($response);
+            exit;
         }
         if(!empty($condition)){
             $totalRecords = UserFeedbackSurvey::select('count(*) as allcount')

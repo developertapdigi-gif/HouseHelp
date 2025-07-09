@@ -2,21 +2,24 @@
 @section('title','Feedback Survey')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
-    <div class="page-title mobile-page-title pb-3">
-        <h2 class="desktop-content"><img src="{{ asset('images/icons/feedback.svg')}}" alt=""> Feedback Survey</h2>
+    <div class="page-title mobile-page-title">
+        <h2 class="desktop-content"><img src="{{ asset('images/icons/feedback.svg')}}" alt=""> Feedback</h2>
         <div class="middle-title job-middle-title">
-            
+            <a href="#" class="jobtab primary-btn blue-button {{$text[1]}}" data-status="{{$text[1]}}">{{$text[1]}}</a>
+            <a href="#" class="jobtab primary-btn white-button {{$text[2]}}" data-status="{{$text[2]}}">{{$text[2]}}</a>
+            <a href="#" class="jobtab primary-btn white-button {{$text[3]}}" data-status="{{$text[3]}}">{{$text[3]}}</a>
+             <input type="hidden" name="job_status" id="job_status" value="{{$text[1]}}">
         </div>
-        <h2 class="mobile-content"><i class="feedback-survey-black"></i>Feedback Survey</h2>
+        <h2 class="mobile-content"><img src="{{ asset('images/icons/feedback.svg')}}" alt="">Feedback</h2>
         
-     
-    </div>
-    <div class="d-flex justify-content-end pb-2">
+     <div class="right-filter job-right-filter">
     <div class="page-view">
           
        
-      </div> <span id="job_count">Showing <span id="skill_count_value">{{$skill_categories->total()}}</span> Feedback Surveys Results</span>
-            
+      </div> <span id="job_count">Showing <span id="skill_count_value">{{$skill_categories->total()}}</span> Feedback Results</span>
+      
+    </div>
+          
     </div>        
     @if(!request()->mode || request()->mode=='list')
     <div class="skill-table-heading">
@@ -101,7 +104,7 @@ $(document).ready(function() {
     }).DataTable({
         "columnDefs": [
                 {"className": "text-center", "targets": [4]},
-                {"targets": 4,"orderable": false},
+                {"targets": [1,3,4],"orderable": false},
                 {"className":"d-none", "targets": [0]},
             ],
          language: {
@@ -115,6 +118,9 @@ $(document).ready(function() {
           order: [[0, 'desc']],
           ajax: {
             url:"{{route('fetch.feedback-surveys')}}",
+            data: function(data){                
+                data.job_status  = $('#job_status').val();                  
+            }
           },
           columns: [
             { data: 'id' },
@@ -125,6 +131,15 @@ $(document).ready(function() {
         ]
     });
    // ajax_table.column( 0 ).visible( false );
+   $('.jobtab').click(function(){ 
+    //alert($(this).attr('data-status'));      
+        $('#job_status').val($(this).attr('data-status'));
+        $('#acc_button span').empty();
+        $('#acc_button span').append($('#job_status').val());
+        $('.jobtab').addClass('white-button');
+        $(this).removeClass('white-button').addClass('blue-button');
+        ajax_table.draw(); 
+    });
 });
 
 $(document).on('click', '#for_feedback', function () {
