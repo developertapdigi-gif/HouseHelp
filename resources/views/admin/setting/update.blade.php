@@ -115,7 +115,7 @@
 
               </div>
 
-              <div class="row">
+              <div class="row feedback-survey">
                 
                         <label for="payment" class="col-form-label">Feedback Survey</label>
                         <div class="row">

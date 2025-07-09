@@ -3309,6 +3309,12 @@ a[data-toggle=collapse] {
   .survey label{
 	font-size: 18px;
   }
+  .feedback-survey .col-form-label{
+	margin-bottom: 0px;
+  }
+  .feedback-survey .row label {
+	padding: 3px 0px 0px 0px;
+  }
   .feedback-header {
 	font-weight: 600;
   }
