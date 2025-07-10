@@ -41,7 +41,8 @@ class Setting extends Model
       $values = [
             'survey_days' => $model->survey_days,
             'survey_status'=> $model->survey_status,
-            
+            'survey_days_tradies' => $model->survey_days,
+            'survey_status_tradies'=> $model->survey_status,
         ];
         return $values;
     }

@@ -3315,6 +3315,12 @@ a[data-toggle=collapse] {
   .feedback-survey .row label {
 	padding: 3px 0px 0px 0px;
   }
+  .feedback-survey .company {
+	padding-top: 7px;
+  }
+.feedback-survey .feedback-popup {
+	font-size: 20px;
+  }
   .feedback-header {
 	font-weight: 600;
   }

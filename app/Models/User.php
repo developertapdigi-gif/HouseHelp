@@ -135,10 +135,10 @@ class User extends Authenticatable
             $setting_feedback = Setting::settingFeedback();
             $feedback_survey = UserFeedbackSurvey::where('user_id',Auth::user()->id)->first();
             $user_created_at = Auth::user()->created_at;
-            $createdAt = Carbon::parse($user_created_at)->startOfDay()->addDays($setting_feedback["survey_days"]);
+            $createdAt = Carbon::parse($user_created_at)->startOfDay()->addDays($setting_feedback["survey_days_tradies"]);
             $currentDate = Carbon::now()->startOfDay(); 
             $daysDifference = $createdAt->diffInDays($currentDate);
-            if($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[0,1,2]) && $currentDate->greaterThanOrEqualTo($createdAt) ){
+            if($setting_feedback['survey_status_tradies'] == 1 && empty($feedback_survey) && in_array($daysDifference,[0,1,2]) && $currentDate->greaterThanOrEqualTo($createdAt) ){
                 $feedback_survey_value = true;
             }
                 

@@ -49,7 +49,7 @@ class DashboardController extends Controller
                 $daysDifference = $createdAt->diffInDays($currentDate);
                 /* echo ($currentDate);
                 echo $setting_feedback["survey_days"]+2; */
-                if ($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[0,1,2]) && $currentDate->greaterThanOrEqualTo($createdAt)  && (!session()->has('feedback_survey') || Carbon::parse(session('feedback_survey'))->diffInMinutes(now()) >= 60) ) {
+                if ($setting_feedback['survey_status'] == 1 && empty($feedback_survey) && in_array($daysDifference,[0,1,2]) && $currentDate->greaterThanOrEqualTo($createdAt)  && (!session()->has('feedback_survey') ) ) {
                     $feedback_survey_value = 1;
                     session(['feedback_survey' => now()]);
                 }else{

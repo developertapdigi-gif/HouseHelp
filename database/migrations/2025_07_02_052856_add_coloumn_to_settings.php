@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('settings', function (Blueprint $table) {
             $table->integer('survey_days')->nullable()->after('emails');
-            $table->tinyInteger('survey_status')->after('no_of_days')->nullable()->default(0);
+            $table->tinyInteger('survey_status')->after('survey_days')->nullable()->default(0);
         });
     }
 

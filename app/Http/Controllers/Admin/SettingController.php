@@ -93,6 +93,13 @@ class SettingController extends Controller
         if(empty($request->survey_days)){
             $input['survey_status']=0;
         }
+        if(empty($request->survey_days)){
+            $input['survey_status']=0;
+        }
+        if(empty($request->survey_days_tradies)){
+            $input['survey_status_tradies']=0;
+        }
+        //echo'<pre>';print_r($input);die;
         $model->update($input);
         return redirect()->route('setting.edit',[$model->id])->with('success', 'Setting has been updated successfully!');
     }

@@ -117,7 +117,8 @@
 
               <div class="row feedback-survey">
                 
-                        <label for="payment" class="col-form-label">Feedback Survey</label>
+                        <label for="payment" class="col-form-label feedback-popup">Feedback Popup Settings:</label>
+                        <label for="payment" class="col-form-label company">Companies:</label>
                         <div class="row">
                              <div class="col-md-6"> 
                                 <label class="form-label">No of Days</label>
@@ -133,6 +134,33 @@
                                     <option value="-1">Select Status</option>
                                         @foreach ([0=>'Disable',1=>'Enable'] as $key=> $_status)
                                             <option value="{{ $key }}" @if($key == $model->survey_status) {{ 'selected' }} @endif>{{ $_status }}</option>
+                                        @endforeach
+                                      </select>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+                    
+              </div>
+              <div class="row feedback-survey">
+                
+                        <label for="payment" class="col-form-label">Tradies:</label>
+                        <div class="row">
+                             <div class="col-md-6"> 
+                                <label class="form-label">No of Days</label>
+                                <div class="input-group">
+                                  <input id="survey_days_tradies" name="survey_days_tradies" min="1" class="form-control @error('survey_days_tradies') is-invalid @enderror" type="number" value="{{ $model->survey_days_tradies }}">
+                                </div>
+                             </div> 
+                           
+                            <div class="col-md-6">
+                                <label class="form-label">Status</label>
+                                <div class="input-group">
+                                    <select name="survey_status_tradies" class="form-control form-select @error('survey_status_tradies') is-invalid @enderror" aria-label="survey_status_tradies" id="survey_status_tradies">                       
+                                    <option value="-1">Select Status</option>
+                                        @foreach ([0=>'Disable',1=>'Enable'] as $key=> $_status)
+                                            <option value="{{ $key }}" @if($key == $model->survey_status_tradies) {{ 'selected' }} @endif>{{ $_status }}</option>
                                         @endforeach
                                       </select>
                                 </div>
