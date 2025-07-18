@@ -218,7 +218,7 @@ Dashboard
                 <div class="row">                   
                     <div class="col-md-8 mb-3">                       
                         <div class="input-group survey">
-                        <label for="rating" class="form-label">Share Your Experience With Us!</label>
+                        <label for="rating" class="form-label">Share your experience with us !</label>
                         <input
                         class="rating rating-loading feedback_survey"
                         max="5"
@@ -232,7 +232,7 @@ Dashboard
                 </div>
                 <div class="row">
                     <div class="col-md-12 survey">
-                        <label for="comment" class="form-label">Got suggestion? We'd love to hear them!</label>
+                        <label for="comment" class="form-label">Got any suggestion? We’d love to hear from you !</label>
                         <textarea class="form-control" id="comment" name="comment" rows="6\4" required>{{ old('comment') }}</textarea>
                         <div class="invalid-feedback" id="commentError"></div>
                     </div>

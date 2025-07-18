@@ -152,6 +152,7 @@ class AgencyController extends Controller
             DB::table('task_applications')->where('agency_id',$model->id)->delete();
             DB::table('agency_subscriptions')->where('agency_id',$model->id)->delete();
             DB::table('users')->where('agency_id',$model->id)->delete();
+            DB::table('user_feedback_surveys')->where('user_id',$model->id)->delete();
             DB::table('ch_messages')->whereRaw("from_id=$model->id or to_id=$model->id")->delete();
             $model->delete();
         }
