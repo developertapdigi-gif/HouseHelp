@@ -26,7 +26,7 @@ $model = Setting::setting();
             <div class="row">
                 <div class="col-lg-6 col-sm-12">
                     <div class="contact-left-content">
-                        <h4> Get In Touch</h4>
+                        <h4> Get in touch</h4>
                         <p class="mt-1 regular-grey-txt">Looking to collaborate? Contact us on the details below and we will get in touch soon.</p>
                        
 
