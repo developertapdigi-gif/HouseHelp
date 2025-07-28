@@ -19,9 +19,9 @@ About Us
         </div>
     </div>
 
-    <div class="container">
-        <div class="mid-content skill-about-content no-side-padding">
-            <div class="row">
+    <div class="container-fluid">
+        <div class="mid-content skill-about-content">
+            <div class="row about-cont">
                 <div class="col-lg-6 col-sm-12 col-md-12">
                     <div class="contact-left-content about-mobile-background">
                      <div class="about-left-banner pe-0">
@@ -57,7 +57,7 @@ About Us
                     Building trust around Australia…
                     </div>  
                 </div>
-                <div class="client-logo-section mb-5">
+                <div class="client-logo-section mb-md-5 mb-4">
                 <div class="row">
                 <div class=""> Collaborations coming soon..</div>
                 </div>
@@ -82,8 +82,8 @@ About Us
                     <p>We encourage diversity in hiring of women and underrepresented groups </p>
                 
                    
-                        <div class="d-md-flex mt-5">
-                            <a href="https://apps.apple.com/us/app/tradehook/id6739918480?platform=iphone">
+                        <div class="d-flex mt-md-5 mt-4 about-download">
+                            <a href="#">
                               <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
                                 <i class="bi bi-apple blue-icn"></i>
                                 <div>
@@ -94,7 +94,7 @@ About Us
                   
                             </a>
                   
-                            <a href="https://play.google.com/store/apps/details?id=au.com.tradehook.tradehookapp">
+                            <a href="#">
                               <div class="googlestore social-media-banners d-flex">
                                 <i class="bi bi-google-play white-icn"></i>
                                 <div>

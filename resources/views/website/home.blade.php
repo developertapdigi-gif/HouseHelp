@@ -4,12 +4,12 @@ Home
 @endsection
 @section('content')
   <div class="top-content banner-outer">
-    <div class="row mt-5  banner">
-      <div class="col-md-6 col-sm-12">
+    <div class="row mt-5 banner">
+      <div class="col-md-6 col-sm-12 app-btn">
         <h1>The app built for more visibility, more jobs and more collaborations.</h1>
         <h3>Showcase your skills, explore tailored job opportunities and collaborate with leading tradies and construction companies across Australia for FREE.</h3>
-        <div class="d-md-flex social-ads">
-          <a href="https://apps.apple.com/us/app/tradehook/id6739918480?platform=iphone">
+        <div class="d-flex download-btn social-ads">
+          <a href="#">
             <div class="applestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
               <i class="bi bi-apple white-icn"></i>
               <div>
@@ -20,7 +20,7 @@ Home
 
           </a>
 
-          <a href="https://play.google.com/store/apps/details?id=au.com.tradehook.tradehookapp">
+          <a href="#">
             <div class="googlestore social-media-banners d-flex">
               <i class="bi bi-google-play white-icn"></i>
               <div>
@@ -30,12 +30,13 @@ Home
             </div>
 
           </a>
+</div>
 
           <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="{{ asset('images/googleplay-btn.svg') }}"></a>-->
 
         </div>
-        <div class="col-md-5">
-
+        <div class="col-md-6 col-12 banner_img1">
+            <img src = "{{ asset('images/banner-2.png') }}" />
         </div>
       </div>
 
@@ -101,11 +102,13 @@ Home
   </section>
 
  <section class="slider-section">
+    <div class = "trade-people-slider">
     <h2 class="mid-title">
     Explore the platform to connect with skilled tradespeople
     </h2>
     <p class="slider-sub-detail">Tap into a vast network of job ready tradies, hire the right people for your jobs in minutes and manage them well online.</p>
-    <div class="container-fluid text-center my-3"> 
+</div>
+    <div class="container-fluid text-center my-3 slider-home"> 
 
 
         <!-----------------new slider--------->
@@ -129,12 +132,12 @@ Home
   <section class="blue-footer">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 ">
+        <div class="col-xl-9 col-md-8 col-8">
           <h3>Post a Job</h3>
           <p>Start hiring the tradies far or near you with confidence.</p>
         </div>
-        <div class="col-xl-3 col-md-4">
-         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle"><img
+        <div class="col-xl-3 col-md-4 col-4 start-trial">
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle post-btn"><img
                 src="{{ asset('images/icons/start-now.png') }}" /></p></button></a>
 
         </div>

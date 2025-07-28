@@ -25,18 +25,19 @@ $model = Setting::setting();
         <div class="mid-content skill-about-content">
             <div class="row">
                 <div class="col-lg-6 col-sm-12">
-                    <div class="contact-left-content">
+                    <div class="contact-left-content contact-content">
                         <h4> Get in touch</h4>
                         <p class="mt-1 regular-grey-txt">Looking to collaborate? Contact us on the details below and we will get in touch soon.</p>
                        
-
-                        <div class="skill-tiles d-flex">
+                        <div class = "service-box">
+                        <div class="skill-tiles d-flex email-cnt">
                             <i class="bi bi-envelope-fill"></i>
                             <div>
                                 <b class="black-tile-txt">Email Address</b>
                                 <p>{{$model['support_email']}}</p>
 
                             </div>
+                        </div>
                         </div>
  
                     </div>
@@ -71,7 +72,7 @@ $model = Setting::setting();
                             <textarea type="text" class="form-control @error('message') is-invalid @enderror" id="messageInput" placeholder="Message *" col="5" name="message"></textarea>
                             <div class="invalid-feedback" id="messageError"></div>
                         </div>                        
-                        <button type="submit" class="btn btn-primary mt-4 w-100" id="statussubmit">Send Message</button>
+                        <button type="submit" class="btn btn-primary mt-lg-4 mt-md-3 mt-2 w-100" id="statussubmit">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -79,12 +80,12 @@ $model = Setting::setting();
     </div> 
     <section class="blue-footer">
         <div class="container">
-            <div class="row">
-                <div class="col-md-8">
+            <div class="row align-items-center">
+                <div class="col-8">
                     <h3>Want to take your construction jobs to the next level!?</h3>
                     <p>Start finding the top-notch tradies of the industries around you.</p>
                 </div>
-                <div class="col-md-4">
+                <div class="col-4  start-trial">
                 <a href="{{ route('user.register') }}"><button class="skill-primary-btn white-btn strt-now">Start Now <p class="blue-circle"><img
                                 src="../images/icons/start-now.png" /></p></button></a>
 

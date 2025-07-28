@@ -147,6 +147,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	font-weight: bold;
   font-family: proximaNovaBold;
 }
+.slider-home .slick-dots li button:before {
+    font-size: 10px !important;
+}
 
 .login-user-details .loginheading {
 	font-size: 29px;
@@ -258,7 +261,11 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	padding-top: 20px;
 	margin-bottom: 10px;
 }
-
+.submit-buttons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
 .full-height {
 	height: 100%;
 }
@@ -897,14 +904,17 @@ header {
 	margin-top: auto;
 	margin-bottom: auto;
 	align-items: center;
-	padding: 0px 20px;
-	background: url('../../images/banner-1.jpeg') no-repeat;
-	background-size: contain;
+	padding: 0px 20px 40px 20px;
+	/* background: url('../../images/banner-1.jpeg') no-repeat; */
+	/* background-size: contain;
 	min-height: 645px;
-	background-position: right;
+	background-position: right; */
 	max-width: 1620px;
     margin-left: auto;
     margin-right: auto;
+}
+.banner_img1 img {
+	width: 100%;
 }
 
 .banner h1,
@@ -1078,6 +1088,7 @@ header {
 
 	padding: 8px 30px;
     border: 0px;
+	align-items: center;
 
 }
 
@@ -1426,6 +1437,9 @@ header {
 scale:1.2
 
 }
+.email-cnt p {
+	margin: 0px;
+}
 .service-secnd-section{
     max-width: 1570px;
 
@@ -1614,11 +1628,11 @@ scale:1.2
 		padding: 12px 5% 0px 5%;
 	}
 
-	.banner {
+	/* .banner {
 
 		min-height: 590px;
 
-	}
+	} */
 
 	.banner h1 {
 
@@ -1680,7 +1694,7 @@ scale:1.2
 
 	.banner {
 
-		padding: 0 18px;
+		padding: 0 18px 25px 18px;
 
 	}
 
@@ -1704,7 +1718,9 @@ scale:1.2
 		font-size: 20px;
 
 	}
-
+.trade-people-slider {
+	padding: 0px 15px;
+}
 }
 
 
@@ -4149,8 +4165,6 @@ ul.notification-list li div:first {
 
 	.social-ads {
 
-		position: absolute;
-
 		scale: 0.75;
 
 		margin-left: -51px;
@@ -4814,10 +4828,10 @@ table.dataTable.no-footer{
 	background-color: #034bad;
     color: #fff !important;
 }
-.login-form .submit-buttons span{
+/* .login-form .submit-buttons span{
 	float: right;
 	margin-top: 20px;
-}
+} */
 html{
 	height:100%;
 }
@@ -5825,7 +5839,7 @@ i.person-gear::before{
 }
 
 /**********************about end*******************************/
-.skill-subscriptions .col-md-4{
+.skill-subscriptions [class *= "col"]{
 	margin-bottom: 40px;
 }
 @media (max-width:1900px ){
@@ -5897,11 +5911,120 @@ i.person-gear::before{
         padding-left: 3%;
     }
 }
+@media (max-width:894px) {
+	.about-blue-footer {
+		padding: 0px;
+	}
+	.abt-blue-desc {
+		padding: 0px;
+	}
+	.social-ads {
+    position: unset; 
+}
+.about-mobile-background {
+	padding: 40px;
+}
+/* .banner {
+    min-height: 450px;
+} */
+	.banner-outer {
+    margin-top: 50px;
+}
+.mid-content {
+    padding-top: 40px;
+}
+.about-mobile-background .about-left-banner .overlap-image {
+    scale: unset;
+	max-width: 330px;
+}
+.clients-ads {
+    margin-top: 40px;
+}
+.client-logo-section {
+    margin-top: 25px;
+}
+.about-blue-footer-right {
+    padding: 60px 4px;
+}
+.about-detail {
+    margin-top: 20px;
+}
+.mobile-hide {
+    display: none;
+}
+.bi-list::before {
+    margin-top: 10px;
+}
+.slider-home .slick-slide {
+	margin: 0px 24px;
+}
+.service-plans {
+    padding: 61px 6% 20px 6% !important;
+}
+.blue-footer {
+    padding: 30px 15px;
+}
+.skill-title {
+	padding: 0px 28px;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+.service-right-sec {
+    margin-left: 0px;
+}
+.contact-left-content {
+    padding: 40px;
+}
+.sub-service h3 {
+    font-size: 34px;
+}
+.contact-left-content.about-mobile-background .about-left-banner.service-right-sec .overlap-image {
+	position: unset;
+    scale: unset !important;
+    max-width: 400px;
+}
+.skill-subscriptions { 
+    padding-bottom: 0px;
+}
+
+.service-section-margin {
+    margin-top: 20px;
+}
+.contact-left-content.about-mobile-background .about-left-banner .overlap-image.frst-banner-img.img-fluid {
+    scale: unset !important;
+	max-width: 330px;
+    width: 100% !important;
+}
+.contact-content {
+	padding: 0px;
+}
+.blue-footer p {
+    font-size: 20px;
+    margin-top: 0px;
+	margin-bottom: 0px;
+	line-height: 26px;
+}
+.strt-now p img {
+    margin-top: -5px;
+}
+.blue-footer .container {
+	max-width: 780px !important;
+}
+.contact-left-content.contact-content h4 {
+	margin-top: 0px;
+}
+}
 @media (min-width:768px ) and (max-width:1200px ){
     .plan-header{
         display: block;
         text-align: center;
     }
+	.about-download {
+		justify-content: center;
+	}
+.contact-left-content.about-mobile-background .about-left-banner .overlap-image.frst-banner-img {
+    scale: 0.98 !important;
+}
     .plan-header i{
         float: left;
         scale:0.9;
@@ -5955,9 +6078,9 @@ i.person-gear::before{
 	.logo img{
 		height:60px;
 	}
-	.banner-outer{
+	/* .banner-outer{
 		margin-top: 83px;
-	}
+	} */
 	.table-responsive{
 		overflow: auto !important;
 	}
@@ -5969,6 +6092,367 @@ i.person-gear::before{
     .price {
         font-size: 29px;
      }
+	 .slider-home .slick-slide {
+    margin: 0px 20px;
+}
+	 .logo img {
+		height: 46px;
+	 }
+	 .banner-outer {
+    margin-top: 35px;
+}
+.slider-home .slick-dots li button:before {
+	font-size: 12px !important;
+}
+.empower-tools.container {
+    margin: 40px auto 0 auto;
+}
+.slider-home .slick-dots li {
+	margin: 0px;
+}
+#carouselExampleControls {
+    margin-bottom: 40px;
+}
+.slider-home .slick-list {
+    padding-bottom: 15px !important;
+}
+.banner h1 {
+    font-size: 25px;
+    line-height: 30px;
+	margin-bottom: 8px;
+}
+.banner h3 {
+    font-size: 17px;
+    line-height: 24px;
+	margin-bottom: 20px;
+}
+.empower-tools h2 {
+    font-size: 25px;
+}
+.mid-title {
+    font-size: 25px;
+	margin-bottom: 10px;
+}
+.d-md-flex.social-ads {
+    scale: unset;
+    max-width: 250px;
+    margin: auto;
+}
+.slider-sub-detail {
+    font-size: 17px;
+	line-height: 24px;
+}
+.about-detail {
+    margin-top: 14px;
+}
+.blue-footer h3 {
+    text-align: left;
+    font-size: 15px;
+    margin-bottom: 6px;
+    line-height: 20px
+}
+.blue-footer button p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+	height: 25px;
+    width: 25px;
+}
+.start-trial {
+	padding-left: 0px;
+}
+.download-btn {
+	column-gap: 10px;
+    scale: unset;
+}
+.bi-list::before {
+    margin-top: 10px;
+}
+.social-media-banners {
+    padding: 16px 4px;
+    font-size: 13px;
+	align-items: center;
+}
+.app-btn {
+	padding: 0px;
+}
+.white-icn {
+    font-size: 28px;
+	line-height: normal;
+	margin-right: 6px;
+}
+.social-media-banners p {
+    font-size: 13px !important;
+	width: 108px;
+}
+
+.blue-icn {
+    font-size: 28px;
+    margin-right: 6px;
+}
+.abt-blue-desc {
+	padding: 0px;
+}
+.about-download {
+	justify-content: space-between;
+	column-gap: 10px;
+}
+.about-download a {
+	width: 100%;
+}
+.download-btn.social-ads {
+    scale: unset;
+    margin-left: 0px;
+}
+.download-btn.social-ads a {
+	width: 100%;
+}
+.skill-website-footer {
+    padding: 20px 0 4px 0;
+}
+.empower-tools h2 {
+    padding: 0px 4px;
+}
+.blue-footer p {
+    font-size: 13px;
+    margin: 0px;
+    text-align: left;
+    line-height: 16px;
+}
+.skill-sub-footer {
+    padding: 10px 0;
+}
+.strt-now p img {
+    max-width: 14px;
+    margin: 0px;
+}
+.blue-footer {
+    padding: 14px 4px;
+	margin-top: 40px;
+}
+.black-tile-txt {
+    font-size: 19px;
+}
+.service-section-margin {
+    margin-top: 0px;
+}
+.white-btn, .blue-footer .white-btn {
+    column-gap: 5px;
+    padding: 8px 5px;
+    justify-content: center;
+    width: 100%;
+    min-width: 100%;
+	font-size: 15px;
+}
+.contact-left-content.contact-content {
+    padding: 0px;
+}
+.no-label-form .form-control {
+    padding: 10px 14px;
+    font-size: 15px;
+}
+.regular-grey-txt {
+    font-size: 17px;
+}
+.skill-tiles p {
+    font-size: 17px;
+}
+.contact-left-content {
+    padding: 40px;
+}
+/* .about-cont {
+	padding: 0px 4px;
+} */
+.sub-heading-logo {
+    padding: 0px;
+	font-size: 17px;
+}
+.banner h1, .skill-title h1 {
+    font-size: 25px;
+	line-height: 30px;
+}
+.skill-title h3 {
+    font-size: 18px;
+}
+.contact-left-content.about-mobile-background .about-left-banner .overlap-image.frst-banner-img.img-fluid {
+    max-width: 220px;
+    scale: unset !important;
+}
+.service-box {
+	padding: 0px 10px;
+}
+.mid-content.skill-about-content {
+	padding: 40px 4px 0px 4px;
+}
+.skill-tiles i {
+    padding: 2px 12px 0px 0px;
+}
+.package-detail div {
+    margin-bottom: 10px;
+}
+.sub-service .title {
+    padding-bottom: 15px;
+}
+.sub-service {
+    grid-template-rows: unset;
+}
+.skill-tiles {
+    padding: 15px 10px;
+}
+.skill-title {
+    padding: 0px;
+}
+.skill-about-content {
+	padding-top: 20px;
+}
+.skill-about-content h4 {
+    font-size: 25px;
+}
+.left-login-top-text h1 {
+    font-size: 25px;
+    line-height: 30px;
+	margin-top: 8px;
+}
+.left-login-top-text {
+	padding: 0px 12px;
+}
+.left-login-top-text p {
+    padding-top: 0px;
+}
+.left-login-banner {
+    padding-top: 20px;
+}
+.about-detail h5 {
+    font-size: 19px;	
+	line-height: 26px;
+}
+.about-detail p {
+    font-size: 17px;
+	margin-top: 2px;
+}
+.right-login-section, .left-login-section {
+    padding: 40px 4px !important;
+}
+.login-logo {
+    padding-top: 0px;
+	max-width: 200px;
+}
+.about-mobile-background .about-left-banner .overlap-image {
+    max-width: 220px;
+    scale: unset;
+}
+.clients-ads {
+    font-size: 15px;
+	margin-top: 20px;
+	padding: 0px 4px;
+}
+.service-right-sec {
+    margin-left: 0px;
+}
+.client-logo-section {
+    margin-top: 15px;
+}
+.about-blue-footer h3 {
+    font-size: 25px;
+}
+.about-blue-footer p {
+    font-size: 17px;
+}
+#scnd-banner-img {
+    position: unset;
+    scale: unset !important;
+    width: 100%;
+    max-width: 290px;
+}
+.bi-check {
+    font-size: 27px;
+}
+.sub-service .title i {
+    font-size: 21px;
+}
+.yellow-tag:before {
+    font-size: 19px;
+}
+.sub-service h3 {
+    font-size: 30px;
+}
+.package-bottom-detail button {
+    font-size: 18px;
+}
+.package-bottom-detail b {
+    font-size: 40px;
+}
+.plans {
+	display: flex;
+	justify-content: center;
+}
+.plans .blue-button {
+	min-width: unset;
+    max-width: 130px;
+	font-size: 17px;
+}
+.plans .white-btn {
+	min-width: unset;
+    max-width: 130px;
+	font-size: 17px;
+}
+.service-plans {
+    padding: 40px 16px 20px 16px !important;
+}
+.skill-subscriptions h4 {
+    font-size: 25px;
+}
+.skill-subscriptions p {
+    font-size: 17px;
+	margin-bottom: 20px;
+}
+.package-bottom-detail {
+    margin-bottom: 10px;
+}
+.skill-title {
+    margin: 35px 0px 0px 0px;
+}
+.skill-breadcrumbs {
+    margin-top: 12px;
+    margin-bottom: 35px;
+}
+.blue-footer button p.post-btn {
+    width: 25px;
+    height: 25px;
+    margin: 0px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.skill-sub-footer.social-footer-icons a img{
+    max-width: 180px;
+	margin-top: 22px;
+}
+.banner {
+    padding: 0 12px 15px 12px !important;
+}
+.slider-sub-detail {
+    margin-bottom: 15px;
+}
+.empower-tools h2 {
+    margin-bottom: 15px;
+}
+.banner {
+	row-gap: 20px;
+}
+.top-content {
+    padding: 12px 4px 0px 4px;
+}
+.skill-website-footer p {
+    margin-bottom: 8px;
+}
+.skill-sub-footer .row div {
+    margin-bottom: 10px;
+}
+.skill-sub-footer  .footer-logo img {
+    transform: unset;
+	transform-origin: center;
+}
      .plan-header b {
         font-size: 26px;
      }
@@ -6082,11 +6566,11 @@ i.person-gear::before{
 		margin-bottom: 30px;
 
 	}
-    .service-section-margin{
+    /* .service-section-margin{
         margin-top: 10px;
-    }
+    } */
     .service-section-margin h4{
-        text-align:center;
+        text-align:left;
     }
 	.about-blue-footer-right{
 		padding: 40px 15px;
@@ -6170,7 +6654,7 @@ i.person-gear::before{
 		margin: 0 auto;
 	}
 	.about-blue-footer-right{
-		padding: 20px;
+		padding: 20px 4px;
 	}
 }
 
@@ -6202,7 +6686,6 @@ i.person-gear::before{
 
 @media (min-width :767.9px) and (max-width:991.9px) {
 	.social-ads {
-		position: absolute;
 		scale: 0.75;
 		margin-left: -51px;
 	}
@@ -6271,7 +6754,7 @@ i.person-gear::before{
 	margin-bottom: 8px;
 }
 }
-@media (max-width:430px ){
+@media (max-width:432px ){
 a.jobtab {
 	display: block;
 	margin-top: 10px;

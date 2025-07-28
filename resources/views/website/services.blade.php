@@ -35,7 +35,8 @@ professionals.
                     <div class="about-detail">
                         <p class="mb-3">Tradehook empowers skilled tradespeople by providing a platform to showcase their expertise and connect with job opportunities that align with their skills. Be it any skilled tradie. The application equips you with the right tools to grow your career and expand your professional network.</p>
 
-                        <div class="skill-tiles d-flex">
+                        <div class = "service-box">
+                            <div class="skill-tiles d-flex">
                             <i class="bi bi-link-45deg"></i>
                             <div>
                                 <b class="black-tile-txt">Stay connected </b>
@@ -63,6 +64,7 @@ professionals.
 
                             </div>
                         </div>
+                        </div>
 
                     </div>
 
@@ -72,11 +74,12 @@ professionals.
 
             <div class="row  service-section-margin ">
                 <div class="col-lg-6 col-xl-5 col-sm-12 col-md-12">
-                    <h4 class="me-5">Effortless Hiring, Exceptional Talent within minutes.</h4>
+                    <h4 class="me-lg-5">Effortless Hiring, Exceptional Talent within minutes.</h4>
 
-                    <div class="about-detail me-5">
+                    <div class="about-detail me-lg-5">
                         <p class="mb-3"> Finding the right tradespeople for your projects has never been easier. Tradehook makes the hiring faster by providing access to a job ready skilled workforce, job tracking tools and streamlined hiring processes.</p>
-
+                        
+                        <div class = "service-box">
                         <div class="skill-tiles d-flex">
                             <i class="bi bi-list-check"></i>
                             <div>
@@ -105,15 +108,15 @@ professionals.
 
                             </div>
                         </div>
-
+                        </div>
 
                     </div>
                 </div>
                 <div class="col-lg-6 col-xl-7 col-md-12 col-sm-12">
 
                     <div class="contact-left-content about-mobile-background">
-                        <div class="about-left-banner service-right-sec pe-0">
-                            <img class="img-fluid" src="../images/about-mobile-background.png" />
+                        <div class="about-left-banner service-right-sec pe-lg-0">
+                            <img class="img-fluid desktop-image" src="../images/about-mobile-background.png" />
                             <img id="scnd-banner-img" class="overlap-image scnd-banner-img img-fluid" src="../images/screen1.png" />
                         </div>
                     </div>
@@ -128,15 +131,15 @@ professionals.
 
         
     </div>
-    <section class="blue-footer mt-0">
+    <section class="blue-footer">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 ">
+        <div class="col-xl-9 col-md-8 col-8">
             <h3>Start your 14 days free trial today and get access </h3>
             <p>to all the features at no cost!</p>
         </div>
-        <div class="col-xl-3 col-md-4">
-         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now </text><p class="blue-circle"><img
+        <div class="col-xl-3 col-md-4 col-4 start-trial">
+         <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now </text><p class="blue-circle post-btn"><img
                 src="../images/icons/start-now.png" /></p></button></a>
 
         </div>
@@ -146,14 +149,16 @@ professionals.
   </section>
     <div class="mid-content grey-background service-plans">
             <section class="skill-subscriptions"> 
-                <h4>Find Skilled Tradespeople Faster. Manage Jobs Smarter.</h4>
+                <h4>Find skilled tradespeople faster. Manage jobs smarter.</h4>
                 <p>Get access to top-rated tradespeople, streamline job management and grow your business with ease.</p>
+                <div class = "plans">
                 <button class="subscription-btn blue-button" id="monthly">Monthly</button>
                 <button class="subscription-btn white-btn" id="yearly">Yearly</button>
+                </div>
                 <div class="row equal-height-row  
                 d-flex flex-wrap">
                 @foreach($plans as $_plan)
-                    <div class="col-md-4">
+                    <div class="col-lg-4 col-md-6">
                         <div class="sub-service">
                             <div class="title"><i class="fas {{$_plan->class_name}}-tag"></i>
                                 <h3>{{$_plan->name}}</h3>
@@ -180,7 +185,7 @@ professionals.
                     </div>
                     @endforeach
                     
-                    <div class="col-md-4">
+                    <div class="col-lg-4 col-md-6">
                         <div class="sub-service">
                             <div class="title"><i class="fas brown-tag"></i>
                                 <h3>Pay-as-you-go</h3>
