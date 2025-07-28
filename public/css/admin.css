@@ -283,7 +283,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	left: 106px;
 	top: 86px;
 }
-
+.banner_img1 {
+	padding: 0px;
+}
 .reserved {
 	text-align: center;
     width: 98%;
@@ -1824,7 +1826,12 @@ scale:1.2
 
 	}
 
-
+.banner_img1 {
+	order: 1;
+}
+.app-btn {
+	order: 2;
+}
 }
 
 .skill-breadcrumbs li {
@@ -6088,7 +6095,7 @@ i.person-gear::before{
 		padding: 70px 30px 14px 30px !important;
 	}
 }
-@media (max-width:500px ){
+@media (max-width:575px ){
     .price {
         font-size: 29px;
      }
