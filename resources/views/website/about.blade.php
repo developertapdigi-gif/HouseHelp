@@ -82,7 +82,7 @@ About Us
                     <p>We encourage diversity in hiring of women and underrepresented groups </p>
                 
                    
-                        <div class="d-flex mt-md-5 mt-4 about-download">
+                        <div class="d-flex mt-lg-5 mt-4 about-download">
                             <a href="#">
                               <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
                                 <i class="bi bi-apple blue-icn"></i>

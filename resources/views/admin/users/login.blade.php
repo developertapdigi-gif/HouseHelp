@@ -16,10 +16,10 @@ $model = Setting::setting();
     <body>
         <main role="main" class="container-fluid full-height">
             <div class="row full-height">
-                <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
+                <div class="col-lg-6 col-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-sm-block d-md-none"/>
+                        <a href="/" class = "d-flex justify-content-center mb-3">
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-md-block d-lg-none" />
                         </a>
                         <div class="left-login-top-text">
                             <h1>Find the right professionals for your jobs.</h1>
@@ -30,15 +30,15 @@ $model = Setting::setting();
                         </div>
                     </div>
 
-                </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
-                    <div class="right-login-section">
+                </div> 
+                <div class="col-lg-6 col-12  relative-box white-background">
+                    <div class="right-login-section mb-0 mb-lg-3 register-right-section">
                         <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-lg-block" />
                         </a>
                         <div class="login-user-details">
-                            Login to your account
-                            <form role="form" class="skill-login-form" method="POST" action="{{ route('user.loginpost') }}" id='createform'>
+                            <h4> Login to your account </h4>
+                            <form role="form" method="POST" class="skill-login-form" action="{{ route('user.loginpost') }}" id='createform'>
                                @csrf                          
                                 <div class="form-group form-login-group mb-4">
                                   <label for="email">Email</label>
@@ -76,14 +76,20 @@ $model = Setting::setting();
 
                                     </div>
                                 </div>
-                                 <div class="submit-buttons">
-                                    <button type="submit" class="btn btn-primary btn-right-margin">Login</button>
-                                    <span class="right-text link-secondary">  Don't have an Account? <a href="register" class="btn btn-primary btn-black text-decoration-none">Register</a></span>
+                                 <div class="row align-items-center submit-buttons">
+                                    <div class = "col-xl-4 col-6">
+                                        <button type="submit" class="btn btn-primary">Login</button>
+                                    </div>
+                                    <div class="link-secondary col-xl-5 col-12 account">  Don't have an Account? </div>
+
+                                    <div class = "col-xl-3 col-6 register_btn">
+                                         <a href="register" class="btn btn-primary btn-black text-decoration-none">Register</a>
+                                    </div>
                                  </div>
                               </form>
                         </div>
                     </div>
-                    <div class="reserved">All Rights Reserved by {{$model['name_of_website']}}</div>
+                    <div class="reserved copyright-login">All Rights Reserved by {{$model['name_of_website']}}</div>
                 </div>
               </div>
         </main>

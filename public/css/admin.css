@@ -153,9 +153,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	font-weight: bold;
   font-family: proximaNovaBold;
 }
-.slider-home .slick-dots li button:before {
+/* .slider-home .slick-dots li button:before {
     font-size: 10px !important;
-}
+} */
 
 .login-user-details .loginheading {
 	font-size: 29px;
@@ -6050,6 +6050,12 @@ i.person-gear::before{
 .service-section-margin {
     margin-top: 20px;
 }
+.about-blue-footer-right {
+    padding: 30px 4px;
+}
+.about-blue-footer p {
+    margin-top: 8px;
+}
 .contact-left-content.about-mobile-background .about-left-banner .overlap-image.frst-banner-img.img-fluid {
     scale: unset !important;
 	max-width: 330px;
@@ -6161,9 +6167,9 @@ i.person-gear::before{
 	 .banner-outer {
     margin-top: 35px;
 }
-.slider-home .slick-dots li button:before {
+/* .slider-home .slick-dots li button:before {
 	font-size: 12px !important;
-}
+} */
 .empower-tools.container {
     margin: 40px auto 0 auto;
 }
