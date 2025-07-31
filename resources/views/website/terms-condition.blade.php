@@ -20,11 +20,10 @@ Terms & Conditions
     </div>
 
     <div class="container">
-        <div class="mid-content skill-about-content no-side-padding">
+        <div class="mid-content skill-about-content">
             <div class="row">
                 <div class="col-md-12">
-                    <p></p>
-                    <div class="about-detail">
+                    <div class="about-detail privacy_plcy">
                             <h4>Welcome to Tradehook ! </h4>
                                 <p>The terms apply to Tradehook.com.au, Tradehook apps, and web portal services that 
                                 state that they are offered under this Contract (“Services”), including the offsite 
@@ -220,7 +219,7 @@ Terms & Conditions
                     <p>We encourage diversity in hiring of women and underrepresented groups </p>
                 
                    
-                        <div class="d-md-flex mt-5">
+                        <div class="d-flex mt-md-5 mt-4 about-download">
                             <a href="#">
                               <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
                                 <i class="bi bi-apple blue-icn"></i>
@@ -231,7 +230,6 @@ Terms & Conditions
                               </div>
                   
                             </a>
-                  
                             <a href="#">
                               <div class="googlestore social-media-banners d-flex">
                                 <i class="bi bi-google-play white-icn"></i>
@@ -242,7 +240,6 @@ Terms & Conditions
                               </div>
                   
                             </a>
-                           
                             <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>-->
                   
                           </div>

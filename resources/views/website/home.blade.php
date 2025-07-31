@@ -4,7 +4,7 @@ Home
 @endsection
 @section('content')
   <div class="top-content banner-outer">
-    <div class="row mt-5 banner">
+    <div class="row mt-md-5 mt-4  banner">
       <div class="col-md-6 col-sm-12 app-btn">
         <h1>The app built for more visibility, more jobs and more collaborations.</h1>
         <h3>Showcase your skills, explore tailored job opportunities and collaborate with leading tradies and construction companies across Australia for FREE.</h3>
@@ -132,7 +132,7 @@ Home
   <section class="blue-footer">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 col-8">
+        <div class="col-xl-9 col-md-8 col-8 post-job">
           <h3>Post a Job</h3>
           <p>Start hiring the tradies far or near you with confidence.</p>
         </div>
