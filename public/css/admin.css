@@ -133,7 +133,13 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 .login-logo {
 	padding-top: 10px;
 }
-
+.account {
+	text-align: end;
+}
+.register_btn {
+	text-align: end;
+    padding-left: 0px;
+}
 .mobile-logo {
 	display: none;
 }
@@ -151,6 +157,152 @@ footer.skill-website-footer a:hover,.reserved a:hover {
     font-size: 10px !important;
 }
 
+.marquee-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+      width: 100%;
+      padding: 40px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: fit-content;
+    }
+
+    .marquee-left {
+      animation: marquee-left 20s linear infinite;
+    }
+
+    .marquee-right {
+      animation: marquee-right 20s linear infinite;
+    }
+
+    .scroll-card {
+      background: #fff;
+      border-radius: 10px;
+      /* padding: 20px; */
+      margin-right: 30px;
+      min-width: 250px;
+	  min-height: 400px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+	  position: relative;
+    }
+	.scroll-card .job_tag {
+		position: absolute;
+		right: 6px;
+		top: 6px;
+		color: #004aad;
+    	background-color: #fff;
+    	padding: 3px 8px;
+    	border-radius: 6px;
+	}
+	.scroll-card .job_card {
+		position: absolute;
+		bottom: 20px;
+		left: 10px;
+		right: 10px;
+		z-index: 1;
+	}
+	.scroll-card .job_card h3 {
+		color: #fff;
+		text-align: left;
+	}
+	.scroll-card:after {
+		position: absolute;
+		content: "";
+    	top: 0;
+    	right: 0;
+    	bottom: 0;
+    	left: 0;
+    	width: 100%;
+    	height: 100%;
+    	display: block;
+    	background: linear-gradient(0deg, #333 33%, rgba(158, 25, 25, 0) 66%);
+    	mix-blend-mode: multiply;
+    	opacity: .65;
+		border-radius: 10px;
+	}
+    .scroll-card img {
+      width: 100%;
+      border-radius: 8px;
+	  position: absolute;
+	  top: 0px;
+	  left: 0px;
+	  bottom: 0px;
+	  right: 0px;
+	  height: 100%;
+	  object-fit: cover;
+    }
+
+    .scroll-card:hover {
+
+    }
+
+    @keyframes marquee-left {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Pause on hover */
+    .marquee-container:hover .marquee-left,
+    .marquee-container:hover .marquee-right {
+      animation-play-state: paused;
+    }
+
+.search-outside {
+	border: 1px solid #c4c4c4;
+    border-radius: 10px;
+    padding: 10px;
+	display: flex;
+	column-gap: 20px;
+}
+.search-outside select{
+    border-right: 0px;
+    border-bottom: 0px;
+    border-top: 0px;
+    border-radius: 0px;
+	max-width: 250px;
+	cursor: pointer;
+}
+.search-outside select:focus {
+	box-shadow: unset;
+	border-color: #ced4da;
+}
+.search-outside .search-btn {
+	background-color: #004aad;
+    padding: 10px 20px;
+    border-radius: 9px;
+    min-width: 110px;
+	color: #fff;
+}
+.search-outside .search-btn:hover {
+	background-color: #0355c3;
+}
+.job-search {
+	position: relative;
+}
+.job-search input {
+	border: 0px;
+	margin-left: 20px;
+}
+.job-search input:focus {
+	box-shadow: unset !important;
+	padding-left: 12px !important;
+}
+.job-search .bi-search {
+	position: absolute;
+    top: 15px;
+    left: 4px;
+    line-height: normal;
+}
 .login-user-details .loginheading {
 	font-size: 29px;
 	font-weight: bold;
@@ -261,15 +413,14 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	padding-top: 20px;
 	margin-bottom: 10px;
 }
-.submit-buttons {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
 .full-height {
 	height: 100%;
 }
-
+.submit-buttons {
+	display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 .left-login-banner {
 	position: relative;
 }
@@ -832,17 +983,41 @@ header {
 
 @media (max-width: 992px) {
 
-	.right-login-section,
-	.left-login-section {
-		padding: 50px 5px;
+	.right-login-section {
+		padding: 50px 5px 10px;
 	}
-
+	.left-login-section {
+		padding: 50px 15px;
+	}
+	.login-user-details {
+    padding-top: 30px;
+}
+.full-height .register-right-section {
+    padding: 40px 50px 0px 40px !important;
+}
+.skill-login-form {
+    padding-top: 20px;
+    margin-top: 0px;
+}
+.login-user-details .login-form {
+    margin-top: 20px;
+}
+.terms p{
+	margin-bottom: 0px;
+	padding-bottom: 5px;
+}
+.terms p:last-child{
+	padding-bottom: 10px;
+}
+.copyright-login {
+	padding-top: 15px;
+	padding-bottom: 10px;
+}
 }
 
 @media (max-width: 991.9px) {
 	.reserved {
-		width: 100%;
-		margin-bottom: 15px;
+		margin-bottom: 20px;
 		margin-top: 10px;
 	}
 
@@ -1691,6 +1866,7 @@ scale:1.2
 	.banner h3 {
 
 		font-size: 23px;
+		margin-bottom: 20px;
 
 	}
 
@@ -2066,7 +2242,15 @@ scale:1.2
 	.about-mobile-background .about-left-banner .overlap-image {
         left: 28px;
     }
-
+	.account {
+	order: 3;
+}
+.register_btn {
+	order: 2;
+}
+.submit-buttons {
+	row-gap: 20px;
+}
 }
 
 @media (max-width: 1070px) {
@@ -2080,6 +2264,9 @@ scale:1.2
 		scale: 0.79;
 
 	}
+	.login-user-details {
+    padding-top: 25px;
+}
 
 }
 
@@ -2093,6 +2280,15 @@ scale:1.2
         border-radius: 21px;
 
 	}
+
+	.login-logo {
+    padding-top: 0px;
+	max-width: 220px;
+	}
+
+	.login-user-details {
+    padding-top: 0px;
+	}	
 
 	.about-mobile-background {
 
@@ -2172,7 +2368,7 @@ scale:1.2
 
 	#carouselExampleControls {
 
-		max-width: 260px;
+		max-width: 220px;
 
 		margin-left: auto;
 
@@ -4835,10 +5031,6 @@ table.dataTable.no-footer{
 	background-color: #034bad;
     color: #fff !important;
 }
-/* .login-form .submit-buttons span{
-	float: right;
-	margin-top: 20px;
-} */
 html{
 	height:100%;
 }
@@ -5889,6 +6081,11 @@ i.person-gear::before{
 	padding-left: 15% !important;
 }
 }
+@media (max-width:1192px ) {
+	.mobile-hide {
+    display: none;
+}
+}
 @media (max-width:992px ){
     .slider-sub-detail{
         margin-bottom: 35px;
@@ -5912,6 +6109,7 @@ i.person-gear::before{
 .dashboard-content .row .col-lg-4{
 	margin-bottom: 8px;
 }
+
 }
 @media (max-width:1350px ){
     .profile-detail div.row {
@@ -5927,6 +6125,9 @@ i.person-gear::before{
 	}
 	.social-ads {
     position: unset; 
+}
+.left-login-section {
+    padding: 20px 16px; 
 }
 .about-mobile-background {
 	padding: 40px;
@@ -5956,9 +6157,7 @@ i.person-gear::before{
 .about-detail {
     margin-top: 20px;
 }
-.mobile-hide {
-    display: none;
-}
+
 .bi-list::before {
     margin-top: 10px;
 }
@@ -6114,6 +6313,15 @@ i.person-gear::before{
 .empower-tools.container {
     margin: 40px auto 0 auto;
 }
+.privacy_plcy h4{
+	margin-top: 0px;
+}
+.privacy_plcy hr {
+	margin: 8px 0px 10px 0px;
+}
+.about-detail.privacy_plcy {
+	margin: 0px;
+}
 .slider-home .slick-dots li {
 	margin: 0px;
 }
@@ -6132,6 +6340,9 @@ i.person-gear::before{
     font-size: 17px;
     line-height: 24px;
 	margin-bottom: 20px;
+}
+.blue-footer .post-job h3 {
+	font-size: 17px;
 }
 .empower-tools h2 {
     font-size: 25px;
@@ -6168,9 +6379,15 @@ i.person-gear::before{
 .start-trial {
 	padding-left: 0px;
 }
+.full-height .register-right-section {
+    padding: 40px 4px 0px 4px !important;
+}
 .download-btn {
 	column-gap: 10px;
     scale: unset;
+}
+.btn-right-margin {
+    margin-right: 20px;
 }
 .bi-list::before {
     margin-top: 10px;
@@ -6267,9 +6484,7 @@ i.person-gear::before{
 .contact-left-content {
     padding: 40px;
 }
-/* .about-cont {
-	padding: 0px 4px;
-} */
+
 .sub-heading-logo {
     padding: 0px;
 	font-size: 17px;
@@ -6337,8 +6552,15 @@ i.person-gear::before{
     font-size: 17px;
 	margin-top: 2px;
 }
-.right-login-section, .left-login-section {
+.form-login-group .form-control {
+    padding: 5px;
+	margin: 0px;
+} 
+.right-login-section {
     padding: 40px 4px !important;
+}
+.left-login-top-text h1 {
+	margin-top: 0px;
 }
 .login-logo {
     padding-top: 0px;
@@ -6599,9 +6821,9 @@ i.person-gear::before{
 
 
 	}
-	.carousel-item img{
+	/* .carousel-item img{
 		min-height: 505px !important;
-	}
+	} */
 	.comment-buttons{
 		display: block;
 		min-width: 130px;
@@ -7051,6 +7273,10 @@ table.job_completed tbody td:last-child {
 		max-width: 92%;
 	   width: 100%;
    }
+   .reserved {
+    width: 100%;
+	position: unset;
+}
 }
 @media only screen and (max-width: 1170px) {
 	.empower-images.community img {

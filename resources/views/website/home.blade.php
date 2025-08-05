@@ -4,7 +4,7 @@ Home
 @endsection
 @section('content')
   <div class="top-content banner-outer">
-    <div class="row mt-5 banner">
+    <div class="row mt-md-5 mt-4  banner">
       <div class="col-md-6 col-sm-12 app-btn">
         <h1>The app built for more visibility, more jobs and more collaborations.</h1>
         <h3>Showcase your skills, explore tailored job opportunities and collaborate with leading tradies and construction companies across Australia for FREE.</h3>
@@ -42,6 +42,157 @@ Home
 
     </div>
   </div>
+  <div class = "container text-center empower-tools">
+    <h2 class = "mid-title mb-3">Dream of a better Job?</h2>
+    <div class = "row justify-content-center">
+      <div class ="col-8 search-outside">
+        <div class ="input-group job-search">
+          <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords">
+          <i class="bi bi-search"></i>
+        </div>
+          <select class="form-select">
+            <option>Tradie</option>
+            <option>2</option>
+            <option>2</option>
+            <option>2</option>
+          </select>
+        <button type = "button " class ="btn search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+  <div class ="container-fluid">
+    <div class = "marquee-container">
+      <div class="marquee-track marquee-left">
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+        <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+        <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+         <div class ="scroll-card">
+          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
+          <div class = "job_tag">
+          <span>New</span>
+        </div>
+        <div class = "job_card">
+          <h3>Carpenter</h3>
+        </div>
+        </div>
+
+      </div>
+    </div>
+</div>
   <section class="empower-tools container">
     <h2 class="mid-title">
     Empowering Aussie tradies with innovative tools to thrive in today’s competition  
@@ -132,7 +283,7 @@ Home
   <section class="blue-footer">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-xl-9 col-md-8 col-8">
+        <div class="col-xl-9 col-md-8 col-8 post-job">
           <h3>Post a Job</h3>
           <p>Start hiring the tradies far or near you with confidence.</p>
         </div>
