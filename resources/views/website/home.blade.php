@@ -42,6 +42,53 @@ Home
 
     </div>
   </div>
+  <div class = "container text-center empower-tools">
+    <h2 class = "mid-title mb-3">Dream of a better Job?</h2>
+    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="POST" enctype="multipart/form-data">
+          @csrf
+      <div class = "row justify-content-center">
+        <div class ="col-8 search-outside">
+          <div class ="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <i class="bi bi-search"></i>
+          </div>
+            <select class="form-select" name="search_type">
+              <option value= 1>Jobs</option>
+              <option value = 2>Tradiees</option>
+            </select>
+          <button type = "button " class ="btn search-btn">Search</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class ="container-fluid">
+    <div class = "marquee-container">
+      <div class="marquee-track marquee-left">
+        @if($jobs)
+        @foreach($jobs as $_job)
+        @php   
+          if($_job->image && (File::exists(public_path($_job->image)))){
+            $thumbnail = asset($_job->image);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+          <div class ="scroll-card">
+      
+            <img src="{{$thumbnail}}" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
+          </div>
+          </div>
+        @endforeach
+        @endif
+
+      </div>
+    </div>
+</div>
   <section class="empower-tools container">
     <h2 class="mid-title">
     Empowering Aussie tradies with innovative tools to thrive in today’s competition  

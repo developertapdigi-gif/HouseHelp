@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
-use App\Models\Setting;
+use App\Models\{Setting,User,Job};
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\PlansAddon;
@@ -13,7 +13,8 @@ class HomeController  extends Controller
 {
 	public function index()
     {  
-       return view('website.home');
+       $jobs =  Job::whereRaw("status>0")->orderby('id', 'asc')->get();
+       return view('website.home',compact('jobs'));
     }
 
     public function about(){
@@ -69,6 +70,36 @@ class HomeController  extends Controller
     }
     public function terms(){
         return view('mobile.terms');
+    }
+    public function submitSearchForm(Request $request){
+         $trader_results=$job_result=0;
+         $search=$request['search_input'];
+         if($request['search_type'] == 1){ // job result
+            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
+         }elseif($request['search_input'] == 2){
+            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
+         }
+         return view('website.search-results',
+            [
+            'traders'=>$trader_results,
+            'jobs'=>$job_result,
+        ]);
+    }
+
+    public function searchResult(Request $request){
+        echo'<pre>';print_r($request->all());
+        $search = $request->input('query');
+        $trader_results=$job_result=0;
+        if(!empty($search)){
+            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
+            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
+        }
+        return view('website.search-results',
+            [
+            'traders'=>$trader_results,
+            'jobs'=>$job_result,
+            'status' => User::STATUS
+        ]);
     }
 
 }
