@@ -75,35 +75,46 @@ class HomeController  extends Controller
          $trader_results=$job_result=0;
          $search=$request['search_input'];
          if($request['search_type'] == 1){ // job result
-            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
-         }elseif($request['search_input'] == 2){
-            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
+            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%' ) and status > 0")->limit(10)->get();
+         }elseif($request['search_type'] == 2){
+            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->limit(10)->get();
          }
+         //echo"<pre>";print_r($trader_results);die;
          return view('website.search-results',
             [
             'traders'=>$trader_results,
             'jobs'=>$job_result,
+            'text'=>$request['search_type']
         ]);
     }
 
-    public function searchResult(Request $request){
-        echo'<pre>';print_r($request->all());
-        $search = $request->input('query');
+    /* public function searchResult(Request $request){
+        /* $search = $request->input('query');
         $trader_results=$job_result=0;
         if(!empty($search)){
             $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
             $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
-        }
+        } 
         return view('website.search-results',
             [
             'traders'=>$trader_results,
             'jobs'=>$job_result,
             'status' => User::STATUS
         ]);
-    }
+    } */
 
-    public function showDetails($id){
-        return view('website.search-detail');
+    public function showDetails($id,$text){
+        $job_result = $trader_results = '';
+        if($text == 1){
+             $job_result = Job::find($id);
+        }elseif($text == 2){
+            $trader_results = User::find($id);
+        }
+        return view('website.search-detail',[
+            'job'=>$job_result,
+            'trader'=>$trader_results,
+            'text'=>$text
+        ]);
     }
 
 }

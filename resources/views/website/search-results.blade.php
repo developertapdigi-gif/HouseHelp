@@ -39,66 +39,51 @@ Search Results
     <div class = "container">
                     <div class ="marquee-container">
                 <div class = "row search-rslt">
-            <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card">
-            <h3>Plumber</h3>
-          </div>
-          </div>
-          <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card"> 
-            <h3>Plumber</h3>
-          </div>
-          </div>
-          <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card">
-            <h3>Plumber</h3>
-          </div>
-          </div>
-          <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card">
-            <h3>Plumber</h3>
-          </div>
-          </div>
-          <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card">
-            <h3>Plumber</h3>
-          </div>
-          </div>
-          <div class ="col-lg-3 scroll-card search-result">
-      
-            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
-          <div class = "job_tag">
-            <span>New</span>
-          </div>
-          <div class = "job_card">
-            <h3>Plumber</h3>
-          </div>
-          </div>
+                    @if($text == 1)
+                    @foreach($jobs as $_job)
+                    @php   
+                    if($_job->image && (File::exists(public_path($_job->image)))){
+                        $thumbnail = asset($_job->image);
+                    }else{
+                        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+                    }                                                  
+                    @endphp
+                        <a href="{{route('get.resultdetail', [$_job->id,$text]) }}" class ="col-lg-3 scroll-card search-result">
+                            <img src="{{$thumbnail}}" />
+                            <div class = "job_tag">
+                                <span>New</span>
+                            </div>
+                            <div class = "job_card">
+                                <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
+                            </div>
+                        </a>
+                    @endforeach
+                    @elseif($text == 2)
+                    @foreach($traders as $_trader)
+                    @php   
+                    if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
+                        $thumbnail = asset($_trader->profile_picture);
+                    }else{
+                        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+                    }                                                  
+                    @endphp
+                        <a href="{{route('get.resultdetail', [$_trader->id,$text]) }}" class ="col-lg-3 scroll-card search-result">
+                            <img src="{{$thumbnail}}" />
+                            <div class = "job_tag">
+                                <span>New</span>
+                            </div>
+                            <div class = "job_card">
+                                <h3>{{$_trader->first_name?$_trader->first_name:'NA'}}</h3>
+                            </div>
+                        </a>
+                    @endforeach
+                    @endif
+            
+          
+          
+          
+          
+          
           
     </div>
 </div>

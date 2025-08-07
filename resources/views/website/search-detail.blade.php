@@ -18,7 +18,190 @@ Search Details
             </ul>
         </div>
     </div>
+<div class = "container service-section-margin">
+      <div class = "row">
+        <div class ="col-lg-8">
+            @if($text == 1)
+                @php   
+                    if($job->image && (File::exists(public_path($job->image)))){
+                        $thumbnail = asset($job->image);
+                    }else{
+                        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+                    }                                                  
+                @endphp
+            @elseif($text == 2)
+                @php   
+                    if($trader->profile_picture && (File::exists(public_path($trader->profile_picture)))){
+                        $thumbnail = asset($trader->profile_picture);
+                    }else{
+                        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+                    }                                                  
+                @endphp
+            @endif
+            <img src="{{$thumbnail}}" width = "100%">
+            @if($text == 1)
+            @if(!empty($job->note))
+            <div class ="job-description mt-5">
+            <h2>Job Description</h2>
+            <p>{{$job->note}}
+            </p>
+            </div>
+            @endif
+              @endif      
+            <div class ="job-description mt-5">
+            <h2>Skill Category</h2>
+            <ul>
+              <li>
+                @if($text == 1)
+                    {{ $job->SkillCategory->name }}
+                @elseif($text == 2)
+                    {{ $trader->SkillCategory?$trader->SkillCategory->name:"NA" }}  
+                @endif
+              </li>
+              
 
+            </ul>
+            </div>
+            <hr>
+            <!-- <div class = "d-flex">
+             <h3>Share this post</h3>
+              <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i>Facebook</a>
+              <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i>Instagram</a>
+              <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+            </div> -->
+        </div>
+        <div class = "col-lg-4 ps-5">
+          <div class = "detail-job-result">
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Employer</h4>
+            <span>trader.com</span>
+            </div>
+            </div>
+            <h5>We're looking to add more product designers to our growing teams.</h5>
+            <a class ="btn btn-primary">Apply Job</a>
+            <a class ="btn btn-primary btn-white save-job">Save Job</a> 
+            <hr>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Job Type</h4>
+            <span>Full-time / Remote</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Location</h4>
+            <span>
+                @if($text == 1)
+                 {{$job->location}}
+                @elseif($text == 2)
+                {{$trader->address}}
+                @endif
+
+            </span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Payment</h4>
+            <span>$35k - $45k</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Start Date</h4>
+            <span>1 Hours ago</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>End date</h4>
+            <span>August 07, 2025</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Experince</h4>
+            <span>2 Years</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            
+            </div>
+            </div>
+            
+            </div>
+            </div>
+              <hr>
+            <div>
+              <h2>Contact Info</h2>
+              <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            
+            </div>
+          </div>
+          
+      </div>
+      </div>
+      <div class ="marquee-container">
+                <div class = "row search-rslt">
+                  <h3>Recent jobs</h3>
+            <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card"> 
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          
+    </div>
+    </div>
     <div class="container-fluid">
         <div class="mid-content skill-about-content">
             <div class="row about-cont">
