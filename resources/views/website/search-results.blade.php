@@ -17,9 +17,293 @@ Search Results
                 <li>Search Results</li>
             </ul>
         </div>
+          <div class = "container text-center pb-5">
+    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="POST" enctype="multipart/form-data">
+          @csrf
+      <div class = "row justify-content-center">
+        <div class ="col-8 search-outside">
+          <div class ="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <i class="bi bi-search"></i>
+          </div>
+            <select class="form-select" name="search_type">
+              <option value= 1>Jobs</option>
+              <option value = 2>Tradiees</option>
+            </select>
+          <button type = "button " class ="btn search-btn">Search</button>
+        </div>
+      </div>
+    </form>
+  </div>
+    </div>
+    <div class = "container">
+                    <div class ="marquee-container">
+                <div class = "row search-rslt">
+            <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card"> 
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          
+    </div>
+</div>
     </div>
 
+
+    <!-- <div class = "container service-section-margin">
+      <div class = "row">
+        <div class ="col-lg-8">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width = "100%">
+            <div class ="job-description mt-5">
+            <h2>Job Description</h2>
+            <p>As a Product Designer, you will work within a Product Delivery Team fused with UX, engineering, product and data talent. You will help the 
+              team design beautiful interfaces that solve business challenges for our clients. We work with a number of Tier 1 banks on building web-based 
+              applications for AML, KYC and Sanctions List management workflows. This role is ideal if you are looking to segue your career into the FinTech 
+              or Big Data arenas..
+            </p>
+            </div>
+            <div class ="job-description">
+            <h2>Key Responsibilities</h2>
+            <ul>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+
+            </ul>
+            </div>
+            <div class ="job-description">
+            <h2>Skill & Experience</h2>
+            <ul>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+              
+              <li>
+                Be involved in every step of the product design cycle from discovery to developer handoff and user acceptance testing.
+              </li>
+
+            </ul>
+            </div>
+            <hr>
+            <div class = "d-flex">
+             <h3>Share this post</h3>
+              <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i>Facebook</a>
+              <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i>Instagram</a>
+              <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+            </div>
+        </div>
+        <div class = "col-lg-4 ps-5">
+          <div class = "detail-job-result">
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Employer</h4>
+            <span>trader.com</span>
+            </div>
+            </div>
+            <h5>We're looking to add more product designers to our growing teams.</h5>
+            <a class ="btn btn-primary">Apply Job</a>
+            <a class ="btn btn-primary btn-white save-job">Save Job</a> 
+            <hr>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Job Type</h4>
+            <span>Full-time / Remote</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Location</h4>
+            <span>Dallas, Texas Remote Friendly</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Salary</h4>
+            <span>$35k - $45k</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Date posted</h4>
+            <span>1 Hours ago</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Expiration date</h4>
+            <span>August 07, 2025</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Experince</h4>
+            <span>2 Years</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Designation</h4>
+            <span>Product Designer</span>
+            </div>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <div>
+            <h4>Qualification</h4>
+            <span>Bachelor Degree, Master’s Degree</span>
+            </div>
+            </div>
+              <hr>
+            <div>
+              <h2>Contact Info</h2>
+              <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <h4>Location</h4>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <h4>Contact</h4>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <h4>Email</h4>
+            </div>
+            <div class = "d-flex">
+            <img src = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width ="40">
+            <h4>Time</h4>
+            </div>
+          </div>
+          
+      </div>
+      </div>
+      <div class ="marquee-container">
+                <div class = "row search-rslt">
+                  <h3>Recent jobs</h3>
+            <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card"> 
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          <div class ="col-lg-3 scroll-card search-result">
+      
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" />
+          <div class = "job_tag">
+            <span>New</span>
+          </div>
+          <div class = "job_card">
+            <h3>Plumber</h3>
+          </div>
+          </div>
+          
+    </div>
+    </div> -->
     <div class="container-fluid">
+
         <div class="mid-content skill-about-content">
             <div class="row about-cont">
                 <div class="col-lg-6 col-sm-12 col-md-12">

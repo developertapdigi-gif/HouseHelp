@@ -19,6 +19,7 @@ Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('p
 Route::get('/terms-condition', [HomeController::class, 'termsCondition'])->name('termsCondition');
 Route::post('search/results',[HomeController::class, 'submitSearchForm'])->name('searchform');
 Route::get('/search-results', [HomeController::class, 'searchResult'])->name('searchResults');
+Route::get('search/details/{id}', [HomeController::class, 'showDetails'])->name('get.resultdetail');
 Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
         Route::get('login', [UserController::class, 'login'])->name('login');

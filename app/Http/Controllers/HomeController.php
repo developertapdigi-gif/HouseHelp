@@ -102,5 +102,9 @@ class HomeController  extends Controller
         ]);
     }
 
+    public function showDetails($id){
+        return view('website.search-detail');
+    }
+
 }
 ?>
