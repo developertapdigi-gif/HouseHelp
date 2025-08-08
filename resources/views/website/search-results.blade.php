@@ -18,17 +18,16 @@ Search Results
             </ul>
         </div>
           <div class = "container text-center pb-5">
-    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="POST" enctype="multipart/form-data">
-          @csrf
+    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
         <div class ="col-8 search-outside">
           <div class ="input-group job-search">
-            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input" value = "{{$_GET['search_input']}}">
             <i class="bi bi-search"></i>
           </div>
             <select class="form-select" name="search_type">
-              <option value= 1>Jobs</option>
-              <option value = 2>Tradiees</option>
+              <option value= 1 @if($text == 1) {{ 'selected' }} @endif>Jobs</option>
+              <option value = 2 @if($text == 2) {{ 'selected' }} @endif>Tradiees</option>
             </select>
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
@@ -37,9 +36,10 @@ Search Results
   </div>
     </div>
     <div class = "container">
-                    <div class ="marquee-container">
-                <div class = "row search-rslt">
+      <div class ="marquee-container">
+        <div class = "row search-rslt">
                     @if($text == 1)
+                    @if(count($jobs))
                     @foreach($jobs as $_job)
                     @php   
                     if($_job->image && (File::exists(public_path($_job->image)))){
@@ -58,7 +58,11 @@ Search Results
                             </div>
                         </a>
                     @endforeach
+                    @else
+                     No Result Found
+                    @endif
                     @elseif($text == 2)
+                    @if(count($traders))
                     @foreach($traders as $_trader)
                     @php   
                     if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
@@ -77,17 +81,28 @@ Search Results
                             </div>
                         </a>
                     @endforeach
+                    @else
+                    No Result Found
                     @endif
-            
-          
-          
-          
-          
-          
-          
+                    @endif
+        </div>
+      </div>
+<!-- Pagination -->
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-12">
+                <div class="pagination__row">
+                @if($jobs)    
+                    {{ $jobs->onEachSide(5)->withQueryString()->links() }}
+                @else
+                    {{ $traders->onEachSide(5)->withQueryString()->links() }}
+                @endif
+                </div>
+            </div>
+        </div>
     </div>
+    <!-- Pagination end -->
 </div>
-    </div>
 
 
     <!-- <div class = "container service-section-margin">

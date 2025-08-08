@@ -44,8 +44,7 @@ Home
   </div>
   <div class = "container text-center empower-tools">
     <h2 class = "mid-title mb-3">Dream of a better Job?</h2>
-    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="POST" enctype="multipart/form-data">
-          @csrf
+    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
         <div class ="col-8 search-outside">
           <div class ="input-group job-search">
@@ -73,7 +72,7 @@ Home
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
           }                                                  
         @endphp
-          <div class ="scroll-card">
+          <a class ="scroll-card" href ="">
       
             <img src="{{$thumbnail}}" />
           <div class = "job_tag">
@@ -82,7 +81,7 @@ Home
           <div class = "job_card">
             <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
           </div>
-          </div>
+        </a>
         @endforeach
         @endif
 

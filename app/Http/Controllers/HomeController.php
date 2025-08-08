@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
-use App\Models\{Setting,User,Job};
+use App\Models\{Setting,User,Job,SkillCategory};
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\PlansAddon;
@@ -71,22 +71,57 @@ class HomeController  extends Controller
     public function terms(){
         return view('mobile.terms');
     }
-    public function submitSearchForm(Request $request){
-         $trader_results=$job_result=0;
-         $search=$request['search_input'];
-         if($request['search_type'] == 1){ // job result
-            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%' ) and status > 0")->limit(10)->get();
-         }elseif($request['search_type'] == 2){
-            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->limit(10)->get();
-         }
-         //echo"<pre>";print_r($trader_results);die;
-         return view('website.search-results',
-            [
-            'traders'=>$trader_results,
-            'jobs'=>$job_result,
-            'text'=>$request['search_type']
+    public function submitSearchForm(Request $request)
+{
+        
+        $searchTerm     = $request->input('search_input');
+        $searchType     = $request->input('search_type');    
+        $traderResults  = null;
+        $jobResults     = null;    
+        $skill = SkillCategory::where('name', 'like', '%' . $searchTerm . '%')->pluck('id')->toArray();
+        switch ($searchType) {
+            case 1:
+                $jobResults = Job::query()
+                    ->where('status', '>', 0)
+                    ->where(function ($query) use ($searchTerm,$skill) {
+                        $query->where('title', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('location', 'like', '%' . $searchTerm . '%');
+                              $query->when(!empty($skill), function ($q) use ($skill) {
+                                $q->orWhereIn('skill_category', $skill);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
+                break;
+            case 2:
+                $traderResults = User::query()
+                    ->where('user_type', 3)
+                    ->where('first_name', '!=', '')
+                    ->where(function ($query) use ($searchTerm,$skill) {
+                        $query->where('first_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('email', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('address', 'like', '%' . $searchTerm . '%');
+                              $query->when(!empty($skill), function ($q) use ($skill) {
+                                $q->orWhereIn('skill_category_id', $skill);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
+                break;
+
+            default:
+                // default code if any
+                break;
+        }
+        return view('website.search-results', [
+            'traders' => $traderResults,
+            'jobs' => $jobResults,
+            'text' => $searchType,
         ]);
-    }
+}
+
+    
 
     /* public function searchResult(Request $request){
         /* $search = $request->input('query');
@@ -104,15 +139,18 @@ class HomeController  extends Controller
     } */
 
     public function showDetails($id,$text){
-        $job_result = $trader_results = '';
+        $recent_jobs = $job_result = $trader_results = '';
         if($text == 1){
              $job_result = Job::find($id);
+             $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")->limit(4)->get();
         }elseif($text == 2){
             $trader_results = User::find($id);
+            $recent_jobs = User::whereRaw("(id!=$trader_results->id) and (skill_category_id = $trader_results->skill_category_id)")->limit(4)->get();
         }
         return view('website.search-detail',[
             'job'=>$job_result,
             'trader'=>$trader_results,
+            "recent_jobs"=>$recent_jobs,
             'text'=>$text
         ]);
     }

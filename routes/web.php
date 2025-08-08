@@ -17,8 +17,8 @@ Route::get('/mobile/terms', [HomeController::class, 'terms'])->name('terms');
 Route::get('/mobile/privacy', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacyPolicy');
 Route::get('/terms-condition', [HomeController::class, 'termsCondition'])->name('termsCondition');
-Route::post('search/results',[HomeController::class, 'submitSearchForm'])->name('searchform');
-Route::get('/search-results', [HomeController::class, 'searchResult'])->name('searchResults');
+Route::get('search/results',[HomeController::class, 'submitSearchForm'])->name('searchform');
+#Route::get('/search-results', [HomeController::class, 'searchResult'])->name('searchResults');
 Route::get('search/details/{id}/{text}', [HomeController::class, 'showDetails'])->name('get.resultdetail');
 Route::get('login', [UserController::class, 'login'])->name('login');
 Route::name('user.')->prefix('user')->middleware(['guest'])->group(function() {  
