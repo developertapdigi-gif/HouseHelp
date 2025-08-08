@@ -72,7 +72,7 @@ Home
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
           }                                                  
         @endphp
-          <a class ="scroll-card" href ="">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$_job->id,1]) }}">
       
             <img src="{{$thumbnail}}" />
           <div class = "job_tag">

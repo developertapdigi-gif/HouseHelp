@@ -64,7 +64,7 @@ Search Details
             <div>
               
             <h4>{{$job->agency->agency_name? $job->agency->agency_name : "NA"}}</h4>
-            <!-- <span>trader.com</span> -->
+            <span><input class="rating trader-rating trader_star-rating"  max="5"  step="0.05" style="--fill:orange;--value:{{$job->agency->over_all_rating??0}}" type="range" value="{{$job->agency->over_all_rating??0}}"></span> 
             </div>
             </div>
             <h5>{{$job->agency->about_agency}}</h5>
@@ -310,7 +310,7 @@ Search Details
       </div>
       <div class ="marquee-container">
           <div class = "row search-rslt">
-                  <h3>Recent jobs</h3>
+                  <h3>Similar Traders</h3>
                   @if($recent_jobs)
                   @foreach($recent_jobs as $_recent_job)
                     @php   
