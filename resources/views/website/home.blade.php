@@ -51,10 +51,16 @@ Home
             <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
             <i class="bi bi-search"></i>
           </div>
-            <select class="form-select" name="search_type">
+            <!-- <select class="form-select" name="search_type">
               <option value= 1>Jobs</option>
               <option value = 2>Tradiees</option>
-            </select>
+            </select> -->
+            <div class="switch-field">
+              <input type="radio" id="radio-one" name="switch-one" value="yes" checked/>
+              <label for="radio-one">Jobs</label>
+              <input type="radio" id="radio-two" name="switch-one" value="no" />
+              <label for="radio-two">Tradiees</label>
+            </div>
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
       </div>
@@ -72,6 +78,8 @@ Home
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
           }                                                  
         @endphp
+          
+        <div class = "job-outer">
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$_job->id,1]) }}">
       
             <img src="{{$thumbnail}}" />
@@ -80,8 +88,12 @@ Home
           </div>
           <div class = "job_card">
             <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
+            <h5 class = "tradies">agency1</h5>
+            <h4>$100.00 - $500.00</h4>
+            <h5>Elante Mall, Industrial Area Phase I,</h5>
           </div>
         </a>
+        </div>
         @endforeach
         @endif
 
@@ -191,4 +203,18 @@ Home
     </div>
 
   </section>
+
   @endsection
+
+  @section('script')
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    const marqueeTrack = document.querySelector(".marquee-track");
+    const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
+
+    if (jobCount <= 5) {
+        marqueeTrack.classList.add("no-scroll");
+    }
+});
+</script>
+@endsection
