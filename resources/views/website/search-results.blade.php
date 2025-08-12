@@ -25,10 +25,16 @@ Search Results
             <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']}}">
             <i class="bi bi-search"></i>
           </div>
-          <select class="form-select" name="search_type">
+          <!-- <select class="form-select" name="search_type">
             <option value=1 @if($text==1) {{ 'selected' }} @endif>Jobs</option>
             <option value=2 @if($text==2) {{ 'selected' }} @endif>Tradiees</option>
-          </select>
+          </select> -->
+             <div class="switch-field">
+                <input type="radio" id="radio-one" name="search_type" value="1" @if($text==1) {{ 'checked' }} @endif/>
+                <label for="radio-one">Jobs</label>
+                <input type="radio" id="radio-two" name="search_type" value="2" @if($text==2) {{'checked' }} @endif/>
+                <label for="radio-two">Tradiees</label>
+            </div>
           <button type="button " class="btn search-btn">Search</button>
         </div>
       </div>
@@ -81,9 +87,9 @@ Search Results
         </div>
         <div class="job_card">
           <h3>{{$_trader->first_name?$_trader->first_name:'NA'}}</h3>
-          <h5 class="tradies">agency1</h5>
-          <h4>$100.00 - $500.00</h4>
-          <h5>Elante Mall, Industrial Area Phase I,</h5>
+          <!-- <h5 class="tradies">agency1</h5>
+          <h4>$100.00 - $500.00</h4> -->
+          <h5>{{$_trader->Address}}</h5>
         </div>
       </a>
       @endforeach

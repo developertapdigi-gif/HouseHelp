@@ -56,9 +56,9 @@ Home
               <option value = 2>Tradiees</option>
             </select> -->
             <div class="switch-field">
-              <input type="radio" id="radio-one" name="switch-one" value="yes" checked/>
+              <input type="radio" id="radio-one" name="search_type" value="1" checked/>
               <label for="radio-one">Jobs</label>
-              <input type="radio" id="radio-two" name="switch-one" value="no" />
+              <input type="radio" id="radio-two" name="search_type" value="2" />
               <label for="radio-two">Tradiees</label>
             </div>
           <button type = "button " class ="btn search-btn">Search</button>

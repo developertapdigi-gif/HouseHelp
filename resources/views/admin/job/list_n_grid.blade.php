@@ -1,4 +1,7 @@
 @extends('admin.layouts.master')
+@php 
+use App\Models\User;
+@endphp
 @section('title','Jobs')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -11,7 +14,9 @@
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[2]])}}" class="jobtab primary-btn @if(request()->type==$text[2]) blue-button @else white-button @endif ">{{$text[2]}}</a> 
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[3]])}}" class="jobtab primary-btn @if(request()->type==$text[3]) blue-button  @else white-button @endif">{{$text[3]}}</a>                           
                 <a href="{{request()->fullUrlWithQuery(['type' => $text[4]])}}" class="jobtab primary-btn @if(request()->type==$text[4]) blue-button @else white-button @endif">{{$text[4]}}</a>
-               
+                @if(User::ROLE['admin'])
+                <a href="{{request()->fullUrlWithQuery(['type' => $text[6]])}}" class="jobtab primary-btn @if(request()->type==$text[6]) blue-button @else white-button @endif">{{$text[6]}}</a>
+                @endif
          
             @else
                 <a href="#" class="jobtab primary-btn blue-button {{$text[5]}}" data-status="{{$text[5]}}">{{$text[5]}}</a>
@@ -19,6 +24,9 @@
                 <a href="#" class="jobtab primary-btn white-button {{$text[2]}}" data-status="{{$text[2]}}">{{$text[2]}}</a>
                 <a href="#" class="jobtab primary-btn white-button {{$text[3]}}" data-status="{{$text[3]}}">{{$text[3]}}</a>
                 <a href="#" class="jobtab primary-btn white-button {{$text[4]}}" data-status="{{$text[4]}}">{{$text[4]}}</a>
+                @if(User::ROLE['admin'])
+                <a href="#" class="jobtab primary-btn white-button {{$text[6]}}" data-status="{{$text[6]}}">{{$text[6]}}</a>
+                @endif
             <input type="hidden" name="job_status" id="job_status" value="$text[5]d">  
             @endif          
         </div>

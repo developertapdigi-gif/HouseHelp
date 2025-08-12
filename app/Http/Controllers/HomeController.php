@@ -8,12 +8,13 @@ use App\Models\{Setting,User,Job,SkillCategory};
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\PlansAddon;
-
+use Illuminate\Support\Facades\Session;
+use Carbon\Carbon;
 class HomeController  extends Controller
 {
 	public function index()
     {  
-       $jobs =  Job::whereRaw("status>0")->orderby('id', 'asc')->get();
+       $jobs =  Job::whereRaw("status=7")->orderby('id', 'asc')->get();
        return view('website.home',compact('jobs'));
     }
 
@@ -52,8 +53,10 @@ class HomeController  extends Controller
         ]);      
         $model = Setting::orderBy('id', 'DESC')->get();
         $email_array = preg_split ("/\,/", $model[0]->emails);
-        foreach($email_array as $email){
-            Mail::to(trim($email))->send(new ContactForm($request));
+       if (!empty($email_array)) {
+            $toRecipient = trim(array_shift($email_array));
+            $bccRecipients = array_map('trim', $email_array);
+            Mail::to($toRecipient)->bcc($bccRecipients)->send(new ContactForm($request));
        }
         return response()->json(['status'=>200,'message'=>'Email has been sent successfully.']);       
     }
