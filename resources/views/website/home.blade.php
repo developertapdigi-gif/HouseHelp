@@ -83,14 +83,14 @@ Home
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$_job->id,1]) }}">
       
             <img src="{{$thumbnail}}" />
-          <div class = "job_tag">
+          <!-- <div class = "job_tag">
             <span>New</span>
-          </div>
+          </div> -->
           <div class = "job_card">
             <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
-            <h5 class = "tradies">agency1</h5>
-            <h4>$100.00 - $500.00</h4>
-            <h5>Elante Mall, Industrial Area Phase I,</h5>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <h4>${{$_job->minimum_price}} - ${{$_job->maximum_price}}</h4>
+            <h5>{{mb_strimwidth($_job->location,0,30,'...')}}</h5>
           </div>
         </a>
         </div>

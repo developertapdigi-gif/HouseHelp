@@ -54,12 +54,23 @@ Search Details
       <div class="col-lg-4 ps-5">
         <div class="detail-job-result">
           <div class="d-flex">
+            @if($job->status != 7)
+            @php
+            if($job->agency->logo && (File::exists(public_path($job->agency->logo )))){
+              $thumbnail = asset($job->agency->logo );
+            }elseif($job->agency->profile_picture && (File::exists(public_path($job->agency->profile_picture )))){
+            $thumbnail = asset($job->agency->profile_picture );
+            }else{
+            $thumbnail = url('/').'/images/icons/Profile.svg';
+            }
+            @endphp
             <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width="40" height = "40">
             <div>
 
               <h4>{{$job->agency->agency_name? $job->agency->agency_name : "NA"}}</h4>
               <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$job->agency->over_all_rating??0}}" type="range" value="{{$job->agency->over_all_rating??0}}"></span>
             </div>
+            @endif
           </div>
           <h5>{{$job->agency->about_agency}}</h5>
           <a class="btn btn-primary">Apply Job</a>
@@ -69,7 +80,7 @@ Search Details
             <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width="40">
             <div>
               <h4>Job Status</h4>
-              <span>{{ $job->getStatusValue($job->status)}}</span>
+              <span>{{ ($job->status == 7)?"Approved":$job->getStatusValue($job->status)}}</span>
             </div>
           </div>
           <div class="d-flex">
@@ -119,14 +130,18 @@ Search Details
         <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
 
           <img src="{{$thumbnail}}" />
+          @if($_recent_job->status != 7)
           <div class="job_tag">
             <span>New</span>
           </div>
+          @endif
           <div class="job_card">
             <h3>{{$_recent_job->skill?$_recent_job->skill->name:"NA"}}</h3>
-            <h5 class="tradies">agency1</h5>
-            <h4>$100.00 - $500.00</h4>
-            <h5>Elante Mall, Industrial Area Phase I,</h5>
+             @if($_recent_job->status != 7)
+            <h5 class="tradies">{{$_recent_job->agency?$_recent_job->agency->agency_name:"NA"}}</h5>
+            @endif
+          <h4>${{$_recent_job->minimum_price}} - ${{$_recent_job->maximum_price}}</h4>
+          <h5>{{mb_strimwidth($_recent_job->location,0,30,'...')}}</h5>
           </div>
         </a>
         @endforeach
@@ -145,7 +160,7 @@ Search Details
       if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
       $thumbnail = asset($trader->profile_picture );
       }else{
-      $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+      $thumbnail = url('/').'/images/icons/Profile.svg';
       }
       @endphp
       <img src="{{$thumbnail}}" width="100%">
@@ -219,8 +234,8 @@ Search Details
       <div class="row about-blue-footer-right">
         <div class="col-xl-5 col-lg-4  col-md-0">
           <div class="abt-img-box">
-            <img class="abt-mob-img" src="../images/psd-images/mobile1.png" />
-            <img class="abt-arrow-img" src="../images/psd-images/roll-arrow.png" />
+            <img class="abt-mob-img" src="{{url('/')}}/images/psd-images/mobile1.png" />
+            <img class="abt-arrow-img" src="{{url('/')}}/images/psd-images/roll-arrow.png" />
           </div>
         </div>
         <div class="col-xl-7 col-lg-8 col-md-12 abt-blue-desc">

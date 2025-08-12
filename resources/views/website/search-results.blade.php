@@ -56,14 +56,18 @@ Search Results
       @endphp
       <a href="{{route('get.resultdetail', [$_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
         <img src="{{$thumbnail}}" />
+        @if($_job->status != 7)
         <div class="job_tag">
           <span>New</span>
         </div>
+        @endif
         <div class="job_card">
           <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
-          <h5 class="tradies">agency1</h5>
-          <h4>$100.00 - $500.00</h4>
-          <h5>Elante Mall, Industrial Area Phase I,</h5>
+           @if($_job->status != 7)
+            <h5 class="tradies">{{$_job->agency?$_job->agency->agency_name:"NA"}}</h5>
+            @endif
+          <h4>${{$_job->minimum_price}} - ${{$_job->maximum_price}}</h4>
+          <h5>{{mb_strimwidth($_job->location,0,30,'...')}}</h5>
         </div>
       </a>
       @endforeach
@@ -82,14 +86,14 @@ Search Results
       @endphp
       <a href="{{route('get.resultdetail', [$_trader->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
         <img src="{{$thumbnail}}" />
-        <div class="job_tag">
+        <!-- <div class="job_tag">
           <span>New</span>
-        </div>
+        </div> -->
         <div class="job_card">
           <h3>{{$_trader->first_name?$_trader->first_name:'NA'}}</h3>
           <!-- <h5 class="tradies">agency1</h5>
           <h4>$100.00 - $500.00</h4> -->
-          <h5>{{$_trader->Address}}</h5>
+          <h5>{{mb_strimwidth($_trader->address,0,30,'...')}}</h5>
         </div>
       </a>
       @endforeach
