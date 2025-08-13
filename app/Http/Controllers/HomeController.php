@@ -27,7 +27,9 @@ class HomeController  extends Controller
 	        $jobs->push($duplicateProduct);
 	    }
 	}
-       return view('website.home',compact('jobs'));
+    $settings = Setting::first();
+    $traders = User::where('user_type', 3)->where('first_name', '!=', '')->get();
+       return view('website.home',compact('jobs','traders'));
     }
 
     public function about(){
