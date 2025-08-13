@@ -43,152 +43,59 @@ Home
     </div>
   </div>
   <div class = "container text-center empower-tools">
-    <h2 class = "mid-title mb-3">Dream of a better Job?</h2>
-    <div class = "row justify-content-center">
-      <div class ="col-8 search-outside">
-        <div class ="input-group job-search">
-          <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords">
-          <i class="bi bi-search"></i>
+    <h2 class = "mid-title dream-job">Your Dream Job starts here</h2>
+    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
+      <div class = "row justify-content-center">
+        <div class ="col-8 search-outside">
+          <div class ="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <i class="bi bi-search"></i>
+          </div>
+            <!-- <select class="form-select" name="search_type">
+              <option value= 1>Jobs</option>
+              <option value = 2>Tradiees</option>
+            </select> -->
+            <div class="switch-field">
+              <input type="radio" id="radio-one" name="search_type" value="1" checked/>
+              <label for="radio-one">Jobs</label>
+              <input type="radio" id="radio-two" name="search_type" value="2" />
+              <label for="radio-two">Tradiees</label>
+            </div>
+          <button type = "button " class ="btn search-btn">Search</button>
         </div>
-          <select class="form-select">
-            <option>Tradie</option>
-            <option>2</option>
-            <option>2</option>
-            <option>2</option>
-          </select>
-        <button type = "button " class ="btn search-btn">Search</button>
       </div>
-    </div>
+    </form>
   </div>
   <div class ="container-fluid">
     <div class = "marquee-container">
       <div class="marquee-track marquee-left">
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-        <div class = "job_tag">
-          <span>New</span>
+        @if($jobs)
+        @foreach($jobs as $_job)
+        @php   
+          if($_job->image && (File::exists(public_path($_job->image)))){
+            $thumbnail = asset($_job->image);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+          
+        <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$_job->id,1]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <h4>${{$_job->minimum_price}} - ${{$_job->maximum_price}}</h4>
+            <h5>{{mb_strimwidth($_job->location,0,30,'...')}}</h5>
+          </div>
+        </a>
         </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-        <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
-         <div class ="scroll-card">
-          <img src= "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg">
-          <div class = "job_tag">
-          <span>New</span>
-        </div>
-        <div class = "job_card">
-          <h3>Carpenter</h3>
-        </div>
-        </div>
+        @endforeach
+        @endif
 
       </div>
     </div>
@@ -296,4 +203,18 @@ Home
     </div>
 
   </section>
+
   @endsection
+
+  @section('script')
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    const marqueeTrack = document.querySelector(".marquee-track");
+    const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
+
+    if (jobCount <= 5) {
+        marqueeTrack.classList.add("no-scroll");
+    }
+});
+</script>
+@endsection

@@ -1,0 +1,280 @@
+@extends('website.layouts.master')
+@section('title')
+Search Details
+@endsection
+@section('content')
+
+
+<div class="top-content banner-outer">
+  <div class="row skill-title text-center">
+    <h1>
+      Search Details
+    </h1>
+
+
+    <ul class="skill-breadcrumbs d-flex justify-content-center">
+      <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
+      <li>Search Results</li>
+    </ul>
+  </div>
+</div>
+<div class="container service-section-margin">
+  @if($text == 1)
+  <div class="container service-section-margin">
+    <div class="row">
+      <div class="col-lg-8">
+        @php
+        if($job->image && (File::exists(public_path($job->image)))){
+        $thumbnail = asset($job->image);
+        }else{
+        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+        }
+        @endphp
+        <img src="{{$thumbnail}}" width="100%">
+        <div class="job-description mt-5">
+          <h2>Job Description</h2>
+          <p>{{$job->note}}
+          </p>
+        </div>
+
+        <div class="job-description">
+          <h2>Skill & Experience</h2>
+          <ul>
+            <li>
+              Skill Category : {{$job->skill?$job->skill->name:"NA"}}
+            </li>
+            <li>
+              Experience : {{$job->badge?$job->badge->name ." (".$job->badge->minimum_range ." to ".$job->badge->maximum_range ."years)" : "NA"}}
+            </li>
+
+          </ul>
+        </div>
+        <hr>
+      </div>
+      <div class="col-lg-4 ps-5">
+        <div class="detail-job-result">
+          <div class="d-flex">
+            @if($job->status != 7)
+            @php
+            if($job->agency->logo && (File::exists(public_path($job->agency->logo )))){
+              $thumbnail = asset($job->agency->logo );
+            }elseif($job->agency->profile_picture && (File::exists(public_path($job->agency->profile_picture )))){
+            $thumbnail = asset($job->agency->profile_picture );
+            }else{
+            $thumbnail = url('/').'/images/icons/Profile.svg';
+            }
+            @endphp
+            <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width="40" height = "40">
+            <div>
+
+              <h4>{{$job->agency->agency_name? $job->agency->agency_name : "NA"}}</h4>
+              <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$job->agency->over_all_rating??0}}" type="range" value="{{$job->agency->over_all_rating??0}}"></span>
+            </div>
+            @endif
+          </div>
+          <h5>{{$job->agency->about_agency}}</h5>
+          <div class="applying-job">
+            <a class="btn btn-primary">Apply Job</a>
+            <a class="btn btn-primary btn-white save-job">Save Job</a>
+          </div>
+          <hr>
+          <div class="job-detail-page">
+            <img src="{{ asset('images/job-status.svg') }}" width="26" height="26">
+            <div>
+              <h4>Job Status</h4>
+              <span>{{ ($job->status == 7)?"Approved":$job->getStatusValue($job->status)}}</span>
+            </div>
+          </div>
+          <div class="job-detail-page">
+            <img src="{{ asset('images/location.svg') }}" width="26" height="26">
+            <div>
+              <h4>Location</h4>
+              <span>{{$job->location}}</span>
+            </div>
+          </div>
+          <div class="job-detail-page">
+            <img src="{{ asset('images/salary.svg') }}" width="26" height="26">
+            <div>
+              <h4>Payment</h4>
+              <span>${{$job->minimum_price}} - ${{$job->maximum_price}}</span>
+            </div>
+          </div>
+          <div class="job-detail-page">
+            <img src="{{ asset('images/job-start.svg') }}" width="26" height="26">
+            <div>
+              <h4>Start Date</h4>
+              <span>{{date('d M Y',strtotime($job->start_date))}}</span>
+            </div>
+          </div>
+          <div class="job-detail-page">
+            <img src="{{ asset('images/job-end.svg') }}" width="26" height="26">
+            <div>
+              <h4>End date</h4>
+              <span>{{date('d M Y',strtotime($job->end_date))}}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="marquee-container">
+      <div class="row">
+        <h3 class="mb-2">Recent jobs</h3>
+        @if($recent_jobs)
+        @foreach($recent_jobs as $_recent_job)
+        @php
+        if($_recent_job->image && (File::exists(public_path($_recent_job->image)))){
+        $thumbnail = asset($_recent_job->image);
+        }else{
+        $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+        }
+        @endphp
+        <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
+
+          <img src="{{$thumbnail}}" />
+          @if($_recent_job->status != 7)
+          <div class="job_tag">
+            <span>New</span>
+          </div>
+          @endif
+          <div class="job_card">
+            <h3>{{$_recent_job->skill?$_recent_job->skill->name:"NA"}}</h3>
+             @if($_recent_job->status != 7)
+            <h5 class="tradies">{{$_recent_job->agency?$_recent_job->agency->agency_name:"NA"}}</h5>
+            @endif
+          <h4>${{$_recent_job->minimum_price}} - ${{$_recent_job->maximum_price}}</h4>
+          <h5>{{mb_strimwidth($_recent_job->location,0,30,'...')}}</h5>
+          </div>
+        </a>
+        @endforeach
+
+        @endif
+
+      </div>
+    </div>
+  </div>
+</diV>
+@elseif($text == 2)
+<div class="container service-section-margin">
+  <div class="row">
+    <div class="col-lg-8">
+      @php
+      if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
+      $thumbnail = asset($trader->profile_picture );
+      }else{
+      $thumbnail = url('/').'/images/icons/Profile.svg';
+      }
+      @endphp
+      <img src="{{$thumbnail}}" width="100%">
+      <div class="job-description mt-5">
+        <h2>Info</h2>
+        <p>ABN (Australian Business number) : {{$trader->abn_acn??"NA"}}
+        </p>
+      </div>
+      <div class="job-description">
+        <h2>Skill & Experience</h2>
+        <ul>
+          <li>
+            Skill Category : {{$trader->skillCategory?$trader->skillCategory->name:"NA"}}
+          </li>
+          <li>
+            Experience : {{$trader->badge?$trader->badge->name ." (".$trader->badge->minimum_range ." to ".$trader->badge->maximum_range ."years)" : "NA"}}
+          </li>
+
+
+        </ul>
+      </div>
+      <hr>
+    </div>
+    <div class="col-lg-4 ps-5">
+      <div class="detail-job-result">
+        <div class="d-flex">
+          <img src="{{$thumbnail}}" width="40">
+          <div>
+            <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
+            <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
+          </div>
+        </div>
+        <h5>{{$trader->address}}</h5>
+      </div>
+
+    </div>
+  </div>
+  <div class="marquee-container">
+    <div class="row search-rslt">
+      <h3>Similar Traders</h3>
+      @if($recent_jobs)
+      @foreach($recent_jobs as $_recent_job)
+      @php
+      if($_recent_job->profile_picture && (File::exists(public_path($_recent_job->profile_picture)))){
+      $thumbnail = asset($_recent_job->profile_picture);
+      }else{
+      $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+      }
+      @endphp
+      <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result">
+
+        <img src="{{$thumbnail}}" />
+        <div class="job_tag">
+          <span>New</span>
+        </div>
+        <div class="job_card">
+          <h3>{{$_recent_job->first_name ." ". $_recent_job->last_name}}</h3>
+        </div>
+      </a>
+      @endforeach
+
+      @endif
+
+    </div>
+  </div>
+  @endif
+
+
+  <section class="about-blue-footer about_skilled_trades mt-3">
+    <div class="container">
+      <div class="row about-blue-footer-right">
+        <div class="col-xl-5 col-lg-4  col-md-0">
+          <div class="abt-img-box">
+            <img class="abt-mob-img" src="{{url('/')}}/images/psd-images/mobile1.png" />
+            <img class="abt-arrow-img" src="{{url('/')}}/images/psd-images/roll-arrow.png" />
+          </div>
+        </div>
+        <div class="col-xl-7 col-lg-8 col-md-12 abt-blue-desc">
+          <h3>Connecting Skilled trades of Australia to their Community</h3>
+          <p>We encourage diversity in hiring of women and underrepresented groups </p>
+
+
+          <div class="d-flex mt-lg-5 mt-4 about-download">
+            <a href="#">
+              <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
+                <i class="bi bi-apple blue-icn"></i>
+                <div>
+                  <p>Download on the</p>
+                  <b>Apple Store</b>
+                </div>
+              </div>
+
+            </a>
+
+            <a href="#">
+              <div class="googlestore social-media-banners d-flex">
+                <i class="bi bi-google-play white-icn"></i>
+                <div>
+                  <p>Get it on</p>
+                  <b>Google Play</b>
+                </div>
+              </div>
+
+            </a>
+
+            <!--<a href="#"><img class="me-3 mb-2 social-media-banner" src="../images/googleplay-btn.svg"></a>-->
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  @endsection

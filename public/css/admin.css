@@ -163,27 +163,47 @@ footer.skill-website-footer a:hover,.reserved a:hover {
       gap: 20px;
       overflow: hidden;
       width: 100%;
-      padding: 40px 0;
+      padding: 40px 12px;
     }
 
     .marquee-track {
-      display: flex;
-      width: fit-content;
+	  animation: marquee-left 1000s linear infinite;
+      animation-play-state: running;
+      animation-delay: 0s;
+      animation-direction: normal;
     }
 
     .marquee-left {
-      animation: marquee-left 20s linear infinite;
+      /* animation: marquee-left 20s linear infinite; */
+	  /* --play: running;
+      --direction: normal;
+      --duration: 20s;
+      --delay: 0s;
+      --iteration-count: infinite; */
+	  display: flex;
+      width: fit-content;
+	}
+	
+	 @keyframes marquee-left {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
 
     .marquee-right {
       animation: marquee-right 20s linear infinite;
     }
-
+.no-scroll {
+    animation: none;
+}
     .scroll-card {
       background: #fff;
       border-radius: 10px;
       /* padding: 20px; */
-      margin-right: 30px;
+      /* margin-right: 30px; */
       min-width: 250px;
 	  min-height: 400px;
       text-align: center;
@@ -200,6 +220,10 @@ footer.skill-website-footer a:hover,.reserved a:hover {
     	padding: 3px 8px;
     	border-radius: 6px;
 	}
+	.search-result.scroll-card .job_tag {
+		right: 18px;
+		top: 18px;
+	}
 	.scroll-card .job_card {
 		position: absolute;
 		bottom: 20px;
@@ -207,9 +231,28 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 		right: 10px;
 		z-index: 1;
 	}
+	.search-result.scroll-card .job_card {
+		left: 22px;
+		right: 22px;
+	}
 	.scroll-card .job_card h3 {
 		color: #fff;
 		text-align: left;
+		margin-bottom: 4px;
+	}
+	.scroll-card .job_card h5 {
+		color: #fff;
+		font-size: 15px;
+		text-align: left;
+	}
+	.scroll-card .job_card h5.tradies {
+		color: #ffdc9f;
+	}
+	.scroll-card .job_card h4{
+		font-size: 20px;
+		text-align: left;
+		color: #fff;
+		margin-bottom: 5px;
 	}
 	.scroll-card:after {
 		position: absolute;
@@ -221,14 +264,14 @@ footer.skill-website-footer a:hover,.reserved a:hover {
     	width: 100%;
     	height: 100%;
     	display: block;
-    	background: linear-gradient(0deg, #333 33%, rgba(158, 25, 25, 0) 66%);
+    	background: linear-gradient(0deg, #000 30%, rgba(158, 25, 25, 0) 70%);
     	mix-blend-mode: multiply;
     	opacity: .65;
-		border-radius: 10px;
+		border-radius: 15px;
 	}
     .scroll-card img {
       width: 100%;
-      border-radius: 8px;
+      border-radius: 15px;
 	  position: absolute;
 	  top: 0px;
 	  left: 0px;
@@ -237,20 +280,131 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	  height: 100%;
 	  object-fit: cover;
     }
+	.job-outer {
+		display: flex;
+    	padding: 12px;
+    	border-radius: 16px;
+		border: 1px solid transparent;
+		transition: all 0.2s ease;
+	}
+	.job-outer:hover {
+    	border: 1px solid #004aad;
+	}
+	.search-result.scroll-card img {
+		position: unset;
+	}
+	.search-result {
+		min-width: unset;
+		margin-right: 0px;
+	}
+	.search-result.scroll-card:after {
+    left: 12px;
+    right: 12px;
+	width: unset;
+	bottom: 12px;
+    top: 12px;
+    height: unset;
+}
+.search-rslt {
+	row-gap: 30px;
+}
+.switch-field {
+	display: flex;
+	border-right: 1px solid #c4c4c4;
+    padding-right: 20px;
+	align-items: center;
+}
 
-    .scroll-card:hover {
+.switch-field input {
+	position: absolute !important;
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	width: 1px;
+	border: 0;
+	overflow: hidden;
+}
 
-    }
+.regular-form .switch-field label {
+	background-color: #f5f5f5;
+	color: #000000b3;
+	font-size: 14px;
+	line-height: 1;
+	text-align: center;
+	padding: 10px 16px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	/* box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1); */
+	transition: all 0.1s ease-in-out;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
 
-    @keyframes marquee-left {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
+.switch-field label:hover {
+	cursor: pointer;
+}
 
+.switch-field input:checked + label {
+    background-color: #004aad;
+    box-shadow: none;
+    color: #fff;
+}
+
+.switch-field label:first-of-type {
+	border-radius: 8px 0 0 8px;
+	margin: 0px;
+	min-width: 85px;
+}
+
+.switch-field label:last-of-type {
+	border-radius: 0 8px 8px 0;
+	margin: 0px;
+	min-width: 85px;
+}
+
+
+.detail-job-result {
+	border: 1px solid rgba(6, 18, 36, 0.1);
+    padding: 29px 33px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0px 9px 26px 0px rgba(31, 31, 51, 0.06);
+	position: sticky;
+	top: 110px;
+}
+.detail-job-result h4 {
+	font-size: 20px;
+    margin-bottom: 2px;
+}
+.detail-job-result span {
+	color: #77838f;
+	font-size: 15px;
+}
+.applying-job {
+	display: flex;
+	justify-content: space-between;
+}
+.job-detail-page {
+	display: flex;
+	margin-bottom: 20px;
+	column-gap: 12px;
+	/* align-items:center; */
+}
+div.job-detail-page:last-child {
+	margin-bottom: 0px;
+}
+.detail-job-result img {
+	margin-top: 4px;
+}
+.job-description {
+	border-radius: 10px;
+    border: 1px solid #e2e4e6;
+    box-shadow: 0px 4px 9px -1px rgba(19, 16, 34, 0.03);
+    padding: 24px;
+    margin-bottom: 30px;
+}
+.save-job {
+	    border: 1px solid rgba(6, 18, 36, 0.1) !important;
+}
     /* Pause on hover */
     .marquee-container:hover .marquee-left,
     .marquee-container:hover .marquee-right {
@@ -259,12 +413,21 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 
 .search-outside {
 	border: 1px solid #c4c4c4;
-    border-radius: 10px;
+    border-radius: 15px;
     padding: 10px;
 	display: flex;
 	column-gap: 20px;
+	background-color:#fff;
+	box-shadow: 0 2px 10px 2px hsl(0deg 0% 0% / 15%);
 }
-.search-outside select{
+.search-outside .job-search .form-control {
+    font-size: 17px;
+    padding: .5rem 1.35rem !important;
+}
+.dream-job {
+	margin-bottom: 30px;
+}
+/* .search-outside select{
     border-right: 0px;
     border-bottom: 0px;
     border-top: 0px;
@@ -275,10 +438,10 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 .search-outside select:focus {
 	box-shadow: unset;
 	border-color: #ced4da;
-}
+} */
 .search-outside .search-btn {
 	background-color: #004aad;
-    padding: 10px 20px;
+    padding: 8px 20px;
     border-radius: 9px;
     min-width: 110px;
 	color: #fff;
@@ -299,7 +462,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 }
 .job-search .bi-search {
 	position: absolute;
-    top: 15px;
+    top: 13px;
     left: 4px;
     line-height: normal;
 }
@@ -5131,6 +5294,9 @@ a.primary-btn{
 .result-count{
 	position: absolute;
     left: 0px;
+}
+.showing-result {
+	position: unset;
 }
 .btn-secondary{
     color: #fff;
