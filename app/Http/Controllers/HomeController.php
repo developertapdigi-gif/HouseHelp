@@ -21,15 +21,27 @@ class HomeController  extends Controller
 	    $duplicateIndex = 1;
 	
 	    for ($i = 0; $i < $recordsToAdd; $i++) {
-	        $randomProduct = $jobs->random();     
-	        $duplicateProduct = new Job($randomProduct->getAttributes());    
-	        $duplicateProduct->duplicate_id = $duplicateIndex++;
-	        $jobs->push($duplicateProduct);
+	        $randomJob = $jobs->random();     
+	        $duplicateJob = new Job($randomJob->getAttributes());    
+	        $duplicateJob->duplicate_id = $duplicateIndex++;
+	        $jobs->push($duplicateJob);
 	    }
 	}
     $settings = Setting::first();
     $traders = User::where('user_type', 3)->where('first_name', '!=', '')->get();
-       return view('website.home',compact('jobs','traders'));
+    if ($traders->count() < $minimumRecords) {
+	    $recordsToAdd = $minimumRecords - $traders->count();
+	    $duplicateIndex = 1;
+	
+	    for ($i = 0; $i < $recordsToAdd; $i++) {
+	        $randomtrader = $traders->random();     
+	        $duplicateTrader = new Job($randomtrader->getAttributes());    
+	        $duplicateTrader->duplicate_id = $duplicateIndex++;
+	        $traders->push($duplicateTrader);
+	    }
+	}
+
+    return view('website.home',compact('jobs','traders'));
     }
 
     public function about(){
