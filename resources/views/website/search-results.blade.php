@@ -44,7 +44,7 @@ Search Results
 <div class="container">
   <div class="marquee-container">
     <div class="row search-rslt">
-      @if($text == 1)
+     <!--  @if($text == 1) -->
       @if(count($jobs))
       @foreach($jobs as $_job)
       @php
@@ -74,7 +74,7 @@ Search Results
       @else
       No Result Found
       @endif
-      @elseif($text == 2)
+      <!-- @elseif($text == 2) -->
       @if(count($traders))
       @foreach($traders as $_trader)
       @php
@@ -100,7 +100,7 @@ Search Results
       @else
       No Result Found
       @endif
-      @endif
+      <!-- @endif -->
     </div>
   </div>
   <!-- Pagination -->
