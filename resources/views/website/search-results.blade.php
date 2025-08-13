@@ -22,7 +22,7 @@ Search Results
       <div class="row justify-content-center">
         <div class="col-8 search-outside">
           <div class="input-group job-search">
-            <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']}}">
+            <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']??''}}">
             <i class="bi bi-search"></i>
           </div>
           <!-- <select class="form-select" name="search_type">

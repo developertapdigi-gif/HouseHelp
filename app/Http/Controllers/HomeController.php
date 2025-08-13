@@ -93,11 +93,12 @@ class HomeController  extends Controller
         $searchType     = $request->input('search_type');    
         $traderResults  = null;
         $jobResults     = null;    
-	$skilIds = [];
-        foreach(explode(" ",$searchTerm) as $explodesearcterm){
-            $skill = SkillCategory::where('name', 'like', '%' . $explodesearcterm . '%')->pluck('id')->toArray();
-            array_push($skilIds,$skill);
+	    $searchTerms    = explode(" ", $searchTerm);
+        $query          = SkillCategory::query();
+        foreach ($searchTerms as $term) {
+            $query->orWhere('name', 'like', '%' . $term . '%');
         }
+        $skilIds = $query->pluck('id')->toArray();
         switch ($searchType) {
             case 1:
                 $jobResults = Job::query()
@@ -105,7 +106,7 @@ class HomeController  extends Controller
                     ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
-                              $query->when(!empty($skilIds), function ($q) use ($skilIds) {
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
                                 $q->orWhereIn('skill_category', $skilIds);
                             });
                     })
@@ -121,7 +122,7 @@ class HomeController  extends Controller
                               ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
                               ->orWhere('email', 'like', '%' . $searchTerm . '%')
                               ->orWhere('address', 'like', '%' . $searchTerm . '%');
-                              $query->when(!empty($skilIds), function ($q) use ($skilIds) {
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
                                 $q->orWhereIn('skill_category_id', $skilIds);
                             });
                     })
