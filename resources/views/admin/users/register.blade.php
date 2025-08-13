@@ -15,10 +15,10 @@ $model = Setting::setting();
     <body>  
         <main role="main" class="container-fluid full-height">
             <div class="row full-height">
-                <div class="col-md-6 col-lg-6 col-sm-12 ps-0 pe-0">
+                <div class="col-lg-6 col-12 ps-0 pe-0">
                     <div class="left-login-section">
-                        <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-sm-block d-md-none"/>
+                        <a href="/" class = "d-flex justify-content-center mb-3"> 
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-md-block d-lg-none" />
                         </a>
                         <div class="left-login-top-text">
                             <h1>
@@ -32,14 +32,14 @@ $model = Setting::setting();
                     </div>
 
                 </div>
-                <div class="col-md-6 col-lg-6 col-sm-12  relative-box white-background">
+                <div class=" col-lg-6 col-12  relative-box white-background">
                 @include('flash-message')
                     <div class="right-login-section register-right-section">
                         <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-md-block"/>
+                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-lg-block" />
                         </a>
                         <div class="login-user-details">
-                            Register
+                            <h4> Register </h4>
                             <form role="form" action="{{ route('user.registerpost') }}" method="POST" class="login-form" id="createform">
                                 @csrf
                                 <div class="row">
@@ -120,7 +120,7 @@ $model = Setting::setting();
                                </form>
                         </div>
                     </div>
-                    <div class="reserved">  
+                    <div class="reserved terms">  
                     <p><a href="{{route('termsCondition')}}">Terms and Conditions</a> </p>
                     <p>All Rights Reserved by {{$model['name_of_website']}} </p></div>
                 </div>

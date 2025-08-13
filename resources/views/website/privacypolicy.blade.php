@@ -20,9 +20,9 @@ Privacy Policy
     </div>
 
     <div class="container">
-        <div class="mid-content skill-about-content no-side-padding">
+        <div class="mid-content skill-about-content">
             <div class="row">
-                <div class="about-detail">
+                <div class="about-detail privacy_plcy">
                 <h4>Introduction </h4>
                 <hr class="privacy-border">
                         <p>This Privacy Policy applies to all personal information collected by Tradehook 
@@ -231,14 +231,14 @@ Privacy Policy
                     <p>We encourage diversity in hiring of women and underrepresented groups </p>
                 
                    
-                        <div class="d-md-flex mt-5">
+                        <div class="d-flex mt-md-5 mt-4 about-download">
                             <a href="#">
                               <div class="applestore whitestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
                                 <i class="bi bi-apple blue-icn"></i>
                                 <div>
-                                  <p>Download on the</p>
+                                  <p>Download on the</p> 
                                   <b>Apple Store</b>
-                                </div>
+                                </div> 
                               </div>
                   
                             </a>

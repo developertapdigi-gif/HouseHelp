@@ -7,6 +7,7 @@ $model = Setting::setting();
 
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <link href="{{ $model['favicon'] }}" rel="icon" type="image/x-icon">
   <title>@yield('title') | {{$model['name_of_website']}}</title>
@@ -14,7 +15,7 @@ $model = Setting::setting();
   <meta content="" name="keywords">
   <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}" rel="stylesheet">
   <link href="{{ asset('css/slider.css') }}" rel="stylesheet">
   <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
 
@@ -44,7 +45,7 @@ $model = Setting::setting();
              <li class="mobile-content"><a  style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;"  class="btn btn-primary ms-1 me-1" href="{{  route('dashboard') }}">Dashboard</a></li>
              @endauth
              @guest
-            <li class="mobile-content"><a style="color:#fff; text-align:center; margin-left:5px; margin-right:5px;" class="btn btn-primary ms-1 me-1"  href="{{ route('user.login') }}">Login</a></li>
+            <li class="mobile-content"><a style="color:#fff; text-align:center;  margin-right:5px;" class="btn btn-primary me-1"  href="{{ route('user.login') }}">Login</a></li>
             <li class="mobile-content"><a  style="color:#fff; text-align:center" class="btn btn-primary btn-black text-decoration-none" href="{{ route('user.register') }}">Register</a></li>
             @endguest
 
@@ -71,7 +72,7 @@ $model = Setting::setting();
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-4 col-lg-3 footer-logo">
-        <a href="/"><img src="{{ $model['website_logo'] }}" /></a>
+        <a href="/"><img src="{{ $model['website_logo'] }}"/></a>
         </div>
         <div class="col-md-5 col-lg-7 text-center">
           Need Support? - <b>{{$model['support_email']}}</b>

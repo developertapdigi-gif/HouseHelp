@@ -55,6 +55,8 @@ class JobController extends Controller
         }else if($request->type==$text[1]){ // open
            // $condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
            $condition .= " and (DATE(end_date) >= '$today' and status IN (1,2) and is_hired!=1)";
+        }elseif($request->type==$text[6]){
+            $condition .= " and status = 7 ";
         }else{ // draft
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status=0";
         }    
@@ -80,6 +82,15 @@ class JobController extends Controller
         }else{
             $agency_id = $user->agency_id;
             $sub_user = 1;
+        }
+        if(User::ROLE['admin']){
+            $company_address = Auth::user()->address;
+            $company_latitude = Auth::user()->latitude;
+            $company_longitude = Auth::user()->longitude;
+            $experience_range = Badge::getAllBadges();
+            $status = Job::STATUS;
+            $categories =SkillCategory::getAllSkillCategoryCreate();
+            return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
         }
         $subcription = AgencySubscription::where('agency_id',$agency_id)->whereDate('end_date','>=',Carbon::today())->first();        
         if($subcription){
@@ -175,10 +186,14 @@ class JobController extends Controller
                 
                 
             }   
-            unset($input['other_skill']);   
-       $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
-            if(!empty($subscription) && $request->status != 0){
-                $subscription->increment('used_job_qty', 1);
+            unset($input['other_skill']);
+           // $input['agency_id']="";
+            //echo'<pre>';print_r($request->all());die;  
+            if(!User::ROLE['admin']){ 
+                $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
+                        if(!empty($subscription) && $request->status != 0){
+                            $subscription->increment('used_job_qty', 1);
+                        }
             }
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
@@ -495,6 +510,8 @@ class JobController extends Controller
         }else if($request->job_status==$text[1]){ //open
             //$condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
             $condition .= " and (DATE(end_date) >= '$today' and status IN (1,2) and is_hired!=1)";
+        }elseif($request->job_status==$text[6]){
+            $condition .= " and status = 7 ";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }

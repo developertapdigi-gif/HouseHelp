@@ -36,7 +36,7 @@
                     @php  
                     $col = '';             
                            if(Auth::user()->user_type == '1'){
-                              $col = 'col-4';
+                              $col = 'col-6';
                            }else{
                               $col = 'col-6';
                            }                           
@@ -67,16 +67,7 @@
               </div>
               <div class="{{$col}}">
                     @hasrole('admin')
-                        <label class="form-label">Agency<span class="text-danger">*</span></label>
-                            <div class="input-group">
-                            <select name="agency_id" class="form-control form-select @error('agency_id') is-invalid @enderror" aria-label="agency_id" id="agency_id">
-                            <option value="">Select Agency</option>
-                            @foreach ($agencies as $agency)
-                                <option value="{{ $agency->id}}" @if($agency->id == old('agency_id')) {{ 'selected' }} @endif>{{ $agency->first_name }}</option>
-                            @endforeach
-
-                        </select>
-                        </div>
+                        <input type="hidden" id="agency_id" name="agency_id" value="{{Auth::user()->id}}">
                     @else
                         <input type="hidden" id="agency_id" name="agency_id" value="{{Auth::user()->user_type == 4?Auth::user()->agency_id:Auth::user()->id}}">
                     @endhasrole
@@ -95,8 +86,15 @@
                 </div>
                 </div>
             <div class="row">
-
-                <div class="col-4">
+                           @php  
+                            $col = '';             
+                           if(Auth::user()->user_type == '1'){
+                              $col = 'col-6';
+                           }else{
+                              $col = 'col-4';
+                           }                           
+                        @endphp
+                <div class="{{$col}}">
                     <label class="form-label">Experience Range<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <select name="experiance_range" class="form-control form-select @error('experiance_range') is-invalid @enderror" aria-label="experiance_range" id="experiance_range">
@@ -111,7 +109,7 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                   </div>
-              <div class="col-4">
+              <div class="{{$col}}">
                 <label class="form-label">Number of Tradies<span class="text-danger">*</span></label>
                 <div class="input-group">
                   <input id="number_of_employees" name="number_of_employees" min="1" class="form-control @error('number_of_employees') is-invalid @enderror" type="number" value="{{ old('number_of_employees') }}">
@@ -120,7 +118,10 @@
                     <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="col-4">
+              <div class="{{$col}}">
+                @hasrole('admin')
+                <input type="hidden" id="status" name="status" value="7">
+                @else
                     <label class="form-label">Status<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <select name="status" class="form-control form-select @error('status') is-invalid @enderror" aria-label="status" id="status">                       
@@ -133,6 +134,7 @@
                     @error('status')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
+                 @endhasrole
                 </div>
             </div>
             <div class="row">

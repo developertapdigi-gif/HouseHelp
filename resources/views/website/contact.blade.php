@@ -72,7 +72,7 @@ $model = Setting::setting();
                             <textarea type="text" class="form-control @error('message') is-invalid @enderror" id="messageInput" placeholder="Message *" col="5" name="message"></textarea>
                             <div class="invalid-feedback" id="messageError"></div>
                         </div>                        
-                        <button type="submit" class="btn btn-primary mt-lg-4 mt-md-3 mt-2 w-100" id="statussubmit">Send Message</button>
+                        <button type="submit" class="btn btn-primary mt-lg-4 mt-md-3 mt-2 w-100" id="statussubmit2">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -98,79 +98,81 @@ $model = Setting::setting();
 <script src="{{asset('js/sweetalert.min.js')}}"></script>
 <script src="{{asset('js/jquery.validate.min.js')}}"></script>
 <script type="text/javascript">
-    var createform = $('#createform');
-   createform.validate({
-       ignore: [],
-       rules: {
-        first_name: {
-               required: true,
-               minlength: 3,
-           },
-           last_name: {
-               required: true,
-               minlength: 3,
-           },
-           email: {
-               required: true,
-           },
-           phone: {
-               required: false,
-           },
-           subject: {
-               required: true,
-           },
-           message: {
-               required: true,
-               minlength: 3,
-           },
-       },
-   
-       submitHandler: function(form) {
-        $('#createform').submit(function (e) {
-        e.preventDefault();
-        $('#statussubmit').attr("disabled", true).text("Please wait..!");      
-        var form = $("#createform");
-        var formData = new FormData(form[0]);
-        $(".invalid-feedback").text("");
-        $("#createform input").removeClass("is-invalid");
-        $('.loader').show();
-        $.ajax({
-            method: "POST",
-            processData: false,
-            contentType: false,
-            url:form.attr('action'),
-            data: formData,
-            success: (response) =>{
-             $('.loader').hide();
-              if(response.status==200){
-                $('form#createform').trigger("reset");
-                $('#statussubmit').attr("disabled", false).text("Submit");                            
-                  Swal.fire({                       
-                   icon: "success",
-                   title: "Success!",
-                   text: response.message,
-                   timer:3000
-                 });     
-                ajax_table.ajax.reload();
-              }
+    $(document).ready(function() {
+        var createform = $('#createform');
+        var isSubmitting = false; // Flag to track submission state
+        
+        createform.validate({
+            ignore: [],
+            rules: {
+                first_name: {
+                    required: true,
+                    minlength: 3,
+                },
+                last_name: {
+                    required: true,
+                    minlength: 3,
+                },
+                email: {
+                    required: true,
+                },
+                phone: {
+                    required: false,
+                },
+                subject: {
+                    required: true,
+                },
+                message: {
+                    required: true,
+                    minlength: 3,
+                },
             },
-            error: (response) => {
-                 $('.loader').hide();
-                $('#statussubmit').attr("disabled", false).text("Submit");
-                if(response.status === 422) {
-                    var errors = $.parseJSON(response.responseText).errors;
-                    Object.keys(errors).forEach(function (key) {                
-                        $("#" + key + "Input").addClass("is-invalid");
-                        $("#" + key + "Error").text(errors[key][0]);
-                    });
-                } else {
-                   window.location.reload();
-                }
+            submitHandler: function(form) {
+                if (isSubmitting) return false; // Block if already submitting
+                
+                // Disable button and set submission flag
+                isSubmitting = true;
+                $('#statussubmit').attr("disabled", true).text("Sending...");
+                
+                var formData = new FormData(form);
+                $(".invalid-feedback").text("");
+                $("input, textarea", form).removeClass("is-invalid");
+                $('.loader').show();
+                $.ajax({
+                    method: "POST",
+                    processData: false,
+                    contentType: false,
+                    url: $(form).attr('action'),
+                    data: formData,
+                    success: (response) => {
+                        $('.loader').hide();
+                        if(response.status == 200) {
+                            form.reset();
+                            Swal.fire({
+                                icon: "success",
+                                title: "Success!",
+                                text: response.message,
+                                timer: 3000
+                            });
+                        }
+                    },
+                    error: (response) => {
+                        if(response.status === 422) {
+                            var errors = response.responseJSON.errors;
+                            Object.keys(errors).forEach(function (key) {
+                                $("#" + key + "Input").addClass("is-invalid");
+                                $("#" + key + "Error").text(errors[key][0]);
+                            });
+                        }
+                    },
+                    complete: () => {
+                        // Always re-enable after request finishes
+                        isSubmitting = false;
+                        $('#statussubmit').attr("disabled", false).text("Send Message");
+                    }
+                });
             }
-        })
-});
-       }
-   });
-
+        });
+    });
 </script>
 @endsection
