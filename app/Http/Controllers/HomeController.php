@@ -15,6 +15,18 @@ class HomeController  extends Controller
 	public function index()
     {  
        $jobs =  Job::whereRaw("status=7")->orderby('id', 'asc')->get();
+       $minimumRecords = 100;
+       if ($jobs->count() < $minimumRecords) {
+	    $recordsToAdd = $minimumRecords - $jobs->count();
+	    $duplicateIndex = 1;
+	
+	    for ($i = 0; $i < $recordsToAdd; $i++) {
+	        $randomProduct = $jobs->random();     
+	        $duplicateProduct = new Job($randomProduct->getAttributes());    
+	        $duplicateProduct->duplicate_id = $duplicateIndex++;
+	        $jobs->push($duplicateProduct);
+	    }
+	}
        return view('website.home',compact('jobs'));
     }
 
@@ -81,16 +93,20 @@ class HomeController  extends Controller
         $searchType     = $request->input('search_type');    
         $traderResults  = null;
         $jobResults     = null;    
-        $skill = SkillCategory::where('name', 'like', '%' . $searchTerm . '%')->pluck('id')->toArray();
+	$skilIds = [];
+        foreach(explode(" ",$searchTerm) as $explodesearcterm){
+            $skill = SkillCategory::where('name', 'like', '%' . $explodesearcterm . '%')->pluck('id')->toArray();
+            array_push($skilIds,$skill);
+        }
         switch ($searchType) {
             case 1:
                 $jobResults = Job::query()
                     ->where('status', '>', 0)
-                    ->where(function ($query) use ($searchTerm,$skill) {
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
-                              $query->when(!empty($skill), function ($q) use ($skill) {
-                                $q->orWhereIn('skill_category', $skill);
+                              $query->when(!empty($skilIds), function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category', $skilIds);
                             });
                     })
                     ->orderBy('id', 'desc')
@@ -100,13 +116,13 @@ class HomeController  extends Controller
                 $traderResults = User::query()
                     ->where('user_type', 3)
                     ->where('first_name', '!=', '')
-                    ->where(function ($query) use ($searchTerm,$skill) {
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('first_name', 'like', '%' . $searchTerm . '%')
                               ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
                               ->orWhere('email', 'like', '%' . $searchTerm . '%')
                               ->orWhere('address', 'like', '%' . $searchTerm . '%');
-                              $query->when(!empty($skill), function ($q) use ($skill) {
-                                $q->orWhereIn('skill_category_id', $skill);
+                              $query->when(!empty($skilIds), function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category_id', $skilIds);
                             });
                     })
                     ->orderBy('id', 'desc')
