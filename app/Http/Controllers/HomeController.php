@@ -21,13 +21,27 @@ class HomeController  extends Controller
 	    $duplicateIndex = 1;
 	
 	    for ($i = 0; $i < $recordsToAdd; $i++) {
-	        $randomProduct = $jobs->random();     
-	        $duplicateProduct = new Job($randomProduct->getAttributes());    
-	        $duplicateProduct->duplicate_id = $duplicateIndex++;
-	        $jobs->push($duplicateProduct);
+	        $randomJob = $jobs->random();     
+	        $duplicateJob = new Job($randomJob->getAttributes());    
+	        $duplicateJob->duplicate_id = $duplicateIndex++;
+	        $jobs->push($duplicateJob);
 	    }
 	}
-       return view('website.home',compact('jobs'));
+    $settings = Setting::first();
+    $traders = User::where('user_type', 3)->where('first_name', '!=', '')->get();
+    if ($traders->count() < $minimumRecords) {
+	    $recordsToAdd = $minimumRecords - $traders->count();
+	    $duplicateIndex = 1;
+	
+	    for ($i = 0; $i < $recordsToAdd; $i++) {
+	        $randomtrader = $traders->random();     
+	        $duplicateTrader = new Job($randomtrader->getAttributes());    
+	        $duplicateTrader->duplicate_id = $duplicateIndex++;
+	        $traders->push($duplicateTrader);
+	    }
+	}
+
+    return view('website.home',compact('jobs','traders'));
     }
 
     public function about(){
@@ -103,6 +117,7 @@ class HomeController  extends Controller
             case 1:
                 $jobResults = Job::query()
                     ->where('status', '>', 0)
+                    //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
                     ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
@@ -162,7 +177,9 @@ class HomeController  extends Controller
         $recent_jobs = $job_result = $trader_results = '';
         if($text == 1){
              $job_result = Job::find($id);
-             $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")->limit(4)->get();
+             $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")
+             //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+             ->limit(4)->get();
         }elseif($text == 2){
             $trader_results = User::find($id);
             $recent_jobs = User::whereRaw("(id!=$trader_results->id) and (skill_category_id = $trader_results->skill_category_id)")->limit(4)->get();
