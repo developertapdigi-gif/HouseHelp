@@ -111,7 +111,7 @@ Search Results
         <div class="pagination__row">
           @if($jobs)
           {{ $jobs->onEachSide(5)->withQueryString()->links() }}
-          @else
+          @elseif($traders)
           {{ $traders->onEachSide(5)->withQueryString()->links() }}
           @endif
         </div>

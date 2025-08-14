@@ -40,8 +40,10 @@ class HomeController  extends Controller
 	        $traders->push($duplicateTrader);
 	    }
 	}
-
-    return view('website.home',compact('jobs','traders'));
+    $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
+    $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
+    //echo'<pre>';print_r($mixtraders);die;
+    return view('website.home',compact('jobs','traders','mixjobs','mixtraders'));
     }
 
     public function about(){
@@ -113,6 +115,9 @@ class HomeController  extends Controller
             $query->orWhere('name', 'like', '%' . $term . '%');
         }
         $skilIds = $query->pluck('id')->toArray();
+        if(empty($searchTerm) && empty($searchType)){
+            $searchType = 1;
+        }
         switch ($searchType) {
             case 1:
                 $jobResults = Job::query()
@@ -146,13 +151,41 @@ class HomeController  extends Controller
                 break;
 
             default:
-                // default code if any
+            $mixdata = 1;
+                 $mixjobResults = Job::query()
+                    ->where('status', '>', 0)
+                    //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
+                        $query->where('title', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('location', 'like', '%' . $searchTerm . '%');
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category', $skilIds);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
+                    $mixtraderResults = User::query()
+                    ->where('user_type', 3)
+                    ->where('first_name', '!=', '')
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
+                        $query->where('first_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('email', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('address', 'like', '%' . $searchTerm . '%')
+                              ->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc');
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category_id', $skilIds);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
                 break;
         }
         return view('website.search-results', [
             'traders' => $traderResults,
             'jobs' => $jobResults,
             'text' => $searchType,
+            'mixdata'=>$mixdata ?? 0
         ]);
 }
 
