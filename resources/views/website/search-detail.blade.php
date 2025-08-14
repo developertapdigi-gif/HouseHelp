@@ -4,20 +4,6 @@ Search Details
 @endsection
 @section('content')
 
-
-<!-- <div class="top-content banner-outer">
-  <div class="row skill-title text-center">
-    <h1>
-      Search Details
-    </h1>
-
-
-    <ul class="skill-breadcrumbs d-flex justify-content-center">
-      <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
-      <li>Search Results</li>
-    </ul>
-  </div>
-</div> -->
 <br>
 <div class="container service-section-margin">
   @if($text == 1)
@@ -33,11 +19,17 @@ Search Details
         @endphp
         <img src="{{$thumbnail}}" width="100%">
         <div class="job-description mt-5">
+          <h2>Job Title</h2>
+          <p>{{ucfirst($job->title)}}
+          </p>
+        </div>
+        @if($job->note)
+        <div class="job-description mt-5">
           <h2>Job Description</h2>
           <p>{{$job->note}}
           </p>
         </div>
-
+        @endif
         <div class="job-description">
           <h2>Skill & Experience</h2>
           <ul>
@@ -163,27 +155,38 @@ Search Details
       if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
       $thumbnail = asset($trader->profile_picture );
       }else{
-      $thumbnail = url('/').'/images//no-image.png';
+      $thumbnail = url('/').'/images/icons/Profile.svg';
       }
       @endphp
-    <div class="row">
+      <div class="row">
+      @foreach ($trader->posts as $post)
+      @php $media = $post->oneImageOrVideo; @endphp
+      @if ($media)
+        @if ($media->type === 1)
         <div class="col-lg-4">
-          <img src="{{$thumbnail}}" width="100%">
+          <img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%">
         </div>
-
-         <div class="col-lg-4">
-          <img src="{{$thumbnail}}" width="100%">
+        @elseif ($media->type === 2)
+            
+            <div class="col-lg-4">
+          <video width="300" controls>
+                <source src="{{ asset($media->path) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
         </div>
-
-         <div class="col-lg-4">
-          <img src="{{$thumbnail}}" width="100%">
-        </div>
+        @endif
+    @else
+        
+    @endif
+      @endforeach
+      
+        
       </div>
-      <div class="job-description mt-5">
+      <!-- <div class="job-description mt-5">
         <h2>Info</h2>
         <p>ABN (Australian Business number) : {{$trader->abn_acn??"NA"}}
         </p>
-      </div>
+      </div> -->
       <div class="job-description">
         <h2>Skill & Experience</h2>
         <ul>

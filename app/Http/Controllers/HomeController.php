@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
-use App\Models\{Setting,User,Job,SkillCategory};
+use App\Models\{Setting,User,Job,SkillCategory,Post,PostGallery};
 use App\Mail\ContactForm;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\PlansAddon;
@@ -181,7 +181,9 @@ class HomeController  extends Controller
              //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
              ->limit(4)->get();
         }elseif($text == 2){
-            $trader_results = User::find($id);
+            $trader_results = User::with(['posts' => function ($query) {
+                $query->with('oneImageOrVideo')->take(3);
+            }])->find($id);
             $recent_jobs = User::whereRaw("(id!=$trader_results->id) and (skill_category_id = $trader_results->skill_category_id)")->limit(4)->get();
         }
         return view('website.search-detail',[
