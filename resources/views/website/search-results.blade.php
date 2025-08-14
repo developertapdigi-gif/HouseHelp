@@ -6,7 +6,7 @@ Search Results
 
 
 <div class="top-content banner-outer">
-  <div class="row skill-title text-center">
+  <!-- <div class="row skill-title text-center">
     <h1>
       Search Results
     </h1>
@@ -16,10 +16,10 @@ Search Results
       <li><a href='/'>Home</a> <i class="bi bi-arrow-right"></i></li>
       <li>Search Results</li>
     </ul>
-  </div>
+  </div> -->
   <div class="container text-center pb-5">
     <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
-      <div class="row justify-content-center">
+      <div class="row justify-content-center skill-title">
         <div class="col-8 search-outside">
           <div class="input-group job-search">
             <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']??''}}">
@@ -42,7 +42,8 @@ Search Results
   </div>
 </div>
 <div class="container">
-  <div class="marquee-container">
+  <h3 class="mt-4 ms-3">Search Results</h3>
+  <div class="marquee-container pt-0">
     <div class="row search-rslt">
       @if($text == 1)
       @if(count($jobs))

@@ -5,7 +5,7 @@ Search Details
 @section('content')
 
 
-<div class="top-content banner-outer">
+<!-- <div class="top-content banner-outer">
   <div class="row skill-title text-center">
     <h1>
       Search Details
@@ -17,7 +17,8 @@ Search Details
       <li>Search Results</li>
     </ul>
   </div>
-</div>
+</div> -->
+<br>
 <div class="container service-section-margin">
   @if($text == 1)
   <div class="container service-section-margin">
@@ -174,7 +175,7 @@ Search Details
       <div class="job-description">
         <h2>Skill & Experience</h2>
         <ul>
-          <li>
+          <li>{{$trader->first_name . " " . $trader->last_name}}
             Skill Category : {{$trader->skillCategory?$trader->skillCategory->name:"NA"}}
           </li>
           <li>
@@ -191,7 +192,7 @@ Search Details
         <div class="d-flex">
           <img src="{{$thumbnail}}" width="40">
           <div>
-            <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
+            <h4></h4>
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
           </div>
         </div>

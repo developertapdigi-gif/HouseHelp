@@ -66,7 +66,7 @@ Home
       </div>
     </form>
   </div>
-  <div class ="container-fluid">
+  <div class ="container-fluid" id="jobs-home">
     <div class = "marquee-container">
       <div class="marquee-track marquee-left">
         @if($jobs)
@@ -91,6 +91,40 @@ Home
             <!-- <h5 class = "tradies">agency1</h5> -->
             <h4>${{$_job->minimum_price}} - ${{$_job->maximum_price}}</h4>
             <h5>{{mb_strimwidth($_job->location,0,30,'...')}}</h5>
+          </div>
+        </a>
+        </div>
+        @endforeach
+        @endif
+
+      </div>
+    </div>
+</div>
+<div class ="container-fluid d-none" id="trader-home">
+    <div class = "marquee-container">
+      <div class="marquee-track marquee-left">
+        @if($traders)
+        @foreach($traders as $_trader)
+        @php   
+          if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
+            $thumbnail = asset($_trader->profile_picture);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+          
+        <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$_trader->id,2]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$_trader->first_name . " " . $_trader->last_name}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <!-- <h4>${{$_trader->minimum_price}} - ${{$_trader->maximum_price}}</h4> -->
+            <h5>{{mb_strimwidth($_trader->address,0,30,'...')}}</h5>
           </div>
         </a>
         </div>
@@ -208,6 +242,20 @@ Home
 
   @section('script')
 <script type="text/javascript">
+  const selectedTypes = document.querySelectorAll('input[name="search_type"]');
+  selectedTypes.forEach(selectedType => {
+    selectedType.addEventListener('change', () => {
+      const selected = document.querySelector('input[name="search_type"]:checked');
+      console.log(selected);
+      if (selected.value == 1) {
+        $('#trader-home').addClass('d-none');
+        $('#jobs-home').removeClass('d-none');
+      }else if(selected.value == 2){
+        $('#jobs-home').addClass('d-none');
+        $('#trader-home').removeClass('d-none');
+      }
+    });
+  });
   document.addEventListener("DOMContentLoaded", function () {
     const marqueeTrack = document.querySelector(".marquee-track");
     const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
