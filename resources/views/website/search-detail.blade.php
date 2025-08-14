@@ -182,15 +182,14 @@ Search Details
       
         
       </div>
-      <!-- <div class="job-description mt-5">
-        <h2>Info</h2>
-        <p>ABN (Australian Business number) : {{$trader->abn_acn??"NA"}}
-        </p>
-      </div> -->
+      <div class="job-description mt-5">
+        <h2>{{$trader->first_name . " " . $trader->last_name}}</h2>
+        
+      </div>
       <div class="job-description">
         <h2>Skill & Experience</h2>
         <ul>
-          <li>{{$trader->first_name . " " . $trader->last_name}}
+          <li>
             Skill Category : {{$trader->skillCategory?$trader->skillCategory->name:"NA"}}
           </li>
           <li>
