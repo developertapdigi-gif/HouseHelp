@@ -163,10 +163,22 @@ Search Details
       if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
       $thumbnail = asset($trader->profile_picture );
       }else{
-      $thumbnail = url('/').'/images/icons/Profile.svg';
+      $thumbnail = url('/').'/images//no-image.png';
       }
       @endphp
-      <img src="{{$thumbnail}}" width="100%">
+    <div class="row">
+        <div class="col-lg-4">
+          <img src="{{$thumbnail}}" width="100%">
+        </div>
+
+         <div class="col-lg-4">
+          <img src="{{$thumbnail}}" width="100%">
+        </div>
+
+         <div class="col-lg-4">
+          <img src="{{$thumbnail}}" width="100%">
+        </div>
+      </div>
       <div class="job-description mt-5">
         <h2>Info</h2>
         <p>ABN (Australian Business number) : {{$trader->abn_acn??"NA"}}
@@ -202,8 +214,8 @@ Search Details
     </div>
   </div>
   <div class="marquee-container">
-    <div class="row search-rslt">
-      <h3>Similar Traders</h3>
+    <div class="row">
+      <h3 class="mb-2">Similar Traders</h3>
       @if($recent_jobs)
       @foreach($recent_jobs as $_recent_job)
       @php
@@ -213,7 +225,7 @@ Search Details
       $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
       }
       @endphp
-      <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result">
+      <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
 
         <img src="{{$thumbnail}}" />
         <div class="job_tag">
@@ -229,6 +241,8 @@ Search Details
 
     </div>
   </div>
+</div>
+    </div>
   @endif
 
 
