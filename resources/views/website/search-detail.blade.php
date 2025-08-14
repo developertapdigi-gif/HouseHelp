@@ -5,7 +5,7 @@ Search Details
 @section('content')
 
 
-<div class="top-content banner-outer">
+<!-- <div class="top-content banner-outer">
   <div class="row skill-title text-center">
     <h1>
       Search Details
@@ -17,7 +17,8 @@ Search Details
       <li>Search Results</li>
     </ul>
   </div>
-</div>
+</div> -->
+<br>
 <div class="container service-section-margin">
   @if($text == 1)
   <div class="container service-section-margin">

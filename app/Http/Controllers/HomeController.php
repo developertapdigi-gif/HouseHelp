@@ -117,6 +117,7 @@ class HomeController  extends Controller
             case 1:
                 $jobResults = Job::query()
                     ->where('status', '>', 0)
+                    //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
                     ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
@@ -176,7 +177,9 @@ class HomeController  extends Controller
         $recent_jobs = $job_result = $trader_results = '';
         if($text == 1){
              $job_result = Job::find($id);
-             $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")->limit(4)->get();
+             $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")
+             //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+             ->limit(4)->get();
         }elseif($text == 2){
             $trader_results = User::find($id);
             $recent_jobs = User::whereRaw("(id!=$trader_results->id) and (skill_category_id = $trader_results->skill_category_id)")->limit(4)->get();
