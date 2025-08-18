@@ -56,7 +56,7 @@ Home
               <option value = 2>Tradiees</option>
             </select> -->
             <div class="switch-field">
-              <input type="radio" id="radio-one" name="search_type" value="1" checked/>
+              <input type="radio" id="radio-one" name="search_type" value="1"/>
               <label for="radio-one">Jobs</label>
               <input type="radio" id="radio-two" name="search_type" value="2" />
               <label for="radio-two">Tradiees</label>
@@ -66,7 +66,7 @@ Home
       </div>
     </form>
   </div>
-  <div class ="container-fluid" id="jobs-home">
+  <div class ="container-fluid d-none" id="jobs-home">
     <div class = "marquee-container">
       <div class="marquee-track marquee-left">
         @if($jobs)
@@ -96,6 +96,61 @@ Home
         </div>
         @endforeach
         @endif
+
+      </div>
+    </div>
+</div>
+  <div class ="container-fluid" id="mix-home">
+    <div class = "marquee-container">
+      <div class="marquee-track marquee-left">
+        @foreach ($merged as $item)
+        @if ($item instanceof App\Models\User)
+        @php             if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+            $thumbnail = asset($item->profile_picture);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+            <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,2]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$item->first_name . " " . $item->last_name}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <!-- <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4> -->
+            <h5>{{mb_strimwidth($item->address,0,30,'...')}}</h5>
+          </div>
+        </a>
+        </div>
+         @elseif ($item instanceof App\Models\Job)
+         @php   
+          if($item->image && (File::exists(public_path($item->image)))){
+            $thumbnail = asset($item->image);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+            <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,1]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$item->SkillCategory?$item->SkillCategory->name:'NA'}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4>
+            <h5>{{mb_strimwidth($item->location,0,30,'...')}}</h5>
+          </div>
+        </a>
+        </div>
+        @endif
+    @endforeach
 
       </div>
     </div>
@@ -250,9 +305,11 @@ Home
       if (selected.value == 1) {
         $('#trader-home').addClass('d-none');
         $('#jobs-home').removeClass('d-none');
+        $('#mix-home').addClass('d-none');
       }else if(selected.value == 2){
         $('#jobs-home').addClass('d-none');
         $('#trader-home').removeClass('d-none');
+        $('#mix-home').addClass('d-none');
       }
     });
   });

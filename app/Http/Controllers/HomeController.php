@@ -40,8 +40,10 @@ class HomeController  extends Controller
 	        $traders->push($duplicateTrader);
 	    }
 	}
-
-    return view('website.home',compact('jobs','traders'));
+    $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
+    $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
+    $merged = $mixtraders->merge($mixjobs);
+    return view('website.home',compact('jobs','traders','mixjobs','mixtraders','merged'));
     }
 
     public function about(){
@@ -102,6 +104,149 @@ class HomeController  extends Controller
     }
     public function submitSearchForm(Request $request)
 {
+    $validated = $request->validate([
+        'search_input' => 'nullable|string|max:255',
+        'search_type' => 'nullable|integer|in:1,2,3',
+    ]);
+
+    $searchTerm = $validated['search_input'] ?? '';
+    $searchType = $validated['search_type'] ?? 1;
+    $results = null;
+    
+    // Get matching skill IDs
+    $skillIds = $this->getMatchingSkillIds($searchTerm);
+
+    switch ($searchType) {
+        case 1: // Jobs only
+            $results = $this->searchJobs($searchTerm, $skillIds);
+            break;
+            
+        case 2: // Traders only
+            $results = $this->searchTraders($searchTerm, $skillIds);
+            break;
+            
+        //case 3: // Combined results
+        default:
+            $results = $this->combinedSearch($searchTerm, $skillIds);
+            break;
+    }
+    
+    return view('website.search-results', [
+        'results' => $results,
+        'searchType' => $searchType,
+        'searchTerm' => $searchTerm,
+        'text' => $searchType,
+    ]);
+}
+
+private function getMatchingSkillIds(string $searchTerm): array
+{
+    if (empty(trim($searchTerm))) return [];
+
+    $terms = preg_split('/\s+/', $searchTerm, -1, PREG_SPLIT_NO_EMPTY);
+    
+    return SkillCategory::query()
+        ->where(function ($query) use ($terms) {
+            foreach ($terms as $term) {
+                $query->orWhere('name', 'like', "%{$term}%");
+            }
+        })
+        ->pluck('id')
+        ->toArray();
+}
+
+private function searchJobs(string $searchTerm, array $skillIds)
+{
+    $query = Job::with(['skillCategory', 'agency'])
+        ->where('status', '>', 0)
+        ->orderByDesc('created_at');
+
+    $this->applySearchConditions($query, $searchTerm, $skillIds, [
+        'title', 'location'
+    ], 'skill_category');
+
+    return $query->paginate(10);
+}
+
+private function searchTraders(string $searchTerm, array $skillIds)
+{
+    $query = User::with('skillCategory')
+        ->where('user_type', 3)
+        ->whereNotNull('first_name')
+        ->orderByDesc('created_at');
+
+    $this->applySearchConditions($query, $searchTerm, $skillIds, [
+        'first_name', 'last_name', 'email', 'address'
+    ], 'skill_category_id');
+
+    return $query->paginate(10);
+}
+
+private function combinedSearch(string $searchTerm, array $skillIds)
+{
+    $jobs = $this->searchJobs($searchTerm, $skillIds)->getCollection();
+    $traders = $this->searchTraders($searchTerm, $skillIds)->getCollection();
+
+    // Merge and transform results
+    $combined = $jobs->map(fn($job) => (object) [
+            'type' => 'job',
+            'id' => $job->id,
+            'title' => $job->title,
+            'name' => $job->skillCategory->name ?? 'NA',
+            'price_range' => "$job->minimum_price - $job->maximum_price",
+            'location' => $job->location,
+            'thumbnail' => $job->thumbnail,
+            'status' => $job->status,
+            'agency' => $job->agency->agency_name ?? 'NA',
+            'created_at' => $job->created_at
+        ])
+        ->merge($traders->map(fn($trader) => (object) [
+            'type' => 'trader',
+            'id' => $trader->id,
+            'title' => $trader->full_name,
+            'name' => $trader->first_name . ' ' . $trader->last_name,
+            'price_range' => null,
+            'location' => $trader->address,
+            'thumbnail' => $trader->thumbnail,
+            'rating' => $trader->over_all_rating,
+            'created_at' => $trader->created_at
+        ]))
+        ->sortByDesc('created_at');
+
+    // Create custom paginator
+    return new LengthAwarePaginator(
+        $combined->forPage(request('page', 1), 10),
+        $combined->count(),
+        10,
+        request('page', 1),
+        ['path' => request()->url(), 'query' => request()->query()]
+    );
+}
+
+private function applySearchConditions($query, string $searchTerm, array $skillIds, array $fields, string $skillColumn)
+{
+    if (empty(trim($searchTerm)) && empty($skillIds)) {
+        return;
+    }
+
+    $query->where(function ($q) use ($searchTerm, $skillIds, $fields, $skillColumn) {
+        $terms = preg_split('/\s+/', $searchTerm, -1, PREG_SPLIT_NO_EMPTY);
+        
+        if (!empty($terms)) {
+            foreach ($terms as $term) {
+                foreach ($fields as $field) {
+                    $q->orWhere($field, 'like', "%{$term}%");
+                }
+            }
+        }
+        
+        if (!empty($skillIds)) {
+            $q->orWhereIn($skillColumn, $skillIds);
+        }
+    });
+}
+    public function submitSearchForm2(Request $request)
+{
         
         $searchTerm     = $request->input('search_input');
         $searchType     = $request->input('search_type');    
@@ -113,6 +258,9 @@ class HomeController  extends Controller
             $query->orWhere('name', 'like', '%' . $term . '%');
         }
         $skilIds = $query->pluck('id')->toArray();
+        if(empty($searchTerm) && empty($searchType)){
+            $searchType = 1;
+        }
         switch ($searchType) {
             case 1:
                 $jobResults = Job::query()
@@ -146,32 +294,46 @@ class HomeController  extends Controller
                 break;
 
             default:
-                // default code if any
+            $mixdata = 1;
+                 $mixjobResults = Job::query()
+                    ->where('status', '>', 0)
+                    //->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
+                        $query->where('title', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('location', 'like', '%' . $searchTerm . '%');
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category', $skilIds);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
+                    $mixtraderResults = User::query()
+                    ->where('user_type', 3)
+                    ->where('first_name', '!=', '')
+                    ->where(function ($query) use ($searchTerm,$skilIds) {
+                        $query->where('first_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('last_name', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('email', 'like', '%' . $searchTerm . '%')
+                              ->orWhere('address', 'like', '%' . $searchTerm . '%')
+                              ->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc');
+                              $query->when(count($skilIds)>0, function ($q) use ($skilIds) {
+                                $q->orWhereIn('skill_category_id', $skilIds);
+                            });
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate(10);
                 break;
         }
         return view('website.search-results', [
             'traders' => $traderResults,
             'jobs' => $jobResults,
             'text' => $searchType,
+            'mixdata'=>$mixdata ?? 0
         ]);
 }
 
     
 
-    /* public function searchResult(Request $request){
-        /* $search = $request->input('query');
-        $trader_results=$job_result=0;
-        if(!empty($search)){
-            $trader_results = User::whereRaw("(first_name like '%$search%' or last_name like '%$search%' or email like '%$search%' or address like '%$search%') and user_type = 3 and first_name!=''")->get();
-            $job_result = Job::whereRaw("(title like '%$search%' or location like '%$search%')")->get();
-        } 
-        return view('website.search-results',
-            [
-            'traders'=>$trader_results,
-            'jobs'=>$job_result,
-            'status' => User::STATUS
-        ]);
-    } */
 
     public function showDetails($id,$text){
         $recent_jobs = $job_result = $trader_results = '';
@@ -192,6 +354,12 @@ class HomeController  extends Controller
             "recent_jobs"=>$recent_jobs,
             'text'=>$text
         ]);
+    }
+
+    public function showTraderPost(string $id)
+    {
+        $model  = Post::find($id);
+        return view('website.search-detail-view')->with(['model'=>$model]);
     }
 
 }

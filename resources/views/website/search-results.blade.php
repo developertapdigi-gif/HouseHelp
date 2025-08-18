@@ -43,83 +43,75 @@ Search Results
 </div>
 <div class="container">
   <h3 class="mt-4 ms-3">Search Results</h3>
-  <div class="marquee-container pt-0">
-    <div class="row search-rslt">
-      @if($text == 1)
-      @if(count($jobs))
-      @foreach($jobs as $_job)
-      @php
-      if($_job->image && (File::exists(public_path($_job->image)))){
-      $thumbnail = asset($_job->image);
-      }else{
-      $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
-      }
+  
+  @if($results->total() > 0)
+    <div class="marquee-container pt-0">
+      <div class="row search-rslt">
+        @foreach($results as $item)
+          @php
+          if($item->image && (File::exists(public_path($item->image)))){
+            $thumbnail = asset($item->image);
+          }elseif($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+            $thumbnail = asset($item->profile_picture);
+          }else{
+          $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }
       @endphp
-      <a href="{{route('get.resultdetail', [$_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
-        <img src="{{$thumbnail}}" />
-        @if($_job->status != 7)
-        <div class="job_tag">
-          <span>New</span>
-        </div>
-        @endif
-        <div class="job_card">
-          <h3>{{$_job->SkillCategory?$_job->SkillCategory->name:'NA'}}</h3>
-           @if($_job->status != 7)
-            <h5 class="tradies">{{$_job->agency?$_job->agency->agency_name:"NA"}}</h5>
+          <a href="{{ route('get.resultdetail', [$item->id, $text]) }}" 
+             class="col-lg-3 scroll-card search-result job-outer">
+            <img src="{{ $thumbnail }}" alt="{{ $text === 1 ? 'Job' : 'Trader' }} Image">
+            
+            @if($item->type === 'job' && $item->status != 7)
+              <div class="job_tag"><span>New</span></div>
             @endif
-          <h4>${{$_job->minimum_price}} - ${{$_job->maximum_price}}</h4>
-          <h5>{{mb_strimwidth($_job->location,0,30,'...')}}</h5>
-        </div>
-      </a>
-      @endforeach
-      @else
-      No Result Found
-      @endif
-      @elseif($text == 2)
-      @if(count($traders))
-      @foreach($traders as $_trader)
-      @php
-      if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
-      $thumbnail = asset($_trader->profile_picture);
-      }else{
-      $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
-      }
-      @endphp
-      <a href="{{route('get.resultdetail', [$_trader->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
-        <img src="{{$thumbnail}}" />
-        <!-- <div class="job_tag">
-          <span>New</span>
-        </div> -->
-        <div class="job_card">
-          <h3>{{$_trader->first_name?$_trader->first_name:'NA'}}</h3>
-          <!-- <h5 class="tradies">agency1</h5>
-          <h4>$100.00 - $500.00</h4> -->
-          <h5>{{mb_strimwidth($_trader->address,0,30,'...')}}</h5>
-        </div>
-      </a>
-      @endforeach
-      @else
-      No Result Found
-      @endif
-      @endif
+            
+            <div class="job_card">
+              <h3>{{ $text === 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}</h3>
+              
+              @if($text === 1)
+                @if( $item->status != 7)
+                  <h5 class="tradies">{{ $item->agency->agency_name }}</h5>
+                  @endif
+                <h4>${{ $item->minimum_price }} - ${{ $item->maximum_price }}</h4>
+              @endif
+              
+              <h5>{{ Str::limit($item->location, 30) }}</h5>
+              
+              @if($item->type === 'trader' && $item->rating)
+                <div class="rating">
+                  @for($i = 1; $i <= 5; $i++)
+                    <span class="star {{ $i <= round($item->rating) ? 'filled' : '' }}">★</span>
+                  @endfor
+                  <span>({{ number_format($item->rating, 1) }})</span>
+                </div>
+              @endif
+            </div>
+          </a>
+        @endforeach
+      </div>
     </div>
-  </div>
-  <!-- Pagination -->
-  <div class="container">
-    <div class="row">
-      <div class="col-12 col-md-12">
-        <div class="pagination__row">
-          @if($jobs)
-          {{ $jobs->onEachSide(5)->withQueryString()->links() }}
-          @else
-          {{ $traders->onEachSide(5)->withQueryString()->links() }}
-          @endif
+    
+    <!-- Pagination -->
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12 col-md-12">
+          <div class="pagination__row">
+            {{ $results->onEachSide(5)->withQueryString()->links() }}
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <!-- Pagination end -->
+  @else
+    <div class="alert alert-info mt-4">No results found for "{{ $searchTerm }}"</div>
+  @endif
 </div>
+
+<style>
+.rating { margin-top: 8px; }
+.star { color: #ccc; font-size: 18px; }
+.star.filled { color: #ffc107; }
+</style>
+
 
 <section class="about-blue-footer about_skilled_trades mt-3">
   <div class="container">

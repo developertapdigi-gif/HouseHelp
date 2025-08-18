@@ -164,7 +164,7 @@ Search Details
       @if ($media)
         @if ($media->type === 1)
         <div class="col-lg-4">
-          <img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%">
+          <a href="{{route('get.trader.post.detail',$post->id)}}"><img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%"></a>
         </div>
         @elseif ($media->type === 2)
             
