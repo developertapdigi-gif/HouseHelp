@@ -44,17 +44,29 @@ Home
   </div>
   <div class = "container text-center empower-tools">
     <h2 class = "mid-title dream-job">Your Dream Job starts here</h2>
-    <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
+    <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
-        <div class ="col-8 search-outside">
+        <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
           <div class ="input-group job-search">
             <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
             <i class="bi bi-search"></i>
           </div>
-            <!-- <select class="form-select" name="search_type">
-              <option value= 1>Jobs</option>
-              <option value = 2>Tradiees</option>
-            </select> -->
+
+            <div class="switch-field">
+              <input type="radio" id="radio-one" name="search_type" value="1"/>
+              <label for="radio-one">Jobs</label>
+              <input type="radio" id="radio-two" name="search_type" value="2" />
+              <label for="radio-two">Tradiees</label>
+            </div>
+          <button type = "button " class ="btn search-btn">Search</button>
+        </div>
+
+        <div class ="col-xl-8 col-lg-9 col-md-11 search-inside">
+          <div class ="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <i class="bi bi-search"></i>
+          </div>
+
             <div class="switch-field">
               <input type="radio" id="radio-one" name="search_type" value="1"/>
               <label for="radio-one">Jobs</label>
