@@ -71,13 +71,13 @@ Search Details
             <!-- <a class="btn btn-primary btn-white save-job">Save Job</a> -->
           </div>
           <hr>
-          <div class="job-detail-page">
+          <!-- <div class="job-detail-page">
             <img src="{{ asset('images/job-status.svg') }}" width="26" height="26">
             <div>
               <h4>Job Status</h4>
               <span>{{ ($job->status == 7)?"Approved":$job->getStatusValue($job->status)}}</span>
             </div>
-          </div>
+          </div> -->
           <div class="job-detail-page">
             <img src="{{ asset('images/location.svg') }}" width="26" height="26">
             <div>
