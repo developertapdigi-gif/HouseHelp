@@ -83,7 +83,8 @@ Search Details
                
      </div>
 </div>
-
+</div>
+</div>
 
   <section class="about-blue-footer about_skilled_trades mt-3">
     <div class="container">

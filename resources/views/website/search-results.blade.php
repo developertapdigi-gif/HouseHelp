@@ -20,15 +20,11 @@ Search Results
   <div class="container text-center pb-5">
     <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
       <div class="row justify-content-center skill-title">
-        <div class="col-8 search-outside">
+        <div class="col-xl-8 col-lg-9 col-md-11 search-outside">
           <div class="input-group job-search">
             <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']??''}}">
             <i class="bi bi-search"></i>
           </div>
-          <!-- <select class="form-select" name="search_type">
-            <option value=1 @if($text==1) {{ 'selected' }} @endif>Jobs</option>
-            <option value=2 @if($text==2) {{ 'selected' }} @endif>Tradiees</option>
-          </select> -->
              <div class="switch-field">
                 <input type="radio" id="radio-one" name="search_type" value="1" @if($text==1) {{ 'checked' }} @endif/>
                 <label for="radio-one">Jobs</label>
@@ -36,6 +32,20 @@ Search Results
                 <label for="radio-two">Tradiees</label>
             </div>
           <button type="button " class="btn search-btn">Search</button>
+        </div>
+          <div class ="col-xl-8 col-lg-9 col-md-11 search-inside ps-0 pe-0">
+          <div class ="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <i class="bi bi-search"></i>
+          </div>
+
+            <div class="switch-field">
+              <input type="radio" id="radio-one" name="search_type" value="1"/>
+              <label for="radio-one">Jobs</label>
+              <input type="radio" id="radio-two" name="search_type" value="2" />
+              <label for="radio-two">Tradiees</label>
+            </div>
+          <button type = "button " class ="btn search-btn">Search</button>
         </div>
       </div>
     </form>
@@ -45,8 +55,8 @@ Search Results
   <h3 class="mt-4 ms-3">Search Results</h3>
   
   @if($results->total() > 0)
-    <div class="marquee-container pt-0">
-      <div class="row search-rslt">
+    <div class="marquee-container pt-0 pb-0">
+      <div class="row">
         @foreach($results as $item)
           @php
           if($item->image && (File::exists(public_path($item->image)))){
@@ -58,7 +68,7 @@ Search Results
           }
       @endphp
           <a href="{{ route('get.resultdetail', [$item->id, $text]) }}" 
-             class="col-lg-3 scroll-card search-result job-outer">
+             class="col-xl-3 col-lg-4 col-md-6 col-12 scroll-card search-result job-outer">
             <img src="{{ $thumbnail }}" alt="{{ $text === 1 ? 'Job' : 'Trader' }} Image">
             
             @if($item->type === 'job' && $item->status != 7)
@@ -95,7 +105,7 @@ Search Results
     <div class="container mt-4">
       <div class="row">
         <div class="col-12 col-md-12">
-          <div class="pagination__row">
+          <div class="pagination__row search-pagination">
             {{ $results->onEachSide(5)->withQueryString()->links() }}
           </div>
         </div>

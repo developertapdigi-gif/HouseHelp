@@ -7,9 +7,9 @@ Search Details
 <br>
 <div class="container service-section-margin">
   @if($text == 1)
-  <div class="container service-section-margin">
+  <div class="container service-section-margin service-detail">
     <div class="row">
-      <div class="col-lg-8">
+      <div class="col-xl-8 col-lg-7 col-12">
         @php
         if($job->image && (File::exists(public_path($job->image)))){
         $thumbnail = asset($job->image);
@@ -44,9 +44,9 @@ Search Details
         </div>
         <hr>
       </div>
-      <div class="col-lg-4 ps-5">
+      <div class="col-xl-4 col-lg-5 col-12 ps-lg-5 ps-auto">
         <div class="detail-job-result">
-          <div class="d-flex">
+          <div class="job-detail-page mb-0">
             @if($job->status != 7)
             @php
             if($job->agency->logo && (File::exists(public_path($job->agency->logo )))){
@@ -150,7 +150,7 @@ Search Details
 @elseif($text == 2)
 <div class="container service-section-margin">
   <div class="row">
-    <div class="col-lg-8">
+    <div class="col-xl-8 col-lg-7 col-12">
       @php
       if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
       $thumbnail = asset($trader->profile_picture );
@@ -201,9 +201,9 @@ Search Details
       </div>
       <hr>
     </div>
-    <div class="col-lg-4 ps-5">
+    <div class="col-xl-4 col-lg-5 col-12 ps-lg-5 ps-auto">
       <div class="detail-job-result">
-        <div class="d-flex">
+        <div class="job-detail-page">
           <img src="{{$thumbnail}}" width="40">
           <div>
             <h4></h4>
