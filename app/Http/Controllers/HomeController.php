@@ -130,12 +130,21 @@ class HomeController  extends Controller
             $results = $this->combinedSearch($searchTerm, $skillIds);
             break;
     }
-    
+    $merged = [];
+    if(!count($results) && !($request['search_type'])){
+        $searchType = '';
+        $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
+        $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
+        $merged = $mixtraders->merge($mixjobs);
+        $searchType = $request['search_type'];
+    }
+//    print_r($searchType);die;
     return view('website.search-results', [
         'results' => $results,
         'searchType' => $searchType,
         'searchTerm' => $searchTerm,
         'text' => $searchType,
+        'merged'=>$merged
     ]);
 }
 
