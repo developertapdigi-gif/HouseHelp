@@ -42,7 +42,7 @@ Search Results
   </div>
 </div>
 <div class="container">
-  <h3 class="mt-4 ms-3">Search Results</h3>
+  <h3 class="mt-4 ms-3">Search Results {{$_GET['search_input']?": ".ucfirst($_GET['search_input']):''}}</h3>
   
   @if($results->total() > 0)
     <div class="marquee-container pt-0">

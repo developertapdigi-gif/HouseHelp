@@ -67,8 +67,8 @@ Search Details
           </div>
           <h5>{{$job->agency->about_agency}}</h5>
           <div class="applying-job">
-            <a class="btn btn-primary">Apply Job</a>
-            <a class="btn btn-primary btn-white save-job">Save Job</a>
+            <a class="btn btn-primary" href="#linksection">Apply Job</a>
+            <!-- <a class="btn btn-primary btn-white save-job">Save Job</a> -->
           </div>
           <hr>
           <div class="job-detail-page">
@@ -182,11 +182,11 @@ Search Details
       
         
       </div>
-      <div class="job-description mt-5">
+     <!--  <div class="job-description mt-5">
         <h2>{{$trader->first_name . " " . $trader->last_name}}</h2>
         
-      </div>
-      <div class="job-description">
+      </div> -->
+      <div class="job-description mt-5">
         <h2>Skill & Experience</h2>
         <ul>
           <li>
@@ -206,7 +206,7 @@ Search Details
         <div class="d-flex">
           <img src="{{$thumbnail}}" width="40">
           <div>
-            <h4></h4>
+            <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
           </div>
         </div>
@@ -248,7 +248,7 @@ Search Details
   @endif
 
 
-  <section class="about-blue-footer about_skilled_trades mt-3">
+  <section class="about-blue-footer about_skilled_trades mt-3" id="linksection">
     <div class="container">
       <div class="row about-blue-footer-right">
         <div class="col-xl-5 col-lg-4  col-md-0">
