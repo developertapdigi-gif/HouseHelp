@@ -134,7 +134,58 @@ class AuthController extends BaseController
             $userData['token'] = $tokenResult->accessToken;      
             return $this->responseApi($userData, true, 'Account Registered Successfully, Please verify your email Id', 200);
         }
-    }   
+    } 
+    
+    public function registerNew(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'email' => 'required|email|unique:users,email',
+            'mobile' => 'nullable|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile',
+            'address'=>'nullable',
+            'os' => 'nullable',
+            'pincode' => 'nullable',
+            'device_token' => 'nullable',
+            'password' =>  [
+                'required',
+                'string',
+                'between:8,20',
+                'regex:/[A-Z]/',
+                'regex:/[0-9]/',
+                'regex:/^\S+$/',
+            ],
+            'abn_acn' => ['nullable','min:11','max:11','unique:users,abn_acn',new AbnExists],
+        ],
+        [
+            'abn_acn.required'=>"The ABN field is required",
+            'abn_acn.unique'=>"This ABN already exists",            
+            'abn_acn.min'=>"Please enter 11 digit in the ABN field.",            
+            'abn_acn.max'=>"Please enter 11 digit in the ABN field.", 
+            'password.regex' => 'The password must include at least one uppercase letter, one number, and must not contain any spaces.',     
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        } else {
+            $input = $request->all();           
+            $input['password']  = Hash::make($input['password']);                 
+            $input['user_type'] = User::ROLE['trader'];                 
+            $input['status']    = 0;                 
+            $user = User::create($input);           
+            $user->assignRole('trader');
+            /*Send OTP Email*/       
+            $this->sendOtp($user);
+            
+            $tokenResult = $user->createToken('authToken');
+            $token = $tokenResult->token;
+            $token->save();
+            $userData = $user->getApiData($user);                      
+            $userData['token_type'] = 'Bearer';                
+            $userData['expires_at'] = Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(); 
+            $userData['token'] = $tokenResult->accessToken;      
+            return $this->responseApi($userData, true, 'Account Registered Successfully, Please verify your email Id', 200);
+        }
+    }  
   
     public function emailOtpVerification(Request $request)
     {
@@ -185,6 +236,87 @@ class AuthController extends BaseController
             'other_skill'=>'nullable',
             'badge_id'=>'required',            
             'abn_acn'=>'required|unique:users,abn_acn,'.$user->id,
+            'trader_licence' => 'nullable|max:5120',
+            'new_experience_certificate.*' => 'nullable|max:5120',
+        ],
+        [
+            'trader_licence.image' => 'The type of the uploaded file should be an image.',
+            'trader_licence.max' => 'Failed to upload an image. The image maximum size is 5 MB.',
+        ]);
+        if ($validator->fails()) {
+            return $this->responseApi(false, false,$validator->messages()->first(), 400);
+        } else {            
+            $certificate = $request->new_experience_certificate;
+            $input= $request->all();
+            $other_skill = $request->other_skill;
+            if($other_skill){
+                $skillcategoryfind = SkillCategory::where('name',$other_skill)->first();
+                if($skillcategoryfind){
+                    $input['skill_category_id'] = $skillcategoryfind->id;
+                }else{
+                    $other_id = SkillCategory::create([
+                        'name' => $other_skill,
+                        'status'=>1
+                    ]);
+                    $input['skill_category_id'] = $other_id->id;
+                }               
+            }
+            /* Delete file if value is empty*/
+            if($request->trader_licence==''){
+                $user->trader_licence = '';
+            }
+            if($request->new_experience_certificate==''){
+                DB::table('user_experience_certificates')->where('user_id',$user->id)->delete();
+            }           
+            unset($input['other_skill'],$input['experience_certificate'],$input['new_experience_certificate'],$input['new_experience_certificate[]']);
+            $user->update($input);          
+            /*Save Licence*/
+            if($request->file('new_experience_certificate')){
+                $certificate = $request->file('new_experience_certificate');
+                DB::table('user_experience_certificates')->where('user_id',$user->id)->delete();
+                 foreach($certificate as $_file){
+                    $fileName      = strtolower($_file->getClientOriginalName());
+                    $fileName      = explode('.', $fileName)[0];
+                    $fileName      = str_replace(' ', '-', $fileName);
+                    $fileName       = $fileName . '-' . time() . rand(0, 9999) . '.' . $_file->getClientOriginalExtension();
+                    $_file->move(public_path() . '/uploads/licence/',$fileName);
+                    $image_url = 'uploads/licence/' . $fileName;	
+                    UserExperienceCertificate::create([
+	    		  		'path'=>$image_url,
+	    		  		'type'=>1,
+	    		  		'user_id'=>$user->id,
+	    		  	]);   
+                }                 
+            }
+            if($request->hasfile('trader_licence')){
+                $licence    = $request->file('trader_licence');
+                $file_name  = strtolower($licence->getClientOriginalName());
+                $file_name  = explode('.', $file_name)[0];
+                $file_name  = str_replace(' ', '-', $file_name);
+                $filename   = $file_name . '-' . time() . rand(0, 9999) . '.' . $licence->getClientOriginalExtension();
+                $licence->move(public_path() . '/uploads/licence/',$filename);
+                $image_url = 'uploads/licence/' . $filename;
+                $user->trader_licence = $image_url;
+                
+            }           
+            $user->save();
+            $userData = $user->getApiData($user);
+            return $this->responseApi($userData, true, 'Account Updated Successfully.', 200);
+        }
+    }
+
+    public function profileUpdateNew(Request $request){
+        $user = $request->user(); 
+        $validator = Validator::make($request->all(), [
+            'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
+            'email' => 'required|email|unique:users,email,'. $user->id,
+            'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
+            'address'=>'nullable',
+            'skill_category_id'=>'required',
+            'other_skill'=>'nullable',
+            'badge_id'=>'required',            
+            'abn_acn'=>'nullable|unique:users,abn_acn,'.$user->id,
             'trader_licence' => 'nullable|max:5120',
             'new_experience_certificate.*' => 'nullable|max:5120',
         ],
