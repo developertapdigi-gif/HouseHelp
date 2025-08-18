@@ -72,35 +72,35 @@ Search Details
           </div>
           <hr>
           <div class="job-detail-page">
-            <img src="{{ asset('images/job-status.svg') }}" width="26" height="26">
+            <img src="{{ asset('images/job-status.svg') }}" width="25" height="25">
             <div>
               <h4>Job Status</h4>
               <span>{{ ($job->status == 7)?"Approved":$job->getStatusValue($job->status)}}</span>
             </div>
           </div>
           <div class="job-detail-page">
-            <img src="{{ asset('images/location.svg') }}" width="26" height="26">
+            <img src="{{ asset('images/location.svg') }}" width="25" height="25">
             <div>
               <h4>Location</h4>
               <span>{{$job->location}}</span>
             </div>
           </div>
           <div class="job-detail-page">
-            <img src="{{ asset('images/salary.svg') }}" width="26" height="26">
+            <img src="{{ asset('images/salary.svg') }}" width="25" height="25">
             <div>
               <h4>Payment</h4>
               <span>${{$job->minimum_price}} - ${{$job->maximum_price}}</span>
             </div>
           </div>
           <div class="job-detail-page">
-            <img src="{{ asset('images/job-start.svg') }}" width="26" height="26">
+            <img src="{{ asset('images/job-start.svg') }}" width="25" height="25">
             <div>
               <h4>Start Date</h4>
               <span>{{date('d M Y',strtotime($job->start_date))}}</span>
             </div>
           </div>
           <div class="job-detail-page">
-            <img src="{{ asset('images/job-end.svg') }}" width="26" height="26">
+            <img src="{{ asset('images/job-end.svg') }}" width="25" height="25">
             <div>
               <h4>End date</h4>
               <span>{{date('d M Y',strtotime($job->end_date))}}</span>
@@ -210,7 +210,10 @@ Search Details
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
           </div>
         </div>
+        <div class="job-detail-page">
+        <img src="{{ asset('images/location.svg') }}" width="25" height="25">
         <h5>{{$trader->address}}</h5>
+        </div>
       </div>
 
     </div>
