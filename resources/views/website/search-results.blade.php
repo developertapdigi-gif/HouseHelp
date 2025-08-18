@@ -102,7 +102,62 @@ Search Results
       </div>
     </div>
   @else
-    <div class="alert alert-info mt-4">No results found for "{{ $searchTerm }}"</div>
+    <div class="">No results found for "{{ $searchTerm }}"</div>
+    <div class ="container-fluid" id="mix-home">
+    <div class = "marquee-container">
+      <div class="marquee-track marquee-left">
+        @foreach ($merged as $item)
+        @if ($item instanceof App\Models\User)
+        @php             if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+            $thumbnail = asset($item->profile_picture);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+            <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,2]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$item->first_name . " " . $item->last_name}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <!-- <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4> -->
+            <h5>{{mb_strimwidth($item->address,0,30,'...')}}</h5>
+          </div>
+        </a>
+        </div>
+         @elseif ($item instanceof App\Models\Job)
+         @php   
+          if($item->image && (File::exists(public_path($item->image)))){
+            $thumbnail = asset($item->image);
+          }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }                                                  
+        @endphp
+            <div class = "job-outer">
+          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,1]) }}">
+      
+            <img src="{{$thumbnail}}" />
+          <!-- <div class = "job_tag">
+            <span>New</span>
+          </div> -->
+          <div class = "job_card">
+            <h3>{{$item->SkillCategory?$item->SkillCategory->name:'NA'}}</h3>
+            <!-- <h5 class = "tradies">agency1</h5> -->
+            <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4>
+            <h5>{{mb_strimwidth($item->location,0,30,'...')}}</h5>
+          </div>
+        </a>
+        </div>
+        @endif
+    @endforeach
+
+      </div>
+    </div>
+</div>
   @endif
 </div>
 
