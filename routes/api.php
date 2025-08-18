@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\{AuthController,JobController,PostController,Notifi
 
 Route::group(['prefix' => 'v1'], function () {
     Route::post('user/register', [AuthController::class, 'register']);    
+    Route::post('user/register-new', [AuthController::class, 'registerNew']);    
     Route::post('user/login', [AuthController::class, 'login']);
     Route::post('user/request/forgot-otp', [AuthController::class, 'requestForgotOtp']);   
     Route::post('user/verify/forgot-otp', [AuthController::class, 'forgotOtpVerification']); 
@@ -17,7 +18,7 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get('user/logout', [AuthController::class, 'logout']);    
         Route::get('user/profile', [AuthController::class, 'getProfile']);
         Route::get('user/search', [AuthController::class, 'searchUsers']);
-        Route::post('profile/update', [AuthController::class, 'profileUpdate']);
+        Route::post('profile/update-new', [AuthController::class, 'profileUpdateNew']);
         Route::post('profile/edit', [AuthController::class, 'editProfile']);
         Route::post('profile/certificate/delete', [AuthController::class,'deleteCertificate']);
         Route::post('password/update', [AuthController::class, 'passwordUpdate']);

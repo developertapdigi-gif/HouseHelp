@@ -59,24 +59,43 @@ Search Results
       <div class="row">
         @foreach($results as $item)
           @php
-          if($item->image && (File::exists(public_path($item->image)))){
-            $thumbnail = asset($item->image);
-          }elseif($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
-            $thumbnail = asset($item->profile_picture);
-          }else{
           $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          if($item->type === "job"){
+            if($item->image && (File::exists(public_path($item->image)))){
+            $thumbnail = asset($item->image);
+            }
+          }elseif($item->type === "trader"){
+            if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+              $thumbnail = asset($item->profile_picture);
+            }
+          }else{
+            if($item->image && (File::exists(public_path($item->image)))){
+            $thumbnail = asset($item->image);
+            }elseif($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+              $thumbnail = asset($item->profile_picture);
+            }else{
+            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+            }
           }
+          
       @endphp
           <a href="{{ route('get.resultdetail', [$item->id, $text]) }}" 
              class="col-xl-3 col-lg-4 col-md-6 col-12 scroll-card search-result job-outer">
-            <img src="{{ $thumbnail }}" alt="{{ $text === 1 ? 'Job' : 'Trader' }} Image">
+            <img src="{{ $thumbnail }}">
             
             @if($item->type === 'job' && $item->status != 7)
               <div class="job_tag"><span>New</span></div>
             @endif
             
             <div class="job_card">
-              <h3>{{ $text === 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}</h3>
+              <h3>
+                @if($item->type === 'job')
+                {{$item->title}}
+                @elseif($item->type === 'trader')
+                {{$item->name}}
+                @else
+                {{ $text === 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}
+                @endif</h3>
               
               @if($text === 1)
                 @if( $item->status != 7)
@@ -92,7 +111,7 @@ Search Results
                   @for($i = 1; $i <= 5; $i++)
                     <span class="star {{ $i <= round($item->rating) ? 'filled' : '' }}">★</span>
                   @endfor
-                  <span>({{ number_format($item->rating, 1) }})</span>
+                  <!-- <span>({{ number_format($item->rating, 1) }})</span> -->
                 </div>
               @endif
             </div>

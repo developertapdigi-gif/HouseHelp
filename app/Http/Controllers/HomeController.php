@@ -10,6 +10,8 @@ use App\Models\SubscriptionPlans as Plan;
 use App\Models\PlansAddon;
 use Illuminate\Support\Facades\Session;
 use Carbon\Carbon;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 class HomeController  extends Controller
 {
 	public function index()
@@ -110,7 +112,11 @@ class HomeController  extends Controller
     ]);
 
     $searchTerm = $validated['search_input'] ?? '';
-    $searchType = $validated['search_type'] ?? 1;
+    $searchType = '';
+    if(empty($searchTerm)){
+        $searchType = $validated['search_type'] ?? 1;
+    }
+    
     $results = null;
     
     // Get matching skill IDs
@@ -119,6 +125,10 @@ class HomeController  extends Controller
     switch ($searchType) {
         case 1: // Jobs only
             $results = $this->searchJobs($searchTerm, $skillIds);
+            if(!count($results) && !($request['search_type'])){
+               $results = $this->searchTraders($searchTerm, $skillIds); 
+               $searchType = 2;
+            }
             break;
             
         case 2: // Traders only
@@ -130,6 +140,7 @@ class HomeController  extends Controller
             $results = $this->combinedSearch($searchTerm, $skillIds);
             break;
     }
+    //echo'<pre>';print_r($searchType);die;
     $merged = [];
     if(!count($results) && !($request['search_type'])){
         $searchType = '';
@@ -137,7 +148,9 @@ class HomeController  extends Controller
         $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
         $merged = $mixtraders->merge($mixjobs);
         $searchType = $request['search_type'];
-    }
+    }/* else if(!count($results) && $request['search_type']){
+
+    } */
 //    print_r($searchType);die;
     return view('website.search-results', [
         'results' => $results,
@@ -204,7 +217,7 @@ private function combinedSearch(string $searchTerm, array $skillIds)
             'name' => $job->skillCategory->name ?? 'NA',
             'price_range' => "$job->minimum_price - $job->maximum_price",
             'location' => $job->location,
-            'thumbnail' => $job->thumbnail,
+            'image' => $job->image,
             'status' => $job->status,
             'agency' => $job->agency->agency_name ?? 'NA',
             'created_at' => $job->created_at
@@ -216,12 +229,12 @@ private function combinedSearch(string $searchTerm, array $skillIds)
             'name' => $trader->first_name . ' ' . $trader->last_name,
             'price_range' => null,
             'location' => $trader->address,
-            'thumbnail' => $trader->thumbnail,
+            'profile_picture' => $trader->profile_picture,
             'rating' => $trader->over_all_rating,
             'created_at' => $trader->created_at
         ]))
         ->sortByDesc('created_at');
-
+   // echo'<pre>';print_r($combined);die;
     // Create custom paginator
     return new LengthAwarePaginator(
         $combined->forPage(request('page', 1), 10),
