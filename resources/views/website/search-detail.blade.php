@@ -217,7 +217,7 @@ Search Details
   </div>
   <div class="marquee-container">
     <div class="row">
-      <h3 class="mb-2">Similar Traders</h3>
+      <h3 class="mb-2">Similar Tradies</h3>
       @if($recent_jobs)
       @foreach($recent_jobs as $_recent_job)
       @php
