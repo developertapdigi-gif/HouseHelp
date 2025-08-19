@@ -186,7 +186,7 @@ Search Details
         <h2>{{$trader->first_name . " " . $trader->last_name}}</h2>
         
       </div> -->
-      <div class="job-description mt-5">
+      <div class="job-description">
         <h2>Skill & Experience</h2>
         <ul>
           <li>
