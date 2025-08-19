@@ -54,7 +54,7 @@ Search Details
             }elseif($job->agency->profile_picture && (File::exists(public_path($job->agency->profile_picture )))){
             $thumbnail = asset($job->agency->profile_picture );
             }else{
-            $thumbnail = url('/').'/images/icons/Profile.svg';
+            $thumbnail = url('/').'/images/icons/new-profile.svg';
             }
             @endphp
             <img src="https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg" width="40" height = "40">

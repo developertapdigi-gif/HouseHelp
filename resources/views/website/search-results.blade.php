@@ -234,3 +234,16 @@ Search Results
 </section>
 
 @endsection
+@section('script')
+<script type="text/javascript">
+  const selectedTypes = document.querySelectorAll('input[name="search_type"]');
+  selectedTypes.forEach(selectedType => {
+    selectedType.addEventListener('change', () => {
+      const selected = document.querySelector('input[name="search_type"]:checked');
+      console.log(selected.val);
+      
+    });
+  });
+
+</script>
+@endsection
