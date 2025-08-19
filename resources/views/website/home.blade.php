@@ -61,7 +61,7 @@ Home
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
 
-        <div class ="col-xl-8 col-lg-9 col-md-11 search-inside">
+        <!-- <div class ="col-xl-8 col-lg-9 col-md-11 search-inside">
           <div class ="input-group job-search">
             <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
             <i class="bi bi-search"></i>
@@ -74,7 +74,7 @@ Home
               <label for="radio-two">Tradiees</label>
             </div>
           <button type = "button " class ="btn search-btn">Search</button>
-        </div>
+        </div> -->
       </div>
     </form>
   </div>
