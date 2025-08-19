@@ -387,6 +387,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	column-gap: 12px;
 	/* align-items:center; */
 }
+.job-detail-page .trader_star-rating {
+	margin-bottom: 0px;
+}
 div.job-detail-page:last-child {
 	margin-bottom: 0px;
 }
@@ -457,9 +460,7 @@ div.job-detail-page:last-child {
     min-width: 110px;
 	color: #fff;
 }
-.search-inside {
-	display: none;
-}
+
 .search-outside .search-btn:hover {
 	background-color: #0355c3;
 }
@@ -6880,22 +6881,11 @@ i.person-gear::before{
 	.search-outside {
 		display: none;
 	}
-	.search-inside {
-        display: flex;
-        row-gap: 15px;
-        flex-direction: column;
-	}
 	.search-inside .job-search .form-control {
-    font-size: 17px;
     padding: .6rem 1.35rem !important;
 }
 .search-inside .search-btn {
-    background-color: #004aad;
     padding: 8px 20px;
-    border-radius: 9px;
-    min-width: 110px;
-    color: #fff;
-	box-shadow: 0 2px 20px 0 #00000019;
 }
 .switch-field label:last-of-type, .switch-field label:first-of-type {
     width: 100%;

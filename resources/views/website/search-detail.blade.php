@@ -204,7 +204,7 @@ Search Details
     <div class="col-xl-4 col-lg-5 col-12 ps-lg-5 ps-auto">
       <div class="detail-job-result">
         <div class="job-detail-page">
-          <img src="{{$thumbnail}}" width="40">
+          <img src="{{$thumbnail}}" width="40" height="40">
           <div>
             <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
