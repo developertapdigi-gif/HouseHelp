@@ -84,7 +84,8 @@ Search Results
                 @elseif($item->type === 'trader')
                 {{$item->name}}
                 @else
-                {{ $text === 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}
+                {{ $text == 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}
+                <h4>{{ $text == 1 ?('$'.$item->minimum_price. ' - $' . $item->maximum_price) : '' }}</h4>
                 @endif</h3>
               
               @if($text === 1)
@@ -94,7 +95,7 @@ Search Results
                 <h4>${{ $item->minimum_price }} - ${{ $item->maximum_price }}</h4>
               @endif
               
-              <h5>{{ Str::limit($item->location, 30) }}</h5>
+              <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->address, 30)) }}</h5>
               
               @if($item->type === 'trader' && $item->rating)
                 <div class="rating">
@@ -233,17 +234,4 @@ Search Results
 
 </section>
 
-@endsection
-@section('script')
-<script type="text/javascript">
-  const selectedTypes = document.querySelectorAll('input[name="search_type"]');
-  selectedTypes.forEach(selectedType => {
-    selectedType.addEventListener('change', () => {
-      const selected = document.querySelector('input[name="search_type"]:checked');
-      console.log(selected.val);
-      
-    });
-  });
-
-</script>
 @endsection

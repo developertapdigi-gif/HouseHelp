@@ -190,7 +190,7 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
         'id' => $job->id,
         'title' => $job->title,
         'name' => $job->skillCategory?->name ?? 'NA',
-        'price_range' => "$job->minimum_price - $job->maximum_price",
+        'price_range' => $job->minimum_price.' - '.$job->maximum_price,
         'location' => $job->location,
         'image' => $job->image,
         'status' => $job->status,
