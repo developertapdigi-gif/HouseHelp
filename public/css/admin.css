@@ -383,6 +383,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	display: flex;
 	justify-content: space-between;
 }
+.applying-job .btn-primary {
+	min-width: 100%;
+}
 .job-detail-page {
 	display: flex;
 	margin-bottom: 20px;
