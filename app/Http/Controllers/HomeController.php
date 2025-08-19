@@ -113,7 +113,7 @@ class HomeController  extends Controller
 
     $searchTerm = $validated['search_input'] ?? '';
     $searchType = '';
-    if(empty($searchTerm)){
+    if(!empty($searchTerm)){
         $searchType = $validated['search_type'] ?? 1;
     }
     
@@ -124,15 +124,15 @@ class HomeController  extends Controller
 
     switch ($searchType) {
         case 1: // Jobs only
-            $results = $this->searchJobs($searchTerm, $skillIds);
+            $results = $this->getJobsQuery($searchTerm, $skillIds);
             if(!count($results) && !($request['search_type'])){
-               $results = $this->searchTraders($searchTerm, $skillIds); 
+               $results = $this->getTradersQuery($searchTerm, $skillIds); 
                $searchType = 2;
             }
             break;
             
         case 2: // Traders only
-            $results = $this->searchTraders($searchTerm, $skillIds);
+            $results = $this->getTradersQuery($searchTerm, $skillIds);
             break;
             
         //case 3: // Combined results
