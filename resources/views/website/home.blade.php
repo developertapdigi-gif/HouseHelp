@@ -60,26 +60,11 @@ Home
             </div>
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
-
-        <!-- <div class ="col-xl-8 col-lg-9 col-md-11 search-inside">
-          <div class ="input-group job-search">
-            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
-            <i class="bi bi-search"></i>
-          </div>
-
-            <div class="switch-field">
-              <input type="radio" id="radio-one" name="search_type" value="1"/>
-              <label for="radio-one">Jobs</label>
-              <input type="radio" id="radio-two" name="search_type" value="2" />
-              <label for="radio-two">Tradiees</label>
-            </div>
-          <button type = "button " class ="btn search-btn">Search</button>
-        </div> -->
       </div>
     </form>
   </div>
   <div class ="container-fluid d-none" id="jobs-home">
-    <div class = "marquee-container">
+    <div class = "marquee-container marquee-space">
       <div class="marquee-track marquee-left">
         @if($jobs)
         @foreach($jobs as $_job)
@@ -113,7 +98,7 @@ Home
     </div>
 </div>
   <div class ="container-fluid" id="mix-home">
-    <div class = "marquee-container">
+    <div class = "marquee-container marquee-space">
       <div class="marquee-track marquee-left">
         @foreach ($merged as $item)
         @if ($item instanceof App\Models\User)
@@ -168,7 +153,7 @@ Home
     </div>
 </div>
 <div class ="container-fluid d-none" id="trader-home">
-    <div class = "marquee-container">
+    <div class = "marquee-container marquee-space">
       <div class="marquee-track marquee-left">
         @if($traders)
         @foreach($traders as $_trader)

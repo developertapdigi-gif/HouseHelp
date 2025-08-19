@@ -6879,14 +6879,43 @@ i.person-gear::before{
         padding: 10px;
     }
 	.search-outside {
-		display: none;
+		flex-wrap: wrap;
+		border: 0px;
+		box-shadow: unset;
+		row-gap: 15px;
+		padding: 10px 12px;
 	}
-	.search-inside .job-search .form-control {
-    padding: .6rem 1.35rem !important;
+	.search-outside .search-btn {
+		min-width: 100%;
+	}
+	.marquee-container.marquee-space {
+		padding: 10px 0px;
+	}
+	.job-outer {
+    padding: 10px;
 }
-.search-inside .search-btn {
-    padding: 8px 20px;
+.job-detailpage {
+	padding: 0px 3px;
 }
+.search-result.scroll-card:after {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    top: 10px;
+}
+	.switch-field {
+		width: 100%;
+		padding-right: 0px;
+        box-shadow: 0 2px 8px 0px #0000000d;
+	}
+	.regular-form .switch-field label {
+		width: 100%;
+		box-shadow: 0 2px 14px 0px #0000000d;
+	}
+	.search-outside .job-search .form-control {
+		padding: .6rem 1.35rem !important;
+	}
+
 .switch-field label:last-of-type, .switch-field label:first-of-type {
     width: 100%;
 	box-shadow: 0 2px 20px 0 #00000019;
@@ -6897,7 +6926,7 @@ i.person-gear::before{
     padding-right: 0px;
 }
 .job-search {
-	box-shadow: 0 2px 20px 0 #00000019;
+    box-shadow: 0 2px 14px 0px #0000000d;
 	background-color: #fff;
 }
 .job-search input {

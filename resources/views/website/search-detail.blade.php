@@ -5,7 +5,7 @@ Search Details
 @section('content')
 
 <br>
-<div class="container service-section-margin">
+<div class="service-section-margin job-detailpage">
   @if($text == 1)
   <div class="container service-section-margin service-detail">
     <div class="row">
@@ -110,7 +110,7 @@ Search Details
 
       </div>
     </div>
-    <div class="marquee-container">
+    <div class="marquee-container marquee-space">
       <div class="row">
         <h3 class="mb-2">Recent jobs</h3>
         @if($recent_jobs)
@@ -218,7 +218,7 @@ Search Details
 
     </div>
   </div>
-  <div class="marquee-container">
+  <div class="marquee-container marquee-space">
     <div class="row">
       <h3 class="mb-2">Similar Tradies</h3>
       @if($recent_jobs)
