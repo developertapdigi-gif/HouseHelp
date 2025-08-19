@@ -63,6 +63,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('trader/fetch-recentjobs', [TraderController::class, 'fetchRecentData'])->name('fetch.recentjobs');
     Route::post('trader/image', [TraderController::class, 'storeImage'])->name('trader.storeImage');
     Route::get('trader/changestatus/{id}',[TraderController::class, 'changeStatus'])->name('trader.changestatus');
+    Route::post('trader/checkbox', [TraderController::class, 'homeTraderSeen'])->name('checkbox.seen');
     Route::resource('trader',TraderController::class);
 
     Route::middleware([AgencyStatus::class])->group(function () {

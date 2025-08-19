@@ -30,7 +30,7 @@ class HomeController  extends Controller
 	    }
 	}
     $settings = Setting::first();
-    $traders = User::where('user_type', 3)->where('first_name', '!=', '')->get();
+    $traders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->get();
     if ($traders->count() < $minimumRecords) {
 	    $recordsToAdd = $minimumRecords - $traders->count();
 	    $duplicateIndex = 1;
@@ -43,7 +43,7 @@ class HomeController  extends Controller
 	    }
 	}
     $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
-    $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
+    $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->orderBy('id', 'desc')->get();
     $merged = $mixtraders->merge($mixjobs);
     return view('website.home',compact('jobs','traders','mixjobs','mixtraders','merged'));
     }
@@ -112,7 +112,7 @@ class HomeController  extends Controller
     ]);
 
     $searchTerm = $validated['search_input'] ?? '';
-    $searchType = '';
+    $searchType = $validated['search_type'] ?? '';
     if(!empty($searchTerm)){
         $searchType = $validated['search_type'] ?? 1;
     }
@@ -124,25 +124,27 @@ class HomeController  extends Controller
 
     switch ($searchType) {
         case 1: // Jobs only
-            $results = $this->getJobsQuery($searchTerm, $skillIds);
-            if(!count($results) && !($request['search_type'])){
+            $results = $this->getJobsQuery($searchTerm, $skillIds,$searchType);
+            //print_r($results->count());die;
+            /* if(!($results->count()) && empty($request['search_type'])){
                $results = $this->getTradersQuery($searchTerm, $skillIds); 
                $searchType = 2;
-            }
+            } */
             break;
             
         case 2: // Traders only
-            $results = $this->getTradersQuery($searchTerm, $skillIds);
+            $results = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
             break;
             
         //case 3: // Combined results
         default:
-            $results = $this->combinedSearch($searchTerm, $skillIds);
+        $searchType = 0;
+            $results = $this->combinedSearch($searchTerm, $skillIds,$searchType);
             break;
     }
     //echo'<pre>';print_r($searchType);die;
     $merged = [];
-    if(!count($results) && !($request['search_type'])){
+    if(!($results->count()) && empty($request['search_type'])){
         $searchType = '';
         $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
         $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
@@ -151,7 +153,6 @@ class HomeController  extends Controller
     }/* else if(!count($results) && $request['search_type']){
 
     } */
-//    print_r($searchType);die;
     return view('website.search-results', [
         'results' => $results,
         'searchType' => $searchType,
@@ -177,11 +178,11 @@ private function getMatchingSkillIds(string $searchTerm): array
         ->toArray();
 }
 
-private function combinedSearch(string $searchTerm, array $skillIds)
+private function combinedSearch(string $searchTerm, array $skillIds,int $searchType)
 {
     // Get unpaginated query builders
-    $jobsQuery = $this->getJobsQuery($searchTerm, $skillIds);
-    $tradersQuery = $this->getTradersQuery($searchTerm, $skillIds);
+    $jobsQuery = $this->getJobsQuery($searchTerm, $skillIds,$searchType);
+    $tradersQuery = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
 
     // Transform jobs
     $transformedJobs = $jobsQuery->get()->map(fn($job) => (object) [
@@ -189,7 +190,7 @@ private function combinedSearch(string $searchTerm, array $skillIds)
         'id' => $job->id,
         'title' => $job->title,
         'name' => $job->skillCategory?->name ?? 'NA',
-        'price_range' => "$job->minimum_price - $job->maximum_price",
+        'price_range' => $job->minimum_price.' - '.$job->maximum_price,
         'location' => $job->location,
         'image' => $job->image,
         'status' => $job->status,
@@ -231,7 +232,7 @@ private function combinedSearch(string $searchTerm, array $skillIds)
     );
 }
 
-private function getJobsQuery(string $searchTerm, array $skillIds)
+private function getJobsQuery(string $searchTerm, array $skillIds, int $searchType)
 {
     $query = Job::with(['skillCategory', 'agency'])
         ->where('status', '>', 0)
@@ -240,11 +241,14 @@ private function getJobsQuery(string $searchTerm, array $skillIds)
     $this->applySearchConditions($query, $searchTerm, $skillIds, [
         'title', 'location'
     ], 'skill_category');
-
-    return $query;
+    if($searchType){
+        return $query->paginate(10);
+    }else{
+        return $query;
+    }    
 }
 
-private function getTradersQuery(string $searchTerm, array $skillIds)
+private function getTradersQuery(string $searchTerm, array $skillIds, int $searchType)
 {
     $query = User::with('skillCategory')
         ->where('user_type', 3)
@@ -255,7 +259,11 @@ private function getTradersQuery(string $searchTerm, array $skillIds)
         'first_name', 'last_name', 'email', 'address'
     ], 'skill_category_id');
 
-    return $query;
+    if($searchType){
+        return $query->paginate(10);
+    }else{
+        return $query;
+    }
 }
 
 

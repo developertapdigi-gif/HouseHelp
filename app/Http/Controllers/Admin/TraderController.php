@@ -294,6 +294,7 @@ class TraderController extends Controller
                 $badge = '<a class="skill-activate">Experience</a>';
             }
             $data_arr[] = array(
+                "checkbox"=>'<input type="checkbox" class="item-checkbox" name="home_seen_trader" data-id="'.$value->id .'" '.($value->home_seen_trader ? 'checked' : '').'>',
                 "logo"=> $url,
               "first_name" => ucfirst($value->first_name).' '.ucfirst($value->last_name),
               'skill_category_id'=>($value->skill_category_id)?$value->skillCategory->name??'':'0',
@@ -334,6 +335,17 @@ class TraderController extends Controller
             $model->save();
         }
         return response()->json(['data' => true,]);
+    }
+
+    public function homeTraderSeen(Request $request){
+        $model = User::find($request['id']);
+        if($request->checked == 1){
+            $model->home_seen_trader = 1;
+        }else{
+            $model->home_seen_trader = 0;
+        }
+        $model->save();
+        return response()->json(['message' => 'Checkbox state saved.']);
     }
 
     public function fetchRecentData(Request $request){
