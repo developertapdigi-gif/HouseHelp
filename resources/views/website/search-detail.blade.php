@@ -3,7 +3,10 @@
 Search Details
 @endsection
 @section('content')
-
+@php
+use App\Models\Setting;
+$model = Setting::setting();
+@endphp
 <br>
 <div class="service-section-margin job-detailpage">
   @if($text == 1)
@@ -62,6 +65,12 @@ Search Details
 
               <h4>{{$job->agency->agency_name? $job->agency->agency_name : "NA"}}</h4>
               <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$job->agency->over_all_rating??0}}" type="range" value="{{$job->agency->over_all_rating??0}}"></span>
+            </div>
+            @else
+            <img src="{{ $model['favicon'] }}" width="40" height = "40">
+            <div>
+
+              <h4>Tradehook</h4>
             </div>
             @endif
           </div>
@@ -155,7 +164,7 @@ Search Details
       if($trader->profile_picture && (File::exists(public_path($trader->profile_picture )))){
       $thumbnail = asset($trader->profile_picture );
       }else{
-      $thumbnail = url('/').'/images/icons/Profile.svg';
+      $thumbnail = url('/').'/images/icons/new-profile.svg';
       }
       @endphp
       <div class="row">
