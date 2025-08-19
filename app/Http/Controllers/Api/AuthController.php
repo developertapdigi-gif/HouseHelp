@@ -311,7 +311,7 @@ class AuthController extends BaseController
             'first_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
             'last_name' => 'required|max:50|min:2|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users,email,'. $user->id,
-            'mobile' => 'required|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
+            'mobile' => 'nullable|min:8|max:15|regex:/^[\+?\d\s]*$/|unique:users,mobile,'. $user->id,
             'address'=>'nullable',
             'skill_category_id'=>'required',
             'other_skill'=>'nullable',

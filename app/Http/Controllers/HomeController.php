@@ -177,7 +177,61 @@ private function getMatchingSkillIds(string $searchTerm): array
         ->toArray();
 }
 
-private function searchJobs(string $searchTerm, array $skillIds)
+private function combinedSearch(string $searchTerm, array $skillIds)
+{
+    // Get unpaginated query builders
+    $jobsQuery = $this->getJobsQuery($searchTerm, $skillIds);
+    $tradersQuery = $this->getTradersQuery($searchTerm, $skillIds);
+
+    // Transform jobs
+    $transformedJobs = $jobsQuery->get()->map(fn($job) => (object) [
+        'type' => 'job',
+        'id' => $job->id,
+        'title' => $job->title,
+        'name' => $job->skillCategory?->name ?? 'NA',
+        'price_range' => "$job->minimum_price - $job->maximum_price",
+        'location' => $job->location,
+        'image' => $job->image,
+        'status' => $job->status,
+        'agency' => $job->agency?->agency_name ?? 'NA',
+        'created_at' => $job->created_at
+    ]);
+
+    // Transform traders
+    $transformedTraders = $tradersQuery->get()->map(fn($trader) => (object) [
+        'type' => 'trader',
+        'id' => $trader->id,
+        'title' => $trader->full_name,
+        'name' => trim($trader->first_name . ' ' . $trader->last_name),
+        'price_range' => null,
+        'location' => $trader->address,
+        'profile_picture' => $trader->profile_picture,
+        'rating' => $trader->over_all_rating,
+        'created_at' => $trader->created_at
+    ]);
+
+    // Combine and sort
+    $combined = $transformedJobs->merge($transformedTraders)
+        ->sortByDesc('created_at');
+
+    // Create custom paginator
+    $page = LengthAwarePaginator::resolveCurrentPage();
+    $perPage = 10;
+    $sliced = $combined->slice(($page - 1) * $perPage, $perPage)->values();
+
+    return new LengthAwarePaginator(
+        $sliced,
+        $combined->count(),
+        $perPage,
+        $page,
+        [
+            'path' => LengthAwarePaginator::resolveCurrentPath(),
+            'query' => request()->query()
+        ]
+    );
+}
+
+private function getJobsQuery(string $searchTerm, array $skillIds)
 {
     $query = Job::with(['skillCategory', 'agency'])
         ->where('status', '>', 0)
@@ -187,10 +241,10 @@ private function searchJobs(string $searchTerm, array $skillIds)
         'title', 'location'
     ], 'skill_category');
 
-    return $query->paginate(10);
+    return $query;
 }
 
-private function searchTraders(string $searchTerm, array $skillIds)
+private function getTradersQuery(string $searchTerm, array $skillIds)
 {
     $query = User::with('skillCategory')
         ->where('user_type', 3)
@@ -201,49 +255,10 @@ private function searchTraders(string $searchTerm, array $skillIds)
         'first_name', 'last_name', 'email', 'address'
     ], 'skill_category_id');
 
-    return $query->paginate(10);
+    return $query;
 }
 
-private function combinedSearch(string $searchTerm, array $skillIds)
-{
-    $jobs = $this->searchJobs($searchTerm, $skillIds)->getCollection();
-    $traders = $this->searchTraders($searchTerm, $skillIds)->getCollection();
 
-    // Merge and transform results
-    $combined = $jobs->map(fn($job) => (object) [
-            'type' => 'job',
-            'id' => $job->id,
-            'title' => $job->title,
-            'name' => $job->skillCategory->name ?? 'NA',
-            'price_range' => "$job->minimum_price - $job->maximum_price",
-            'location' => $job->location,
-            'image' => $job->image,
-            'status' => $job->status,
-            'agency' => $job->agency->agency_name ?? 'NA',
-            'created_at' => $job->created_at
-        ])
-        ->merge($traders->map(fn($trader) => (object) [
-            'type' => 'trader',
-            'id' => $trader->id,
-            'title' => $trader->full_name,
-            'name' => $trader->first_name . ' ' . $trader->last_name,
-            'price_range' => null,
-            'location' => $trader->address,
-            'profile_picture' => $trader->profile_picture,
-            'rating' => $trader->over_all_rating,
-            'created_at' => $trader->created_at
-        ]))
-        ->sortByDesc('created_at');
-   // echo'<pre>';print_r($combined);die;
-    // Create custom paginator
-    return new LengthAwarePaginator(
-        $combined->forPage(request('page', 1), 10),
-        $combined->count(),
-        10,
-        request('page', 1),
-        ['path' => request()->url(), 'query' => request()->query()]
-    );
-}
 
 private function applySearchConditions($query, string $searchTerm, array $skillIds, array $fields, string $skillColumn)
 {
