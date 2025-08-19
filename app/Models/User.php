@@ -153,6 +153,7 @@ class User extends Authenticatable
             "is_online" => $isonline,
             "is_logged_in" =>(boolean)$user->is_logged_in,     
             "address" => $user->address,
+            "postal_code" => (string)$user->pincode,
             'over_all_rating'=>$user->over_all_rating, 
             'notification_status'=>$user->notification, 
             'post_count'=>$this->posts->count(), 

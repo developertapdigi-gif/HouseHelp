@@ -65,7 +65,9 @@
               <table class="table align-middle table-row-dashed fs-6 gy-5 skill-table-list job_completed" id="ajax_table">
                   <thead>
                       <tr>
-                        <th></th>
+                          <!-- <th><input type="checkbox" id="selectAll"></th> -->
+                          <th>Select</th>
+                          <th></th>
                           <th>Name</th>
                           <th>Skill Category</th>
                           <th>Job Completed</th>
@@ -165,6 +167,25 @@ $(function(){
 	    $('#form_check').submit();
     });
 });
+$(document).on('change', '.item-checkbox', function () {
+    let itemId = $(this).data('id');
+    let isChecked = $(this).is(':checked') ? 1 : 0;
+    $.ajax({
+        url: '{{route("checkbox.seen")}}',
+        method:'POST',
+        data:{
+            _token: '{{ csrf_token() }}',
+            id: itemId,
+            checked: isChecked
+        },
+        success: function(response){
+            console.log(response);
+        },
+        error: function (xhr){
+            Swal.fire("Error!", "Something Went Wrong","error");
+        }
+    });
+});
 function activateRecord(id,status){
     if(id){
     if(status == 1){
@@ -220,8 +241,8 @@ $(document).ready(function() {
         $('#trader_count_value').append(JSON.parse(xhr.responseText).iTotalDisplayRecords); 
     }).DataTable({
         "columnDefs": [
-                {"className": "text-center", "targets": [3,5,6,7]},
-                {"targets": 7,"orderable": false}
+                {"className": "text-center", "targets": [2,3,5,6,7]},
+                {"targets": [0,8],"orderable": false}
             ],
          language: {
                 'paginate': {
@@ -231,7 +252,7 @@ $(document).ready(function() {
             },
           processing: true,
           serverSide: true,
-          order: [[0, 'desc']],
+          order: [[1, 'desc']],
           ajax: {
             url:"{{route('fetch.traders')}}",
             data: function(data){   
@@ -242,6 +263,7 @@ $(document).ready(function() {
             }
           },
           columns: [
+            { data: "checkbox" },        
             { data: "logo" },        
             { data: 'first_name' },
             { data: 'skill_category_id'},
