@@ -17,7 +17,7 @@ Search Results
       <li>Search Results</li>
     </ul>
   </div> -->
-  <div class="container text-center pb-5">
+  <div class="container text-center search-result1">
     <form id="createform" class="regular-form" action="{{ route('searchform') }}" method="get">
       <div class="row justify-content-center skill-title">
         <div class="col-xl-8 col-lg-9 col-md-11 search-outside">
@@ -37,7 +37,7 @@ Search Results
     </form>
   </div>
 </div>
-<div class="container">
+<div class="container job-detailpage">
   <h3 class="mt-4 ms-3">Search Results {{isset($_GET['search_input']) ? $_GET['search_input']:''}}</h3>
   
   @if($results->total() > 0)
