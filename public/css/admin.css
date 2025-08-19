@@ -358,7 +358,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	margin: 0px;
 	min-width: 85px;
 }
-
+.search-result1 {
+	padding: 0px 0px 34px 0px;
+}
 
 .detail-job-result {
 	border: 1px solid rgba(6, 18, 36, 0.1);
@@ -6947,6 +6949,9 @@ i.person-gear::before{
 }
 .company-detail-2.company-detail-1, .company-detail-2.job-desc {
 	padding: 0px 15px;
+}
+.search-result1 {
+    padding: 0px 0px 24px 0px;
 }
 
 }
