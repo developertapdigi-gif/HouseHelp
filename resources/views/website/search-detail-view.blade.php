@@ -27,7 +27,7 @@ Search Details
                                     <p><i class="bi bi-geo-alt-fill me-1"></i>{{$model->author->address}}</p>
                                     
                                 </div>
-                                <div class="col-md-12 col-lg-7 company-detail-1">
+                                <div class="col-md-12 col-lg-7 company-detail-1 company-detail-2">
                                     <h4> Detail</h4>
 
                                 <div class="row">
@@ -49,7 +49,7 @@ Search Details
                             </div>
                             </div>
                         </div>
-                        <div class="col-md-12 col-lg-5 job-desc">
+                        <div class="col-md-12 col-lg-5 job-desc company-detail-2">
                             <h4> Post Description</h4>
                             <p>{{$model->content}}</p>
                         </div>
