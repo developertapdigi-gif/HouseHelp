@@ -187,7 +187,7 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
     $tradersQuery = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
 
     // Transform jobs
-    $transformedJobs = $jobsQuery->get()->map(fn($job) => (object) [
+    $transformedJobs = collect($jobsQuery->get())->map(fn($job) => (object) [
         'type' => 'job',
         'id' => $job->id,
         'title' => $job->title,
@@ -201,7 +201,7 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
     ]);
 
     // Transform traders
-    $transformedTraders = $tradersQuery->get()->map(fn($trader) => (object) [
+    $transformedTraders = collect($tradersQuery->get())->map(fn($trader) => (object) [
         'type' => 'trader',
         'id' => $trader->id,
         'title' => $trader->full_name,
@@ -212,6 +212,9 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);
+    /* echo'<pre>';print_r($transformedJobs);
+    echo'<pre>';print_r($transformedTraders);
+    die; */
 
     // Combine and sort
     $combined = $transformedJobs->merge($transformedTraders)

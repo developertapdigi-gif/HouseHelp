@@ -251,7 +251,8 @@ $model = Setting::setting();
         </div>
       </a>
       @endforeach
-
+      @else
+      <h5>No Result Found</h5>
       @endif
 
     </div>
