@@ -34,13 +34,15 @@ class HomeController  extends Controller
     if ($traders->count() < $minimumRecords) {
 	    $recordsToAdd = $minimumRecords - $traders->count();
 	    $duplicateIndex = 1;
-	
-	    for ($i = 0; $i < $recordsToAdd; $i++) {
-	        $randomtrader = $traders->random();     
-	        $duplicateTrader = new Job($randomtrader->getAttributes());    
-	        $duplicateTrader->duplicate_id = $duplicateIndex++;
-	        $traders->push($duplicateTrader);
-	    }
+        if($traders){
+            for ($i = 0; $i < $recordsToAdd; $i++) {
+                $randomtrader = $traders->random();     
+                $duplicateTrader = new Job($randomtrader->getAttributes());    
+                $duplicateTrader->duplicate_id = $duplicateIndex++;
+                $traders->push($duplicateTrader);
+	        }
+        }
+	    
 	}
     $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
     $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->orderBy('id', 'desc')->get();

@@ -96,6 +96,7 @@ Search Results
               @endif
               
               <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
+              <h5>{{  $text == 2?(Str::limit($item->address, 30)) :''}}</h5>
               
               @if($item->type === 'trader' && $item->rating)
                 <div class="rating">
@@ -234,4 +235,14 @@ Search Results
 
 </section>
 
+@endsection
+@section('script')
+<script type="text/javascript">
+  const selectedTypes = document.querySelectorAll('input[name="search_type"]');
+  selectedTypes.forEach(selectedType => {
+    selectedType.addEventListener('change', () => {
+      document.getElementById('createform').submit();
+    });
+  });
+</script>
 @endsection
