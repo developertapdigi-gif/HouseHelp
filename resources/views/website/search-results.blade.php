@@ -201,15 +201,17 @@ Search Results
         @endif
       </div>
     </div>
-    <div class="container mt-4">
-      <div class="row">
-        <div class="col-12 col-md-12">
-          <div class="pagination__row search-pagination">
-            {{ $merged->onEachSide(5)->withQueryString()->links() }}
+    @if($merged)
+      <div class="container mt-4">
+        <div class="row">
+          <div class="col-12 col-md-12">
+            <div class="pagination__row search-pagination">
+              {{ $merged->onEachSide(5)->withQueryString()->links() }}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    @endif
   @endif
 </div>
 
