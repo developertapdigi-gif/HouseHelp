@@ -247,6 +247,7 @@ $model = Setting::setting();
         </div>
         <div class="job_card">
           <h3>{{$_recent_job->first_name ." ". $_recent_job->last_name}}</h3>
+          <h5>{{Str::limit($_recent_job->address,30)}}</h5>
         </div>
       </a>
       @endforeach
