@@ -86,8 +86,11 @@ Search Results
                 @else
                 {{ $text == 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}
                 <h4>{{ $text == 1 ?('$'.$item->minimum_price. ' - $' . $item->maximum_price) : '' }}</h4>
+                
                 @endif</h3>
-              
+                @if($item->type === 'job' && empty($text))
+                <h4>{{ $item->price_range }}</h4>
+                @endif
               @if($text === 1)
                 @if( $item->status != 7)
                   <h5 class="tradies">{{ $item->agency->agency_name }}</h5>
