@@ -148,9 +148,11 @@ class HomeController  extends Controller
     $merged = [];
     if(!($results->count()) && empty($request['search_type'])){
         $searchType = '';
-        $mixjobs = Job::whereRaw("status=7")->orderby('id', 'asc')->get();
-        $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('over_all_rating','>=',4.00)->orderBy('over_all_rating', 'desc')->get();
-        $merged = $mixtraders->merge($mixjobs);
+        $mixjobs =Job::with(['skillCategory', 'agency'])->where('status', '=', 7)->orderByDesc('created_at');
+        $mixtraders = User::where('user_type', 3)->whereNotNull('first_name')->orderByDesc('created_at');
+        
+        $merged = $this->combinedSearchResult($mixjobs,$mixtraders);
+        //echo'<pre>';print_r($merged);die;
         $searchType = $request['search_type'];
     }/* else if(!count($results) && $request['search_type']){
 
@@ -212,9 +214,6 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);
-    /* echo'<pre>';print_r($transformedJobs);
-    echo'<pre>';print_r($transformedTraders);
-    die; */
 
     // Combine and sort
     $combined = $transformedJobs->merge($transformedTraders)
@@ -222,6 +221,50 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
 
     // Create custom paginator
     $page = LengthAwarePaginator::resolveCurrentPage();
+    $perPage = 10;
+    $sliced = $combined->slice(($page - 1) * $perPage, $perPage)->values();
+
+    return new LengthAwarePaginator(
+        $sliced,
+        $combined->count(),
+        $perPage,
+        $page,
+        [
+            'path' => LengthAwarePaginator::resolveCurrentPath(),
+            'query' => request()->query()
+        ]
+    );
+}
+
+public function combinedSearchResult($queryJobs,$queryTraders){
+    $transformedJobs = collect($queryJobs->get())->map(fn($job) => (object) [
+        'type' => 'job',
+        'id' => $job->id,
+        'title' => $job->title,
+        'name' => $job->skillCategory?->name ?? 'NA',
+        'price_range' => '$'.$job->minimum_price.' - $'.$job->maximum_price,
+        'location' => $job->location,
+        'image' => $job->image,
+        'status' => $job->status,
+        'agency' => $job->agency?->agency_name ?? 'NA',
+        'created_at' => $job->created_at
+    ]);
+
+    // Transform traders
+    $transformedTraders = collect($queryTraders->get())->map(fn($trader) => (object) [
+        'type' => 'trader',
+        'id' => $trader->id,
+        'title' => $trader->full_name,
+        'name' => trim($trader->first_name . ' ' . $trader->last_name),
+        'price_range' => null,
+        'location' => $trader->address,
+        'profile_picture' => $trader->profile_picture,
+        'rating' => $trader->over_all_rating,
+        'created_at' => $trader->created_at
+    ]);
+     $combined = $transformedJobs->merge($transformedTraders)
+        ->sortByDesc('created_at');
+        $page = LengthAwarePaginator::resolveCurrentPage();
     $perPage = 10;
     $sliced = $combined->slice(($page - 1) * $perPage, $perPage)->values();
 

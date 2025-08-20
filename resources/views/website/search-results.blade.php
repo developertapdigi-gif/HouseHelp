@@ -127,61 +127,89 @@ Search Results
     </div>
   @else
     <div class="">No results found for "{{ $searchTerm }}"</div>
-    <div class ="container-fluid" id="mix-home">
-    <div class = "marquee-container">
-      <div class="marquee-track marquee-left">
-        @foreach ($merged as $item)
-        @if ($item instanceof App\Models\User)
-        @php             if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
-            $thumbnail = asset($item->profile_picture);
-          }else{
-            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
-          }                                                  
-        @endphp
-            <div class = "job-outer">
-          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,2]) }}">
-      
-            <img src="{{$thumbnail}}" />
-          <!-- <div class = "job_tag">
-            <span>New</span>
-          </div> -->
-          <div class = "job_card">
-            <h3>{{$item->first_name . " " . $item->last_name}}</h3>
-            <!-- <h5 class = "tradies">agency1</h5> -->
-            <!-- <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4> -->
-            <h5>{{mb_strimwidth($item->address,0,30,'...')}}</h5>
-          </div>
-        </a>
-        </div>
-         @elseif ($item instanceof App\Models\Job)
-         @php   
-          if($item->image && (File::exists(public_path($item->image)))){
-            $thumbnail = asset($item->image);
-          }else{
-            $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
-          }                                                  
-        @endphp
-            <div class = "job-outer">
-          <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,1]) }}">
-      
-            <img src="{{$thumbnail}}" />
-          <!-- <div class = "job_tag">
-            <span>New</span>
-          </div> -->
-          <div class = "job_card">
-            <h3>{{$item->SkillCategory?$item->SkillCategory->name:'NA'}}</h3>
-            <!-- <h5 class = "tradies">agency1</h5> -->
-            <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4>
-            <h5>{{mb_strimwidth($item->location,0,30,'...')}}</h5>
-          </div>
-        </a>
-        </div>
+    <div class="marquee-container pt-0 pb-0">
+      <div class="row">
+        @if($merged)
+          @foreach ($merged as $item)
+            @php
+              $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+              if($item->type === "job"){
+                $textvalue = 1;
+                if($item->image && (File::exists(public_path($item->image)))){
+                $thumbnail = asset($item->image);
+                }
+              }elseif($item->type === "trader"){
+                $textvalue = 2;
+                if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+                  $thumbnail = asset($item->profile_picture);
+                }
+              }else{
+                if($item->image && (File::exists(public_path($item->image)))){
+                $thumbnail = asset($item->image);
+                }elseif($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
+                  $thumbnail = asset($item->profile_picture);
+                }else{
+                $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+                }
+              }
+            @endphp
+            <a href="{{ route('get.resultdetail', [$item->id, $textvalue]) }}" 
+             class="col-xl-3 col-lg-4 col-md-6 col-12 scroll-card search-result job-outer">
+            <img src="{{ $thumbnail }}">
+            
+            @if($item->type === 'job' && $item->status != 7)
+              <div class="job_tag"><span>New</span></div>
+            @elseif($item->type === 'job')
+            <div class="job_tag"><span>Job</span></div>
+            @endif
+            
+            <div class="job_card">
+              <h3>
+                @if($item->type === 'job')
+                {{$item->title}}
+                @elseif($item->type === 'trader')
+                {{$item->name}}
+                @else
+                {{ $text == 1 ? $item->title : $item->first_name. ' ' . $item->last_name }}
+                <h4>{{ $text == 1 ?('$'.$item->minimum_price. ' - $' . $item->maximum_price) : '' }}</h4>
+                
+                @endif</h3>
+                @if($item->type === 'job' && empty($text))
+                <h4>{{ $item->price_range }}</h4>
+                @endif
+              @if($text === 1)
+                @if( $item->status != 7)
+                  <h5 class="tradies">{{ $item->agency->agency_name }}</h5>
+                  @endif
+                <h4>${{ $item->minimum_price }} - ${{ $item->maximum_price }}</h4>
+              @endif
+              
+              <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
+              <h5>{{  $text == 2?(Str::limit($item->address, 30)) :''}}</h5>
+              
+              @if($item->type === 'trader' && $item->rating)
+                <div class="rating">
+                  @for($i = 1; $i <= 5; $i++)
+                    <span class="star {{ $i <= round($item->rating) ? 'filled' : '' }}">★</span>
+                  @endfor
+                  <!-- <span>({{ number_format($item->rating, 1) }})</span> -->
+                </div>
+              @endif
+            </div>
+          </a>
+          @endforeach
         @endif
-    @endforeach
-
       </div>
     </div>
-</div>
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12 col-md-12">
+          <div class="pagination__row search-pagination">
+            {{ $merged->onEachSide(5)->withQueryString()->links() }}
+          </div>
+        </div>
+      </div>
+    </div>
   @endif
 </div>
 
