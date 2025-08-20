@@ -95,7 +95,7 @@ Search Results
                 <h4>${{ $item->minimum_price }} - ${{ $item->maximum_price }}</h4>
               @endif
               
-              <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->address, 30)) }}</h5>
+              <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
               
               @if($item->type === 'trader' && $item->rating)
                 <div class="rating">
