@@ -172,11 +172,11 @@ $model = Setting::setting();
       @foreach ($trader->posts as $post)
       @php $media = $post->oneImageOrVideo; @endphp
       @if ($media)
-        @if ($media->type === 1)
+        @if ($media->type == 1)
         <div class="col-lg-4">
           <a href="{{route('get.trader.post.detail',$post->id)}}"><img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%"></a>
         </div>
-        @elseif ($media->type === 2)
+        @elseif ($media->type == 2)
             
             <div class="col-lg-4">
           <video width="300" controls>
