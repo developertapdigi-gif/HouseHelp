@@ -157,7 +157,7 @@ $model = Setting::setting();
   </div>
 </diV>
 @elseif($text == 2)
-<div class="container service-section-margin">
+<div class="container service-section-margin service-detail">
   <div class="row">
     <div class="col-xl-8 col-lg-7 col-12">
       @php
@@ -167,17 +167,17 @@ $model = Setting::setting();
       $thumbnail = url('/').'/images/icons/new-profile.svg';
       }
       @endphp
-      <div class="row">
+      <div class="row detail-image2">
       @foreach ($trader->posts as $post)
       @php $media = $post->oneImageOrVideo; @endphp
       @if ($media)
         @if ($media->type === 1)
-        <div class="col-lg-4">
+        <div class="col-md-3 col-6">
           <a href="{{route('get.trader.post.detail',$post->id)}}"><img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%"></a>
         </div>
         @elseif ($media->type === 2)
             
-            <div class="col-lg-4">
+            <div class="col-md-3 col-6">
           <video width="300" controls>
                 <source src="{{ asset($media->path) }}" type="video/mp4">
                 Your browser does not support the video tag.

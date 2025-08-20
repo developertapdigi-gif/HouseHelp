@@ -411,6 +411,18 @@ div.job-detail-page:last-child {
 .detail-job-result img {
 	margin-top: 4px;
 }
+.detail-image2 img {
+	width: 100%;
+}
+.no-result-found {
+	padding: 0px 12px;
+}
+.job-search-result {
+	padding: 25px 12px 0px 12px;
+}
+.detail-image2 {
+	margin-bottom: 30px;
+}
 .search-pagination .small.text-muted {
 	font-size: 16px;
 }
@@ -6567,6 +6579,9 @@ i.person-gear::before{
 }
 .start-trial {
 	padding-left: 0px;
+}
+.detail-job-result {
+	margin-bottom: 20px;
 }
 .full-height .register-right-section {
     padding: 40px 4px 0px 4px !important;

@@ -38,7 +38,7 @@ Search Results
   </div>
 </div>
 <div class="container job-detailpage">
-  <h3 class="mt-4 ms-3">Search Results {{isset($_GET['search_input']) ? $_GET['search_input']:''}}</h3>
+  <h3 class="job-search-result">Search Results {{isset($_GET['search_input']) ? $_GET['search_input']:''}}</h3>
   
   @if($results->total() > 0)
     <div class="marquee-container pt-0 pb-0">
@@ -122,8 +122,8 @@ Search Results
       </div>
     </div>
   @else
-    <div class="">No results found for "{{ $searchTerm }}"</div>
-    <div class ="container-fluid" id="mix-home">
+    <div class="no-result-found">No results found for "{{ $searchTerm }}"</div>
+    <div id="mix-home">
     <div class = "marquee-container">
       <div class="marquee-track marquee-left">
         @foreach ($merged as $item)
