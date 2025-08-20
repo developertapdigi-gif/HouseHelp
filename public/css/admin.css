@@ -433,6 +433,9 @@ div.job-detail-page:last-child {
     padding: 24px;
     margin-bottom: 30px;
 }
+.job-detail-page.detail-img {
+	margin-bottom: 12px;
+}
 .save-job {
 	    border: 1px solid rgba(6, 18, 36, 0.1) !important;
 }

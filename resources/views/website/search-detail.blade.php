@@ -49,7 +49,7 @@ $model = Setting::setting();
       </div>
       <div class="col-xl-4 col-lg-5 col-12 ps-lg-5 ps-auto">
         <div class="detail-job-result">
-          <div class="job-detail-page mb-0">
+          <div class="job-detail-page detail-img align-items-center">
             @if($job->status != 7)
             @php
             if($job->agency->logo && (File::exists(public_path($job->agency->logo )))){
