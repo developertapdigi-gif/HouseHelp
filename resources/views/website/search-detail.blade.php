@@ -122,7 +122,7 @@ $model = Setting::setting();
     <div class="marquee-container marquee-space">
       <div class="row">
         <h3 class="mb-2">Recent jobs</h3>
-        @if($recent_jobs)
+        @if(count($recent_jobs))
         @foreach($recent_jobs as $_recent_job)
         @php
         if($_recent_job->image && (File::exists(public_path($_recent_job->image)))){
@@ -149,7 +149,8 @@ $model = Setting::setting();
           </div>
         </a>
         @endforeach
-
+        @else
+          <h5>No Result Found</h5>
         @endif
 
       </div>
@@ -175,7 +176,7 @@ $model = Setting::setting();
         <div class="col-md-3 col-6">
           <a href="{{route('get.trader.post.detail',$post->id)}}"><img src="{{ asset($media->path) }}" alt="Post Image" swidth="100%"></a>
         </div>
-        @elseif ($media->type === 2)
+        @elseif ($media->type == 2)
             
             <div class="col-md-3 col-6">
           <video width="300" controls>
@@ -185,7 +186,7 @@ $model = Setting::setting();
         </div>
         @endif
     @else
-        
+      <h5>No Result Found</h5>   
     @endif
       @endforeach
       
@@ -230,28 +231,29 @@ $model = Setting::setting();
   <div class="marquee-container marquee-space">
     <div class="row">
       <h3 class="mb-2">Similar Tradies</h3>
-      @if($recent_jobs)
-      @foreach($recent_jobs as $_recent_job)
-      @php
-      if($_recent_job->profile_picture && (File::exists(public_path($_recent_job->profile_picture)))){
-      $thumbnail = asset($_recent_job->profile_picture);
-      }else{
-      $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
-      }
-      @endphp
-      <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
+      @if(count($recent_jobs))
+        @foreach($recent_jobs as $_recent_job)
+          @php
+          if($_recent_job->profile_picture && (File::exists(public_path($_recent_job->profile_picture)))){
+          $thumbnail = asset($_recent_job->profile_picture);
+          }else{
+          $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
+          }
+          @endphp
+        <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
 
-        <img src="{{$thumbnail}}" />
-        <div class="job_tag">
-          <span>New</span>
-        </div>
-        <div class="job_card">
-          <h3>{{$_recent_job->first_name ." ". $_recent_job->last_name}}</h3>
-          <h5>{{Str::limit($_recent_job->address,30)}}</h5>
-        </div>
-      </a>
-      @endforeach
-
+          <img src="{{$thumbnail}}" />
+          <div class="job_tag">
+            <span>New</span>
+          </div>
+          <div class="job_card">
+            <h3>{{$_recent_job->first_name ." ". $_recent_job->last_name}}</h3>
+            <h5>{{Str::limit($_recent_job->address,30)}}</h5>
+          </div>
+        </a>
+        @endforeach
+      @else
+        <h5>No Result Found</h5>
       @endif
 
     </div>
