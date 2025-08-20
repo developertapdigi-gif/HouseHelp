@@ -247,5 +247,13 @@ Search Results
       document.getElementById('createform').submit();
     });
   });
+    document.addEventListener("DOMContentLoaded", function () {
+    const marqueeTrack = document.querySelector(".marquee-track");
+    const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
+
+    if (jobCount <= 5) {
+        marqueeTrack.classList.add("no-scroll");
+    }
+});
 </script>
 @endsection
