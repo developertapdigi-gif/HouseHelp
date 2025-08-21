@@ -237,6 +237,9 @@ class TraderController extends Controller
         if($request->has_complain && $request->has_complain!='-1'){
             $condition .= " and has_complain=1";
         }
+        if($request->trader_status == 1){
+             $condition .= " and home_seen_trader=1";
+        }
         $totalRecords = User::select('count(*) as allcount')
             ->whereRaw($condition)
             ->count();

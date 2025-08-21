@@ -1,4 +1,7 @@
 @extends('admin.layouts.master')
+@php 
+use App\Models\User;
+@endphp
 @section('title','Tradies')
 @section('content')
 <div class="container-fluid middle-content dashboard-content">
@@ -22,6 +25,10 @@
     <div class="skill-table-heading ps-4">
     <div class="d-flex">     
         <div class="sort-btns ms-auto">
+            @if(User::ROLE['admin'])
+                 <a href="#" class="tradertab primary-btn white-button" data-status="0">Selected Tradies</a>
+                <input type="hidden" name="trader_status" id="trader_status" value="0">
+            @endif
             <button class="primary-btn white-grey-btn"> 
             <i class="bi person-gear"></i>
                 <select class="no-border" id="filter_skill">
@@ -259,7 +266,8 @@ $(document).ready(function() {
                 data.filter_skill  = $('#filter_skill').val();              
                 data.over_all_rating  = $('#select_rating').val();              
                 data.has_complain  = $('#select_reports').val();              
-                data.badge_id  = $('#select_badge').val();              
+                data.badge_id  = $('#select_badge').val();  
+                data.trader_status = $('#trader_status').val();            
             }
           },
           columns: [
@@ -273,6 +281,18 @@ $(document).ready(function() {
             { data: 'over_all_rating'},
             { data: 'buttons' }
         ]
+    });
+    $('.tradertab').click(function(){    
+        if($(this).attr('data-status') == 0){
+            $('#trader_status').val(1);
+            $(this).attr('data-status', 1);
+            $(this).removeClass('white-button').addClass('blue-button');
+        } else{
+            $('#trader_status').val(0);
+            $(this).attr('data-status', 0);
+            $('.tradertab').addClass('white-button');
+        }
+        ajax_table.draw(); 
     });
     $('#filter_skill,#select_rating,#select_reports,#select_badge').change(function(){
       ajax_table.draw();
