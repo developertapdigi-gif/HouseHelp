@@ -436,6 +436,13 @@ div.job-detail-page:last-child {
 .job-detail-page.detail-img {
 	margin-bottom: 12px;
 }
+.tradertab.primary-btn  {
+	border: 2px solid #dee2e6;
+    color: #7f8183;
+}
+.tradertab.primary-btn[data-status="1"] {
+	color: #fff;
+}
 .save-job {
 	    border: 1px solid rgba(6, 18, 36, 0.1) !important;
 }
