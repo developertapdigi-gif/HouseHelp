@@ -137,7 +137,7 @@ class AgencyController extends Controller
         $input       = $request->all();
         $model->update($input);
         
-        return redirect('agency')->with('success', 'Agency has been updated successfully!');
+        return redirect('agency')->with('success', 'Company has been updated successfully!');
     }
 
     /**

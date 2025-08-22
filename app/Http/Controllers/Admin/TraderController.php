@@ -191,7 +191,7 @@ class TraderController extends Controller
             unset($input['other_skill']);  
         $model->update($input);
         
-        return redirect('trader')->with('success', 'Trader has been updated successfully!');
+        return redirect('trader')->with('success', 'Tradie has been updated successfully!');
     }
 
     /**
