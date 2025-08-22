@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement,UserFeedbackSurvey,Setting};
+use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement,UserFeedbackSurvey,Setting,Notification};
 class DashboardController extends Controller
 {
 
@@ -135,6 +135,23 @@ class DashboardController extends Controller
         
         $model->save();
         return response()->json(['status' => true]);
+    }
+
+    public function markAsRead(Request $request)
+    {
+        $notificationId = $request->input('id');
+
+       /*  $notification = auth()->user()
+            ->unreadNotifications()
+            ->where('id', $notificationId)
+            ->first();
+
+        if ($notification) {
+            $notification->markAsRead();
+            return response()->json(['success' => true]);
+        } */
+
+        return response()->json(['success' => false], 404);
     }
     
 }

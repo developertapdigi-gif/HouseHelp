@@ -43,6 +43,7 @@ Route::group(['middleware' => ['auth']], function() {
    
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
     //Route::get('/search', [DashboardController::class,'search'])->name('dashboard.search');
+    Route::post('/notifications/mark-as-read', [DashboardController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::get('/global-search', [DashboardController::class, 'search'])->name('global.search');
     Route::get('/earnings-data', [DashboardController::class, 'getEarningsData']);
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');

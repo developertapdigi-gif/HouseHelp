@@ -70,7 +70,7 @@ $model = Setting::setting();
             <img src="{{ $model['favicon'] }}" width="40" height = "40">
             <div>
 
-              <h4>Tradehook</h4>
+              <h4>{{$job->title}}</h4>
             </div>
             @endif
           </div>
