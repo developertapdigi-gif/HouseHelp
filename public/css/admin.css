@@ -442,6 +442,10 @@ div.job-detail-page:last-child {
 }
 .tradertab.primary-btn[data-status="1"] {
 	color: #fff;
+	border: 0px;
+}
+.tradertab.primary-btn:hover {
+	border: 0px;
 }
 .save-job {
 	    border: 1px solid rgba(6, 18, 36, 0.1) !important;
