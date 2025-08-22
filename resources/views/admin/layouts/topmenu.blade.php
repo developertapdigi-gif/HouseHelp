@@ -46,6 +46,8 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                      $route = route('job.show',$notify->reference_id);
                   }else if(in_array($notify->type,[7]) && in_array(Auth::user()->user_type,[2,4])){
                      $route = route('endrosement-post.show',$notify->reference_id);
+                  }else if(($notify->type==22) && Auth::user()->user_type == 1){
+                     $route = route('agency.show',$notify->reference_id);
                   }
                   @endphp
                     <a href="{{$route}}"><h4>{{ $notify->sender ? $notify->sender->first_name : '' }}</h4></a>

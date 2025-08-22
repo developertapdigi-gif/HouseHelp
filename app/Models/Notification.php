@@ -31,7 +31,8 @@ class Notification extends Model
         18=>'Post Like',
         19=>'WithDraw Bid',
         20=>'agency extend date to agency',
-        21=>'Endorsement Comment'
+        21=>'Endorsement Comment',
+        22=>'Agency Register'
     ];
     public static function getNotificationsByRecieverId($userid){
         $user = User::find($userid);
@@ -42,7 +43,7 @@ class Notification extends Model
             $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->orderby('id', 'desc')->paginate(4);
         }
         else{
-           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);
+           $data = Notification::whereRaw('is_viewed = 0 or is_viewed IS NULL')->orderby('id', 'desc')->paginate(4);
         }       
         return $data;
     }

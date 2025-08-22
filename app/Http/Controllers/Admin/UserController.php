@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 use App\Rules\MatchOldPassword;
 use Illuminate\Http\Request;
 use App\Models\SubscriptionPlans as Plan;
-use App\Models\{Job,User,AgencySubscription};
+use App\Models\{Job,User,AgencySubscription,Notification as Notifications};
 use App\Mail\{PasswordReset,AgencyRegister,Confirmation};
 use App\Rules\AcnExists;
 use File;
@@ -63,6 +63,17 @@ class UserController extends Controller
             'token' => $token,
             'created_at' => Carbon::now()
         ]);
+        $admin = User::where('user_type',1)->first();
+        $notification = new Notifications();
+            $savedNotification = $notification->saveNotification([
+                'type' => 22,
+                'type_text'=>'agency_register',
+                'sender_id'=>$user->id,
+                'receiver_id'=>$admin->id,
+                'reference_id'=>$user->id,
+                'is_viewed'=>0,
+                'message'=> ucfirst($user->first_name).' '.ucfirst($user->last_name) .' has been registered as a company.'
+            ]);
         # add trail plan
         $plan       = Plan::find(4);
         $start_date = date('Y-m-d H:i:s');
