@@ -69,7 +69,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                      @else
                         {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
                      @endif 
-                     <button class="mark-as-read-btn" data-id="{{ $notify->id }}">Mark as read</button>
+                     <button class="mark-as-read-btn badge rounded-pill bg-primary p-2 ms-2" data-id="{{ $notify->id }}">Mark as read</button>
                   </p>
                  </div>
               </li>
@@ -80,7 +80,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
               @if(count(Notification::getNotificationsByRecieverId(Auth::user()->id)) > 0)
               <li class="dropdown-footer">
                  <a href="{{route('notifications.index',['isviewed=1'])}}">Show all notifications</a>
-                 <a class="btn-primary blue-button" href="{{route('notifications.index',['isviewed=1'])}}">Mark as Read</a>
+                 <a class="badge rounded-pill bg-primary p-2 ms-2" href="{{route('notifications.index',['isviewed=1'])}}">Mark as Read</a>
               </li>
                @endif
            </ul>
