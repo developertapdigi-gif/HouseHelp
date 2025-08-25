@@ -25,7 +25,7 @@ class NotificationController extends Controller
             else{
             $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->get();
             } 
-            if($user->user_type == User::ROLE['agency'] || $user->user_type == User::ROLE['agency_sub_user']){
+            if($user->user_type == User::ROLE['agency'] || $user->user_type == User::ROLE['agency_sub_user'] || $user->user_type == User::ROLE['admin']){
                 foreach($data as $notify_view){
                     $notify_view->is_viewed = 1;
                     $notify_view->update();

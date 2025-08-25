@@ -52,7 +52,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                   @endphp
                     <a href="{{$route}}"><h4>{{ $notify->sender ? $notify->sender->first_name : '' }}</h4></a>
                     <p>{{mb_strimwidth($notify->message,0,30,'...')}}</p>
-                    <button class="mark-as-read-btn" data-id="{{ $notify->id }}">Mark as read</button>
+                    <!-- <button class="mark-as-read-btn" data-id="{{ $notify->id }}">Mark as read</button> -->
                     <p>@if(date('Y-m-d') == Carbon\Carbon::parse($notify->created_at)->format('Y-m-d'))
                      
                      @if(floor(round(abs(strtotime(now()) - strtotime($notify->created_at)) / 60) / 60) == 1)

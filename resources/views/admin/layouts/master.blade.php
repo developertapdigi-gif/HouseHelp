@@ -159,6 +159,7 @@ $(document).ready(function(){
                 _token: '{{ csrf_token() }}'
             },
             success: function(response) {
+                console.log(response);
                 if (response.success) {
                     // Update the UI
                     $('#notification-' + notificationId).removeClass('unread');

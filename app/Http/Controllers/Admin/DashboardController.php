@@ -140,16 +140,14 @@ class DashboardController extends Controller
     public function markAsRead(Request $request)
     {
         $notificationId = $request->input('id');
-
-       /*  $notification = auth()->user()
-            ->unreadNotifications()
-            ->where('id', $notificationId)
-            ->first();
-
+        
+        $notification = Notification::where('id', $notificationId)->first();
+        //print_r($notification);die;
         if ($notification) {
-            $notification->markAsRead();
+           // $notification->is_viewed = 1;
+            $notification->save();
             return response()->json(['success' => true]);
-        } */
+        } 
 
         return response()->json(['success' => false], 404);
     }
