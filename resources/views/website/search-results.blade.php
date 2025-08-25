@@ -5,6 +5,9 @@ Search Results
 @section('content')
 @php 
 $textvalue = $text??'';
+use App\Helpers\LocationHelper;
+$suburb = LocationHelper::getSuburbFromAddress('123 Collins St, Melbourne VIC 3000, Australia');
+print_r($suburb);die;
 @endphp
 
 

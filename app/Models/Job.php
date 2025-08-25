@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Observers\JobObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Support\Facades\Http;
 #[ObservedBy([\App\Observers\JobObserver::class])]
 class Job extends Model
 {
@@ -88,4 +89,30 @@ class Job extends Model
     public function notificationAgency(){
         return $this->hasMany(Notification::class,'reference_id','id')->whereIn('notifications.type',[2,8])->orderBy('id','desc');
     }
+
+    /* public static function getSuburbFromAddressNominatim($address)
+    {
+        $response = Http::withHeaders([
+        'User-Agent' => 'YourAppName/1.0 (your@email.com)'
+        ])->get("https://nominatim.openstreetmap.org/search", [
+            'q' => $address,
+            'format' => 'json',
+            'addressdetails' => 1,
+        ]);
+
+        $results = $response->json();
+        if (!empty($results[0]['address']['suburb'])) {
+            return $results[0]['address']['suburb'];
+        } elseif (!empty($results[0]['address']['city_district'])) {
+            return $results[0]['address']['city_district'];
+        }elseif (!empty($results[0]['address']['city'])) {
+            return $results[0]['address']['city'];
+        }elseif (!empty($results[0]['address']['state_district'])) {
+            return $results[0]['address']['state_district'];
+        }elseif (!empty($results[0]['address']['state'])) {
+            return $results[0]['address']['state'];
+        }
+
+        return null;
+    } */
  }

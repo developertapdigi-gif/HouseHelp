@@ -55,7 +55,6 @@ class DashboardController extends Controller
                 }else{
                     $feedback_survey_value = 0;
                 }
-                   
                 return view('admin.users.agency_dashboard',compact('totaljobs','upcomingJobs','asignedJobs','completedJobs','ongoingJobs','endrosementposts','feedback_survey_value'));
             
         }
@@ -134,6 +133,18 @@ class DashboardController extends Controller
         }
         
         $model->save();
+        $admin = User::where('user_type',1)->first();
+        $userdeatil = User::find($model->user_id);
+        $notification = new Notification();
+            $savedNotification = $notification->saveNotification([
+                'type' => 23,
+                'type_text'=>'feedback',
+                'sender_id'=>$model->user_id,
+                'receiver_id'=>$admin->id,
+                'reference_id'=>$user->id,
+                'is_viewed'=>0,
+                'message'=> ucfirst($userdeatil->first_name).' '.ucfirst($userdeatil->last_name) .' has been added feedback on Tradehook.'
+            ]);
         return response()->json(['status' => true]);
     }
 
