@@ -75,7 +75,9 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                  <hr class="dropdown-divider">
               </li>
               @endforeach
-              
+              <li class="dropdown-footer">
+                 <a class="btn-primary blue-button" href="{{route('notifications.index',['isviewed=1'])}}">Mark as Read</a>
+              </li>
              
               <li class="dropdown-footer">
                  <a href="{{route('notifications.index',['isviewed=1'])}}">Show all notifications</a>

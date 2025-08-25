@@ -113,7 +113,8 @@ class Notification extends Model
             18=>'Post Like',
             19=>'WithDraw Bid',
             20=>'agency extend date to agency',
-            21=>'Endorsement Comment'
+            21=>'Endorsement Comment',
+            22=>'Agency Register'
         ];
         return $type[$typeid];
     }
