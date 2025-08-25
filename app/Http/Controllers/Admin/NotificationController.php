@@ -23,7 +23,7 @@ class NotificationController extends Controller
                 $data = Notification::whereRaw('receiver_id ='.$user->agency_id.' and is_viewed =0')->get();
             }
             else{
-            $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->get();
+            $data = Notification::whereRaw('is_viewed = 0 or is_viewed IS NULL')->orderby('id', 'desc')->get();
             } 
             if($user->user_type == User::ROLE['agency'] || $user->user_type == User::ROLE['agency_sub_user'] || $user->user_type == User::ROLE['admin']){
                 foreach($data as $notify_view){
