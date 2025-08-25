@@ -149,24 +149,6 @@ $(document).ready(function(){
             }
   });
 });
- $('.mark-as-read-btn').on('click', function () {
-        const notificationId = $(this).data('id');
-        $.ajax({
-            url: '{{ route("notifications.markAsRead") }}',
-            type: 'POST',
-            data: {
-                id: notificationId,
-                _token: '{{ csrf_token() }}'
-            },
-            success: function(response) {
-                console.log(response);
-                if (response.success) {
-                    // Update the UI
-                    $('#notification-' + notificationId).removeClass('unread');
-                }
-            }
-        });
-    });
 </script>
 </body>
 </html>
