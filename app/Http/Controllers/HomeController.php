@@ -120,22 +120,24 @@ class HomeController  extends Controller
     } */
     
     $results = null;
-    
+    $merged = [];
     // Get matching skill IDs
     $skillIds = $this->getMatchingSkillIds($searchTerm);
 
     switch ($searchType) {
         case 1: // Jobs only
             $results = $this->getJobsQuery($searchTerm, $skillIds,$searchType);
-            //print_r($results->count());die;
-            /* if(!($results->count()) && empty($request['search_type'])){
-               $results = $this->getTradersQuery($searchTerm, $skillIds); 
-               $searchType = 2;
-            } */
+          
+            if($results->count() == 0){
+                $merged = $this->getJobsQuery("", [] ,$searchType);
+            }
             break;
             
         case 2: // Traders only
             $results = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
+            if($results->count() == 0){
+                $merged = $this->getTradersQuery("", [] ,$searchType);
+            }
             break;
             
         //case 3: // Combined results
@@ -145,7 +147,7 @@ class HomeController  extends Controller
             break;
     }
     //echo'<pre>';print_r($searchType);die;
-    $merged = [];
+    
     if(!($results->count()) && empty($request['search_type'])){
         $searchType = '';
         $mixjobs =Job::with(['skillCategory', 'agency'])->where('status', '=', 7)->orderByDesc('created_at');

@@ -112,9 +112,9 @@ Home
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,2]) }}">
       
             <img src="{{$thumbnail}}" />
-          <!-- <div class = "job_tag">
-            <span>New</span>
-          </div> -->
+          <div class = "job_tag">
+            <span>{{$item->skillCategory->name}}</span>
+          </div> 
           <div class = "job_card">
             <h3>{{$item->first_name . " " . $item->last_name}}</h3>
             <!-- <h5 class = "tradies">agency1</h5> -->

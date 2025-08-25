@@ -149,6 +149,22 @@ $(document).ready(function(){
             }
   });
 });
+ $('.mark-as-read-btn').on('click', function () {
+        const notificationId = $(this).data('id');
+        $.ajax({
+            url: '{{ route("notifications.markAsRead") }}',
+            type: 'POST',
+            data: {
+                id: notificationId,
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                if (response.success ==true) {
+                   location.reload();
+                }
+            }
+        });
+    });
 </script>
 </body>
 </html>

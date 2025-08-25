@@ -3,6 +3,9 @@
 Search Results
 @endsection
 @section('content')
+@php 
+$textvalue = $text??'';
+@endphp
 
 
 <div class="top-content banner-outer">

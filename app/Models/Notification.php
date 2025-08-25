@@ -57,7 +57,7 @@ class Notification extends Model
             $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->orderby('id', 'desc')->count();
         }
         else{
-           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->count();
+           $data = Notification::whereRaw('is_viewed = 0 or is_viewed IS NULL')->orderby('id', 'desc')->count();
         }       
         return $data;
     }
@@ -71,7 +71,7 @@ class Notification extends Model
         }elseif($user->user_type == User::ROLE['agency']){
             $data = Notification::whereRaw('receiver_id ='.$userid.' and is_viewed =0')->orderby('id', 'desc')->paginate(4);
         }else{
-           $data = Notification::where('is_viewed',0)->orderby('id', 'desc')->paginate(4);
+           $data = Notification::whereRaw('is_viewed = 0 or is_viewed IS NULL')->orderby('id', 'desc')->paginate(4);
         }   
         return $data;
     }
