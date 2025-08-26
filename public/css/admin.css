@@ -476,11 +476,26 @@ div.job-detail-page:last-child {
 	display: flex;
 	column-gap: 20px;
 	background-color:#fff;
-	box-shadow: 0 2px 14px 0px #0000001a;
+	box-shadow: 0 2px 14px 0px #00000026;
 }
+.search-outside .job-search .form-control.search-jobs {
+	width: auto;
+    border-right: 1.6px solid #c4c4c4;
+    z-index: 1;
+}
+
+/* .job-search hr {
+	width: 3px;
+    color: #c4c4c4;
+    height: 27px;
+    margin: 7px 0px;
+} */
 .search-outside .job-search .form-control {
     font-size: 17px;
-    padding: .5rem 1.35rem !important;
+    padding: .5rem 0.8rem !important;
+}
+.search-outside .job-search .form-control:focus {
+	padding: .5rem 0.8rem !important;
 }
 .dream-job {
 	margin-bottom: 30px;
@@ -510,6 +525,7 @@ div.job-detail-page:last-child {
 }
 .job-search {
 	position: relative;
+	column-gap: 4px;
 }
 .job-search input {
 	border: 0px;
