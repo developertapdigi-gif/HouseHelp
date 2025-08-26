@@ -43,12 +43,12 @@ Home
     </div>
   </div>
   <div class = "container text-center empower-tools">
-    <h2 class = "mid-title dream-job">Your Dream Job starts here</h2>
+    <h2 class = "mid-title dream-job">Your next job starts here</h2>
     <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
         <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
           <div class ="input-group job-search">
-            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <input type = "search" class = "form-control" placeholder = "Look up tradies or jobs near you" name="search_input">
             <i class="bi bi-search"></i>
           </div>
 
@@ -56,7 +56,7 @@ Home
               <input type="radio" id="radio-one" name="search_type" value="1"/>
               <label for="radio-one">Jobs</label>
               <input type="radio" id="radio-two" name="search_type" value="2" />
-              <label for="radio-two">Tradiees</label>
+              <label for="radio-two">Tradies</label>
             </div>
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
