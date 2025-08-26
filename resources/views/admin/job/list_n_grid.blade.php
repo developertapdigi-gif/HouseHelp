@@ -223,12 +223,18 @@ $(document).ready(function() {
         ],
         columnDefs: [          
         { className: 'text-center', targets: [5,6,7] },
-        {"targets": 8,"orderable": false}
+        {"targets": [1,8],"orderable": false}
         ],
     });  
     ajax_table.column( 0 ).visible( false );  
     $('.jobtab').click(function(){       
         $('#job_status').val($(this).attr('data-status'));
+        console.log($('#job_status').val());
+        if($('#job_status').val() === 'Completed' || $('#job_status').val() === 'Ongoing'){
+             ajax_table.column( 1 ).visible( false );  
+        }else{
+            ajax_table.column( 1 ).visible( true );  
+        }
         $('#acc_button span').empty();
         $('#acc_button span').append($('#job_status').val());
         $('.jobtab').addClass('white-button');
