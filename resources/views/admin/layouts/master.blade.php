@@ -57,6 +57,12 @@ $model = Setting::setting();
     //border-bottom: 1px solid #eee;
 }
 </style>
+<script>
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl)
+})
+</script>
 <script type="text/javascript">
 $(document).ready(function(){
   setTimeout(function() { $(".alert").alert('close'); },5000);

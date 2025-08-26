@@ -410,6 +410,7 @@ div.job-detail-page:last-child {
 }
 .detail-job-result img {
 	margin-top: 4px;
+	border-radius: 50px;
 }
 .detail-image2 img {
 	width: 100%;
@@ -3301,7 +3302,30 @@ a[data-toggle=collapse] {
 .notification-item {
 	padding: 5px 10px 5px 10px;
 }
-
+.notification-dropdown.dropdown-menu .dropdown-header, .dropdown-menu.notification-dropdown .dropdown-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 15px;
+}
+.dropdown-menu.notification-dropdown .dropdown-footer a{
+	text-decoration: none;
+}
+.dropdown-menu.notification-dropdown .dropdown-footer a:hover {
+	text-decoration: underline;
+}
+.header-nav .notifications.notification-dropdown .notification-item i {
+	margin: 0 20px 0 15px;
+}
+.mark-as-read-btn {
+	background-color: unset;
+	border: 0px;
+}
+.notification-drp {
+	display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-right: 15px;
+}
 .header-nav ul {
 	list-style: none;
 }

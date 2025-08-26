@@ -26,7 +26,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
            <i class="bi bi-bell bell-icon"></i>
            <span class="badge edit-profile-color bg-primary badge-number">{{$count}}</span>
            </a><!-- End Notification Icon -->
-           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
+           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications notification-dropdown">
               <li class="dropdown-header">
                  You have {{$count}} new notifications
                  <a href="{{route('notifications.index',['isviewed=1'])}}"><span class="badge rounded-pill bg-primary p-2 ms-2">View
@@ -39,6 +39,7 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
               <li class="notification-item">
                
                  <i class="{{($notify->type == 1)?'bi bi-check-circle text-success':'bi bi-info-circle text-primary'}}"></i>
+                 <div class="notification-drp">
                  <div>
                   @php
                   $route = "#";
@@ -69,9 +70,11 @@ $unread = ChMessage::UnReadConversations(Auth::user()->id)->count();
                      @else
                         {{$days = round(floor(floor((strtotime(now())-strtotime($notify->created_at)) / 60) / 60) / 24)}} {{($days == 1)?"day":"days"}} ago
                      @endif 
-                     <button class="mark-as-read-btn badge rounded-pill bg-primary p-2 ms-2" data-id="{{ $notify->id }}">Mark as read</button>
+                     
                   </p>
                  </div>
+                 <button type="button" class="mark-as-read-btn" data-id="{{ $notify->id }}" data-bs-toggle="tooltip" data-bs-placement="right" title = "Mark as Read"><img src="{{asset('/images/mark-as-read.svg')}}"></button> 
+                 </div>  
               </li>
               <li>
                  <hr class="dropdown-divider">
