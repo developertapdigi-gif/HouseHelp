@@ -222,8 +222,16 @@ $model = Setting::setting();
           </div>
         </div>
         <div class="job-detail-page">
-        <img src="{{ asset('images/location.svg') }}" width="25" height="25">
-        <h5>{{$trader->address}}</h5>
+          <img src="{{ asset('images/location.svg') }}" width="25" height="25">
+          <!--  <h5>{{$trader->address}}</h5> -->
+         <div>
+            @php 
+              $split = explode(',',$trader->address);
+            @endphp  
+            @foreach($split as $_split)
+              <h5>{{$_split}}</h5>
+            @endforeach
+          </div>
         </div>
       </div>
 

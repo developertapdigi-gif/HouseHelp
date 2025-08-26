@@ -365,7 +365,7 @@ private function applySearchConditions($query, string $searchTerm, array $skillI
             case 1:
                 $jobResults = Job::query()
                     //->where('status', '>', 0)
-                    ->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+                    ->whereRaw("DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
                     ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
@@ -397,7 +397,7 @@ private function applySearchConditions($query, string $searchTerm, array $skillI
             $mixdata = 1;
                  $mixjobResults = Job::query()
                    // ->where('status', '>', 0)
-                    ->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+                    ->whereRaw("DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
                     ->where(function ($query) use ($searchTerm,$skilIds) {
                         $query->where('title', 'like', '%' . $searchTerm . '%')
                               ->orWhere('location', 'like', '%' . $searchTerm . '%');
@@ -441,7 +441,7 @@ private function applySearchConditions($query, string $searchTerm, array $skillI
         if($text == 1){
              $job_result = Job::find($id);
              $recent_jobs = Job::whereRaw("(status > 0) and (skill_category = $job_result->skill_category)")
-             ->whereRaw("and DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
+             ->whereRaw("DATE(start_date) >= '$today' and is_hired=1 and status!=4  and status!=3")
              ->limit(4)->get();
         }elseif($text == 2){
             $trader_results = User::with(['posts' => function ($query) {
