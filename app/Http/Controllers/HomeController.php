@@ -111,10 +111,12 @@ class HomeController  extends Controller
 {
     $validated = $request->validate([
         'search_input' => 'nullable|string|max:255',
+        'search_location' => 'nullable|string|max:255',
         'search_type' => 'nullable|integer|in:1,2,3',
     ]);
 
     $searchTerm = $validated['search_input'] ?? '';
+    $searchLocation = $validated['search_location'] ?? '';
     $searchType = $validated['search_type'] ?? '';
     /* if(!empty($searchTerm)){
         $searchType = $validated['search_type'] ?? 1;
@@ -127,15 +129,15 @@ class HomeController  extends Controller
 
     switch ($searchType) {
         case 1: // Jobs only
-            $results = $this->getJobsQuery($searchTerm, $skillIds,$searchType);
+            $results = $this->getJobsQuery($searchTerm,$searchLocation, $skillIds,$searchType);
           
             if($results->count() == 0){
-                $merged = $this->getJobsQuery("", [] ,$searchType);
+                $merged = $this->getJobsQuery("","", [] ,$searchType);
             }
             break;
             
         case 2: // Traders only
-            $results = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
+            $results = $this->getTradersQuery($searchTerm,$searchLocation, $skillIds,$searchType);
             if($results->count() == 0){
                 $merged = $this->getTradersQuery("", [] ,$searchType);
             }
@@ -144,7 +146,7 @@ class HomeController  extends Controller
         //case 3: // Combined results
         default:
         $searchType = 0;
-            $results = $this->combinedSearch($searchTerm, $skillIds,$searchType);
+            $results = $this->combinedSearch($searchTerm, $searchLocation, $skillIds,$searchType);
             break;
     }
     //echo'<pre>';print_r($searchType);die;
@@ -186,11 +188,11 @@ private function getMatchingSkillIds(string $searchTerm): array
         ->toArray();
 }
 
-private function combinedSearch(string $searchTerm, array $skillIds,int $searchType)
+private function combinedSearch(string $searchTerm, string $searchLocation, array $skillIds,int $searchType)
 {
     // Get unpaginated query builders
-    $jobsQuery = $this->getJobsQuery($searchTerm, $skillIds,$searchType);
-    $tradersQuery = $this->getTradersQuery($searchTerm, $skillIds,$searchType);
+    $jobsQuery = $this->getJobsQuery($searchTerm,$searchLocation, $skillIds,$searchType);
+    $tradersQuery = $this->getTradersQuery($searchTerm,$searchLocation, $skillIds,$searchType);
 
     // Transform jobs
     $transformedJobs = collect($jobsQuery->get())->map(fn($job) => (object) [
@@ -286,7 +288,7 @@ public function combinedSearchResult($queryJobs,$queryTraders){
     );
 }
 
-private function getJobsQuery(string $searchTerm, array $skillIds, int $searchType)
+private function getJobsQuery(string $searchTerm, string $searchLocation, array $skillIds, int $searchType)
 {
     $today  = date('Y-m-d 00:00:00');
     $query = Job::with(['skillCategory', 'agency'])
@@ -294,9 +296,9 @@ private function getJobsQuery(string $searchTerm, array $skillIds, int $searchTy
         //->where('status', '>', 0)
         ->orderByDesc('created_at');
 
-    $this->applySearchConditions($query, $searchTerm, $skillIds, [
-        'title', 'location'
-    ], 'skill_category');
+    $this->applySearchConditions($query, $searchTerm, $searchLocation, $skillIds, [
+        'title'
+    ],'location', 'skill_category');
     if($searchType){
         return $query->paginate(10);
     }else{
@@ -304,16 +306,16 @@ private function getJobsQuery(string $searchTerm, array $skillIds, int $searchTy
     }    
 }
 
-private function getTradersQuery(string $searchTerm, array $skillIds, int $searchType)
+private function getTradersQuery(string $searchTerm, string $searchLocation, array $skillIds, int $searchType)
 {
     $query = User::with('skillCategory')
         ->where('user_type', 3)
         ->whereNotNull('first_name')
         ->orderByDesc('created_at');
 
-    $this->applySearchConditions($query, $searchTerm, $skillIds, [
-        'first_name', 'last_name', 'email', 'address'
-    ], 'skill_category_id');
+    $this->applySearchConditions($query, $searchTerm, $searchLocation, $skillIds, [
+        'first_name', 'last_name', 'email'
+    ], 'address','skill_category_id');
 
     if($searchType){
         return $query->paginate(10);
@@ -324,13 +326,13 @@ private function getTradersQuery(string $searchTerm, array $skillIds, int $searc
 
 
 
-private function applySearchConditions($query, string $searchTerm, array $skillIds, array $fields, string $skillColumn)
+private function applySearchConditions($query, string $searchTerm, string $searchLocation, array $skillIds, array $fields, string $locationfield, string $skillColumn)
 {
     if (empty(trim($searchTerm)) && empty($skillIds)) {
         return;
     }
 
-    $query->where(function ($q) use ($searchTerm, $skillIds, $fields, $skillColumn) {
+    $query->where(function ($q) use ($searchTerm,$searchLocation, $skillIds, $fields, $skillColumn) {
         $terms = preg_split('/\s+/', $searchTerm, -1, PREG_SPLIT_NO_EMPTY);
         
         if (!empty($terms)) {
@@ -340,7 +342,12 @@ private function applySearchConditions($query, string $searchTerm, array $skillI
                 }
             }
         }
-        
+        $locationterms = preg_split('/\s+/', $searchLocation, -1, PREG_SPLIT_NO_EMPTY);
+        if (!empty($locationterms)) {
+            foreach ($locationterms as $locationterm) {
+                    $q->orWhere($locationfield, 'like', "%{$locationterm}%");
+            }
+        }
         if (!empty($skillIds)) {
             $q->orWhereIn($skillColumn, $skillIds);
         }

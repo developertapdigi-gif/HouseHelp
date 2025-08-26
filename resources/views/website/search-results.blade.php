@@ -25,6 +25,7 @@ $textvalue = $text??'';
       <div class="row justify-content-center skill-title">
         <div class="col-xl-8 col-lg-9 col-md-11 search-outside">
           <div class="input-group job-search">
+            <input type = "search" class = "form-control" placeholder = "location" name="search_location" value="{{$_GET['search_location']??''}}">
             <input type="search" class="form-control" placeholder="Look up tradies or jobs near you" name="search_input" value="{{$_GET['search_input']??''}}">
             <i class="bi bi-search"></i>
           </div>

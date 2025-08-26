@@ -28,7 +28,7 @@ class Job extends Model
         3=> 'Ongoing',
         4=> 'Completed',
         5=> 'Draft',
-        6=> 'My Jobs',
+        6=> 'Featured Jobs',
     ];
     CONST EXPERIENCE_RANGE = ['Beginner','Intermediate','Experienced'];
 
