@@ -426,7 +426,7 @@ div.job-detail-page:last-child {
 .detail-job-result img {
 	margin-top: 4px;
 }
-.detail-job-result .detail-img img {
+.detail-job-result .detail-img img, .detail-job-result .job-detail-page:first-child img{
 	border-radius: 50px;
 }
 .detail-image2 img {
@@ -3339,6 +3339,7 @@ a[data-toggle=collapse] {
     display: flex;
     justify-content: space-between;
     padding: 7px 15px;
+	align-items: center;
 }
 .dropdown-menu.notification-dropdown .dropdown-footer a{
 	text-decoration: none;
