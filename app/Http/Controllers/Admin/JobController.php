@@ -540,6 +540,7 @@ class JobController extends Controller
             
             $data_arr[] = array(
               "id" =>$value->id,
+              "checkbox"=>'<input type="checkbox" class="item-checkbox" name="home_seen_job" data-id="'.$value->id .'" '.($value->home_seen_job ? 'checked' : '').'>',
               "title" =>ucfirst($value->title),
               "start_date" => date('d/m/Y',strtotime($value->start_date)),
               "end_date" => date('d/m/Y',strtotime($value->end_date)),
