@@ -220,10 +220,19 @@ $model = Setting::setting();
             <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
           </div>
+          <div><a class="btn btn-primary" href="/login">Hired</a></div>
         </div>
         <div class="job-detail-page">
-        <img src="{{ asset('images/location.svg') }}" width="25" height="25">
-        <h5>{{$trader->address}}</h5>
+          <img src="{{ asset('images/location.svg') }}" width="25" height="25">
+          <!--  <h5>{{$trader->address}}</h5> -->
+         <div>
+            @php 
+              $split = explode(',',$trader->address);
+            @endphp  
+            @foreach($split as $_split)
+              <h5>{{$_split}}</h5>
+            @endforeach
+          </div>
         </div>
       </div>
 

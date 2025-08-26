@@ -43,12 +43,13 @@ Home
     </div>
   </div>
   <div class = "container text-center empower-tools">
-    <h2 class = "mid-title dream-job">Your Dream Job starts here</h2>
+    <h2 class = "mid-title dream-job">Your next job starts here</h2>
     <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
         <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
           <div class ="input-group job-search">
-            <input type = "search" class = "form-control" placeholder = "Enter Job Title, Keywords" name="search_input">
+            <input type = "search" class = "form-control" placeholder = "location" name="search_location">
+            <input type = "search" class = "form-control" placeholder = "Look up tradies or jobs near you" name="search_input">
             <i class="bi bi-search"></i>
           </div>
 
@@ -56,7 +57,7 @@ Home
               <input type="radio" id="radio-one" name="search_type" value="1"/>
               <label for="radio-one">Jobs</label>
               <input type="radio" id="radio-two" name="search_type" value="2" />
-              <label for="radio-two">Tradiees</label>
+              <label for="radio-two">Tradies</label>
             </div>
           <button type = "button " class ="btn search-btn">Search</button>
         </div>
@@ -120,6 +121,7 @@ Home
             <!-- <h5 class = "tradies">agency1</h5> -->
             <!-- <h4>${{$item->minimum_price}} - ${{$item->maximum_price}}</h4> -->
             <h5>{{mb_strimwidth($item->address,0,30,'...')}}</h5>
+            <h5>{{$item->badge?$item->badge->name:''}}</h5>
           </div>
         </a>
         </div>
@@ -169,14 +171,15 @@ Home
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$_trader->id,2]) }}">
       
             <img src="{{$thumbnail}}" />
-          <!-- <div class = "job_tag">
-            <span>New</span>
-          </div> -->
+          <div class = "job_tag">
+            <span>{{$item->skillCategory?$item->skillCategory->name:''}}</span>
+          </div> 
           <div class = "job_card">
             <h3>{{$_trader->first_name . " " . $_trader->last_name}}</h3>
             <!-- <h5 class = "tradies">agency1</h5> -->
             <!-- <h4>${{$_trader->minimum_price}} - ${{$_trader->maximum_price}}</h4> -->
             <h5>{{mb_strimwidth($_trader->address,0,30,'...')}}</h5>
+            <h5>{{$_trader->badge?$_trader->badge->name:''}}</h5>
           </div>
         </a>
         </div>

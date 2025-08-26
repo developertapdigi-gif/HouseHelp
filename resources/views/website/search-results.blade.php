@@ -5,9 +5,6 @@ Search Results
 @section('content')
 @php 
 $textvalue = $text??'';
-use App\Helpers\LocationHelper;
-$suburb = LocationHelper::getSuburbFromAddress('123 Collins St, Melbourne VIC 3000, Australia');
-print_r($suburb);die;
 @endphp
 
 
@@ -28,14 +25,15 @@ print_r($suburb);die;
       <div class="row justify-content-center skill-title">
         <div class="col-xl-8 col-lg-9 col-md-11 search-outside">
           <div class="input-group job-search">
-            <input type="search" class="form-control" placeholder="Enter Job Title, Keywords" name="search_input" value="{{$_GET['search_input']??''}}">
+            <input type = "search" class = "form-control" placeholder = "location" name="search_location" value="{{$_GET['search_location']??''}}">
+            <input type="search" class="form-control" placeholder="Look up tradies or jobs near you" name="search_input" value="{{$_GET['search_input']??''}}">
             <i class="bi bi-search"></i>
           </div>
              <div class="switch-field">
                 <input type="radio" id="radio-one" name="search_type" value="1" @if($text==1) {{ 'checked' }} @endif/>
                 <label for="radio-one">Jobs</label>
                 <input type="radio" id="radio-two" name="search_type" value="2" @if($text==2) {{'checked' }} @endif/>
-                <label for="radio-two">Tradiees</label>
+                <label for="radio-two">Tradies</label>
             </div>
           <button type="button " class="btn search-btn">Search</button>
         </div>
@@ -80,7 +78,9 @@ print_r($suburb);die;
             @if($item->type === 'job' && $item->status != 7)
               <div class="job_tag"><span>New</span></div>
             @elseif($item->type === 'job')
-            <div class="job_tag"><span>Job</span></div>
+            <!-- <div class="job_tag"><span>Job</span></div> -->
+             @elseif($item->type === 'trader')
+             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
             
             <div class="job_card">
@@ -167,6 +167,8 @@ print_r($suburb);die;
               <div class="job_tag"><span>New</span></div>
             @elseif($item->type === 'job')
             <div class="job_tag"><span>Job</span></div>
+            @elseif($item->type === 'trader')
+             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
             
             <div class="job_card">

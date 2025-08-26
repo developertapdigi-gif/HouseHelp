@@ -26,7 +26,7 @@ use App\Models\User;
     <div class="d-flex">     
         <div class="sort-btns ms-auto">
             @if(User::ROLE['admin'])
-                 <a href="#" class="tradertab primary-btn white-button" data-status="0">Admin Tradie</a>
+                 <a href="#" class="tradertab primary-btn white-button" data-status="0">Featured Tradies</a>
                 <input type="hidden" name="trader_status" id="trader_status" value="0">
             @endif
             <button class="primary-btn white-grey-btn"> 
