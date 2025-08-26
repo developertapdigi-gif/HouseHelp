@@ -408,6 +408,18 @@ div.job-detail-page:last-child {
 .search-pagination .pagination .page-item:first-child, .search-pagination .pagination .page-item:last-child {
 	min-width: unset;
 }
+.hired {
+	background-color: #004aad;
+    padding: 6px 20px;
+    border-radius: 9px;
+    min-width: 100px;
+	color: #fff;
+}
+.hired:hover {
+	color: #fff;
+	background-color: #0355c3;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
 .detail-job-result img {
 	margin-top: 4px;
 	border-radius: 50px;

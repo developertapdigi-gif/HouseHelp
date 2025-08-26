@@ -220,7 +220,7 @@ $model = Setting::setting();
             <h4>{{$trader->first_name . " " . $trader->last_name}}</h4>
             <span><input class="rating trader-rating trader_star-rating" max="5" step="0.05" style="--fill:orange;--value:{{$trader->over_all_rating??0}}" type="range" value="{{$trader->over_all_rating??0}}"></span>
           </div>
-          <div><a class="btn btn-primary" href="/login">Hired</a></div>
+          <div class="w-100 text-end"><a class="btn hired" href="/login">Hired</a></div>
         </div>
         <div class="job-detail-page">
           <img src="{{ asset('images/location.svg') }}" width="25" height="25">
