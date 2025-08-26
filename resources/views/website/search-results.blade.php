@@ -106,7 +106,11 @@ $textvalue = $text??'';
               
               <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
               <h5>{{  $text == 2?(Str::limit($item->address, 30)) :''}}</h5>
-              <h5>{{$item->badge}}</h5>
+              @if($text == 1)
+              @else
+                <h5>{{$text == 2?$item->badge->name:$item->badge}}</h5>
+              @endif
+              
             </div>
           </a>
         @endforeach
