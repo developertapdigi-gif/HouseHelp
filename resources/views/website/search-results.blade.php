@@ -106,15 +106,7 @@ $textvalue = $text??'';
               
               <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
               <h5>{{  $text == 2?(Str::limit($item->address, 30)) :''}}</h5>
-              
-              @if($item->type === 'trader' && $item->rating)
-                <div class="rating">
-                  @for($i = 1; $i <= 5; $i++)
-                    <span class="star {{ $i <= round($item->rating) ? 'filled' : '' }}">★</span>
-                  @endfor
-                  <!-- <span>({{ number_format($item->rating, 1) }})</span> -->
-                </div>
-              @endif
+              <h5>{{$item->badge}}</h5>
             </div>
           </a>
         @endforeach

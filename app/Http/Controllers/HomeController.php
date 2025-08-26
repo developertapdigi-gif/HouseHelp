@@ -202,6 +202,7 @@ private function combinedSearch(string $searchTerm, string $searchLocation, arra
         'price_range' => '$'.$job->minimum_price.' - $'.$job->maximum_price,
         'location' => $job->location,
         'image' => $job->image,
+        'badge' => '',
         'status' => $job->status,
         'agency' => $job->agency?->agency_name ?? 'NA',
         'created_at' => $job->created_at
@@ -217,6 +218,7 @@ private function combinedSearch(string $searchTerm, string $searchLocation, arra
         'location' => $trader->address,
         'profile_picture' => $trader->profile_picture,
         'skill_category'=>$trader->skillCategory?$trader->skillCategory->name:'',
+        'badge'=>$trader->badge?$trader->badge->name:'',
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);
@@ -251,6 +253,7 @@ public function combinedSearchResult($queryJobs,$queryTraders){
         'price_range' => '$'.$job->minimum_price.' - $'.$job->maximum_price,
         'location' => $job->location,
         'image' => $job->image,
+        'badge'=>'',
         'status' => $job->status,
         'agency' => $job->agency?->agency_name ?? 'NA',
         'created_at' => $job->created_at
@@ -266,6 +269,7 @@ public function combinedSearchResult($queryJobs,$queryTraders){
         'location' => $trader->address,
         'profile_picture' => $trader->profile_picture,
         'skill_category'=>$trader->skillCategory?$trader->skillCategory->name:'',
+        'badge'=>$trader->badge?$trader->badge->name:'',
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);
@@ -315,7 +319,6 @@ private function getTradersQuery(string $searchTerm, string $searchLocation, arr
     $this->applySearchConditions($query, $searchTerm, $searchLocation, $skillIds, [
         'first_name', 'last_name', 'email'
     ], 'address','skill_category_id');
-    //echo'<pre>';print_r($query);die;
     if($searchType){
         return $query->paginate(10);
     }else{
