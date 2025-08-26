@@ -487,6 +487,7 @@ div.job-detail-page:last-child {
 	width: auto;
     border-right: 1px solid #c4c4c4;
     z-index: 1;
+	font-size: 16px;
 }
 
 /* .job-search hr {
