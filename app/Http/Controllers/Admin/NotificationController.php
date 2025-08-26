@@ -36,7 +36,10 @@ class NotificationController extends Controller
         if(Auth::user()->user_type == User::ROLE['agency']){
             $condition = ' receiver_id ='. Auth::user()->id;
         }
-        $notifications = Notification::whereRaw($condition)->orderby('created_at', 'desc')->paginate(10);       
+        $notifications = Notification::whereRaw($condition)->orderby('created_at', 'desc')->paginate(10);     
+        if($request->mark == 1){
+            return redirect('dashboard');
+        }  
         return view('admin.notifications.index',compact('notifications'));
     }
 

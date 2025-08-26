@@ -83,6 +83,7 @@ Route::group(['middleware' => ['auth']], function() {
         Route::post('job/cancelJob', [JobController::class, 'cancelJob'])->name('job.cancelJob');
         Route::post('job/preview', [JobController::class, 'preview'])->name('job.preview');
         Route::get('preview/job', [JobController::class, 'previewData'])->name('job.previewdata');
+        Route::post('job/checkbox', [JobController::class, 'homeJobSeen'])->name('job.checkbox.seen');
         Route::resource('job',JobController::class);   
         Route::get('agent/fetch-agents', [AgentController::class, 'fetchData'])->name('fetch.agents');
         Route::post('agent/image', [AgentController::class, 'storeImage'])->name('agent.storeImage');

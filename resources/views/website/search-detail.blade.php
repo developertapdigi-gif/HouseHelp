@@ -230,12 +230,13 @@ $model = Setting::setting();
         <a href="{{route('get.resultdetail', [$_recent_job->id,$text]) }}" class="col-lg-3 scroll-card search-result job-outer">
 
           <img src="{{$thumbnail}}" />
-          <!-- <div class="job_tag">
-            <span>New</span>
-          </div> -->
+          <div class="job_tag">
+            <span>{{$_recent_job->skillCategory?$_recent_job->skillCategory->name:''}}</span>
+          </div>
           <div class="job_card">
             <h3>{{$_recent_job->first_name ." ". $_recent_job->last_name}}</h3>
             <h5>{{Str::limit($_recent_job->address,30)}}</h5>
+            <h5>{{$_recent_job->badge?$_recent_job->badge->name:''}}</h5>
           </div>
         </a>
         @endforeach

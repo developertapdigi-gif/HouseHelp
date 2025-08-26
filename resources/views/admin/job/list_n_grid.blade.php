@@ -92,6 +92,7 @@ use Illuminate\Support\Facades\Auth;
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>Select</th>
                     <th>Job Name</th>
                     <th>Start Date</th> 
                     <th>End Date</th>
@@ -162,6 +163,25 @@ use Illuminate\Support\Facades\Auth;
 @endsection
 @section('script')
 <script type="text/javascript">
+    $(document).on('change', '.item-checkbox', function () {
+    let itemId = $(this).data('id');
+    let isChecked = $(this).is(':checked') ? 1 : 0;
+    $.ajax({
+        url: '{{route("job.checkbox.seen")}}',
+        method:'POST',
+        data:{
+            _token: '{{ csrf_token() }}',
+            id: itemId,
+            checked: isChecked
+        },
+        success: function(response){
+            console.log(response);
+        },
+        error: function (xhr){
+            Swal.fire("Error!", "Something Went Wrong","error");
+        }
+    });
+});
 var ajax_table;
 var token = "{{ csrf_token() }}";
 $(document).ready(function() {
@@ -191,6 +211,7 @@ $(document).ready(function() {
         },
         columns: [          
             { data: 'id' },
+            { data: 'checkbox' },
             { data: 'title' },
             { data: 'start_date' },
             { data: 'end_date' },

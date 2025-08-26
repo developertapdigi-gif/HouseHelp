@@ -511,7 +511,7 @@ class JobController extends Controller
             //$condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
             $condition .= " and (DATE(end_date) >= '$today' and status IN (1,2) and is_hired!=1)";
         }elseif($request->job_status==$text[6]){
-            $condition .= " and status = 7 ";
+            $condition .= " and status = 7 or home_seen_job = 1 ";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }
@@ -559,7 +559,18 @@ class JobController extends Controller
         );
         echo json_encode($response);
         exit;
-    }  
+    } 
+    
+    public function homeJobSeen(Request $request){
+        $model = Job::find($request['id']);
+        if($request->checked == 1){
+            $model->home_seen_job = 1;
+        }else{
+            $model->home_seen_job = 0;
+        }
+        $model->save();
+        return response()->json(['message' => 'Checkbox saved.']);
+    }
 
     public function hiredEmployee(Request $request){
         $data_arr = array();

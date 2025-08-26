@@ -163,14 +163,12 @@ $textvalue = $text??'';
              class="col-xl-3 col-lg-4 col-md-6 col-12 scroll-card search-result job-outer">
             <img src="{{ $thumbnail }}">
             
-            @if($item->type === 'job' && $item->status != 7)
-              <!-- <div class="job_tag"><span>New</span></div> -->
-            @elseif($item->type === 'job')
-            <!-- <div class="job_tag"><span>Job</span></div> -->
-            @elseif($item->type === 'trader')
-             <div class="job_tag"><span>{{$item->skillCategory?$item->skillCategory->name:''}}</span></div>
+            @if($item->type === 'trader')
+             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
-            
+            @if($text == 2)
+            <div class="job_tag"><span>{{$item->skillCategory?$item->skillCategory->name:''}}</span></div>
+            @endif
             <div class="job_card">
               <h3>
                 @if($item->type === 'job')

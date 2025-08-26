@@ -19,7 +19,7 @@ class HomeController  extends Controller
         $today  = date('Y-m-d 00:00:00');
        $jobs =  Job::whereRaw("status=7 and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
        $minimumRecords = 100;
-       if ($jobs->count() < $minimumRecords) {
+       /* if ($jobs->count() < $minimumRecords) {
 	    $recordsToAdd = $minimumRecords - $jobs->count();
 	    $duplicateIndex = 1;
 	
@@ -29,10 +29,10 @@ class HomeController  extends Controller
 	        $duplicateJob->duplicate_id = $duplicateIndex++;
 	        $jobs->push($duplicateJob);
 	    }
-	}
+	} */
     $settings = Setting::first();
     $traders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->get();
-    if ($traders->count() < $minimumRecords) {
+    /* if ($traders->count() < $minimumRecords) {
 	    $recordsToAdd = $minimumRecords - $traders->count();
 	    $duplicateIndex = 1;
         if($traders){
@@ -44,7 +44,7 @@ class HomeController  extends Controller
 	        }
         }
 	    
-	}
+	} */
     $mixjobs = Job::whereRaw("status=7 and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
     $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->orderBy('id', 'desc')->get();
     $merged = $mixtraders->merge($mixjobs);
