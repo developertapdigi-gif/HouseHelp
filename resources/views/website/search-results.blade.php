@@ -76,7 +76,7 @@ $textvalue = $text??'';
             <img src="{{ $thumbnail }}">
             
             @if($item->type === 'job' && $item->status != 7)
-              <div class="job_tag"><span>New</span></div>
+              <!-- <div class="job_tag"><span>New</span></div> -->
             @elseif($item->type === 'job')
             <!-- <div class="job_tag"><span>Job</span></div> -->
              @elseif($item->type === 'trader')
@@ -106,15 +106,11 @@ $textvalue = $text??'';
               
               <h5>{{  $text == 1?(Str::limit($item->location, 30)) : (Str::limit($item->location, 30)) }}</h5>
               <h5>{{  $text == 2?(Str::limit($item->address, 30)) :''}}</h5>
-              
-              @if($item->type === 'trader' && $item->rating)
-                <div class="rating">
-                  @for($i = 1; $i <= 5; $i++)
-                    <span class="star {{ $i <= round($item->rating) ? 'filled' : '' }}">★</span>
-                  @endfor
-                  <!-- <span>({{ number_format($item->rating, 1) }})</span> -->
-                </div>
+              @if($text == 1)
+              @else
+                <h5>{{$text == 2?$item->badge->name:$item->badge}}</h5>
               @endif
+              
             </div>
           </a>
         @endforeach
@@ -164,9 +160,9 @@ $textvalue = $text??'';
             <img src="{{ $thumbnail }}">
             
             @if($item->type === 'job' && $item->status != 7)
-              <div class="job_tag"><span>New</span></div>
+              <!-- <div class="job_tag"><span>New</span></div> -->
             @elseif($item->type === 'job')
-            <div class="job_tag"><span>Job</span></div>
+            <!-- <div class="job_tag"><span>Job</span></div> -->
             @elseif($item->type === 'trader')
              <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
