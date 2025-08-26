@@ -149,9 +149,8 @@ class HomeController  extends Controller
             $results = $this->combinedSearch($searchTerm, $searchLocation, $skillIds,$searchType);
             break;
     }
-    //echo'<pre>';print_r($searchType);die;
     
-    if(!($results->count()) && empty($request['search_type'])){
+    if(!($results->count()) && empty($request['search_type']) ){
         $today  = date('Y-m-d 00:00:00');
         $searchType = '';
         $mixjobs =Job::with(['skillCategory', 'agency'])->whereRaw("DATE(start_date) >= '$today' and status!=4  and status!=3")->where('status', '=', 7)->orderByDesc('created_at');
@@ -316,7 +315,7 @@ private function getTradersQuery(string $searchTerm, string $searchLocation, arr
     $this->applySearchConditions($query, $searchTerm, $searchLocation, $skillIds, [
         'first_name', 'last_name', 'email'
     ], 'address','skill_category_id');
-
+    //echo'<pre>';print_r($query);die;
     if($searchType){
         return $query->paginate(10);
     }else{
@@ -326,13 +325,13 @@ private function getTradersQuery(string $searchTerm, string $searchLocation, arr
 
 
 
-private function applySearchConditions($query, string $searchTerm, string $searchLocation, array $skillIds, array $fields, string $locationfield, string $skillColumn)
+private function applySearchConditions($query, string $searchTerm, string $searchLocation, array $skillIds, array $fields, string $location, string $skillColumn)
 {
-    if (empty(trim($searchTerm)) && empty($skillIds)) {
+    if (empty(trim($searchTerm)) && empty($skillIds) && empty(trim($searchLocation))) {
         return;
     }
 
-    $query->where(function ($q) use ($searchTerm,$searchLocation, $skillIds, $fields, $skillColumn) {
+    $query->where(function ($q) use ($searchTerm,$searchLocation, $skillIds, $fields, $location, $skillColumn) {
         $terms = preg_split('/\s+/', $searchTerm, -1, PREG_SPLIT_NO_EMPTY);
         
         if (!empty($terms)) {
@@ -345,7 +344,7 @@ private function applySearchConditions($query, string $searchTerm, string $searc
         $locationterms = preg_split('/\s+/', $searchLocation, -1, PREG_SPLIT_NO_EMPTY);
         if (!empty($locationterms)) {
             foreach ($locationterms as $locationterm) {
-                    $q->orWhere($locationfield, 'like', "%{$locationterm}%");
+                    $q->orWhere($location, 'like', "%{$locationterm}%");
             }
         }
         if (!empty($skillIds)) {
