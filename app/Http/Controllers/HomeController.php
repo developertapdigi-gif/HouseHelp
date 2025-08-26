@@ -215,6 +215,7 @@ private function combinedSearch(string $searchTerm, array $skillIds,int $searchT
         'price_range' => null,
         'location' => $trader->address,
         'profile_picture' => $trader->profile_picture,
+        'skill_category'=>$trader->skillCategory?$trader->skillCategory->name:'',
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);
@@ -263,6 +264,7 @@ public function combinedSearchResult($queryJobs,$queryTraders){
         'price_range' => null,
         'location' => $trader->address,
         'profile_picture' => $trader->profile_picture,
+        'skill_category'=>$trader->skillCategory?$trader->skillCategory->name:'',
         'rating' => $trader->over_all_rating,
         'created_at' => $trader->created_at
     ]);

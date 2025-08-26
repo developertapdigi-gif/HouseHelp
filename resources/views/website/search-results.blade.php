@@ -77,7 +77,9 @@ $textvalue = $text??'';
             @if($item->type === 'job' && $item->status != 7)
               <div class="job_tag"><span>New</span></div>
             @elseif($item->type === 'job')
-            <div class="job_tag"><span>Job</span></div>
+            <!-- <div class="job_tag"><span>Job</span></div> -->
+             @elseif($item->type === 'trader')
+             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
             
             <div class="job_card">
@@ -164,6 +166,8 @@ $textvalue = $text??'';
               <div class="job_tag"><span>New</span></div>
             @elseif($item->type === 'job')
             <div class="job_tag"><span>Job</span></div>
+            @elseif($item->type === 'trader')
+             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
             @endif
             
             <div class="job_card">
