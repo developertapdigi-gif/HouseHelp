@@ -71,11 +71,14 @@ $textvalue = $text??'';
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
             }
           }
+          
       @endphp
           <a href="{{ route('get.resultdetail', [$item->id, $textvalue]) }}" 
              class="col-xl-3 col-lg-4 col-md-6 col-12 scroll-card search-result job-outer">
             <img src="{{ $thumbnail }}">
-            
+            @if($item->type != 'trader' && $textvalue == 2)
+            <div class="job_tag"><span>{{$item->skillCategory?$item->skillCategory->name:''}}</span></div>
+            @endif
             @if($item->type === 'job' && $item->status != 7)
               <!-- <div class="job_tag"><span>New</span></div> -->
             @elseif($item->type === 'job')
@@ -165,7 +168,7 @@ $textvalue = $text??'';
             @elseif($item->type === 'job')
             <!-- <div class="job_tag"><span>Job</span></div> -->
             @elseif($item->type === 'trader')
-             <div class="job_tag"><span>{{$item->skill_category}}</span></div>
+             <div class="job_tag"><span>{{$item->skillCategory?$item->skillCategory->name:''}}</span></div>
             @endif
             
             <div class="job_card">

@@ -139,7 +139,7 @@ class HomeController  extends Controller
         case 2: // Traders only
             $results = $this->getTradersQuery($searchTerm,$searchLocation, $skillIds,$searchType);
             if($results->count() == 0){
-                $merged = $this->getTradersQuery("", [] ,$searchType);
+                $merged = $this->getTradersQuery("", "",[] ,$searchType);
             }
             break;
             
