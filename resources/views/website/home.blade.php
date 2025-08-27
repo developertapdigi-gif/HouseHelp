@@ -332,10 +332,10 @@ Home
         slidesPerView: 2
       },
       1000: {
-        slidesPerView: 3
+        slidesPerView: 5
       },
       1200: {
-        slidesPerView: 4
+        slidesPerView: 6
       }
     },
   });
