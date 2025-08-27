@@ -307,20 +307,21 @@ Home
   @section('script')
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script type="text/javascript">
-   document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", function () {
     const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+    const isMobile = window.innerWidth <= 480;
 
     const swiper = new Swiper(".swiper", {
         speed: 10000,
         initialSlide: 0,
-       // direction: "horizontal",
         loop: true,
         loopedSlides: totalSlides,
         zoom: true,
         keyboard: true,
         pagination: false,
         navigation: false,
-        autoplay: totalSlides >= 5 ? {
+
+        autoplay: (isMobile && totalSlides > 1) || (!isMobile && totalSlides >= 5) ? {
             delay: 1,
             disableOnInteraction: false
         } : false,
@@ -363,13 +364,6 @@ Home
       }
     });
   });
-  document.addEventListener("DOMContentLoaded", function () {
-    const marqueeTrack = document.querySelector(".marquee-trackw");
-    const jobCount = document.querySelectorAll(".marquee-trackw .job-outer").length;
-
-    if (jobCount <= 5) {
-        marqueeTrack.classList.add("no-scroll");
-    }
-});
+  
 </script>
 @endsection
