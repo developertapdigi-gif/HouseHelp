@@ -5,6 +5,12 @@ Search Results
 @section('content')
 @php 
 $textvalue = $text??'';
+$locationsearch = '';
+if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GET['search_location']) && !empty($_GET['search_location']))){
+  $locationsearch = $_GET['search_location'];
+}elseif(isset($_GET['search_location']) && !empty($_GET['search_location'])){
+  $locationsearch = 'in '.$_GET['search_location'];
+}
 @endphp
 
 
@@ -43,7 +49,7 @@ $textvalue = $text??'';
   </div>
 </div>
 <div class="container job-detailpage">
-  <h3 class="job-search-result">Search Results {{isset($_GET['search_input']) ? $_GET['search_input']:''}}</h3>
+  <h3 class="job-search-result">Search results for {{isset($_GET['search_input']) ? $_GET['search_input']:''}} {{$locationsearch}}</h3>
   
   @if($results->total() > 0)
     <div class="marquee-container pt-0 pb-0">
@@ -132,7 +138,7 @@ $textvalue = $text??'';
       </div>
     </div>
   @else
-    <div class="no-result-found">No results found for "{{ $searchTerm }}"</div>
+    <div class="no-result-found">No results found for "{{isset($_GET['search_input']) ? $_GET['search_input']:''}} {{$locationsearch}}"</div>
     <div class="marquee-container pt-0 pb-0">
       <div class="row">
         @if($merged)
