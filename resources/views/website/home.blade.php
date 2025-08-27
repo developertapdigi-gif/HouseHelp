@@ -46,14 +46,14 @@ Home
     <h2 class = "mid-title dream-job">Your next job starts here</h2>
     <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
-        <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
+        <div class ="col-xl-8 col-lg-9 col-md-11 col-12 search-outside">
           <div class ="input-group job-search">
             <div class="search_iconbar"> 
               <i class="bi bi-search"></i>
             <input type = "search" class = "form-control search-jobs search-field" placeholder = "Look up tradies or jobs near you" name="search_input">
             </div>
             <hr>
-            <input type = "search" class = "form-control search-field" placeholder = "location" name="search_location">
+            <input type = "search" class = "form-control search-field location-select" placeholder = "location" name="search_location">
           </div>
 
             <div class="switch-field">
@@ -67,10 +67,11 @@ Home
       </div>
     </form>
   </div>
+  @if(count($jobs))
   <div class ="container-fluid d-none" id="jobs-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
-        @if($jobs)
+        
         @foreach($jobs as $_job)
         @php   
           if($_job->image && (File::exists(public_path($_job->image)))){
@@ -96,11 +97,13 @@ Home
         </a>
         </div>
         @endforeach
-        @endif
+        
 
       </div>
     </div>
 </div>
+@endif
+@if(count($merged))
   <div class ="container-fluid" id="mix-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
@@ -157,10 +160,12 @@ Home
       </div>
     </div>
 </div>
+@endif
+@if(count($traders))
 <div class ="container-fluid d-none" id="trader-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
-        @if($traders)
+        
         @foreach($traders as $_trader)
         @php   
           if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
@@ -187,11 +192,12 @@ Home
         </a>
         </div>
         @endforeach
-        @endif
+       
 
       </div>
     </div>
 </div>
+ @endif
   <section class="empower-tools container">
     <h2 class="mid-title">
     Empowering Aussie tradies with innovative tools to thrive in today’s competition  
@@ -301,42 +307,46 @@ Home
   @section('script')
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script type="text/javascript">
-document.addEventListener("DOMContentLoaded", function() {
-  const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+document.addEventListener("DOMContentLoaded", function () {
+    const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+    const isMobile = window.innerWidth <= 480;
 
-  const swiper = new Swiper(".swiper", {
-    speed: 10000,
-    initialSlide: 0,
-    direction: "horizontal",
-    loop: totalSlides > 5,
-    slidesPerView: "auto",
-    freeMode: true,
-    zoom: true,
-    keyboard: true,
-    pagination: false,
-    navigation: false,
+    const swiper = new Swiper(".swiper", {
+        speed: 10000,
+        initialSlide: 0,
+        loop: true,
+        loopedSlides: totalSlides,
+        zoom: true,
+        keyboard: true,
+        pagination: false,
+        navigation: false,
 
-    autoplay: totalSlides >= 5 ? {
-      delay: 0,
-      disableOnInteraction: false
-    } : false,
+        autoplay: (isMobile && totalSlides > 1) || (!isMobile && totalSlides >= 5) ? {
+            delay: 1,
+            disableOnInteraction: false
+        } : false,
 
-    breakpoints: {
-      0: {
-        slidesPerView: 1
-      },
-      480: {
-        slidesPerView: 2
-      },
-      765: {
-        slidesPerView: 2
-      },
-      1000: {
-        slidesPerView: 5
-      }
-    },
-  });
-
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            480: {
+                slidesPerView: 2
+            },
+            765: {
+                slidesPerView: 2
+            },
+            1000: {
+                slidesPerView: 5
+            },
+            1200: {
+                slidesPerView: 6
+            },
+            1440: {
+                slidesPerView: 5
+            }
+        },
+    });
 });
 
   const selectedTypes = document.querySelectorAll('input[name="search_type"]');
@@ -356,8 +366,8 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
   document.addEventListener("DOMContentLoaded", function () {
-    const marqueeTrack = document.querySelector(".marquee-track");
-    const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
+    const marqueeTrack = document.querySelector(".marquee-trackw");
+    const jobCount = document.querySelectorAll(".marquee-trackw .job-outer").length;
 
     if (jobCount <= 5) {
         marqueeTrack.classList.add("no-scroll");

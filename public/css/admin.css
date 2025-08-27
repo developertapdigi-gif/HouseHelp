@@ -6438,7 +6438,7 @@ i.person-gear::before{
     min-height: 450px;
 } */
 	.banner-outer {
-    margin-top: 50px;
+    margin-top: 80px;
 }
 .mid-content {
     padding-top: 40px;
@@ -6607,7 +6607,7 @@ i.person-gear::before{
 		height: 46px;
 	 }
 	 .banner-outer {
-    margin-top: 35px;
+    margin-top: 70px;
 }
 .slider-home .slick-dots li button:before {
 	font-size: 12px !important;
@@ -7054,10 +7054,13 @@ i.person-gear::before{
     padding-right: 0px;
 }
 .job-search {
-	background-color: #fff;
+	background-color: unset;
 	row-gap: 15px;
 }
-
+.location-select {
+	box-shadow: 0 2px 14px 0px #0000000d;
+	width: 100%;
+}
 .search-outside .job-search .form-control.search-jobs {
     width: 100%;
 	border-right: 0px;

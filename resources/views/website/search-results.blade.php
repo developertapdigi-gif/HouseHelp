@@ -29,12 +29,14 @@ if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GE
   <div class="container text-center search-result1">
     <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class="row justify-content-center">
-        <div class="col-xl-8 col-lg-9 col-md-11 search-outside">
+        <div class="col-xl-8 col-lg-9 col-md-11 col-12 search-outside">
           <div class="input-group job-search">
-            <input type="search" class="form-control search-jobs search-field" placeholder="Look up tradies or jobs near you" name="search_input" value="{{$_GET['search_input']??''}}">
+            <div class="search_iconbar"> 
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control search-jobs search-field" placeholder="Look up tradies or jobs near you" name="search_input" value="{{$_GET['search_input']??''}}">
+            </div>
             <hr>
-            <input type = "search" class = "form-control search-field" placeholder = "location" name="search_location" value="{{$_GET['search_location']??''}}">
-            <i class="bi bi-search"></i>
+            <input type = "search" class = "form-control search-field location-select" placeholder = "location" name="search_location" value="{{$_GET['search_location']??''}}">
           </div>
              <div class="switch-field">
                 <input type="radio" id="radio-one" name="search_type" value="1" @if($text==1) {{ 'checked' }} @endif/>
