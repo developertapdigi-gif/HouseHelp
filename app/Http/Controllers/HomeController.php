@@ -17,7 +17,7 @@ class HomeController  extends Controller
 	public function index()
     {  
         $today  = date('Y-m-d 00:00:00');
-       $jobs =  Job::whereRaw("status=7 and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
+       $jobs =  Job::whereRaw("(status=7 or home_seen_job = 1) and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
        $minimumRecords = 100;
        /* if ($jobs->count() < $minimumRecords) {
 	    $recordsToAdd = $minimumRecords - $jobs->count();
@@ -45,7 +45,7 @@ class HomeController  extends Controller
         }
 	    
 	} */
-    $mixjobs = Job::whereRaw("status=7 and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
+    $mixjobs = Job::whereRaw("(status=7 or home_seen_job = 1) and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderby('id', 'asc')->get();
     $mixtraders = User::where('user_type', 3)->where('first_name', '!=', '')->where('home_seen_trader',1)->orderBy('id', 'desc')->get();
     $merged = $mixtraders->merge($mixjobs);
     return view('website.home',compact('jobs','traders','mixjobs','mixtraders','merged'));
@@ -153,7 +153,7 @@ class HomeController  extends Controller
     if(!($results->count()) && empty($request['search_type']) ){
         $today  = date('Y-m-d 00:00:00');
         $searchType = '';
-        $mixjobs =Job::with(['skillCategory', 'agency'])->whereRaw("DATE(start_date) >= '$today' and status!=4  and status!=3")->where('status', '=', 7)->orderByDesc('created_at');
+        $mixjobs =Job::with(['skillCategory', 'agency'])->whereRaw("(status=7 or home_seen_job = 1) and DATE(start_date) >= '$today' and status!=4  and status!=3")->orderByDesc('created_at');
         $mixtraders = User::where('user_type', 3)->whereNotNull('first_name')->orderByDesc('created_at');
         
         $merged = $this->combinedSearchResult($mixjobs,$mixtraders);
@@ -295,7 +295,7 @@ private function getJobsQuery(string $searchTerm, string $searchLocation, array 
 {
     $today  = date('Y-m-d 00:00:00');
     $query = Job::with(['skillCategory', 'agency'])
-        ->whereRaw("DATE(start_date) >= '$today' and status!=4  and status!=3")
+        ->whereRaw("(status=7 or home_seen_job = 1) and DATE(start_date) >= '$today' and status!=4  and status!=3")
         //->where('status', '>', 0)
         ->orderByDesc('created_at');
 

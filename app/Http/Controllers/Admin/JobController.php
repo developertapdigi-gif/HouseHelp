@@ -511,7 +511,7 @@ class JobController extends Controller
             //$condition .= " and DATE(end_date) >= '$today' and is_hired!=1 and status>0";
             $condition .= " and (DATE(end_date) >= '$today' and status IN (1,2) and is_hired!=1)";
         }elseif($request->job_status==$text[6]){
-            $condition .= " and status = 7 or home_seen_job = 1 ";
+            $condition .= " and (status = 7 or home_seen_job = 1) and DATE(start_date) >= '$today' and status!=4  and status!=3 ";
         }else{
             $condition .= " and DATE(end_date) > '$today' and is_hired!=1 and status = 0";
         }
