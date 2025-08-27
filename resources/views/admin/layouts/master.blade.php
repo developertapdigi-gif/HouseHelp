@@ -16,6 +16,7 @@ $model = Setting::setting();
     <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css') }}">
     <link href="{{ asset('fortawesome/css/all.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/bootstrap-icons.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/swg.css') }}">
     @yield('css')
@@ -54,7 +55,7 @@ $model = Setting::setting();
 }
 #search-results div {
     padding: 5px 0;
-    //border-bottom: 1px solid #eee;
+    /* border-bottom: 1px solid #eee; */
 }
 </style>
 <script>

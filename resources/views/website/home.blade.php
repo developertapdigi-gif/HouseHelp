@@ -48,9 +48,9 @@ Home
       <div class = "row justify-content-center">
         <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
           <div class ="input-group job-search">
-            <input type = "search" class = "form-control search-jobs" placeholder = "Look up tradies or jobs near you" name="search_input">
+            <input type = "search" class = "form-control search-jobs search-field" placeholder = "Look up tradies or jobs near you" name="search_input">
             <hr>
-            <input type = "search" class = "form-control" placeholder = "location" name="search_location">
+            <input type = "search" class = "form-control search-field" placeholder = "location" name="search_location">
             <i class="bi bi-search"></i>
           </div>
 
@@ -66,8 +66,8 @@ Home
     </form>
   </div>
   <div class ="container-fluid d-none" id="jobs-home">
-    <div class = "marquee-container marquee-space">
-      <div class="marquee-track marquee-left">
+    <div class = "marquee-container marquee-space swiper">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @if($jobs)
         @foreach($jobs as $_job)
         @php   
@@ -78,7 +78,7 @@ Home
           }                                                  
         @endphp
           
-        <div class = "job-outer">
+        <div class = "job-outer swiper-slide">
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$_job->id,1]) }}">
       
             <img src="{{$thumbnail}}" />
@@ -100,8 +100,8 @@ Home
     </div>
 </div>
   <div class ="container-fluid" id="mix-home">
-    <div class = "marquee-container marquee-space">
-      <div class="marquee-track marquee-left">
+    <div class = "marquee-container marquee-space swiper">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @foreach ($merged as $item)
         @if ($item instanceof App\Models\User)
         @php             if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
@@ -110,7 +110,7 @@ Home
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
           }                                                  
         @endphp
-            <div class = "job-outer">
+            <div class = "job-outer swiper-slide">
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,2]) }}">
       
             <img src="{{$thumbnail}}" />
@@ -134,7 +134,7 @@ Home
             $thumbnail = "https://cdn.prod.website-files.com/6390e14cc734a931f8327343/679c74b3164f379f7f08c8f3_679c74441827c33928d93627_Inner-image.jpeg";
           }                                                  
         @endphp
-            <div class = "job-outer">
+            <div class = "job-outer swiper-slide">
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$item->id,1]) }}">
       
             <img src="{{$thumbnail}}" />
@@ -156,8 +156,8 @@ Home
     </div>
 </div>
 <div class ="container-fluid d-none" id="trader-home">
-    <div class = "marquee-container marquee-space">
-      <div class="marquee-track marquee-left">
+    <div class = "marquee-container marquee-space swiper">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @if($traders)
         @foreach($traders as $_trader)
         @php   
@@ -168,7 +168,7 @@ Home
           }                                                  
         @endphp
           
-        <div class = "job-outer">
+        <div class = "job-outer swiper-slide">
           <a class ="scroll-card" href ="{{route('get.resultdetail', [$_trader->id,2]) }}">
       
             <img src="{{$thumbnail}}" />
@@ -297,7 +297,46 @@ Home
   @endsection
 
   @section('script')
-<script type="text/javascript">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script type="text/javascript">
+   document.addEventListener("DOMContentLoaded", function() {
+    const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+  const swiper = new Swiper(".swiper", {
+    speed: 10000,
+    direction: "horizontal",
+    loop: true,
+    slidesPerView: 5,
+    freeMode: true,
+    zoom: true,
+    keyboard: true,
+    pagination: false,
+    navigation: false,
+
+    autoplay: totalSlides >= 5 ? {
+    delay: 0,
+    disableOnInteraction: false
+  } : false,
+
+    breakpoints: {
+      0: {
+        slidesPerView: 1
+      },
+      480: {
+        slidesPerView: 2
+      },
+      765: {
+        slidesPerView: 2
+      },
+      1000: {
+        slidesPerView: 3
+      },
+      1200: {
+        slidesPerView: 4
+      }
+    },
+  });
+});
+
   const selectedTypes = document.querySelectorAll('input[name="search_type"]');
   selectedTypes.forEach(selectedType => {
     selectedType.addEventListener('change', () => {

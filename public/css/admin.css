@@ -166,12 +166,12 @@ footer.skill-website-footer a:hover,.reserved a:hover {
       padding: 40px 12px;
     }
 
-    .marquee-track {
+    /* .marquee-track {
 	  animation: marquee-left 1000s linear infinite;
       animation-play-state: running;
       animation-delay: 0s;
       animation-direction: normal;
-    }
+    } */
 
     .marquee-left {
       /* animation: marquee-left 20s linear infinite; */
@@ -184,18 +184,22 @@ footer.skill-website-footer a:hover,.reserved a:hover {
       width: fit-content;
 	}
 	
-	 @keyframes marquee-left {
+	 /* @keyframes marquee-left {
       0% {
         transform: translateX(0);
       }
       100% {
         transform: translateX(-100%);
       }
-    }
+    } */
 
-    .marquee-right {
+    /* .marquee-right {
       animation: marquee-right 20s linear infinite;
-    }
+    } */
+ .swiper-wrapper {
+    transition-timing-function: linear;
+  }
+
 .no-scroll {
     animation: none;
 }
@@ -286,6 +290,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
     	border-radius: 16px;
 		border: 1px solid transparent;
 		transition: all 0.2s ease;
+		width: fit-content !important;
 	}
 	.job-outer:hover {
     	border: 1px solid #004aad;
@@ -357,7 +362,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 }
 
 .switch-field label:last-of-type {
-	border-radius: 0 8px 8px 0;
+	border-radius: 0 50px 50px 0;
 	margin: 0px;
 	min-width: 85px;
 }
@@ -523,7 +528,7 @@ div.job-detail-page:last-child {
 } */
 .search-outside .search-btn {
 	background-color: #004aad;
-    padding: 8px 20px;
+    padding: 4px 20px;
     border-radius: 100px;
     min-width: 105px;
 	color: #fff;
@@ -536,6 +541,16 @@ div.job-detail-page:last-child {
 	position: relative;
 	column-gap: 4px;
 }
+.search-field {
+	background-color: #f5f8ff;
+	font-size: 16px;
+}
+.search-field:focus {
+	background-color: #f5f8ff;
+}
+.search-field::placeholder {
+	color: #7a7a7a;
+}
 .job-search input {
 	border: 0px;
 	margin-left: 20px;
@@ -546,7 +561,7 @@ div.job-detail-page:last-child {
 }
 .job-search .bi-search {
 	position: absolute;
-    top: 9px;
+    top: 8px;
     left: 4px;
     line-height: normal;
 }
@@ -7023,7 +7038,10 @@ i.person-gear::before{
 }
 .job-search {
     box-shadow: 0 2px 14px 0px #0000000d;
-	background-color: #fff;
+	background-color: #f5f8ff;
+}
+.search-outside .job-search .form-control.search-jobs {
+    width: 100%;
 }
 .job-search input {
     margin-left: 27px;
