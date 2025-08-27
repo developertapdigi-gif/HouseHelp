@@ -284,9 +284,9 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	  height: 100%;
 	  object-fit: cover;
     }
-	.job-card-1 .job-outer {
+	/* .job-card-1 .job-outer {
 		width: fit-content !important;
-	}
+	} */
 	.job-outer {
 		display: flex;
     	padding: 12px;
