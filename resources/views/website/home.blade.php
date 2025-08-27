@@ -301,14 +301,15 @@ Home
   @section('script')
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script type="text/javascript">
-   document.addEventListener("DOMContentLoaded", function() {
-    const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+document.addEventListener("DOMContentLoaded", function() {
+  const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
+
   const swiper = new Swiper(".swiper", {
     speed: 10000,
     initialSlide: 0,
     direction: "horizontal",
-    loop: true,
-    slidesPerView: 'auto',
+    loop: totalSlides > 5,
+    slidesPerView: "auto",
     freeMode: true,
     zoom: true,
     keyboard: true,
@@ -316,9 +317,9 @@ Home
     navigation: false,
 
     autoplay: totalSlides >= 5 ? {
-    delay: 0,
-    disableOnInteraction: false
-  } : false,
+      delay: 0,
+      disableOnInteraction: false
+    } : false,
 
     breakpoints: {
       0: {
@@ -331,10 +332,20 @@ Home
         slidesPerView: 2
       },
       1000: {
-        slidesPerView: '5'
+        slidesPerView: 5
       }
     },
   });
+const swiperEl = document.querySelector(".swiper");
+  if (swiperEl) {
+    swiperEl.addEventListener("mouseenter", () => {
+      swiper.autoplay.stop();
+    });
+    swiperEl.addEventListener("mouseleave", () => {
+      swiper.autoplay.start();
+    });
+  }
+
 });
 
   const selectedTypes = document.querySelectorAll('input[name="search_type"]');

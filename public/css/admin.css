@@ -197,7 +197,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
       animation: marquee-right 20s linear infinite;
     } */
  .swiper-wrapper {
-    transition-timing-function: linear;
+    transition-timing-function: linear !important;
   }
 
 .no-scroll {
