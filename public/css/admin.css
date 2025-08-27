@@ -284,13 +284,15 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 	  height: 100%;
 	  object-fit: cover;
     }
+	.job-card-1 .job-outer {
+		width: fit-content !important;
+	}
 	.job-outer {
 		display: flex;
     	padding: 12px;
     	border-radius: 16px;
 		border: 1px solid transparent;
 		transition: all 0.2s ease;
-		width: fit-content !important;
 	}
 	.job-outer:hover {
     	border: 1px solid #004aad;
@@ -7025,7 +7027,7 @@ i.person-gear::before{
 		box-shadow: 0 2px 14px 0px #0000000d;
 	}
 	.search-outside .job-search .form-control {
-		padding: .6rem 1.35rem !important;
+		padding: .1rem 1.35rem !important;
 	}
 
 .switch-field label:last-of-type, .switch-field label:first-of-type {
@@ -7042,6 +7044,7 @@ i.person-gear::before{
 }
 .search-outside .job-search .form-control.search-jobs {
     width: 100%;
+	border-right: 0px;
 }
 .job-search input {
     margin-left: 27px;
