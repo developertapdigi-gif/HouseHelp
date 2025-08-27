@@ -67,10 +67,11 @@ Home
       </div>
     </form>
   </div>
+  @if(count($jobs))
   <div class ="container-fluid d-none" id="jobs-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
-        @if($jobs)
+        
         @foreach($jobs as $_job)
         @php   
           if($_job->image && (File::exists(public_path($_job->image)))){
@@ -96,11 +97,13 @@ Home
         </a>
         </div>
         @endforeach
-        @endif
+        
 
       </div>
     </div>
 </div>
+@endif
+@if(count($merged))
   <div class ="container-fluid" id="mix-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
@@ -157,10 +160,12 @@ Home
       </div>
     </div>
 </div>
+@endif
+@if(count($traders))
 <div class ="container-fluid d-none" id="trader-home">
     <div class = "marquee-container marquee-space swiper">
       <div class="marquee-track marquee-left swiper-wrapper job-card-1">
-        @if($traders)
+        
         @foreach($traders as $_trader)
         @php   
           if($_trader->profile_picture && (File::exists(public_path($_trader->profile_picture)))){
@@ -187,11 +192,12 @@ Home
         </a>
         </div>
         @endforeach
-        @endif
+       
 
       </div>
     </div>
 </div>
+ @endif
   <section class="empower-tools container">
     <h2 class="mid-title">
     Empowering Aussie tradies with innovative tools to thrive in today’s competition  
@@ -303,40 +309,44 @@ Home
   <script type="text/javascript">
    document.addEventListener("DOMContentLoaded", function() {
     const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
-  const swiper = new Swiper(".swiper", {
-    speed: 10000,
-    initialSlide: 0,
-    direction: "horizontal",
-    loop: true,
-    slidesPerView: 'auto',
-    freeMode: true,
-    zoom: true,
-    keyboard: true,
-    pagination: false,
-    navigation: false,
 
-    autoplay: totalSlides >= 5 ? {
-    delay: 0,
-    disableOnInteraction: false
-  } : false,
+    const swiper = new Swiper(".swiper", {
+        speed: 10000,
+        initialSlide: 0,
+       // direction: "horizontal",
+        loop: true,
+        loopedSlides: totalSlides,
+        zoom: true,
+        keyboard: true,
+        pagination: false,
+        navigation: false,
+        autoplay: totalSlides >= 5 ? {
+            delay: 1,
+            disableOnInteraction: false
+        } : false,
 
-    breakpoints: {
-      0: {
-        slidesPerView: 1
-      },
-      480: {
-        slidesPerView: 2
-      },
-      765: {
-        slidesPerView: 2
-      },
-      1000: {
-        slidesPerView: '5'
-      }
-    },
-  });
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            480: {
+                slidesPerView: 2
+            },
+            765: {
+                slidesPerView: 2
+            },
+            1000: {
+                slidesPerView: 5
+            },
+            1200: {
+                slidesPerView: 6
+            },
+            1440: {
+                slidesPerView: 5
+            }
+        },
+    });
 });
-
   const selectedTypes = document.querySelectorAll('input[name="search_type"]');
   selectedTypes.forEach(selectedType => {
     selectedType.addEventListener('change', () => {
@@ -354,8 +364,8 @@ Home
     });
   });
   document.addEventListener("DOMContentLoaded", function () {
-    const marqueeTrack = document.querySelector(".marquee-track");
-    const jobCount = document.querySelectorAll(".marquee-track .job-outer").length;
+    const marqueeTrack = document.querySelector(".marquee-trackw");
+    const jobCount = document.querySelectorAll(".marquee-trackw .job-outer").length;
 
     if (jobCount <= 5) {
         marqueeTrack.classList.add("no-scroll");
