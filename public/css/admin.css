@@ -498,6 +498,13 @@ div.job-detail-page:last-child {
     border-right: 1px solid #c4c4c4;
     z-index: 1;
 	font-size: 16px;
+	    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.search_iconbar {
+	display: flex;
+	width: 72%;
 }
 
 /* .job-search hr {
@@ -6625,6 +6632,11 @@ i.person-gear::before{
 .slider-home .slick-list {
     padding-bottom: 15px !important;
 }
+.search_iconbar {
+	width: 100%;
+	box-shadow: 0 2px 14px 0px #0000000d;
+	background-color: #f5f8ff;
+}
 .banner h1 {
     font-size: 25px;
     line-height: 30px;
@@ -7027,9 +7039,11 @@ i.person-gear::before{
 		box-shadow: 0 2px 14px 0px #0000000d;
 	}
 	.search-outside .job-search .form-control {
-		padding: .1rem 1.35rem !important;
+		padding: .5rem 0.8rem !important;
 	}
-
+.search-outside .job-search .form-control:focus {
+    padding: .5rem 0.8rem !important;
+}
 .switch-field label:last-of-type, .switch-field label:first-of-type {
     width: 100%;
 	padding: 12px 16px;
@@ -7039,9 +7053,10 @@ i.person-gear::before{
     padding-right: 0px;
 }
 .job-search {
-    box-shadow: 0 2px 14px 0px #0000000d;
-	background-color: #f5f8ff;
+	background-color: #fff;
+	row-gap: 15px;
 }
+
 .search-outside .job-search .form-control.search-jobs {
     width: 100%;
 	border-right: 0px;

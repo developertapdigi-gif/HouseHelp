@@ -48,10 +48,12 @@ Home
       <div class = "row justify-content-center">
         <div class ="col-xl-8 col-lg-9 col-md-11  search-outside">
           <div class ="input-group job-search">
+            <div class="search_iconbar"> 
+              <i class="bi bi-search"></i>
             <input type = "search" class = "form-control search-jobs search-field" placeholder = "Look up tradies or jobs near you" name="search_input">
+            </div>
             <hr>
             <input type = "search" class = "form-control search-field" placeholder = "location" name="search_location">
-            <i class="bi bi-search"></i>
           </div>
 
             <div class="switch-field">
@@ -306,6 +308,7 @@ Home
     direction: "horizontal",
     loop: true,
     slidesPerView: 5,
+    loopedSlides: totalSlides,
     freeMode: true,
     zoom: true,
     keyboard: true,
