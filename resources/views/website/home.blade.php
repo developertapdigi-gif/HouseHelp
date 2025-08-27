@@ -336,15 +336,6 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     },
   });
-const swiperEl = document.querySelector(".swiper");
-  if (swiperEl) {
-    swiperEl.addEventListener("mouseenter", () => {
-      swiper.autoplay.stop();
-    });
-    swiperEl.addEventListener("mouseleave", () => {
-      swiper.autoplay.start();
-    });
-  }
 
 });
 
