@@ -307,7 +307,7 @@ Home
   @section('script')
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script type="text/javascript">
-document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function () {
     const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
     const isMobile = window.innerWidth <= 480;
 
@@ -365,13 +365,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
-  document.addEventListener("DOMContentLoaded", function () {
-    const marqueeTrack = document.querySelector(".marquee-trackw");
-    const jobCount = document.querySelectorAll(".marquee-trackw .job-outer").length;
-
-    if (jobCount <= 5) {
-        marqueeTrack.classList.add("no-scroll");
-    }
-});
+  
 </script>
 @endsection

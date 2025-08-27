@@ -514,6 +514,9 @@ div.job-detail-page:last-child {
     height: 27px;
     margin: 7px 0px;
 } */
+ .job-search .search-jobs:-webkit-autofill {
+    -webkit-background-clip: text;
+ }
 .search-outside .job-search .form-control {
     font-size: 17px;
     padding: .1rem 0.8rem !important;
