@@ -306,7 +306,7 @@ Home
     initialSlide: 0,
     direction: "horizontal",
     loop: true,
-    slidesPerView: 5,
+    slidesPerView: 'auto',
     freeMode: true,
     zoom: true,
     keyboard: true,
@@ -329,10 +329,7 @@ Home
         slidesPerView: 2
       },
       1000: {
-        slidesPerView: 5
-      },
-      1200: {
-        slidesPerView: 6
+        slidesPerView: 'auto'
       }
     },
   });
