@@ -7012,7 +7012,7 @@ i.person-gear::before{
 		border: 0px;
 		box-shadow: unset;
 		row-gap: 15px;
-		padding: 10px 12px;
+		padding: 10px 15px;
 		background-color: unset;
 	}
 	.search-outside .search-btn {
