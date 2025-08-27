@@ -69,7 +69,7 @@ Home
   </div>
   <div class ="container-fluid d-none" id="jobs-home">
     <div class = "marquee-container marquee-space swiper">
-      <div class="marquee-track marquee-left swiper-wrapper job-card-1">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @if($jobs)
         @foreach($jobs as $_job)
         @php   
@@ -103,7 +103,7 @@ Home
 </div>
   <div class ="container-fluid" id="mix-home">
     <div class = "marquee-container marquee-space swiper">
-      <div class="marquee-track marquee-left swiper-wrapper job-card-1">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @foreach ($merged as $item)
         @if ($item instanceof App\Models\User)
         @php             if($item->profile_picture && (File::exists(public_path($item->profile_picture)))){
@@ -159,7 +159,7 @@ Home
 </div>
 <div class ="container-fluid d-none" id="trader-home">
     <div class = "marquee-container marquee-space swiper">
-      <div class="marquee-track marquee-left swiper-wrapper job-card-1">
+      <div class="marquee-track marquee-left swiper-wrapper">
         @if($traders)
         @foreach($traders as $_trader)
         @php   
@@ -305,6 +305,7 @@ Home
     const totalSlides = document.querySelectorAll(".swiper .swiper-slide").length;
   const swiper = new Swiper(".swiper", {
     speed: 10000,
+    initialSlide: 0,
     direction: "horizontal",
     loop: true,
     slidesPerView: 5,
