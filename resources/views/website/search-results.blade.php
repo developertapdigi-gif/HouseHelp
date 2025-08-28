@@ -7,7 +7,7 @@ Search Results
 $textvalue = $text??'';
 $locationsearch = '';
 if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GET['search_location']) && !empty($_GET['search_location']))){
-  $locationsearch = $_GET['search_location'];
+  $locationsearch = 'for '.$_GET['search_location'];
 }elseif(isset($_GET['search_location']) && !empty($_GET['search_location'])){
   $locationsearch = 'in '.$_GET['search_location'];
 }
@@ -40,9 +40,9 @@ if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GE
           </div>
 
             <div class="switch-field">
-              <input type="radio" id="radio-one" name="search_type" value="1"/>
+              <input type="radio" id="radio-one" name="search_type" value="1" @if($text==1) {{ 'checked' }} @endif/>
               <label for="radio-one">Jobs</label>
-              <input type="radio" id="radio-two" name="search_type" value="2" />
+              <input type="radio" id="radio-two" name="search_type" value="2" @if($text==2) {{'checked' }} @endif/>
               <label for="radio-two">Tradies</label>
             </div>
           <button type = "button " class ="btn search-btn">Search</button>
@@ -52,7 +52,7 @@ if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GE
   </div>
 </div>
 <div class="container job-detailpage">
-  <h3 class="job-search-result">Search results for {{isset($_GET['search_input']) ? $_GET['search_input']:''}} {{$locationsearch}}</h3>
+  <h3 class="job-search-result">Search results {{(isset($_GET['search_input'])&& !empty($_GET['search_input'])) ? 'for '.$_GET['search_input']:''}} {{$locationsearch}}</h3>
   
   @if($results->total() > 0)
     <div class="marquee-container pt-0 pb-0">
