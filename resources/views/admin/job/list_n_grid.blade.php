@@ -27,7 +27,9 @@ use Illuminate\Support\Facades\Auth;
                 <a href="#" class="jobtab primary-btn white-button {{$text[4]}}" data-status="{{$text[4]}}">{{$text[4]}}</a>
                 @if(User::ROLE['admin'] == Auth::user()->user_type)
                 <a href="#" class="jobtab primary-btn white-button {{$text[6]}}" data-status="{{$text[6]}}">{{$text[6]}}</a>
+                <input type="hidden" name="agency_status" id="agency_status" value="0">
                 @endif
+                <input type="hidden" name="agency_status" id="agency_status" value="1">
             <input type="hidden" name="job_status" id="job_status" value="$text[5]d">  
             @endif          
         </div>
@@ -223,18 +225,25 @@ $(document).ready(function() {
         ],
         columnDefs: [          
         { className: 'text-center', targets: [5,6,7] },
-        {"targets": [1,8],"orderable": false}
+        {"targets": [1,9],"orderable": false}
         ],
     });  
     ajax_table.column( 0 ).visible( false );  
+    //console.log($("#agency_status").val());
+    if($("#agency_status").val() == 1){
+        ajax_table.column( 1 ).visible( false );
+    }
     $('.jobtab').click(function(){       
         $('#job_status').val($(this).attr('data-status'));
-        console.log($('#job_status').val());
-        if($('#job_status').val() === 'Completed' || $('#job_status').val() === 'Ongoing'){
+        //console.log($('#job_status').val());
+        if($("#agency_status").val() == 0){
+            if($('#job_status').val() === 'Completed' || $('#job_status').val() === 'Ongoing'){
              ajax_table.column( 1 ).visible( false );  
-        }else{
-            ajax_table.column( 1 ).visible( true );  
+            }else{
+                ajax_table.column( 1 ).visible( true );  
+            }
         }
+        
         $('#acc_button span').empty();
         $('#acc_button span').append($('#job_status').val());
         $('.jobtab').addClass('white-button');
