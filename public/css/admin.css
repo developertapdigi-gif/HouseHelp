@@ -332,7 +332,7 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 
 .regular-form .switch-field label {
     background-color: #ffffff;
-    color: #00000099;
+    color: #000000cc;
     font-size: 14px;
     line-height: 1;
     text-align: center;
@@ -372,7 +372,18 @@ footer.skill-website-footer a:hover,.reserved a:hover {
 .search-result1 {
 	padding-bottom: 34px;
 }
-
+.search-outside.search-rslt-pg {
+	background-color: #fff;
+}
+.search-rslt-pg .search-field {
+    background-color: #fff;
+}
+.search-rslt-pg .search-field:focus {
+    background-color: #fff;
+}
+ .search-rslt-pg  .search-jobs:-webkit-autofill, .search-rslt-pg  .search-field:-webkit-autofill {
+    -webkit-background-clip: text;
+ }
 .detail-job-result {
 	border: 1px solid rgba(6, 18, 36, 0.1);
     padding: 29px 33px;
@@ -514,7 +525,7 @@ div.job-detail-page:last-child {
     height: 27px;
     margin: 7px 0px;
 } */
- .job-search .search-jobs:-webkit-autofill {
+ .job-search .search-jobs:-webkit-autofill, .job-search .search-field:-webkit-autofill {
     -webkit-background-clip: text;
  }
 .search-outside .job-search .form-control {

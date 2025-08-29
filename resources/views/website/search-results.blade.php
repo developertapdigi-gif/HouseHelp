@@ -29,7 +29,7 @@ if((isset($_GET['search_input']) && empty($_GET['search_input'])) && (isset($_GE
   <div class="container text-center search-result1">
     <form id="createform" class="regular-form search-form" action="{{ route('searchform') }}" method="get">
       <div class = "row justify-content-center">
-        <div class ="col-xl-8 col-lg-9 col-md-11 col-12 search-outside">
+        <div class ="col-xl-8 col-lg-9 col-md-11 col-12 search-outside search-rslt-pg">
           <div class ="input-group job-search">
             <div class="search_iconbar"> 
               <i class="bi bi-search"></i>
