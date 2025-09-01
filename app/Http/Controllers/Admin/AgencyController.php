@@ -236,9 +236,9 @@ class AgencyController extends Controller
             $rating_value = $value->over_all_rating ?? 0;
             $rating = '<input class="rating"  max="5"  step="0.05" style="--fill:orange;--value:'.$rating_value.'" type="range" value="'.$rating_value.'">';
             $data_arr[] = array(
-                "id"=>$value->id,
+              "id"=>$value->id,
               "logo"=>$url,            
-              "first_name" => $value->agency_name ?? 'NA',
+              "first_name" => $value->agency_name ?? ($value->first_name.' '.$value->last_name),
               "address" => mb_strimwidth(ucfirst($value->address),0,30,'...'),
               "created_at" => date('d M Y',strtotime($value->created_at)),
               "hiring_count" => $value->hiring_count,
