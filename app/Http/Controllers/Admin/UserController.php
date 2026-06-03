@@ -20,8 +20,9 @@ use Illuminate\Http\Request;
 use App\Models\SubscriptionPlans as Plan;
 use App\Models\{Job,User,AgencySubscription,Notification as Notifications};
 use App\Mail\{PasswordReset,AgencyRegister,Confirmation};
-use App\Rules\AcnExists;
+use App\Rules\{AcnExists,Aadhaar};
 use File;
+
 
 class UserController extends Controller
 {
@@ -34,8 +35,8 @@ class UserController extends Controller
             'first_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'last_name' =>'required|regex:/^[a-zA-Z ]*$/',
             'email' => 'required|email|unique:users',
-            'mobile' =>'nullable|numeric|unique:users,mobile',
-            'abn_acn' => ['required','min:9','max:11','unique:users,abn_acn',new AcnExists],
+            //'mobile' =>'nullable|numeric|unique:users,mobile',
+            'abn_acn' => ['required','unique:users,abn_acn',new Aadhaar],
         ],[
             'email.required'=>"Please enter valid username",
             'first_name'=>"Please enter characters only",
@@ -54,7 +55,7 @@ class UserController extends Controller
         $input['user_type'] = User::ROLE['agency'];
         $input['status']    = 1;
         $input['password']  = Hash::make('apr_800#');
-
+        
         $user = User::create($input);
         $user->assignRole('agency');
         $token =    Str::random(40);
@@ -74,23 +75,7 @@ class UserController extends Controller
                 'is_viewed'=>0,
                 'message'=> ucfirst($user->first_name).' '.ucfirst($user->last_name) .' has been registered as a company.'
             ]);
-        # add trail plan
-        $plan       = Plan::find(4);
-        $start_date = date('Y-m-d H:i:s');
-        $end_date   = date('Y-m-d H:i:s',strtotime("+ 14 days"));
-        AgencySubscription::create([            
-            'agency_id'=>$user->id,
-            'plan_id'=>$plan->id,
-            'payment_status'=>1,          
-            'tradesman_limit'=>$plan->tradesman_limit,
-            'job_limit'=>$plan->job_limit,
-            'subscription_type'=>1,
-            'amount'=>0,
-            'used_job_qty'=>0,
-            'used_tradesman_qty'=>0,
-            'start_date'=>$start_date,
-            'end_date'=>$end_date,
-        ]);
+       
         $name = $user->first_name.' '.$user->last_name;
         try{
             Mail::to($user->email)->send(new AgencyRegister($name,$token)); 

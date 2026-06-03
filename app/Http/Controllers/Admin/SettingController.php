@@ -17,8 +17,8 @@ class SettingController extends Controller
     }
     public function store (Request $request){       
         $request->validate([
-            'site_logo' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'favicon' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'site_logo' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg,avif', 'max:2048'],
+            'favicon' => ['required','image', 'mimes:jpeg,png,jpg,gif,svg,avif', 'max:2048'],
             'site_name' => 'required',
             'emails'=>'required',
             'address' => 'required',
@@ -58,8 +58,8 @@ class SettingController extends Controller
     {
         $model  = Setting::find($id);
         $request->validate([
-            'site_logo' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'favicon' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'site_logo' => ['nullable', 'mimes:jpeg,png,jpg,gif,svg,avif', 'max:2048'],
+            'favicon' => ['nullable', 'mimes:jpeg,png,jpg,gif,svg,avif', 'max:2048'],
             'site_name' => 'required',
             'emails'=>'required',
             'address' => 'required',

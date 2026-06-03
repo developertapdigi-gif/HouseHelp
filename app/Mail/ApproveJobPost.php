@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
-class ApproveJobPost extends Mailable
+class ApproveJobPost extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
     public $data;
@@ -28,10 +28,10 @@ class ApproveJobPost extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new address(config('mail.from.address'),config('app.name')),
+            /* from: new address(config('mail.from.address'),config('app.name')),
             replyTo: [
                 new Address(config('mail.reply.email'),config('mail.reply.name')),
-            ],
+            ], */
             subject: 'Job Approval',
         );
     }

@@ -31,7 +31,7 @@ class Setting extends Model
             'instagram_link'=> $model->instagram_link??'https://www.instagram.com/',
             'linkedIn_link'=> $model->linkedIn_link??'https://www.linkedin.com/',
             'phone_number' => '789 756 9546',
-            'support_email'=> 'support@tradehook.com.au'
+            'support_email'=> 'support@househelp.com.au'
         ];
         return $values;
     }

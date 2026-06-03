@@ -6,8 +6,8 @@ Home
   <div class="top-content banner-outer">
     <div class="row mt-md-5 mt-4  banner">
       <div class="col-md-6 col-sm-12 app-btn">
-        <h1>The app built for more visibility, more jobs and more collaborations.</h1>
-        <h3>Showcase your skills, explore tailored job opportunities and collaborate with leading tradies and construction companies across Australia for FREE.</h3>
+        <h1>Live Better. Stress Less. Let Household Help You!</h1>
+        <h3>From daily cleaning to full-time support, discover verified household tailored to your household needs.</h3>
         <div class="d-flex download-btn social-ads">
           <a href="#">
             <div class="applestore social-media-banners d-flex me-3 me-xs-0 mb-xs-3">
@@ -50,7 +50,7 @@ Home
           <div class ="input-group job-search">
             <div class="search_iconbar"> 
               <i class="bi bi-search"></i>
-            <input type = "search" class = "form-control search-jobs search-field" placeholder = "Look up tradies or jobs near you" name="search_input">
+            <input type = "search" class = "form-control search-jobs search-field" placeholder = "Find trusted house help services near you" name="search_input">
             </div>
             <hr>
             <input type = "search" class = "form-control search-field location-select" placeholder = "location" name="search_location">
@@ -200,7 +200,7 @@ Home
  @endif
   <section class="empower-tools container">
     <h2 class="mid-title">
-    Empowering Aussie tradies with innovative tools to thrive in today’s competition  
+    Every helping hand deserves a good opportunity.  
     </h2>
     <div class="empower-images community justify-content-center desktop-content1 row">
       <div class="col-lg-3 col-md-3 col-12"><img src="{{ asset('images/Screen_1.png') }}" />
@@ -260,9 +260,9 @@ Home
  <section class="slider-section">
     <div class = "trade-people-slider">
     <h2 class="mid-title">
-    Explore the platform to connect with skilled tradespeople
+    Explore the platform to connect with trusted househelp
     </h2>
-    <p class="slider-sub-detail">Tap into a vast network of job ready tradies, hire the right people for your jobs in minutes and manage them well online.</p>
+    <p class="slider-sub-detail">Connect with a trusted network of experienced house helpers, hire the right support for your home in minutes, and manage everything with ease</p>
 </div>
     <div class="container-fluid text-center my-3 slider-home"> 
 
@@ -290,7 +290,7 @@ Home
       <div class="row align-items-center">
         <div class="col-xl-9 col-md-8 col-8 post-job">
           <h3>Post a Job</h3>
-          <p>Start hiring the tradies far or near you with confidence.</p>
+          <p>Start hiring the househelp far or near you with confidence.</p>
         </div>
         <div class="col-xl-3 col-md-4 col-4 start-trial">
          <a href="{{ route('user.register') }}"> <button class="skill-primary-btn white-btn strt-now"><text>Start Now</text> <p class="blue-circle post-btn"><img

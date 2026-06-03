@@ -36,7 +36,7 @@ $model = Setting::setting();
                 @include('flash-message')
                     <div class="right-login-section register-right-section">
                         <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-lg-block" />
+                            <img src="{{ $model['website_logo'] }}" height="150px" class="login-logo d-none d-lg-block" />
                         </a>
                         <div class="login-user-details">
                             <h4> Register </h4>
@@ -102,7 +102,7 @@ $model = Setting::setting();
                                      </div>
                                      <div class="col-lg-6 col-sm-12">
                                          <div class="form-group form-login-group mb-4">
-                                             <label for="abnacn">ACN/ABN</label>
+                                             <label for="abnacn">Adhaar Number</label>
                                              <input type="text" name="abn_acn" id="abnacn" class="form-control" value="{{old('abn_acn')}}">
                                              @error('abn_acn')
                                                 <div class="alert alert-danger text-danger">{{ $message }}</div>

@@ -8,15 +8,15 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
-use App\Models\{User,Job,SkillCategory,Badge,SubscriptionPlans,AgencySubscription,PostEndorsement,UserFeedbackSurvey,Setting,Notification};
+use App\Models\{User,Job,SkillCategory,Badge,UserFeedbackSurvey,Setting,Notification};
 class DashboardController extends Controller
 {
 
     public function index(){   
         $today  = date('Y-m-d 00:00:00');
         if(Auth::user()->hasRole('admin')){ 
-            $agencies = User::where(['user_type'=>User::ROLE['agency']])->orderby('id', 'desc')->paginate(5)->withQueryString();
-            $traders = User::where(['user_type'=>User::ROLE['trader']])->orderby('id', 'desc')->paginate(5)->withQueryString();
+            $agencies = User::whereRaw('user_type!=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
+            $traders = User::whereRaw('user_type!=1')->orderby('id', 'desc')->paginate(5)->withQueryString();
             $upcomingJobs = Job::whereRaw(" DATE(start_date) >= '$today' and is_hired=1 and status!=4")->count();
             $asignedJobs = Job::whereRaw("DATE(end_date) >= '$today' and is_hired!=1 and status>0")->count();
             $completedJobs = Job::whereRaw('status = 6')->orderby('id', 'desc')->count();
@@ -24,13 +24,12 @@ class DashboardController extends Controller
             $totaljobs = $upcomingJobs + $asignedJobs + $completedJobs + $ongoingJobs;
             $skill_category = SkillCategory::where(['status'=>1])->count();
             $badges = Badge::where(['status'=>1])->count();
-            $plans = SubscriptionPlans::where(['status'=>1])->count();
+            $plans = UserFeedbackSurvey::count();
             $now        = Carbon::now();
             $startOfMonth   = $now->startOfMonth()->format('Y-m-d 00:00:00');
             $endOfMonth     = $now->endOfMonth()->format('Y-m-d 00:00:00');
-            $subscribers = AgencySubscription::whereRaw("end_date BETWEEN '$startOfMonth' and '$endOfMonth'")->orderby('id', 'desc')->paginate(4)->withQueryString();
-            $totalEarnings = AgencySubscription::sum('amount');
-            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders','subscribers','totalEarnings'));
+            
+            return view('admin.users.dashboard',compact('totaljobs','skill_category','badges','plans','agencies','traders'));
         }else{
             $user_id = Auth::user()->user_type == User::ROLE['agency_sub_user']?Auth::user()->agency_id:Auth::user()->id;
                 $upcomingJobs = Job::whereRaw(" agency_id ='$user_id' and DATE(start_date) >= '$today' and is_hired=1 and status!=4")->orderby('id', 'desc')->paginate(5)->withQueryString();

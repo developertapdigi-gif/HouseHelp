@@ -34,7 +34,7 @@ $model = Setting::setting();
                 <div class="col-lg-6 col-12  relative-box white-background">
                     <div class="right-login-section mb-0 mb-lg-3 register-right-section">
                         <a href="/">
-                            <img src="{{ $model['website_logo'] }}" class="login-logo d-none d-lg-block" />
+                            <img src="{{ $model['website_logo'] }}" height="150px" class="login-logo d-none d-lg-block" />
                         </a>
                         <div class="login-user-details">
                             <h4> Login to your account </h4>

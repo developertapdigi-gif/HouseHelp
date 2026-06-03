@@ -18,15 +18,15 @@
                         <div class="col-lg-3 col-md-3">
                             <div class="border-right company-detail profile-detail">
                             @php               
-                                if($model->logo && (File::exists(public_path($model->logo)))){
-                                    $thumbnail = asset($model->logo);
+                                if($model->profile_picture && (File::exists(public_path($model->profile_picture)))){
+                                    $thumbnail = asset($model->profile_picture);
                                 }else{
                                     $thumbnail = url('/').'/images/company-name.png';
                                 }                           
                             @endphp
                                 <img src="{{ $thumbnail}}" />
                                 <h4>{{($model->agency_name)?$model->agency_name:$model->first_name}}</h4>
-                                <p><a href="#">{{ ($model->user_type == 2)?'Construction Company': 'Sub User' }}</a></p>
+                                <p><a href="#">{{ ($model->user_type == 2)?'Users': 'Sub User' }}</a></p>
                                 <div class="row">
                                     <div class="col-md-12 mt-5  mb-4 d-flex center-align">
                                         <i class="bi bi-geo-alt-fill me-1 border-icon "></i> <div class="tradies_profile_text">{{$model->address}}</div>
@@ -93,7 +93,7 @@
                                         <div class="row mt-3">
                                         
                                         <div class="col-md-4 col-sm-4">
-                                            <b>ACN Details</b>
+                                            <b>Aadhaar Number</b>
                                             <p>{{$model->abn_acn}}</p>
                                         </div>
                                     </div>
@@ -106,7 +106,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6 job-desc ">
-                                <h4> About Company</h4>
+                                <h4> About</h4>
                                 <p>{{$model->about_agency}}</p>
                             </div>
                         </div>

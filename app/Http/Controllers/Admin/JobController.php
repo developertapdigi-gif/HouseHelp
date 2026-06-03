@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\SkillCategory;
-use App\Models\{User,AgencySubscription,Notification,JobTradersComplaint};
+use App\Models\{User,Notification,JobTradersComplaint};
 use App\Models\Badge;
 use Carbon\Carbon;
 
@@ -91,10 +91,8 @@ class JobController extends Controller
             $status = Job::STATUS;
             $categories =SkillCategory::getAllSkillCategoryCreate();
             return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
-        }
-        $subcription = AgencySubscription::where('agency_id',$agency_id)->whereDate('end_date','>=',Carbon::today())->first();        
-        if($subcription){
-            if($subcription->job_limit > $subcription->used_job_qty){
+        }       
+                   
                 $status = Job::STATUS;
                 $categories =SkillCategory::getAllSkillCategoryCreate();
                 $agencies = User::getAgencyList();
@@ -110,16 +108,7 @@ class JobController extends Controller
                 }
                 $experience_range = Badge::getAllBadges();
                 return view('admin.job.create',['experience_range'=>$experience_range,'status'=>$status,'categories'=>$categories,'agencies'=>$agencies,'company_address'=>$company_address,'company_latitude'=>$company_latitude,'company_longitude'=>$company_longitude]);
-            }else{
-                if($sub_user ==1){
-                    return redirect('dashboard')->with('error', "You are not allowed to post a job please contact your agency!");
-                }else{
-                    return redirect('subscription');
-                }
-            }
-    }else{
-            return redirect('subscription');
-        }
+    
     }
 
     public function storeMedia(Request $request)
@@ -187,14 +176,7 @@ class JobController extends Controller
                 
             }   
             unset($input['other_skill']);
-           // $input['agency_id']="";
-            //echo'<pre>';print_r($request->all());die;  
-            if(!User::ROLE['admin']){ 
-                $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
-                        if(!empty($subscription) && $request->status != 0){
-                            $subscription->increment('used_job_qty', 1);
-                        }
-            }
+           
         $model = Job::create($input);
         return redirect('job')->with('success', 'Job has been created successfully!');
     }
@@ -313,14 +295,7 @@ class JobController extends Controller
             }   
             unset($input['other_skill']);
         $model->update($input);
-        $subscription = AgencySubscription::where('agency_id','=',$request->agency_id);
-        if($model->wasChanged('status')){
-            if(!empty($subscription) && $request->status != 0){
-                $subscription->increment('used_job_qty', 1);
-            }else if($request->status == 0){
-                $subscription->decrement('used_job_qty', 1);
-            }
-        }   
+           
         if($request->ajax()){
             return response()->json(['status' => 200,'message'=>'','url'=>route("job.show", $model->id)]);
         }else{
@@ -344,11 +319,6 @@ class JobController extends Controller
         $model = Job::find($request->id);  
         if(Auth::user()->user_type == User::ROLE['admin']){
             $model->update(['status'=>2]);
-            $subscription = AgencySubscription::find(['agency_id'=>$model->agency_id]);
-            if(!empty($subscription)){
-                $subscription->used_job_qty += 1;
-                $subscription->update($subscription->used_job_qty);
-            }
              /* Send email to Agency*/
             $name = $model->agency->agency_name;
             $agency_email = $model->agency->email;
